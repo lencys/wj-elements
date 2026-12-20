@@ -1,7 +1,7 @@
 {
   "name": "wj-elements",
   "description": "90+ native Web Components for business apps and admin dashboards. Build forms, org charts and Kanban boards with plain JavaScript, React or Vue.",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "homepage": "https://elements.webjet.sk/en/",
   "author": "Lukáš Ondrejček <lukas.ondrejcek@gmail.com>",
   "license": "MIT",

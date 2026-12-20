@@ -16,6 +16,10 @@ Open the [Cove lounge chair](https://lencys.github.io/wj-elements-admin-dashboar
 
 [Live demo](https://lencys.github.io/wj-elements-admin-dashboard/) · [Use this template](https://github.com/lencys/wj-elements-admin-dashboard/generate) · [Customize the dashboard](https://elements.webjet.sk/en/intro/admin-dashboard/)
 
+## Try a different theme
+
+Open the [municipal report form](https://lencys.github.io/wj-elements-idsk/#podnet) and switch **Téma IDSK 3.2.0** off and on. Your draft stays in place. The [theme CSS](https://github.com/lencys/wj-elements-idsk/blob/main/idsk.css) uses public CSS custom properties to style the same menu, form controls and buttons. The example runs in a browser without a build step.
+
 ## Try it with your own team
 
 Open the [org chart example](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json) and change a name in `team.json`. Move a person from Design to Engineering by moving their entry to the other team's `reports` array. Use the filters to check the new reporting structure.
@@ -66,7 +70,7 @@ For the full bundle, including translations and icons, follow the [installation 
 
 ## Use a CDN
 
-Save this example as `index.html` and open it in your browser. Keep the same version in all three URLs. Version 0.12.0 needs a translation map before the full bundle loads.
+Save this example as `index.html` and open it in your browser. Keep the same version in all three URLs. Version 0.13.1 needs a translation map before the full bundle loads.
 
 ```html
 <!doctype html>
@@ -75,10 +79,10 @@ Save this example as `index.html` and open it in your browser. Keep the same ver
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My first WJ Elements page</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/light.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/styles.css">
     <script>window.translations ??= new Map();</script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/wje-master.js"></script>
   </head>
   <body>
     <wje-button color="primary" dialog="team">Show team</wje-button>

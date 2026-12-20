@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.13.1 restores the changes missing from the 0.13.0 npm package and retains support for <code>target</code> and <code>rel</code> on button links.</p><ul><li><code>wje-menu-item href</code> creates a native link. Arrow keys, Home and End move focus. Enter and Space activate an item. Escape closes the submenu. Set separate chevron angles for collapsed and expanded states.</li><li>Style the input value, padding, focus outline, required label marker, radio diameter, group heading and button typography with CSS custom properties. Defaults stay the same.</li><li>With <code>auto-process-files=&quot;false&quot;</code>, call <code>removeFile(file)</code> to remove a pending attachment and select it again. In-flight uploads continue.</li><li><code>form.reset()</code> restores initial values, selections and the character counter. It clears visible errors and keeps required fields subject to validation on the next submission.</li></ul>",
+    "name": "v0.13.1",
+    "published_at": "December 20 2026",
+    "tag_name": "v0.13.1",
+    "type": "patch",
+    "version": "0.13.1"
+  },
+  {
     "body": "<p>WebJET Elements 0.13.0 adds <code>target</code> and <code>rel</code> to links rendered by <code>wje-button href</code>. Changes made through JavaScript are reflected on the native link. With <code>target=&quot;_blank&quot;</code>, the component adds <code>noopener</code> if missing and preserves the other <code>rel</code> values.</p>",
     "name": "v0.13.0",
     "published_at": "December 20 2026",

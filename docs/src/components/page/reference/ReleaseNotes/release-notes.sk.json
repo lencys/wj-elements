@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.13.1 dopĺňa zmeny, ktoré chýbali v balíku 0.13.0 na npm. Zachováva podporu <code>target</code> a <code>rel</code> na tlačidlách s odkazom.</p><ul><li><code>wje-menu-item href</code> vytvorí natívny odkaz. Šípky, Home a End presúvajú fokus, Enter a medzerník aktivujú položku a Escape zatvorí podmenu. Smer šípky nastavíte samostatne pre zatvorené a otvorené podmenu.</li><li>Cez CSS premenné upravíte písmo a odsadenie hodnoty, obrys zaostreného poľa, symbol povinného poľa pri popise, priemer rádia, názov skupiny a text tlačidla. Predvolený vzhľad zostáva zachovaný.</li><li>Pri <code>auto-process-files=&quot;false&quot;</code> môžete čakajúcu prílohu odobrať cez <code>removeFile(file)</code> a vybrať ju znova. Prebiehajúce prenosy pokračujú.</li><li><code>form.reset()</code> obnoví pôvodné hodnoty, výbery a počítadlo znakov. Skryje chybové hlásenia a zachová kontrolu povinných polí pri ďalšom odoslaní.</li></ul>",
+    "name": "v0.13.1",
+    "published_at": "December 20 2026",
+    "tag_name": "v0.13.1",
+    "type": "patch",
+    "version": "0.13.1"
+  },
+  {
     "body": "<p>WebJET Elements 0.13.0 rozširuje odkazy vytvorené cez <code>wje-button href</code>. Atribúty <code>target</code> a <code>rel</code> sa prenášajú na vnútorný odkaz aj pri zmene cez JavaScript. Pri <code>target=&quot;_blank&quot;</code> komponent pridá chýbajúce <code>noopener</code> a zachová ostatné hodnoty <code>rel</code>.</p>",
     "name": "v0.13.0",
     "published_at": "December 20 2026",

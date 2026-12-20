@@ -11,11 +11,9 @@ package keeps its own version. Add matching Slovak and English entries to
 The changelog renders those JSON files; `sync:release-notes` writes a different, legacy file and is not
 part of this workflow.
 
-The prepared **0.12.0** release contains:
-
-- Portaled select footers and working remote search during the initial load.
-- Focus delegation for controls that opt in. When a custom control extends `WJElement` and its host must focus an internal control, set `static delegatesFocus = true` in that class.
-- `wje-tree-item::part(toggle)` for styling the expand and collapse control.
+Version **0.13.1** includes the menu links and keyboard navigation, form reset fixes,
+pending file removal and theme properties missing from the 0.13.0 npm package.
+It also preserves support for `target` and `rel` on button links from 0.13.0.
 
 ## Build and verification
 
@@ -24,9 +22,8 @@ From the repository root, after installing dependencies:
 
 ```sh
 npm run build
-npm run test:select
-npm run test:dropdown
-npx web-test-runner --files 'packages/wje-{tree,tree-item}/*.test.js'
+npm run lint
+npm test
 npm pack --dry-run
 npm --prefix docs run build:production
 ```
@@ -43,8 +40,12 @@ cd docs
 npx docusaurus serve --no-open
 ```
 
-Check `/api/select`, `/api/tree-item`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
+Check `/api/menu-item`, `/api/file-upload`, `/api/radio-group`, `/api/input`, `/api/button`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
 
+- `/usage/v1/menu/megamenu/demo.html` combines links and a keyboard-operated submenu.
+- `/usage/v1/radio/form/demo.html` restores the selection and text with a form reset.
+- `/usage/v1/file-upload/queue/demo.html` lets you remove a pending file and select it again.
+- `/usage/v1/input/theming/demo.html` shows value typography, padding, a required label and a focus outline.
 - `/usage/v1/select/portaled/demo.html` shows an action in the select footer that clears the selection.
 - `/usage/v1/tree/toggle/demo.html` shows the expand and collapse control at the end of the row.
 
@@ -61,8 +62,12 @@ run `npm ci` and `npm run dev` from `examples/orgchart`.
 
 ## Publication
 
-Build and publication are manual steps. Confirm the release date in both release-note files, review
-the package dry run and commit the release changes before publishing. Publish the built npm package
-from the repository root with `npm publish`, tag the release as `v0.12.0`, and publish the corresponding
-GitHub release notes. Deploy the documentation through the existing hosting workflow after the package
-is available, so versioned CDN examples resolve correctly.
+Confirm the release date in both release-note files and check that the working tree contains the
+intended source revision. Build, run the tests and review the package dry run. Commit the release
+changes and use `npm pack` to prepare a tarball from the verified checkout. Publish that exact file
+with `npm publish ./wj-elements-0.13.1.tgz`. Compare its integrity with `npm view wj-elements@0.13.1 dist.integrity`.
+
+Tag the release as `v0.13.1` and publish the corresponding GitHub release notes. Deploy the
+documentation through the existing hosting workflow after the package is available, so versioned
+CDN examples resolve correctly. Check the [IDSK theme](https://lencys.github.io/wj-elements-idsk/#podnet)
+with the pinned release before updating the live template.
