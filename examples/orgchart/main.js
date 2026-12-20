@@ -57,7 +57,8 @@ function centerChart() {
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
 }
 
-const resize = new ResizeObserver(centerChart);
+// Let the iframe finish layout before scrolling, especially in WebKit.
+const resize = new ResizeObserver(() => requestAnimationFrame(centerChart));
 resize.observe(viewport);
 resize.observe(chart);
 filters.addEventListener('wje-button:click', filterTeam);
