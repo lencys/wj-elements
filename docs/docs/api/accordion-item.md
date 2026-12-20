@@ -27,6 +27,8 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 Ukážka nižšie používa jednu položku vo vnútri `wje-accordion`, aby bolo jasné, kam patria sloty `headline`, `description` a `content`. Headline môže okrem textu obsahovať aj ďalšie pomocné alebo akčné komponenty.
 
+Tlačidlo v slote `content` je pri zbalení inertné a po rozbalení sa automaticky aktivuje.
+
 import Basic from '@site/static/usage/v1/accordion/basic/index.md';
 
 <Basic />
@@ -44,6 +46,7 @@ import Basic from '@site/static/usage/v1/accordion/basic/index.md';
 
 - Headline je ovládateľný klávesami `Enter` a `Space`.
 - Obsah panelu má `role="region"` a je previazaný s headline cez `aria-labelledby`.
+- Zbalený obsah je inertný, takže ho nie je možné zamerať ani ovládať; pri rozbalení ho komponent automaticky aktivuje.
 - Ak do headline vkladáte viac interaktívnych prvkov, otestujte, či sa ich ovládanie „nebije“ s klikom na celú hlavičku.
 
 ## Odporúčané postupy
@@ -52,6 +55,14 @@ import Basic from '@site/static/usage/v1/accordion/basic/index.md';
 - Slot `description` držte stručný; detailné vysvetlenie presuňte skôr do `content`.
 - Ak potrebujete vlastný toggle vzhľad, vyplňte slot `toggle`, ale zachovajte používateľovi zrozumiteľnú affordance, že ide o rozbaľovací prvok.
 - Pri programovom otváraní a zatváraní myslite na konzistenciu so stavom nadradeného `wje-accordion`.
+- Na obsah slotu `content` nenastavujte podľa open/close eventov vlastné `hidden` ani `inert`. Komponent riadi jeho dostupnosť aj animáciu automaticky.
+- Vonkajšie odsadenie obsahu nastavíte shorthand tokenom `--wje-accordion-content-margin`; predvolená hodnota používa globálny token `--wje-spacing-small` pre pravú, spodnú a ľavú stranu a bez neho zachová fallback `0.75rem`.
+
+```css
+wje-accordion-item {
+  --wje-accordion-content-margin: 0 var(--wje-spacing-medium) var(--wje-spacing-medium);
+}
+```
 
 ## Atribúty a vlastnosti
 

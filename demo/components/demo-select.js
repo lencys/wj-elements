@@ -50,14 +50,14 @@ template.innerHTML = `
     <div class="playground">
       <div class="content">
         <wje-select variant="standard" label="Label" placeholder="Select option" value="option-1" max-height="200px" class="example-footer">
-          <wje-option value="option-1">Option 1
+          <wje-option value="option-1">Ukážka vlastného footeru pomocou slotu footer. Každá možnosť môže mať vlastné kontextové menu cez v slote end.
           	<wje-dropdown slot="end" placement="bottom-start" offset="5" collapsible portaled>
-							<wje-button fill="link" slot="trigger" only-icon><wje-icon name="dots-vertical"></wje-icon></wje-button>
+							<wje-button fill="link" slot="trigger" size="small" only-icon><wje-icon name="dots-vertical" size="small"></wje-icon></wje-button>
 						</wje-dropdown>
           </wje-option>
           <wje-option value="option-2">Option 2
           	<wje-dropdown slot="end" placement="bottom-start" offset="5" collapsible portaled>
-							<wje-button fill="link" slot="trigger" only-icon><wje-icon name="dots-vertical"></wje-icon></wje-button>
+							<wje-button fill="link" slot="trigger" size="small" only-icon><wje-icon name="dots-vertical" size="small"></wje-icon></wje-button>
 						</wje-dropdown>
           </wje-option>
           <wje-option value="option-3">Option 3</wje-option>
@@ -82,6 +82,73 @@ template.innerHTML = `
         		}
 					}	
 				</style>
+      </div>
+    </div>
+    
+    <!-- PORTALED -->
+
+    <h2>Portaled</h2>
+    <p class="description">
+      Atribút <span class="tok attr">portaled</span> funguje rovnako ako na
+      <span class="tok tag">&lt;wje-dropdown&gt;</span> a prepne interný
+      <span class="tok tag">&lt;wje-popup&gt;</span> do portálu. Hodí sa všade tam,
+      kde je select v kontajneri s <span class="tok css">overflow: hidden</span>,
+      v dialógu alebo v inom overlayi. Slot <span class="tok attr">footer</span> zostane pod zoznamom.
+      V ukážke tlačidlo v pätičke zruší výber.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <div class="select-portaled-stage">
+          <div class="select-portaled-card">
+            <strong>Default</strong>
+            <wje-select label="Without portal" placeholder="Select option" variant="standard" max-height="200px">
+              <wje-option value="option-1">Option 1</wje-option>
+              <wje-option value="option-2">Option 2</wje-option>
+              <wje-option value="option-3">Option 3</wje-option>
+              <wje-option value="option-4">Option 4</wje-option>
+              <wje-option value="option-5">Option 5</wje-option>
+            </wje-select>
+          </div>
+
+	          <div class="select-portaled-card">
+	            <strong>Portaled</strong>
+	            <wje-select id="portaled-footer-select" portaled label="With portal" placeholder="Select option" variant="standard" max-height="200px" find>
+	              <wje-option value="option-1" selected>Option 1</wje-option>
+	              <wje-option value="option-2">Option 2</wje-option>
+	              <wje-option value="option-3">Option 3</wje-option>
+	              <wje-option value="option-4">Option 4</wje-option>
+	              <wje-option value="option-5">Option 5</wje-option>
+	              <wje-button slot="footer" size="small">Zrušiť výber</wje-button>
+	            </wje-select>
+
+	            <wje-select portaled label="With portal + options" placeholder="Select option from API" variant="standard" max-height="200px" find clearable>
+	              <wje-options url="/api/options" item-value="value" item-text="text" option-array-path="data"></wje-options>
+	            </wje-select>
+	          </div>
+	        </div>
+
+        <style>
+          .select-portaled-stage {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+            gap: 1rem;
+            width: 100%;
+            padding: 3.5rem 1rem 1rem;
+            border: 1px dashed var(--wje-border-color);
+            border-radius: var(--wje-border-radius-large);
+            overflow: hidden;
+            background:
+              linear-gradient(180deg, rgba(0, 0, 0, 0.03), transparent 3.5rem),
+              var(--wje-color-contrast-2);
+          }
+
+          .select-portaled-card {
+            display: grid;
+            gap: .5rem;
+            align-content: start;
+            min-height: 12rem;
+          }
+        </style>
       </div>
     </div>
     
@@ -554,6 +621,9 @@ export default class DemoSelect extends WJElement {
 	}
 
 	afterDraw() {
+		const portaledSelect = this.querySelector('#portaled-footer-select');
+		portaledSelect.querySelector('[slot="footer"]').addEventListener('wje-button:click', () => portaledSelect.clearSelections());
+
 		const codeSnippet = new CodeSnippet();
 		codeSnippet.generateSnippet(this.context);
 

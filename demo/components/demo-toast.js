@@ -1,37 +1,32 @@
 import WJElement from '../../dist/wje-element.js';
 import CodeSnippet from '../assets/js/code-snippet-builder.js';
 
+const dialogTemplate = `
+  <wje-button dialog="toast-modal">Open dialog</wje-button>
+  <wje-dialog trigger="toast-modal" headline="Toast above a dialog">
+    <p>Show a toast, then close it with its X button while this dialog stays open.</p>
+    <wje-button id="toast-in-dialog" color="primary">Show toast</wje-button>
+  </wje-dialog>`;
+
 const template = document.createElement('template');
 
 template.innerHTML = `<h1>Toast</h1>
   <style>
-    .wje-toast-stack {
-      top: 0;
-      inset-inline-end: 0;
-      &.top-start {
-        top: 0;
-        inset-inline-start: 0;
-      }
-      &.top-center {
-        margin: 0 auto;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      &.bottom-start {
-        bottom: 0;
-        inset-inline-start: 0;
-      }
-      &.bottom-end {
-        bottom: 0;
-        inset-inline-end: 0;
-      }
-      &.bottom-center {
-        margin: 0 auto;
-        left: 50%;
-        bottom: 0;
-        transform: translateX(-50%);
-      }
+    .wje-toast-stack[data-position$='center'] {
+      --wje-toast-stack-width: 380px;
+    }
+
+    .stack-controls {
+      display: grid;
+      gap: 0.75rem;
+      width: min(100%, 56rem);
+    }
+
+    .stack-controls-grid {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      align-items: end;
     }
   </style>
   <div class="container">
@@ -54,6 +49,65 @@ template.innerHTML = `<h1>Toast</h1>
         <wje-button id="toast-without-avatar">Without avatar</wje-button>
         <wje-button id="toast-with-icon">With icon</wje-button>
         <wje-button id="toast-text">Text</wje-button>
+      </div>
+    </div>
+
+    <section id="toast-dialog-example">
+      <h2>Toast above a dialog</h2>
+      <p class="description">
+        Kompozícia s <span class="tok tag">&lt;wje-dialog&gt;</span>, ktorý otvára natívny modálny dialóg.
+        Tlačidlo v dialógu spustí toast cez <span class="tok method">start()</span>.
+        Toast s <span class="tok attr">closable</span> zostáva nad dialógom a jeho krížik funguje aj bez
+        zatvorenia dialógu. Ak najprv zatvoríš dialóg, toast zostane viditeľný do uplynutia svojho času.
+      </p>
+      <div class="playground">
+        <div class="content">${dialogTemplate}</div>
+      </div>
+    </section>
+
+    <h2>Stack playground</h2>
+    <p class="description">
+      Konfigurovateľná ukážka stack režimu. Cez <span class="tok tag">&lt;wje-select&gt;</span> si vieš
+      vybrať zobrazenie bežného alebo vrstveného toastu, jeho pozíciu a farebný variant bez toho,
+      aby demo zaplnilo viacero pevných tlačidiel.
+    </p>
+    <div class="playground">
+      <div class="content stack-controls">
+        <div class="stack-controls-grid">
+          <wje-select id="toast-mode-select" label="Mode" variant="standard" max-options="1" value="stacked">
+            <wje-option value="stacked" selected>Stacked</wje-option>
+            <wje-option value="default">Default</wje-option>
+          </wje-select>
+
+          <wje-select
+            id="toast-position-select"
+            label="Position"
+            variant="standard"
+            max-options="1"
+            value="top-center"
+          >
+            <wje-option value="top-start">Top left</wje-option>
+            <wje-option value="top-center" selected>Top center</wje-option>
+            <wje-option value="top-end">Top right</wje-option>
+            <wje-option value="bottom-start">Bottom left</wje-option>
+            <wje-option value="bottom-center">Bottom center</wje-option>
+            <wje-option value="bottom-end">Bottom right</wje-option>
+          </wje-select>
+
+          <wje-select id="toast-color-select" label="Color" variant="standard" max-options="1" value="primary">
+            <wje-option value="primary" selected>Primary</wje-option>
+            <wje-option value="complete">Complete</wje-option>
+            <wje-option value="success">Success</wje-option>
+            <wje-option value="warning">Warning</wje-option>
+            <wje-option value="danger">Danger</wje-option>
+            <wje-option value="info">Info</wje-option>
+            <wje-option value="contrast">Contrast</wje-option>
+          </wje-select>
+        </div>
+
+        <div>
+          <wje-button id="toast-stack-playground" color="primary">Show configured toast</wje-button>
+        </div>
       </div>
     </div>
     
@@ -98,6 +152,10 @@ export default class DemoToast extends WJElement {
     return template;
   }
 
+  /**
+   * Connects the toast demo controls and creates the modal example snippet.
+   * @returns {void}
+   */
   afterDraw() {
     this.context.querySelector('#toast').addEventListener('wje-button:click', (e) => {
       this.notify(`Notify body ${this.count++}`);
@@ -130,6 +188,34 @@ export default class DemoToast extends WJElement {
       );
     });
 
+    this.context.querySelector('#toast-in-dialog').addEventListener('wje-button:click', () => {
+      this.notify('The toast can be closed while the dialog stays open.', false, true, 'danger', '');
+    });
+
+    const codeSnippet = new CodeSnippet();
+    codeSnippet.generateSnippet(this.context.querySelector('#toast-dialog-example'), `${dialogTemplate}
+      <script>
+        document.getElementById('toast-in-dialog').addEventListener('wje-button:click', () => {
+          const toast = Object.assign(document.createElement('wje-toast'), {
+            headline: 'Notification',
+            textContent: 'The toast can be closed while the dialog stays open.',
+            color: 'danger',
+            closable: true,
+            duration: 30000,
+          });
+          toast.start();
+        });
+      </script>
+    `);
+
+    this.context.querySelector('#toast-stack-playground').addEventListener('wje-button:click', () => {
+      const mode = this.context.querySelector('#toast-mode-select')?.value?.[0] || 'stacked';
+      const stackPosition = this.context.querySelector('#toast-position-select')?.value?.[0] || 'top-center';
+      const color = this.context.querySelector('#toast-color-select')?.value?.[0] || 'primary';
+
+      this.notify(`Notify body ${this.count++}`, true, true, color, '', null, '30000', stackPosition, mode === 'stacked');
+    });
+
     this.context.querySelectorAll('.color wje-button').forEach((el) => {
       el.addEventListener('wje-button:click', (e) => {
         this.notify(`Notify body ${this.count++}`, true, true, el.getAttribute('color'));
@@ -144,7 +230,9 @@ export default class DemoToast extends WJElement {
     color = 'primary',
     src = '/assets/img/avatar.svg',
     icon = null,
-    duration = '3000'
+    duration = '30000',
+    stackPosition = null,
+    stacked = false
   ) {
     let property = {
       color: color,
@@ -165,6 +253,8 @@ export default class DemoToast extends WJElement {
     };
 
     if (icon) property.icon = icon;
+    if (stackPosition) property.stackPosition = stackPosition;
+    if (stacked) property.stacked = true;
 
     const toast = Object.assign(document.createElement('wje-toast'), property);
 

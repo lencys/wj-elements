@@ -2,38 +2,38 @@
 title: 'Rate'
 ---
 
-import Props from '@ionic-internal/component-api/v1/rate/props.md';
-import Events from '@ionic-internal/component-api/v1/rate/events.md';
-import Methods from '@ionic-internal/component-api/v1/rate/methods.md';
-import Parts from '@ionic-internal/component-api/v1/rate/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/rate/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/rate/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/rate/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/rate/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/rate/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/rate/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/rate/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/rate/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-`wje-rate` is used for both entering and displaying ratings. The component supports whole and fractional steps, readonly mode, disabled state, and custom icons.
+The `wje-rate` is used to both enter and display the rating. The component supports integer and decimal steps, readonly mode, disabled state and custom icons.
 
-## Basic usage
+## Basic use
 
-The simplest scenario is an interactive rating with the default star icon and a maximum defined by `max`.
+The simplest scenario is an interactive rating with default stars and a maximum according to the `max` attribute.
 
 import Basic from '@site/static/usage/v1/rate/basic/index.md';
 
 <Basic />
 
-## Initial value
+## Default value
 
-The `value` attribute sets the initial or current rating. It is useful for editing an existing review and for read-only presentation.
+The `value` attribute sets the initial or current value of the evaluation. It is useful when editing an existing rating as well as for read-only views.
 
 import Value from '@site/static/usage/v1/rate/value/index.md';
 
 <Value />
 
-## Rating precision
+## Accuracy of assessment
 
-If you need halves or smaller steps, use the `precision` attribute. Hover and click behavior is then rounded according to that precision.
+If you need halves or other smaller increments, use the `precision` attribute. The resulting hover and click behavior is then rounded according to the set precision.
 
 import Precision from '@site/static/usage/v1/rate/precision/index.md';
 
@@ -41,40 +41,39 @@ import Precision from '@site/static/usage/v1/rate/precision/index.md';
 
 ## Read-only mode
 
-With `readonly`, the value stays visible but users can no longer change it. This is useful for showing previously stored ratings.
+With `readonly`, the value remains visible, but the user can no longer change it. This is useful, for example, when displaying an already saved evaluation.
 
 import ReadOnly from '@site/static/usage/v1/rate/read-only/index.md';
 
 <ReadOnly />
 
-## Disabled state
+## Disabled status
 
-The disabled state blocks both interaction and hover feedback. Use it when rating is temporarily unavailable or gated by another condition.
+Disabled state blocks both interaction and hover feedback. Use it where the rating is temporarily unavailable or pending another condition.
 
 import Disabled from '@site/static/usage/v1/rate/disabled/index.md';
 
 <Disabled />
 
-
 ## When to use
 
-Use `wje-rate` when users evaluate quality, satisfaction, or preference on a small scale.
+Use `wje-rate` when the user rates quality, satisfaction or preference on a small scale.
 
 ## When not to use
 
-Do not use it when users need precise numeric input or when the meaning of the scale is ambiguous.
+Do not use it where precise numerical input is required or where the scale has no clear meaning to the user.
 
 ## Accessibility
 
-For important decisions, pair the rating with clear text so users understand both the scale and the current value. Readonly and disabled states should be understandable even without hover feedback.
+For important decisions, supplement the assessment with textual context so that the user understands both the scale and the actual value. Readonly and disabled status should be understandable even without hover.
 
-## Best Practices
+## Recommended practices
 
-- Keep the scale meaning consistent, such as 1 to 5, across the whole product.
-- If you use custom icons through `icons`, preserve the same visual logic for filled and unfilled states.
-- When showing a stored rating, prefer readonly over disabled if the main goal is readability rather than blocking action.
+- Keep the meaning of the scale consistent, such as 1 to 5, across the entire application.
+- If you use custom icons via `icons`, keep the same visual logic for both filled and unfilled state.
+- When displaying a saved rating, consider readonly mode instead of disabled if the value is still to be easily readable.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -86,11 +85,11 @@ For important decisions, pair the rating with clear text so users understand bot
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

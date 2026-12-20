@@ -272,7 +272,10 @@ class Store {
 
             const actionType = action.type.split('/')[1];
 
-            if (!['ADD', 'UPDATE', 'DELETE'].includes(actionType)) {
+            if (
+                action.type.startsWith(`${stateValueName}/`) &&
+                !['ADD', 'UPDATE', 'DELETE'].includes(actionType)
+            ) {
                 console.error(
                     `Nemôžete použiť akciu ${actionType} na objekt. Správne akcie pre objekt sú: ADD, UPDATE, DELETE`
                 );

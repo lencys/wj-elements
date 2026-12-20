@@ -2,18 +2,18 @@
 title: 'Grid'
 ---
 
-import Props from '@ionic-internal/component-api/v1/grid/props.md';
-import Events from '@ionic-internal/component-api/v1/grid/events.md';
-import Methods from '@ionic-internal/component-api/v1/grid/methods.md';
-import Parts from '@ionic-internal/component-api/v1/grid/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/grid/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/grid/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/grid/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/grid/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/grid/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/grid/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/grid/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/grid/slots.md';
 
 <head>
   <title>Grid | Flexible way to create responsive layouts</title>
   <meta
     name="description"
-    content="API documentation for wje-grid, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Systém Grid je flexibilný spôsob vytvárania responzívnych rozvrhnutí(layoutov) rozdelením obrazovky na mriežku riadkov Rows a stĺpcov Cols."
   />
 </head>
 
@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The Grid system is a flexible way to create responsive layouts by dividing the screen into rows [Rows](./row) and columns [Cols](./col). It is based on flexbox, uses a 12-column layout, and supports 6 breakpoints: `xs`, `sm`, `md`, `lg`, `xl`, and `xxl`.
+The Grid system is a flexible way to create responsive layouts by dividing the screen into a grid of rows [Rows](./row) and columns [Cols](./col). Grid is flexbox based, uses 12 columns and supports 6 breakpoints: `xs`, `sm`, `md`, `lg`, `xl` and `xxl`.
 
 ## Overview of functions
 
@@ -29,7 +29,7 @@ The Grid system is a flexible way to create responsive layouts by dividing the s
 
 **Nesting** : Developers can nest multiple wje-grid elements inside each other to create more complex layouts. This allows for greater flexibility in the arrangement of content.
 
-**Breakpoints**: The Grid system supports breakpoints for phones, tablets, desktop screens, and larger layouts through `xxl`.
+**Breakpoints**: Grid supports breakpoints for phones, tablets and desktop including larger screens via `xxl`.
 
 **Offset columns**: Developers can offset columns to create visual differences in layout. This is useful when creating designs with staggered or asymmetrical layouts.
 
@@ -41,7 +41,7 @@ The table below shows the default grid breakpoints.
 
 ## Basic usage
 
-By default, columns will take up equal width inside of a row for all devices and screen sizes.
+By default, the columns within a row are the same width on all devices.
 
 import Basic from '@site/static/usage/v1/grid/basic/index.md';
 
@@ -101,7 +101,7 @@ import Order from '@site/static/usage/v1/grid/order/index.md';
 
 ## Responsive order
 
-When `order` is combined with breakpoints or different column sizes, make sure the visual order still matches user expectations on each device size.
+If you combine `order` with breakpoints or different column widths, always check that the visual order still matches what the user expects on a particular device.
 
 import OrderResponsive from '@site/static/usage/v1/grid/order-responsive/index.md';
 
@@ -123,7 +123,7 @@ import VerticalAlignment from '@site/static/usage/v1/grid/vertical-alignment/ind
 
 ### Horizontal Alignment
 
-Columns can be aligned horizontally using the CSS classes `wje-justify-content-start`, `wje-justify-content-center`, `wje-justify-content-end`, `wje-justify-content-between`, `wje-justify-content-around`.
+Columns can be aligned horizontally using CSS classes `wje-justify-content-start`, `wje-justify-content-center`, `wje-justify-content-end`, `wje-justify-content-between`, `wje-justify-content-around`.
 
 import HorizontalAlignment from '@site/static/usage/v1/grid/horizontal-alignment/index.md';
 
@@ -133,26 +133,25 @@ import HorizontalAlignment from '@site/static/usage/v1/grid/horizontal-alignment
 
 </div>
 
-
 ## When to use
 
-Use `wje-grid` when you need responsive content layout inside a section or page.
+Use `wje-grid` when you need a responsive layout of content within a section or page.
 
 ## When not to use
 
-Do not use the grid to handle business logic or application state orchestration. It is a layout tool only.
+Do not use the Grid to solve business logic or orchestrate state. It is used exclusively for layout.
 
 ## Accessibility
 
-Make sure visual reordering does not break the logical reading and tab order for keyboard and screen-reader users.
+Make sure that the visual order of the columns does not break the logical order of the content for the keyboard and screen readers.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -164,11 +163,11 @@ Make sure visual reordering does not break the logical reading and tab order for
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

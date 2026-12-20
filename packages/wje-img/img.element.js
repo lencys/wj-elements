@@ -1,3 +1,4 @@
+import { getBasePath } from '../utils/base-path.js';
 import { default as WJElement } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
@@ -11,7 +12,8 @@ import styles from './styles/styles.css?inline';
  * @property {string} src - The source URL of the image.
  * @property {string} alt - The alternative text for the image.
  * @property {string} fallout - The action to perform when an error occurs while loading the image. The value can be a function or a predefined action like 'delete'.
- * @property {string} loader - The URL of the image loader to display while the image is loading.
+ * @property {string} loader - The URL of the image loader to display while the image is loading. Defaults to the loader asset resolved from the configured base path.
+ * @property {boolean} noLazy - Disables lazy loading and renders the image source immediately.
  * @tag wje-img
  */
 export default class Img extends WJElement {
@@ -94,11 +96,31 @@ export default class Img extends WJElement {
     }
 
     /**
-     * Retrieves the value of the 'loader' attribute from the element.
-     * @returns {string|null} The value of the 'loader' attribute if set, otherwise null.
+     * Retrieves the configured loader URL or resolves the default loader from the base path.
+     * @returns {string} The loader URL.
      */
     get loader() {
-        return this.getAttribute('loader') || './assets/img/image-loader.gif';
+        return this.getAttribute('loader') || getBasePath('assets/img/image-loader.gif');
+    }
+
+    /**
+     * Enables or disables lazy loading for the image.
+     * @param {boolean} value True to disable lazy loading, false to restore the default lazy behavior.
+     */
+    set noLazy(value) {
+        if (value) {
+            this.setAttribute('no-lazy', '');
+        } else {
+            this.removeAttribute('no-lazy');
+        }
+    }
+
+    /**
+     * Checks whether lazy loading is disabled.
+     * @returns {boolean} True when the `no-lazy` attribute is present.
+     */
+    get noLazy() {
+        return this.hasAttribute('no-lazy');
     }
 
     /**
@@ -122,7 +144,7 @@ export default class Img extends WJElement {
      * @returns {Array<string>}
      */
     static get observedAttributes() {
-        return ['src', 'alt'];
+        return ['src', 'alt', 'no-lazy'];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -153,7 +175,7 @@ export default class Img extends WJElement {
 
         let native = document.createElement('img');
         native.setAttribute('part', 'native');
-        native.setAttribute('src', this.loader);
+        native.setAttribute('src', this.noLazy ? this.src : this.loader);
         native.setAttribute('alt', this.alt || '');
         native.classList.add('lazy-loaded-image', 'lazy');
         native.addEventListener('error', (e) => {
@@ -182,6 +204,11 @@ export default class Img extends WJElement {
      * @returns {void} Does not return a value.
      */
     afterDraw() {
+        if (this.noLazy) {
+            this.native.classList.remove('lazy');
+            return;
+        }
+
         let lazyImageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {

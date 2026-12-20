@@ -25,6 +25,19 @@ template.innerHTML = `<style>
         <wje-button disabled>Disabled</wje-button>
       </div>
     </div>
+
+    <!-- ACCESSIBLE LABEL -->
+
+    <h2>Accessible label</h2>
+    <p class="description">
+      Ikonové tlačidlo bez viditeľného textu pomenujte atribútom <code>label</code>. Hodnota sa prenesie na vnútorné natívne tlačidlo ako jeho prístupný názov.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-button label="Close"><wje-icon slot="icon-only" name="x"></wje-icon></wje-button>
+        <wje-button label="Add to favorites" fill="outline"><wje-icon slot="icon-only" name="star"></wje-icon></wje-button>
+      </div>
+    </div>
     
     <!-- TOOLTIP -->
 

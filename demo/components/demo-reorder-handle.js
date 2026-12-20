@@ -175,10 +175,10 @@ export default class DemoReorderHandle extends WJElement {
       });
     });
 
-    const reorderList = this.context.querySelectorAll('wje-reorder');
+    const reorderList = this.context.querySelectorAll('wje-reorder-handle');
     reorderList.forEach((reorder) => {
-      reorder.addEventListener('wje-reorder:change', (e) => {
-        console.log('Reorder changed:', e.detail.order);
+      reorder.addEventListener('wje-reorder-handle:change', (e) => {
+        console.log('Reorder changed:', e.detail);
       });
     });
   }

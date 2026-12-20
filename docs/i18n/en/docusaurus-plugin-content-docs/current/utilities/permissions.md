@@ -1,40 +1,40 @@
 # Permissions
 
-WebJET Elements includes a lightweight permission system that lets you conditionally render or remove components from the DOM based on the current user's permissions.
+WebJET Elements includes a simple permissions system that you can use to conditionally display or remove components from the DOM according to the user's current permissions.
 
 ## How it works
 
-The `Permissions` class stores a permission list in `localStorage`. The base `WJElement` class then evaluates the `permission`, `permission-check`, and `no-show` attributes during rendering.
+The `Permissions` class stores a list of permissions in `localStorage`. The `WJElement` base element then evaluates the `permission`, `permission-check` and `no-show` attributes during rendering.
 
-This means permission checks can stay close to the component markup instead of being repeated manually in every view.
+This means that the check is done directly in the component and you don't need to write a custom condition in each view for it.
 
-## Permissions API
+## API for permissions
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `permissionKey` | `string` | The key used to store permissions in `localStorage`. The default value is `'permissions'`. |
-| `permissions` | `string[]` | The current user's permission list. When set, it is persisted to `localStorage`. |
+| Name            | Type       | Description                                                                                                                |
+| --------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `permissionKey` | `string`   | The key used to store permissions in `localStorage`. The default value is `'permissions'`. |
+| `permissions`   | `string[]` | An array of the user's current permissions. When written, it is stored in `localStorage`.  |
 
 ## Methods
 
-| Name | Parameters | Return value | Description |
-| --- | --- | --- | --- |
-| `includesKey(key)` | `key: string` | `boolean` | Checks whether the user has a specific permission. |
-| `isPermissionFulfilled(permissions)` | `permissions: string[]` | `boolean` | Returns `true` if at least one permission from the provided array is present. |
+| Name                                 | Parameters              | Return value | Description                                                                                   |
+| ------------------------------------ | ----------------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `includesKey(key)`                   | `key: string`           | `boolean`    | Verifies that the user has a specific permission.                             |
+| `isPermissionFulfilled(permissions)` | `permissions: string[]` | `boolean`    | Returns `true` if at least one permission from the passed field is satisfied. |
 
 ## Setting permissions
 
 ```js
 import { Permissions } from 'wj-elements';
 
-// Set the current user's permissions
+// Sets the permissions field of the current user
 Permissions.permissions = ['admin', 'editor', 'viewer'];
 
-// Optionally change the localStorage key
+// Optionally changes the key in localStorage
 Permissions.permissionKey = 'myPermissions';
 ```
 
-To clear permissions, set an empty array:
+If you need to delete permissions, simply set a blank field:
 
 ```js
 Permissions.permissions = [];
@@ -43,31 +43,31 @@ Permissions.permissions = [];
 ## Checking permissions in JavaScript
 
 ```js
-const hasAdminPermission = Permissions.includesKey('admin');
-const hasAnyPermission = Permissions.isPermissionFulfilled(['admin', 'editor']);
+const maAdminPermission = Permissions.includesKey('admin');
+const maAt leastOnePermission = Permissions.isPermissionFulfilled(['admin', 'editor']);
 ```
 
 ## Checking permissions in a component
 
 Components can use three related attributes:
 
-- `permission` – a comma-separated list of required permissions,
-- `permission-check` – enables permission evaluation during render,
-- `no-show` – removes the component from the DOM during render regardless of permissions.
+- `permission` - comma separated list of required permissions,
+- `permission-check` - enables permission checking on render,
+- `no-show` - the component is removed from the DOM on render, regardless of permissions.
 
 ```html
-<!-- Standard button with no restriction -->
+<!-- Štandardné tlačidlo bez obmedzení -->
 <wje-button>Standard button</wje-button>
 
-<!-- Without permission-check, the permission attribute alone is not evaluated -->
-<wje-button permission="admin">Permission attribute only</wje-button>
+<!-- Bez permission-check sa atribút permission sám o sebe nevyhodnocuje -->
+<wje-button permission="admin">With permission attribute only</wje-button>
 
-<!-- Rendered if the user has admin or editor -->
+<!-- Zobrazí sa, ak má používateľ oprávnenie admin alebo editor -->
 <wje-button permission="admin,editor" permission-check>
   Requires permission
 </wje-button>
 
-<!-- Removed from the DOM if the permission is missing -->
+<!-- Ak oprávnenie chýba, prvok sa vôbec nevykreslí -->
 <wje-button permission="admin" permission-check no-show>
   Hidden without permission
 </wje-button>
@@ -75,6 +75,6 @@ Components can use three related attributes:
 
 ## Important notes
 
-- The `permission` attribute is split by commas internally, so use values such as `permission="admin,editor"`.
-- `isPermissionFulfilled()` uses an “at least one permission matches” rule.
-- If you want a custom storage key, set `Permissions.permissionKey` before the first permission read.
+- The value of the `permission` attribute is comma delimited in the component, so use the format `permission="admin,editor"`, for example.
+- The `isPermissionFulfilled()` method uses the "at least one permission" logic.
+- If you want to change the behavior globally, edit the `Permissions.permissionKey` before reading the permissions for the first time.

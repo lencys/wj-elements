@@ -2771,7 +2771,7 @@
           "mutable": true,
           "attr": "label",
           "reflectToAttr": false,
-          "docs": "Určuje hodnotu pomocného textu v nápovede.",
+          "docs": "Určuje prístupný popis tlačidla. Ak je prítomný atribút tooltip bez vlastnej hodnoty, použije sa aj ako fallback text tooltipu.",
           "docsTags": [],
           "default": "undefined",
           "values": [
@@ -2793,7 +2793,29 @@
           "mutable": true,
           "attr": "label-success",
           "reflectToAttr": false,
-          "docs": "Určuje hodnotu pomocného textu v nápovede po úspešnom skopírovaní.",
+          "docs": "Určuje text tooltipu po úspešnom skopírovaní. Použije sa iba vtedy, keď je prítomný atribút tooltip.",
+          "docsTags": [],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "tooltip",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "tooltip",
+          "reflectToAttr": false,
+          "docs": "Zapína tooltip. Ak má atribút textovú hodnotu, použije sa ako predvolený obsah tooltipu.",
           "docsTags": [],
           "default": "undefined",
           "values": [

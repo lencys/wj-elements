@@ -1,0 +1,25 @@
+---
+title: Design tokens
+sidebar_label: Design tokens
+---
+
+import DesignTokensPage from '@components/page/theming/DesignTokensPage';
+
+<head>
+  <title>Design tokens | Borders, color, shadows, space, transitions and typography</title>
+  <meta name="description" content="An overview of the WebJET Elements global design tokens, including borders, color, shadows, space, transitions, and typography." />
+  <style>{':root { --doc-item-container-width: 60rem; } docs-cards > a { display: flex; color: var(--wje-color-primary-9) !important; }'}</style>
+  <script type="module" src="/wje-set-base-path.js" />
+  <script type="module" src="/wje-elements/wje-master.js" />
+  <link rel="stylesheet" href="/wje-elements/light.css" />
+  <link rel="stylesheet" href="/wje-elements/dark.css" />
+  <link rel="stylesheet" href="/wje-elements/styles.css" />
+</head>
+
+WebJET Elements uses global CSS tokens as the basis for the entire visual layer. Instead of rewriting
+styles on components in isolation, it's more efficient to start here: with typography, spacing, colors, radiuses, and timings.
+
+The following overview acts as a central reference for the default theme and is a good starting point when creating
+a custom branding or design system on top of WebJET Elements.
+
+<DesignTokensPage />

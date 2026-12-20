@@ -98,6 +98,20 @@ import Icons from '@site/static/usage/v1/button/icons/index.md';
 
 <Icons />
 
+## Prístupný názov
+
+Ak tlačidlo nemá viditeľný text, napríklad obsahuje iba ikonu, pomenujte ho
+atribútom `label`. Komponent túto hodnotu prenesie ako prístupný názov na
+vnútorný natívny element `button` alebo `a`. Podporovaný zostáva aj štandardný
+atribút `aria-label`; ak sú nastavené oba, prednosť má `label`.
+
+`label` nevykresľuje viditeľný text ani tooltip. Ak má byť popis viditeľný aj
+po prejdení myšou, nastavte samostatne atribút `tooltip`.
+
+import AccessibleLabel from '@site/static/usage/v1/button/accessible-label/index.md';
+
+<AccessibleLabel />
+
 ## Úprava štýlov
 
 ### Farby tlačidla
@@ -135,7 +149,9 @@ Nepoužívajte komponent mimo jeho zodpovednosti; pri netypickom prípade radše
 
 ## Prístupnosť
 
-Skontrolujte klávesnicové ovládanie, focus stavy, kontrast a zrozumiteľné pomenovanie interaktívnych prvkov.
+Viditeľný text tlačidla zvyčajne poskytuje jeho prístupný názov automaticky.
+Pre ikonové tlačidlá bez textu použite `label` alebo `aria-label`. Disabled stav
+a toggle stav komponent prenáša na vnútorný natívny ovládací prvok.
 
 ## Odporúčané postupy
 

@@ -33,7 +33,6 @@ export function getHsl(text, s = 40, l = 75) {
  * Generates background and text HSL colors for avatars based on input text.
  * The text color is a darker, more saturated variant of the background color
  * to ensure sufficient contrast while keeping the same hue.
- *
  * @param {string} text The input text (e.g. initials or name).
  * @returns {{ background: string, color: string }}
  */

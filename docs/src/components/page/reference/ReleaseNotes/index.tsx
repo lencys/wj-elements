@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import React from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import releases from './release-notes.json';
+import releasesEn from './release-notes.en.json';
+import releasesSk from './release-notes.sk.json';
 
 import styles from './styles.module.css';
 
@@ -19,6 +20,7 @@ export default function ReleaseNotes(props: { [key: string]: any }) {
     i18n: { currentLocale },
   } = useDocusaurusContext();
   const isEnglish = currentLocale === 'en';
+  const releases = isEnglish ? releasesEn : releasesSk;
   const repoUrl = 'https://github.com/lencys/wj-elements';
   const releasesUrl = `${repoUrl}/releases`;
 

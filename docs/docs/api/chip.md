@@ -33,7 +33,9 @@ import Basic from '@site/static/usage/v1/chip/basic/index.md';
 
 ## Vkladanie ďalších prvkov
 
-V elemente chip je možné zobraziť aj ďalšie elementy, napríklad elementy **avatar**, **label** a **icon**.
+V elemente chip je možné zobraziť aj ďalšie elementy, napríklad **avatar**, **label** a **icon**.
+Leading obsah vložte do `slot="start"`, hlavný text nechajte v default slote a trailing obsah vložte do `slot="end"`.
+Takýto markup drží ikony, avatary, dlhý text aj remove tlačidlo v stabilnom riadku bez prekrývania.
 
 import SlotExample from '@site/static/usage/v1/chip/slots/index.md';
 

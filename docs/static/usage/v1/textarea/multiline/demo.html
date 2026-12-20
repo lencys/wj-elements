@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea: multiline values</title>
+    <script src="../../common.js"></script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+    <style>
+      .multiline-demo {
+        display: grid;
+        gap: 1rem;
+        width: min(90%, 42rem);
+        margin: 1rem auto;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="multiline-demo">
+      <div id="editor"></div>
+      <wje-button id="reopen">Save and reopen</wje-button>
+      <p id="result" role="status">Edit the text, then save and reopen it.</p>
+      <pre id="saved-json" aria-label="Saved JSON"></pre>
+    </main>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

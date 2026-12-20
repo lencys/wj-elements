@@ -2,18 +2,18 @@
 title: 'Chip'
 ---
 
-import Props from '@ionic-internal/component-api/v1/chip/props.md';
-import Events from '@ionic-internal/component-api/v1/chip/events.md';
-import Methods from '@ionic-internal/component-api/v1/chip/methods.md';
-import Parts from '@ionic-internal/component-api/v1/chip/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/chip/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/chip/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/chip/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/chip/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/chip/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/chip/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/chip/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/chip/slots.md';
 
 <head>
   <title>Chip | Small universal visual block</title>
   <meta
     name="description"
-    content="API documentation for wje-chip, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Komponent Chip je univerzálny element, ktorý predstavuje malý vizuálny blok obsahujúci rôzne ďalšie elementy, ako napríklad avatary, text a ikony."
   />
 </head>
 
@@ -25,7 +25,7 @@ The Chip component is a universal element that is a small visual block containin
 
 ## Basic use
 
-This example shows the chip in its simplest form, as a short label or filter without additional content.
+The sample shows the chip in its simplest form as a short label or filter without any other extras.
 
 import Basic from '@site/static/usage/v1/chip/basic/index.md';
 
@@ -33,7 +33,9 @@ import Basic from '@site/static/usage/v1/chip/basic/index.md';
 
 ## Inserting other elements
 
-It is also possible to display other elements in the chip element, for example **avatar**, **label** and **icon** elements.
+It is also possible to display other elements in the chip element, for example **avatar**, **label**, and **icon** elements.
+Put leading content in `slot="start"`, keep the main text in the default slot, and put trailing content in `slot="end"`.
+This markup keeps icons, avatars, long text, and the remove button in a stable row without overlap.
 
 import SlotExample from '@site/static/usage/v1/chip/slots/index.md';
 
@@ -43,7 +45,7 @@ import SlotExample from '@site/static/usage/v1/chip/slots/index.md';
 
 ### Color variants
 
-This example compares chip color variants to help choose an appropriate style for labels, filters, or statuses.
+The preview compares chip color variations to make it easier to select the appropriate style for labels, filters, or states.
 
 import Colors from '@site/static/usage/v1/chip/theming/colors/index.md';
 
@@ -51,32 +53,31 @@ import Colors from '@site/static/usage/v1/chip/theming/colors/index.md';
 
 ### Styling with CSS custom properties
 
-This example focuses on chip styling through CSS variables instead of changing markup or API settings.
+The demo focuses on modifying the appearance of the chip via CSS variables instead of changing the markup or API.
 
 import CSSProps from '@site/static/usage/v1/chip/theming/css-properties/index.md';
 
 <CSSProps />
 
-
 ## When to use
 
-Use `wje-chip` to improve readability, scannability, and contextual understanding of content.
+Use `wje-chip` to display content that improves the readability, scannability, or context of the information.
 
 ## When not to use
 
-Do not replace structured interactive data with media-only presentation when precision is needed.
+Do not use it as a substitute for structured data where precise interaction is needed.
 
 ## Accessibility
 
-Provide alt text, maintain readable contrast, and include text equivalents for icon-only controls.
+Add alternative text for images, legible contrasts and text equivalents for icons without description.
 
-## Best Practices
+## Recommended practices
 
-- Compress media and use lazy loading in larger collections.
-- Keep information priority consistent across cards/lists.
-- Avoid duplicating the same meaning in icon and text without added value.
+- Compress media and use lazy loading for large lists.
+- Keep information priorities consistent for tabs and lists.
+- Do not repeat the same information in text and icon at the same time with no added value.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -88,11 +89,11 @@ Provide alt text, maintain readable contrast, and include text equivalents for i
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

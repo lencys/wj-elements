@@ -2,18 +2,18 @@
 title: 'Toggle'
 ---
 
-import Props from '@ionic-internal/component-api/v1/toggle/props.md';
-import Events from '@ionic-internal/component-api/v1/toggle/events.md';
-import Methods from '@ionic-internal/component-api/v1/toggle/methods.md';
-import Parts from '@ionic-internal/component-api/v1/toggle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/toggle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/toggle/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/toggle/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/toggle/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/toggle/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/toggle/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/toggle/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/toggle/slots.md';
 
 <head>
   <title>Toggle | Element allowing to switch between two states</title>
   <meta
     name="description"
-    content="Toggle elements are small interactive controls that allow you to switch between two states. You can activate them with a click of the mouse."
+    content="Toggle elementy sú malé interaktívne ovládacie prvky, ktoré umožňujú prepínať medzi dvoma stavmi. Môžete ich aktivovať kliknutím myši."
   />
 </head>
 
@@ -25,7 +25,7 @@ Toggle elements are small interactive controls that allow you to switch between 
 
 ## Basic Usage
 
-This example shows the toggle in its simplest form, as a switch with default appearance and behavior.
+The sample shows the toggle in its simplest form, i.e. as a toggle with default appearance and behavior.
 
 import Basic from '@site/static/usage/v1/toggle/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/toggle/basic/index.md';
 
 ## Colors
 
-This example compares color variants of the toggle so the effect on meaning and state readability is easy to see.
+The demonstration compares the color variations of the toggle component to see how they affect the meaning and readability of the state.
 
 import Colors from '@site/static/usage/v1/toggle/colors/index.md';
 
@@ -41,34 +41,33 @@ import Colors from '@site/static/usage/v1/toggle/colors/index.md';
   <Colors />
 </div>
 
-## Custom CSS properties
+## Custom CSS variables
 
-CSS variables let you change dimensions, radii, and track or handle colors without introducing a wrapper component just for styling.
+Using CSS variables you can adjust the dimensions, radius and colors of the track and handle without the need for a custom wrapper component.
 
 import Custom from '@site/static/usage/v1/toggle/custom/index.md';
 
 <Custom />
 
-
 ## When to use
 
-Use `wje-toggle` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-toggle` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -80,11 +79,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

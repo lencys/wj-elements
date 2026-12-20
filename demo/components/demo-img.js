@@ -9,11 +9,12 @@ template.innerHTML = `
 
     <!-- DEFAULT IMAGE -->
 
-    <h3>Default image</h3>
+    <h3>Default image and loader</h3>
     <p class="description">
       Základné použitie komponentu <span class="tok tag">&lt;wje-img&gt;</span> s atribútmi
       <span class="tok attr">src</span> a <span class="tok attr">alt</span>.
-      Komponent rieši lazy rendering a štandardné správanie obrázka.
+      Komponent rieši lazy rendering a počas čakania použije predvolený loader z base path
+      knižnice. Vlastnú URL loadera je možné zadať atribútom <span class="tok attr">loader</span>.
     </p>
     <div class="playground">
         <div class="content">

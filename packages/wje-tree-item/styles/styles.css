@@ -14,22 +14,37 @@
             }
         }
         .item {
+            position: relative;
             display: flex;
             align-items: center;
             padding-inline: var(--wje-tree-item-padding-inline);
             padding-block: var(--wje-tree-item-padding-block);
             border-radius: var(--wje-tree-item-border-radius);
+            border-width: var(--wje-tree-item-border-width);
+            border-style: var(--wje-tree-item-border-style);
+            border-color: var(--wje-tree-item-border-color);
             background-color: var(--wje-tree-item-background);
             color: var(--wje-tree-item-color);
 
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                box-sizing: border-box;
+                pointer-events: none;
+                opacity: 0;
+                z-index: 2;
+            }
+
             &:hover {
+                border-color: var(--wje-tree-item-border-color-hover);
                 background-color: var(--wje-tree-item-background-hover);
                 color: var(--wje-tree-item-color-hover);
             }
 
             .indent {
                 display: block;
-                width: calc(var(--wje-tree-item-indent, var(--wje-spacing-medium)) * var(--wje-tree-item-depth, 0));
+                width: calc(var(--wje-tree-item-indent) * var(--wje-tree-item-depth));
                 flex-shrink: 0;
             }
 
@@ -65,6 +80,10 @@
             slot[name='end'] {
                 margin-inline-start: auto;
             }
+
+            slot[name='start']::slotted(.wje-tree-drag-handle) {
+                cursor: grab;
+            }
         }
         .children {
             display: none;
@@ -78,12 +97,14 @@
                     top: var(--wje-tree-item-indent);
                     bottom: 5px;
                     left: calc(
-                        (var(--wje-tree-item-indent, var(--wje-spacing-medium)) * var(--wje-tree-item-depth, 0)) +
+                        (var(--wje-tree-item-indent) * var(--wje-tree-item-depth)) +
                         1em -
                         (var(--wje-spacing-3x-small) * 2) -
                         (var(--wje-tree-item-indent-guid-width) / 2)
                     );
-                    border-inline-end: var(--wje-tree-item-indent-guid-width) solid var(--wje-border-color);
+                    border-inline-end-width: var(--wje-tree-item-indent-guid-width);
+                    border-inline-end-style: var(--wje-tree-item-indent-guid-style);
+                    border-inline-end-color: var(--wje-tree-item-indent-guid-color);
                     z-index: 1;
                 }
             }
@@ -98,10 +119,61 @@
 
 :host([selected]) {
     .item {
+        border-color: var(--wje-tree-item-border-color-selected);
         background-color: var(--wje-tree-item-background-selected);
         color: var(--wje-tree-item-color-selected);
     }
 }
+
+:host(.wje-tree-dragging) {
+    opacity: 0.35;
+
+    .item {
+        slot[name='start']::slotted(.wje-tree-drag-handle) {
+            cursor: grabbing;
+        }
+    }
+}
+
+:host(.wje-tree-drop-before) {
+    .item {
+        &::before {
+            inset-inline: 0;
+            top: -1px;
+            height: var(--wje-tree-item-drop-line-width);
+            background-color: var(--wje-tree-item-drop-color);
+            border-radius: var(--wje-tree-item-drop-line-border-radius);
+            opacity: 1;
+        }
+    }
+}
+
+:host(.wje-tree-drop-after) {
+    .item {
+        &::after {
+            inset-inline: 0;
+            bottom: -1px;
+            height: var(--wje-tree-item-drop-line-width);
+            background-color: var(--wje-tree-item-drop-color);
+            border-radius: var(--wje-tree-item-drop-line-border-radius);
+            opacity: 1;
+        }
+    }
+}
+
+:host(.wje-tree-drop-inside) {
+    .item {
+        &::before {
+            inset: 0;
+            border-width: var(--wje-tree-item-drop-border-width);
+            border-style: var(--wje-tree-item-drop-border-style);
+            border-color: var(--wje-tree-item-drop-border-color);
+            border-radius: var(--wje-tree-item-drop-border-radius);
+            opacity: 1;
+        }
+    }
+}
+
 :host([slot-hover-visible]) {
     .item {
         &:hover {

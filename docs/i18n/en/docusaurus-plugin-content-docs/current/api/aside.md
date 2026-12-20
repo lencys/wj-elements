@@ -2,18 +2,18 @@
 title: 'Aside'
 ---
 
-import Props from '@ionic-internal/component-api/v1/aside/props.md';
-import Events from '@ionic-internal/component-api/v1/aside/events.md';
-import Methods from '@ionic-internal/component-api/v1/aside/methods.md';
-import Parts from '@ionic-internal/component-api/v1/aside/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/aside/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/aside/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/aside/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/aside/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/aside/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/aside/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/aside/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/aside/slots.md';
 
 <head>
-  <title>Aside: a secondary side panel in page layouts</title>
+  <title>Aside: additional side panel in the layout</title>
   <meta
     name="description"
-    content="The wje-aside component provides a secondary layout column for navigation, filters, summaries, or other supporting content next to wje-main."
+    content="Komponent wje-aside predstavuje bočný doplnkový stĺpec layoutu pre navigáciu, filtre alebo pomocný obsah popri elemente wje-main."
   />
 </head>
 
@@ -21,38 +21,38 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-`wje-aside` is a layout primitive for supporting content next to `wje-main`. It is typically used for secondary navigation, filters, summaries, state panels, or helper actions.
+The `wje-aside` is a layout element for additional content next to `wje-main`. It is most often used for secondary navigation, filters, summary, status bar or auxiliary actions.
 
-## Example usage in a layout
+## Example of use in layout
 
-The example below shows several common layout combinations with `wje-container`, `wje-header`, `wje-main`, and `wje-footer`. Pay special attention to the `width` attribute, which controls the side-column width in each layout.
+The sample below shows more common layout combinations with `wje-container`, `wje-header`, `wje-main` and `wje-footer`. In particular, watch the `width` attribute, which determines the width of the side column in a particular layout.
 
 import LayoutBasic from '@site/static/usage/v1/layout/basic/index.md';
 
 <LayoutBasic />
 
-## Things To Keep In Mind
+## What's worth thinking about
 
-- Content is projected through the default slot.
-- The `width` attribute populates `--wje-aside-width`, which controls the resulting panel width.
-- When `fixed` is present, the component uses `position: fixed` on desktop breakpoints.
-- `top` works together with `fixed` and sets the top offset through `--wje-aside-top`.
-- On smaller viewports the aside is hidden by default. The `top-start` variant and `open` class affect layout, not built-in state management.
+- The content is inserted via the default slot.
+- The `width` sets the CSS variable `--wje-aside-width`, the resulting width of the panel.
+- For the `fixed` component on desktop breakpoints, it uses `position: fixed`.
+- The `top` is applied along with `fixed` and sets the top offset via `--wje-aside-top`.
+- On smaller viewports, the aside is hidden by default. The `top-start` variant and the `open` class deal with the layout, not the actual state logic of the component.
 
 ## Accessibility
 
-- Use it where secondary content genuinely belongs beside `main`, not instead of it.
-- Preserve a logical document structure and focus order.
-- If the panel becomes a mobile overlay controlled by parent logic, make sure focus management is handled at that higher level.
+- Use it where secondary content actually makes sense alongside `main`, not instead of it.
+- Maintain the logical structure of the document and the order of focusable elements.
+- If it appears on mobile as a slide-out panel managed by a parent application, be sure to handle focus management at the level of that parent logic.
 
-## Best Practices
+## Recommended practices
 
-- Choose width intentionally based on the content type; navigation often works best with a stable fixed width, while richer supporting content may benefit from token-based sizing.
-- If you use `fixed`, also think about `top` so the aside does not overlap a fixed header.
-- Test mobile behavior separately; a good desktop layout does not automatically translate into good small-screen UX.
-- Keep the side panel for supporting content, not for the one piece of information users absolutely need to finish the main task.
+- Be conscious of the width based on the type of content; a stable fixed width is often sufficient for navigation, but a tokenized CSS variable is worthwhile for richer content.
+- If you use `fixed`, always keep `top` in mind so that the aside does not overlap with the fixed header.
+- On mobile, test the behaviour separately; default desktop layout does not automatically mean a good mobile UX.
+- Use the sidebar for supplemental content, not what's critical to completing the user's main task.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -64,11 +64,11 @@ import LayoutBasic from '@site/static/usage/v1/layout/basic/index.md';
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

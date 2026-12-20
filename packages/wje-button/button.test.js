@@ -119,15 +119,18 @@ describe('my-first-test', () => {
         expect(el.dialog).to.be.null;
     });
 
-    it('sets ARIA role and disabled state on host', async () => {
+    it('uses the native button as the only interactive control', async () => {
         const el = await fixture(html`<wje-button disabled>Button Label</wje-button>`);
         await el.updateComplete;
 
-        expect(el.getAttribute('role')).to.equal('button');
-        expect(el.getAttribute('aria-disabled')).to.equal('true');
+        const native = el.shadowRoot.querySelector('button.native-button');
+
+        expect(el.hasAttribute('role')).to.equal(false);
+        expect(el.hasAttribute('aria-disabled')).to.equal(false);
+        expect(native.disabled).to.equal(true);
     });
 
-    it('sets ARIA pressed when toggle slots are used', async () => {
+    it('sets ARIA pressed on the native button when toggle slots are used', async () => {
         const el = await fixture(html`
       <wje-button>
         <span slot="toggle">On</span>
@@ -136,11 +139,66 @@ describe('my-first-test', () => {
     `);
         await el.updateComplete;
 
-        expect(el.getAttribute('role')).to.equal('button');
-        expect(el.getAttribute('aria-pressed')).to.equal('true');
+        expect(el.hasAttribute('role')).to.equal(false);
+        expect(el.hasAttribute('aria-pressed')).to.equal(false);
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-pressed')).to.equal('true');
 
         el.click();
-        expect(el.getAttribute('aria-pressed')).to.equal('false');
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-pressed')).to.equal('false');
+    });
+
+    it('forwards label to the native button', async () => {
+        const el = await fixture(html`
+      <wje-button label="Close"><wje-icon slot="icon-only" name="x"></wje-icon></wje-button>
+    `);
+        await el.updateComplete;
+
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-label')).to.equal('Close');
+    });
+
+    it('forwards aria-label without removing it from the host', async () => {
+        const el = await fixture(html`
+      <wje-button aria-label="Close"><wje-icon slot="icon-only" name="x"></wje-icon></wje-button>
+    `);
+        await el.updateComplete;
+
+        expect(el.getAttribute('aria-label')).to.equal('Close');
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-label')).to.equal('Close');
+    });
+
+    it('updates the native accessible label when label changes', async () => {
+        const el = await fixture(html`<wje-button label="Close"></wje-button>`);
+        await el.updateComplete;
+
+        el.setAttribute('label', 'Open');
+        await el.updateComplete;
+
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-label')).to.equal('Open');
+    });
+
+    it('prefers label and falls back to aria-label when label is removed', async () => {
+        const el = await fixture(html`<wje-button label="Close" aria-label="Menu"></wje-button>`);
+        await el.updateComplete;
+
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-label')).to.equal('Close');
+
+        el.label = null;
+        await el.updateComplete;
+
+        expect(el.hasAttribute('label')).to.equal(false);
+        expect(el.shadowRoot.querySelector('button').getAttribute('aria-label')).to.equal('Menu');
+    });
+
+    it('disables the native link without exposing link navigation', async () => {
+        const el = await fixture(html`<wje-button href="some/path" disabled>Button Label</wje-button>`);
+        await el.updateComplete;
+
+        const native = el.shadowRoot.querySelector('a.native-button');
+
+        expect(el.hasAttribute('role')).to.equal(false);
+        expect(native.hasAttribute('href')).to.equal(false);
+        expect(native.getAttribute('aria-disabled')).to.equal('true');
+        expect(native.getAttribute('tabindex')).to.equal('-1');
     });
 });
 

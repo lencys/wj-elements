@@ -3,8 +3,20 @@
 */
 
 :host {
+    --wje-toolbar-action-breakpoint-sm: 576px;
+    --wje-toolbar-action-breakpoint-md: 768px;
+    --wje-toolbar-action-breakpoint-lg: 992px;
+    --wje-toolbar-action-breakpoint-xl: 1200px;
+    --wje-toolbar-action-breakpoint-2xl: 1450px;
+    --wje-toolbar-action-breakpoint-xxl: 1450px;
+
     .native-toolbar-action {
         display: flex;
+        align-items: center;
         gap: var(--wje-toolbar-action-gap);
+    }
+
+    .toolbar-action-more {
+        flex: 0 0 auto;
     }
 }

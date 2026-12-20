@@ -1,6 +1,7 @@
 import { default as WJElement } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
+// @fires wje-tree:move - Dispatched when a tree item is moved.
 /**
  * `Tree` is a custom web component that represents a hierarchical tree structure.
  * It extends from `WJElement`.
@@ -8,6 +9,7 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/tree
  * @status stable
  * @augments {WJElement}
+ * @attribute {boolean} reorder - Enables moving tree items by dragging direct start slot content.
  * @csspart native - The native container part of the tree.
  * @slot - The default slot to place `wje-tree-item` child components.
  * @tag wje-tree
@@ -15,10 +17,14 @@ import styles from './styles/styles.css?inline';
 
 export default class Tree extends WJElement {
     /**
-     * Creates an instance of Toast.
+     * Creates an instance of Tree.
      */
     constructor() {
         super();
+
+        this.draggedItem = null;
+        this.dropTarget = null;
+        this.dropPosition = null;
     }
 
     /**
@@ -36,6 +42,23 @@ export default class Tree extends WJElement {
      */
     get selection() {
         return this.getAttribute('selection') || 'single';
+    }
+
+    /**
+     * Enables reordering tree items by dragging an element assigned to the start slot.
+     * @param {boolean} value Whether reordering is enabled.
+     */
+    set reorder(value) {
+        if (value) this.setAttribute('reorder', '');
+        else this.removeAttribute('reorder');
+    }
+
+    /**
+     * Indicates whether tree items can be reordered with the start slot handle.
+     * @returns {boolean}
+     */
+    get reorder() {
+        return this.hasAttribute('reorder');
     }
 
     /**
@@ -68,20 +91,23 @@ export default class Tree extends WJElement {
      * @returns {void} This method does not return a value.
      */
     beforeDraw() {
+        const template = this.querySelector('template');
         const items = this.querySelectorAll('wje-tree-item');
         items?.forEach((item) => {
             item.selection = this.selection;
+            item.syncNestingState?.();
 
-            this.getExpandCollapseIcon(item, 'expand');
-            this.getExpandCollapseIcon(item, 'collapse');
+            this.appendTemplateSlot(item, template, 'expand');
+            this.appendTemplateSlot(item, template, 'collapse');
+            this.appendTemplateSlot(item, template, 'start');
+            this.appendTemplateSlot(item, template, 'end');
 
-            this.getSlots(item, 'start');
-            this.getSlots(item, 'end');
+            if (this.reorder) this.setupReorderHandle(item);
         });
     }
 
     /**
-     * Draw method for the toast notification.
+     * Draw method for the tree.
      * @returns {object} Document fragment
      */
     draw() {
@@ -108,6 +134,10 @@ export default class Tree extends WJElement {
      */
     afterDraw() {
         this.addEventListener('click', this.handleClick);
+        this.addEventListener('dragstart', this.handleDragStart);
+        this.addEventListener('dragover', this.handleDragOver);
+        this.addEventListener('drop', this.handleDrop);
+        this.addEventListener('dragend', this.handleDragEnd);
         this.syncAria();
     }
 
@@ -123,6 +153,10 @@ export default class Tree extends WJElement {
 
     beforeDisconnect() {
         this.removeEventListener('click', this.handleClick);
+        this.removeEventListener('dragstart', this.handleDragStart);
+        this.removeEventListener('dragover', this.handleDragOver);
+        this.removeEventListener('drop', this.handleDrop);
+        this.removeEventListener('dragend', this.handleDragEnd);
     }
 
     /**
@@ -134,16 +168,17 @@ export default class Tree extends WJElement {
      */
     handleClick = (e) => {
         if (e?.preventDefault) e.preventDefault();
+        if (this.reorder && this.isReorderHandleEvent(e)) return;
 
-        let selectedItem = e.target.closest('wje-tree-item');
-        let isClickButton = e.composedPath().some((el) => el?.classList?.contains('toggle'));
+        const selectedItem = this.getTreeItemFromEvent(e);
+        if (!selectedItem) return;
+
+        const isClickButton = (e.composedPath?.() || []).some((el) => el?.classList?.contains('toggle'));
         if (isClickButton) return;
 
         if (this.selection === 'single') {
-            if (selectedItem) {
-                for (let item of this.getAllItems()) {
-                    item.selected = item === selectedItem;
-                }
+            for (let item of this.getAllItems()) {
+                item.selected = item === selectedItem;
             }
         } else if (this.selection === 'multiple') {
             // let children = selectedItem.getAllChildrenFlat();
@@ -151,6 +186,81 @@ export default class Tree extends WJElement {
 
             this.updateCheckboxState(selectedItem);
         }
+    };
+
+    /**
+     * Starts dragging a tree item when the drag begins from the configured start slot handle.
+     * @param {DragEvent} e The drag event.
+     * @returns {void}
+     */
+    handleDragStart = (e) => {
+        if (!this.reorder || !this.isReorderHandleEvent(e)) return;
+
+        const item = this.getTreeItemFromEvent(e);
+        if (!item) return;
+
+        this.draggedItem = item;
+        item.classList.add('wje-tree-dragging');
+
+        if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', item.textContent?.trim() || '');
+        }
+    };
+
+    /**
+     * Updates the current drop target and exposes a visual drop position.
+     * @param {DragEvent} e The drag event.
+     * @returns {void}
+     */
+    handleDragOver = (e) => {
+        if (!this.reorder || !this.draggedItem) return;
+
+        const target = this.getTreeItemFromEvent(e);
+
+        if (!this.canDrop(this.draggedItem, target)) {
+            this.clearDropState();
+            return;
+        }
+
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+        const position = this.getDropPosition(e, target);
+        this.setDropState(target, position);
+    };
+
+    /**
+     * Completes a tree item move.
+     * @param {DragEvent} e The drop event.
+     * @returns {void}
+     */
+    handleDrop = (e) => {
+        if (!this.reorder || !this.draggedItem) return;
+
+        e.preventDefault();
+
+        const target = this.dropTarget || this.getTreeItemFromEvent(e);
+        const position = this.dropPosition || this.getDropPosition(e, target);
+        const detail = this.moveItem(this.draggedItem, target, position);
+
+        if (detail) {
+            this.dispatchEvent(new CustomEvent('wje-tree:move', {
+                detail,
+                bubbles: true,
+                composed: true,
+            }));
+        }
+
+        this.clearDragState();
+    };
+
+    /**
+     * Clears drag state after the browser drag operation ends.
+     * @returns {void}
+     */
+    handleDragEnd = () => {
+        this.clearDragState();
     };
 
     /**
@@ -162,31 +272,289 @@ export default class Tree extends WJElement {
     }
 
     /**
-     * Retrieves and appends an expand/collapse icon to a given item based on the provided status.
-     * @param {HTMLElement} item The DOM element to which the icon will be appended.
-     * @param {string} status The status indicating which icon to retrieve (e.g., "expand" or "collapse").
-     * @returns {void} This method does not return a value. If the icon matching the given status is not found, a warning is logged.
+     * Retrieves and appends a template slot to a tree item.
+     * @param {HTMLElement} item The DOM element to which the slot content will be appended.
+     * @param {HTMLTemplateElement|null} template Template that may provide reusable slot content.
+     * @param {string} slotName Name of the projected slot content to clone.
+     * @returns {void}
      */
-    getExpandCollapseIcon(item, status) {
-        let icon = this.querySelector('template')?.content.querySelector(`[slot="${status}"]`);
-        if (!icon) {
-            console.warn(`Icon with slot "${status}" was not found.`);
-            return;
-        }
+    appendTemplateSlot(item, template, slotName) {
+        const slot = template?.content.querySelector(`[slot="${slotName}"]`);
+        if (!slot) return;
 
-        let iconClone = icon.cloneNode(true);
-        item.append(iconClone);
+        const templateSlotClass = this.getTemplateSlotClass(slotName);
+        const existing = item.querySelector(`:scope > [slot="${slotName}"].${templateSlotClass}`);
+        if (existing) return;
+
+        const slotClone = slot.cloneNode(true);
+        slotClone.classList.add('wje-tree-template-slot', templateSlotClass);
+        item.append(slotClone);
     }
 
-    getSlots(item, slotName) {
-        let slot = this.querySelector('template')?.content.querySelector(`[slot="${slotName}"]`);
-        if (!slot) {
-            console.warn(`Icon with slot "${slotName}" was not found.`);
-            return;
+    /**
+     * Returns the internal class used to identify cloned template slot content.
+     * @param {string} slotName Name of the projected slot.
+     * @returns {string}
+     */
+    getTemplateSlotClass(slotName) {
+        return `wje-tree-template-slot-${slotName}`;
+    }
+
+    /**
+     * Marks direct start slot content as the drag handle for reorderable trees.
+     * @param {HTMLElement} item Host item that receives draggable start content.
+     * @returns {void}
+     */
+    setupReorderHandle(item) {
+        const handles = item.querySelectorAll(':scope > [slot="start"]');
+
+        handles.forEach((handle) => {
+            handle.setAttribute('draggable', 'true');
+            handle.classList.add('wje-tree-drag-handle');
+
+            if (!handle.hasAttribute('aria-label')) {
+                handle.setAttribute('aria-label', 'Move tree item');
+            }
+        });
+    }
+
+    /**
+     * Finds a tree item from a composed event path.
+     * @param {Event} e User interaction that may originate inside shadow DOM.
+     * @returns {HTMLElement|null}
+     */
+    getTreeItemFromEvent(e) {
+        const path = e.composedPath?.() || [];
+        const pathItem = path.find((el) => this.isTreeItem(el) && this.contains(el));
+        if (pathItem) return pathItem;
+
+        const targetItem = e.target?.closest?.('wje-tree-item');
+        return targetItem && this.contains(targetItem) ? targetItem : null;
+    }
+
+    /**
+     * Checks whether the event started from a reorder handle.
+     * @param {Event} e User interaction to inspect.
+     * @returns {boolean}
+     */
+    isReorderHandleEvent(e) {
+        return (e.composedPath?.() || []).some((el) => el?.classList?.contains('wje-tree-drag-handle'));
+    }
+
+    /**
+     * Checks whether a node is a tree item element.
+     * @param {object} node The node to inspect.
+     * @returns {boolean}
+     */
+    isTreeItem(node) {
+        return node instanceof Element && node.localName === 'wje-tree-item';
+    }
+
+    /**
+     * Returns direct tree item children for a tree or tree item parent.
+     * @param {HTMLElement} parent The parent element.
+     * @returns {HTMLElement[]}
+     */
+    getDirectTreeItems(parent) {
+        return Array.from(parent?.children || []).filter((child) => this.isTreeItem(child));
+    }
+
+    /**
+     * Gets the index of a tree item among direct tree item siblings.
+     * @param {HTMLElement} item Element whose sibling position should be resolved.
+     * @returns {number}
+     */
+    getTreeItemIndex(item) {
+        return this.getDirectTreeItems(item.parentElement).indexOf(item);
+    }
+
+    /**
+     * Determines whether the dragged item can be dropped on the target.
+     * @param {HTMLElement} draggedItem Item currently being moved.
+     * @param {HTMLElement} targetItem Candidate item under the pointer.
+     * @returns {boolean}
+     */
+    canDrop(draggedItem, targetItem) {
+        return !!draggedItem && !!targetItem && draggedItem !== targetItem && !draggedItem.contains(targetItem);
+    }
+
+    /**
+     * Resolves the drop position against the visible tree item row.
+     * @param {DragEvent} e Browser drag event carrying pointer coordinates.
+     * @param {HTMLElement|null} target Item used to calculate row boundaries.
+     * @returns {'before'|'inside'|'after'}
+     */
+    getDropPosition(e, target) {
+        const row = target?.shadowRoot?.querySelector('.item');
+        const rect = row?.getBoundingClientRect?.() || target?.getBoundingClientRect?.();
+
+        if (!rect) return 'after';
+
+        const topBoundary = rect.top + rect.height * 0.25;
+        const bottomBoundary = rect.bottom - rect.height * 0.25;
+
+        if (e.clientY < topBoundary) return 'before';
+        if (e.clientY > bottomBoundary) return 'after';
+
+        return 'inside';
+    }
+
+    /**
+     * Applies the visual drop position to the current target item.
+     * @param {HTMLElement} target Item currently showing insertion feedback.
+     * @param {string} position Resolved insertion area for the target row.
+     * @returns {void}
+     */
+    setDropState(target, position) {
+        if (this.dropTarget !== target || this.dropPosition !== position) {
+            this.clearDropState();
+            this.dropTarget = target;
+            this.dropPosition = position;
+            target.classList.add(this.getDropPositionClass(position));
+        }
+    }
+
+    /**
+     * Clears visual drop target state.
+     * @returns {void}
+     */
+    clearDropState() {
+        this.dropTarget?.classList.remove(
+            this.getDropPositionClass('before'),
+            this.getDropPositionClass('inside'),
+            this.getDropPositionClass('after')
+        );
+        this.dropTarget = null;
+        this.dropPosition = null;
+    }
+
+    /**
+     * Clears the active drag state.
+     * @returns {void}
+     */
+    clearDragState() {
+        this.draggedItem?.classList.remove('wje-tree-dragging');
+        this.clearDropState();
+        this.draggedItem = null;
+    }
+
+    /**
+     * Returns the internal class used to render a drop marker.
+     * @param {'before'|'inside'|'after'} position Drop marker position.
+     * @returns {string}
+     */
+    getDropPositionClass(position) {
+        return `wje-tree-drop-${position}`;
+    }
+
+    /**
+     * Moves a tree item relative to another tree item and syncs nesting metadata.
+     * @param {HTMLElement} draggedItem The item being moved.
+     * @param {HTMLElement} targetItem Item that receives or anchors the moved item.
+     * @param {'before'|'inside'|'after'} position The target position.
+     * @returns {object|null} Move detail, or null when the move is invalid.
+     */
+    moveItem(draggedItem, targetItem, position = 'after') {
+        if (!this.canDrop(draggedItem, targetItem)) return null;
+
+        const fromParent = draggedItem.parentElement;
+        const fromParentItem = fromParent?.closest?.('wje-tree-item');
+        const fromIndex = this.getTreeItemIndex(draggedItem);
+
+        if (position === 'inside') {
+            targetItem.appendChild(draggedItem);
+            targetItem.setChildrenExpanded?.(true);
+        } else {
+            const parent = targetItem.parentElement;
+            const reference = position === 'before' ? targetItem : targetItem.nextSibling;
+            parent.insertBefore(draggedItem, reference);
         }
 
-        let slotClone = slot.cloneNode(true);
-        item.append(slotClone);
+        this.syncTreeItems();
+
+        const toParent = draggedItem.parentElement;
+        const toParentItem = toParent?.closest?.('wje-tree-item');
+        const toIndex = this.getTreeItemIndex(draggedItem);
+        const orderElements = this.getOrderElements(toParent);
+        const order = orderElements.map((item) => item.innerText.trim());
+
+        this.refreshMovedItems([fromParentItem, toParentItem, targetItem]);
+
+        return {
+            item: draggedItem,
+            target: targetItem,
+            position,
+            from: fromIndex,
+            to: toIndex,
+            order,
+            orderElements,
+            orderIds: this.getOrderIds(toParent),
+            itemId: this.getItemId(draggedItem),
+            targetId: this.getItemId(targetItem),
+            fromParentItem,
+            toParentItem,
+            fromParentId: this.getItemId(fromParentItem),
+            toParentId: this.getItemId(toParentItem),
+            fromParent,
+            toParent,
+            fromIndex,
+            toIndex,
+        };
+    }
+
+    /**
+     * Returns cloned direct tree item children for an event detail.
+     * @param {HTMLElement} parent Parent whose direct tree item children should be serialized.
+     * @returns {HTMLElement[]}
+     */
+    getOrderElements(parent) {
+        return this.getDirectTreeItems(parent).map((item) => {
+            const clone = item.cloneNode(true);
+            clone.querySelectorAll('.wje-tree-template-slot').forEach((slot) => slot.remove());
+            return clone;
+        });
+    }
+
+    /**
+     * Returns stable ids for direct tree item children when they are available.
+     * @param {HTMLElement} parent Parent whose direct tree item children should be serialized.
+     * @returns {Array<string|null>}
+     */
+    getOrderIds(parent) {
+        return this.getDirectTreeItems(parent).map((item) => this.getItemId(item));
+    }
+
+    /**
+     * Gets an application-facing id from a tree item.
+     * @param {HTMLElement|null} item Tree item to read.
+     * @returns {string|null}
+     */
+    getItemId(item) {
+        if (!this.isTreeItem(item)) return null;
+        return item.getAttribute('value') || item.id || null;
+    }
+
+    /**
+     * Syncs item selection mode and nesting metadata after a DOM move.
+     * @returns {void}
+     */
+    syncTreeItems() {
+        this.getAllItems().forEach((item) => {
+            item.selection = this.selection;
+            item.syncNestingState?.();
+            item.syncAria?.();
+        });
+    }
+
+    /**
+     * Redraws affected parent items so expand/collapse affordances match current children.
+     * @param {HTMLElement[]} items Items that may need refresh.
+     * @returns {void}
+     */
+    refreshMovedItems(items) {
+        [...new Set(items)].forEach((item) => {
+            if (this.isTreeItem(item)) item.refresh?.();
+        });
     }
 
     /**

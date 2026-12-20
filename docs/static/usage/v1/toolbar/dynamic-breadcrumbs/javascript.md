@@ -45,6 +45,10 @@
   objs.forEach((obj) => {
     let breadcrumb = document.createElement('wje-breadcrumb');
     breadcrumb.setAttribute('route', obj.name);
+    if (obj.name === '') {
+      breadcrumb.setAttribute('title', 'Home');
+      breadcrumb.setAttribute('aria-label', 'Home');
+    }
     breadcrumb.innerHTML = `${obj.text}<wje-icon slot="separator" name="minus" size="small" class="custom"></wje-icon>`;
     breadcrumbs.appendChild(breadcrumb);
   });

@@ -12,6 +12,27 @@ import styles from './styles/styles.css?inline';
  * @augments WJElement
  * @dependency wje-icon, wje-button
  * @csspart native - The wrapper element for the pagination component.
+ * @csspart summary - The wrapper for the page-size selector and item range.
+ * @csspart page-size - The wrapper for the page-size label and selector.
+ * @csspart page-size-label - The page-size selector label.
+ * @csspart page-size-select - The page-size selector.
+ * @csspart info - The item range information.
+ * @csspart pages - The page navigation wrapper.
+ * @csspart page-button - Any pagination button.
+ * @csspart page-number - A numbered page button.
+ * @csspart current-page - The current page button.
+ * @csspart first-button - The button that navigates to the first page.
+ * @csspart previous-button - The button that navigates to the previous page.
+ * @csspart next-button - The button that navigates to the next page.
+ * @csspart last-button - The button that navigates to the last page.
+ * @csspart dots - The page range ellipsis.
+ * @cssproperty [--wje-pagination-gap=1rem] - Gap between the summary and page navigation.
+ * @cssproperty [--wje-pagination-summary-gap=1rem] - Gap between summary items.
+ * @cssproperty [--wje-pagination-page-size-gap=var(--wje-spacing-small)] - Gap between the page-size label and selector.
+ * @cssproperty [--wje-pagination-mobile-gap=var(--wje-spacing-x-large)] - Gap between pagination rows below the md container width.
+ * @cssproperty [--wje-pagination-page-size-width=68px] - Width of the page-size selector.
+ * @cssproperty [--wje-pagination-page-button-width=32px] - Width of pagination buttons.
+ * @cssproperty [--wje-pagination-page-button-gap=0.5rem] - Gap between pagination buttons.
  */
 export default class Pagination extends WJElement {
     /**
@@ -309,10 +330,26 @@ export default class Pagination extends WJElement {
     htmlPagination() {
         let fragment = document.createDocumentFragment();
 
+        let summary = document.createElement('div');
+        summary.setAttribute('part', 'summary');
+        summary.classList.add('summary');
+
+        let pageSize = document.createElement('div');
+        pageSize.setAttribute('part', 'page-size');
+        pageSize.classList.add('page-size');
+
+        let pageSizeLabel = document.createElement('span');
+        pageSizeLabel.setAttribute('part', 'page-size-label');
+        pageSizeLabel.classList.add('page-size-label');
+        pageSizeLabel.textContent = this.localizer.translate('wj.pagination.itemsPerPage');
+
         let select = document.createElement('wje-select');
+        select.setAttribute('part', 'page-size-select');
+        select.setAttribute('portaled', '');
         select.setAttribute('size', 'small');
         select.setAttribute('variant', 'standard');
         select.setAttribute('value', this.pageSize);
+        select.setAttribute('aria-label', pageSizeLabel.textContent);
         select.addEventListener('wje-select:change', (e) => {
 
             if(+e.detail.context.value[0] !== this.pageSize) {
@@ -330,43 +367,50 @@ export default class Pagination extends WJElement {
         });
 
         let info = document.createElement('div');
+        info.setAttribute('part', 'info');
         info.classList.add('info');
         info.innerHTML = `${this.paginateObj?.startIndex + 1} - ${this.paginateObj?.endIndex + 1} ${this.localizer.translate('wj.pagination.of')} ${this.totalItems}`;
 
         let pagination = document.createElement('div');
+        pagination.setAttribute('part', 'pages');
         pagination.classList.add('pages');
 
         const button = document.createElement('wje-button');
+        button.setAttribute('part', 'page-button');
         button.setAttribute('fill', 'link');
         if (this.round) button.setAttribute('round', '');
 
         // First button
         let firstButton = button.cloneNode(true);
+        firstButton.setAttribute('part', 'page-button first-button');
         firstButton.title = this.localizer.translate('wj.pagination.first');
-        firstButton.setAttribute('aria-label', firstButton.title);
+        firstButton.setAttribute('label', firstButton.title);
         firstButton.innerHTML = `<wje-icon name="chevron-left-pipe" slot="icon-only"></wje-icon>`;
         firstButton.addEventListener('click', (e) => this.pageClickAction(e, 0));
 
         // Previous button
         const prevButton = button.cloneNode(true);
+        prevButton.setAttribute('part', 'page-button previous-button');
         prevButton.title = this.localizer.translate('wj.pagination.prev');
-        prevButton.setAttribute('aria-label', prevButton.title);
+        prevButton.setAttribute('label', prevButton.title);
         prevButton.innerHTML = `<wje-icon name="chevron-left" slot="icon-only"></wje-icon>`;
         if (this.page === 0) prevButton.disabled = true;
         prevButton.addEventListener('click', (e) => this.pageClickAction(e, this.page - 1));
 
         // Next button
         const nextButton = button.cloneNode(true);
+        nextButton.setAttribute('part', 'page-button next-button');
         nextButton.title = this.localizer.translate('wj.pagination.next');
-        nextButton.setAttribute('aria-label', nextButton.title);
+        nextButton.setAttribute('label', nextButton.title);
         nextButton.innerHTML = `<wje-icon name="chevron-right" slot="icon-only"></wje-icon>`;
         if (this.page + 1 >= this.paginateObj?.totalPages) nextButton.disabled = true;
         nextButton.addEventListener('click', (e) => this.pageClickAction(e, this.page + 1));
 
         // Last button
         let lastButton = button.cloneNode(true);
+        lastButton.setAttribute('part', 'page-button last-button');
         lastButton.title = this.localizer.translate('wj.pagination.last');
-        lastButton.setAttribute('aria-label', lastButton.title);
+        lastButton.setAttribute('label', lastButton.title);
         lastButton.innerHTML = `<wje-icon name="chevron-right-pipe" slot="icon-only"></wje-icon>`;
         lastButton.disabled = this.paginateObj?.endIndex + 1 >= this.totalItems;
         lastButton.addEventListener('click', (e) =>
@@ -381,8 +425,12 @@ export default class Pagination extends WJElement {
         pagination.appendChild(nextButton);
         if (this.showLastButton) pagination.appendChild(lastButton);
 
-        if (this.showPageSizeOptions) fragment.append(select);
-        if (this.showInfo) fragment.appendChild(info);
+        if (this.showPageSizeOptions) {
+            pageSize.append(pageSizeLabel, select);
+            summary.append(pageSize);
+        }
+        if (this.showInfo) summary.append(info);
+        if (summary.childElementCount) fragment.append(summary);
         fragment.appendChild(pagination);
 
         return fragment;
@@ -401,10 +449,12 @@ export default class Pagination extends WJElement {
         let fragment = document.createDocumentFragment();
 
         const button = document.createElement('wje-button');
+        button.setAttribute('part', 'page-button page-number');
         button.setAttribute('fill', 'link');
         if (this.round) button.setAttribute('round', '');
 
         let dots = document.createElement('span');
+        dots.setAttribute('part', 'dots');
         dots.classList.add('dots');
         dots.setAttribute('aria-hidden', 'true');
 
@@ -428,6 +478,7 @@ export default class Pagination extends WJElement {
             if (page - 1 === this.page) {
                 newButton.removeAttribute('fill');
                 newButton.setAttribute('aria-current', 'page');
+                newButton.setAttribute('part', 'page-button page-number current-page');
             } else {
                 newButton.addEventListener('click', (e) => this.pageClickAction(e, page - 1));
             }

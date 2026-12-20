@@ -19,7 +19,7 @@ Detailné návody na použitie a odporúčania doplníme v ďalšej obsahovej f�
 
 ## Kedy použiť
 
-Použite `wje-options`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.
+Použite `wje-options` ako zdroj možností pre `wje-select`. Pri kombinácii `lazy` a `find` môže používateľ vyhľadávať už počas prvého načítania. Nový dotaz nahradí predchádzajúcu požiadavku.
 
 ## Kedy nepoužiť
 

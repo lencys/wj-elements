@@ -18,7 +18,7 @@
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        justify-content: center;
+        justify-content: var(--wje-menu-item-justify-content, center);
         color: var(--wje-menu-item-color);
         padding-top: var(--wje-menu-item-padding-top);
         padding-bottom: var(--wje-menu-item-padding-bottom);

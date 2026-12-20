@@ -31,6 +31,19 @@ import BasicPlayground from '@site/static/usage/v1/textarea/basic/index.md';
 
 <BasicPlayground />
 
+## Viacriadková hodnota
+
+Text nastavujte cez property `value` alebo atribút `value`. Od verzie **0.11.0** komponent pri prvom
+vykreslení zachová zalomenia riadkov, prázdne riadky aj koncový nový riadok. Pri uložení a opätovnom
+otvorení použite priamo `textarea.value`; znaky `\n` nenahrádzajte HTML značkami `<br>`.
+
+Ukážka uloží text do JSON v pamäti a vytvorí novú textareu s uloženou hodnotou. Môžete upraviť odseky
+aj doslovný text `<br> & text` a overiť, že sa zachovajú. HTML v hodnote zostáva obyčajným textom.
+
+import Multiline from '@site/static/usage/v1/textarea/multiline/index.md';
+
+<Multiline />
+
 ## Standard
 
 Pridaním atribútu `standard` sa zobrazí textarea v štýle štandardného HTML textarea elementu.

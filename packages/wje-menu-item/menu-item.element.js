@@ -283,7 +283,9 @@ export default class MenuItem extends WJElement {
      */
     afterDraw() {
 
-        this.unbindRouterLinks = bindRouterLinks(this.parentElement, { selector: '[route]' });
+        if (this.parentElement) {
+            this.unbindRouterLinks = bindRouterLinks(this.parentElement, { selector: '[route]' });
+        }
 
         document.addEventListener('wje-router:rebind', this.rebindRouterLinks);
 

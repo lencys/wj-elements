@@ -6,6 +6,7 @@ function resolveBasePathFromModuleUrl() {
   }
 
   try {
+    // eslint-disable-next-line jsdoc/no-bad-blocks
     return new URL(/* @vite-ignore */ '.', import.meta.url).href;
   } catch {
     return '';

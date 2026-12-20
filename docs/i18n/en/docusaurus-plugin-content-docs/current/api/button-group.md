@@ -2,18 +2,18 @@
 title: 'ButtonGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1/button-group/props.md';
-import Events from '@ionic-internal/component-api/v1/button-group/events.md';
-import Methods from '@ionic-internal/component-api/v1/button-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1/button-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/button-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/button-group/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/button-group/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/button-group/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/button-group/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/button-group/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/button-group/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/button-group/slots.md';
 
 <head>
   <title>ButtonGroup: element for grouping buttons</title>
   <meta
     name="description"
-    content="ButtonGroup is used to group Button and Dropdown elements into more functional units, which will be automatically styled and arranged when inserted inside the element."
+    content="ButtonGroup slúži na zoskupovanie elementov Button a Dropdown do funkčnejších celkov, ktoré budú po vložení do vnútra elementu automaticky naštýlované a usporiadané."
   />
 </head>
 
@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="scoped" />
 
-ButtonGroup is used to group [Button](./button) and [Dropdown](./dropdown) elements into more functional units, which will be automatically styled and arranged when inserted inside the element.
+ButtonGroup is used to group [Button](./button) and [Dropdown](./dropdown) elements into more functional units that will be automatically styled and arranged when inserted inside the element.
 
 ## Basic usage
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/button-group/basic/index.md';
 
 ## ButtonGroup shape
 
-This example compares how grouped buttons behave with different shapes while still reading as one connected control.
+The demonstration compares how buttons with different shapes behave in a group. The important thing is that the group still holds one coherent visual whole.
 
 import Shape from '@site/static/usage/v1/button-group/shape/index.md';
 
@@ -41,7 +41,7 @@ import Shape from '@site/static/usage/v1/button-group/shape/index.md';
 
 ## ButtonGroup with Dropdown
 
-This example combines a standard button and a dropdown inside one group. It is a common pattern for a primary action with secondary options.
+The demo combines a classic button and a dropdown in one group. It lends itself to primary action with additional secondary choices.
 
 import Dropdown from '@site/static/usage/v1/button-group/dropdown/index.md';
 
@@ -53,7 +53,7 @@ import Dropdown from '@site/static/usage/v1/button-group/dropdown/index.md';
 
 ## Icons in ButtonGroup
 
-This example focuses on icon usage inside a button group so you can check height, rhythm, and alignment across grouped controls.
+The demonstration concentrates on working with icons in a button group to make it clear how to keep the same height, rhythm and alignment.
 
 import Icons from '@site/static/usage/v1/button-group/icons/index.md';
 
@@ -71,11 +71,11 @@ import SplitButtons from '@site/static/usage/v1/button-group/split-buttons/index
 
 </div>
 
-## Styling
+## Editing styles
 
 ### ButtonGroup colors
 
-This example compares semantic color variants across the whole button group so it is easier to judge how grouped actions read in different states.
+The sample compares the color variations of the entire button group to make it clear how the group behaves in meaningful states.
 
 import Colors from '@site/static/usage/v1/button-group/colors/index.md';
 
@@ -83,32 +83,31 @@ import Colors from '@site/static/usage/v1/button-group/colors/index.md';
 
 ### Border color in ButtonGroup
 
-This example shows outline color variants in a button group. It is useful when you want a lighter visual treatment without losing semantic meaning.
+The sample shows the outline color variations in the button group. It fits where you want a more subtle visual, but still maintain a meaningful distinction.
 
 import ColorsOutline from '@site/static/usage/v1/button-group/colors-outline/index.md';
 
 <ColorsOutline />
 
-
 ## When to use
 
-Use `wje-button-group` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-button-group` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an unusual case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -120,11 +119,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

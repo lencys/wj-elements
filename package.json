@@ -1,7 +1,7 @@
 {
   "name": "wj-elements",
   "description": "WebJET Elements is a modern set of user interface tools harnessing the power of web components designed to simplify web application development.",
-  "version": "0.4.0",
+  "version": "0.12.0",
   "homepage": "https://github.com/lencys/wj-elements",
   "author": "Lukáš Ondrejček <lukas.ondrejcek@gmail.com>",
   "license": "MIT",
@@ -15,7 +15,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/lencys/wj-elements.git"
+    "url": "git+https://github.com/lencys/wj-elements.git"
   },
   "type": "module",
   "web-types": "dist/web-types.json",
@@ -31,19 +31,17 @@
   ],
   "scripts": {
     "dev": "vite --mode development",
-    "build": "vite build --mode production",
+    "build": "vite build --mode production && npm run analyze",
     "preview": "vite preview --mode production",
     "watch": "vite build --watch --mode development",
     "analyze": "cem analyze",
     "create-element": "node wje-cli-script/create-element.cjs",
     "copy-dist": "node wje-cli-script/copy-dist.cjs",
-    "build:copy-dist": "npm run build && npm run copy-dist -- /Users/rastislavhrompa/Desktop/Interway-MFE/parcels/node_modules/wj-elements",
-    "target:copy-dist": "npm run copy-dist -- /Users/rastislavhrompa/Desktop/Interway-MFE/custom-fields/node_modules/wj-elements",
     "test": "web-test-runner --group default",
     "test:watch": "web-test-runner --watch --group default",
-    "lint": "eslint packages experimental-packages --max-warnings 0",
-    "lint:fix": "eslint packages experimental-packages --max-warnings 0 --fix",
-    "prettier": "prettier --write ./packages ./experimental-packages",
+    "lint": "eslint packages --max-warnings 0",
+    "lint:fix": "eslint packages --max-warnings 0 --fix",
+    "prettier": "prettier --write ./packages",
     "test:accordion": "web-test-runner --files packages/wje-accordion/accordion.test.js",
     "test:animation": "web-test-runner --files packages/wje-animation/animation.test.js",
     "test:avatar": "web-test-runner --files packages/wje-avatar/avatar.test.js",
@@ -54,9 +52,11 @@
     "test:checkbox": "web-test-runner --files packages/wje-checkbox/checkbox.test.js",
     "test:chip": "web-test-runner --files packages/wje-chip/chip.test.js",
     "test:color-picker": "web-test-runner --files packages/wje-color-picker/color-picker.test.js",
+    "test:copy-button": "web-test-runner --files packages/wje-copy-button/copy-button.test.js",
     "test:dialog": "web-test-runner --files packages/wje-dialog/dialog.test.js",
     "test:dropdown": "web-test-runner --files packages/wje-dropdown/dropdown.test.js",
     "test:file-upload": "web-test-runner --files packages/wje-file-upload/file-upload.test.js",
+    "test:file-upload-item": "web-test-runner --files packages/wje-file-upload-item/file-upload-item.test.js",
     "test:format-digital": "web-test-runner --files packages/wje-format-digital/format-digital.test.js",
     "test:img": "web-test-runner --files packages/wje-img/img.test.js",
     "test:img-comparer": "web-test-runner --files packages/wje-img-comparer/img-comparer.test.js",
@@ -72,12 +72,16 @@
     "test:relative-time": "web-test-runner --files packages/wje-relative-time/relative-time.test.js",
     "test:select": "web-test-runner --files packages/wje-select/select.test.js",
     "test:slider": "web-test-runner --files packages/wje-slider/slider.test.js",
+    "test:sliding-container": "web-test-runner --files packages/wje-sliding-container/sliding-container.test.js",
     "test:status": "web-test-runner --files packages/wje-status/status.test.js",
     "test:tab-group": "web-test-runner --files packages/wje-tab-group/tab-group.test.js",
     "test:textarea": "web-test-runner --files packages/wje-textarea/textarea.test.js",
-    "test:toast": "web-test-runner --files packages/wje-toast/toast.test.js",
+    "test:toast": "web-test-runner --files 'packages/wje-toast/*.test.js'",
     "test:toggle": "web-test-runner --files packages/wje-toggle/toggle.test.js",
-    "test:tooltip": "web-test-runner --files packages/wje-tooltip/tooltip.test.js"
+    "test:toolbar": "web-test-runner --files packages/wje-toolbar/toolbar.test.js",
+    "test:toolbar-action": "web-test-runner --files packages/wje-toolbar-action/toolbar-action.test.js",
+    "test:tooltip": "web-test-runner --files packages/wje-tooltip/tooltip.test.js",
+    "test:universal-service": "node --test tests/unit/universal-service.test.mjs"
   },
   "exports": {
     ".": {
@@ -114,6 +118,7 @@
     "@faker-js/faker": "^8.0.0",
     "@open-wc/semantic-dom-diff": "^0.20.1",
     "@open-wc/testing": "^3.2.0",
+    "@rollup/plugin-terser": "^1.0.0",
     "@web/test-runner": "^0.19.0",
     "@web/test-runner-commands": "^0.9.0",
     "@web/test-runner-playwright": "^0.11.0",
@@ -135,7 +140,7 @@
     "sass": "^1.83.0",
     "sinon": "^21.0.2",
     "typescript": "^5.8.2",
-    "vite": "^6.4.1",
+    "vite": "^7.3.6",
     "vite-plugin-dts": "^4.5.0",
     "vite-plugin-javascript-obfuscator": "^3.1.0"
   }

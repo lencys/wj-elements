@@ -1519,6 +1519,7 @@ function describeCssPropertyEn(meta = {}) {
     'aside.--wje-aside-border-color': 'CSS custom property that controls the aside border color.',
     'aside.--wje-aside-border-width': 'CSS custom property that controls the aside border width.',
     'aside.--wje-aside-border-style': 'CSS custom property that controls the aside border style.',
+    'toast.--wje-toast-stack-width': 'CSS custom property that controls the width of the toast stack container.',
   };
 
   if (specific[componentKey]) {
@@ -1576,6 +1577,7 @@ function describeCssPropertySk(meta = {}) {
     'aside.--wje-aside-border-color': 'Vlastná CSS premenná, ktorá riadi farbu okraja aside.',
     'aside.--wje-aside-border-width': 'Vlastná CSS premenná, ktorá riadi šírku okraja aside.',
     'aside.--wje-aside-border-style': 'Vlastná CSS premenná, ktorá riadi štýl okraja aside.',
+    'toast.--wje-toast-stack-width': 'Vlastná CSS premenná, ktorá riadi šírku kontajnera stacku toastov.',
   };
 
   if (specific[componentKey]) {

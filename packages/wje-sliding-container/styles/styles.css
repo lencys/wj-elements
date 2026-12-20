@@ -1,6 +1,6 @@
 :host {
     display: block;
-    z-index: 9999;
+    z-index: var(--wje-sliding-container-z-index, 1000);
     position: relative;
     height: 100%;
     right: unset;
@@ -9,7 +9,7 @@
         position: absolute;
         top: 0;
         right: 0;
-        z-index: 1000;
+        z-index: 2;
     }
 }
 
@@ -19,20 +19,144 @@
     }
 }
 
+.sliding-container-backdrop {
+    display: none;
+    background: var(--wje-sliding-container-backdrop-background, var(--wje-backdrop, rgba(0, 0, 0, .35)));
+    backdrop-filter: var(--wje-sliding-container-backdrop-filter, none);
+}
+
 .sliding-container-wrapper {
     height: 100%;
     position: relative;
+    overflow: visible;
+}
+
+:host(:not(.open):not(.direction-bottom)) .sliding-container-wrapper {
     overflow: hidden;
 }
 
-.native-sliding-container {
-
+.sliding-container-panels {
     position: absolute;
+    top: 0;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.native-sliding-container {
+    position: absolute;
+    top: 0;
     width: 0;
     height: 100%;
+    overflow: hidden;
+    pointer-events: auto;
 }
 
 .native-sliding-container-inner {
     height: 100%;
     position: absolute;
+}
+
+.expanded-sliding-container {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--wje-sliding-container-expanded-background, var(--wje-sliding-container-background));
+}
+
+.expanded-sliding-container:not([inert]) {
+    pointer-events: auto;
+}
+
+.expanded-sliding-container-inner {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.sliding-container-sheet-handle-area {
+    display: none;
+}
+
+:host(.direction-bottom) {
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: var(--wje-sliding-container-bottom-sheet-z-index, var(--wje-sliding-container-z-index, 1000));
+
+    &.open {
+        overscroll-behavior: contain;
+    }
+
+    .expanded-sliding-container {
+        display: none;
+    }
+
+    .sliding-container-wrapper {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: var(--wje-sliding-container-bottom-sheet-panel-z-index, 1);
+    }
+
+    .sliding-container-transparent {
+        display: none;
+    }
+
+    .sliding-container-panels {
+        position: static;
+    }
+
+    .native-sliding-container {
+        position: absolute;
+        top: auto;
+        height: fit-content;
+        overflow: hidden;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        overscroll-behavior: contain;
+        background: var(--wje-sliding-container-background);
+        box-shadow: var(--wje-sliding-container-box-shadow, var(--wje-sliding-container-shadow));
+        border-radius: var(--wje-sliding-container-sheet-border-radius, var(--wje-sliding-container-border-radius) var(--wje-sliding-container-border-radius) 0 0);
+    }
+
+    .native-sliding-container-inner {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        max-height: inherit;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sliding-container-sheet-handle-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 var(--wje-sliding-container-sheet-handle-area-height, 24px);
+        height: var(--wje-sliding-container-sheet-handle-area-height, 24px);
+        cursor: grab;
+        pointer-events: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    .sliding-container-sheet-handle {
+        width: var(--wje-sliding-container-sheet-handle-width, 36px);
+        height: var(--wje-sliding-container-sheet-handle-height, 2px);
+        background: var(--wje-sliding-container-sheet-handle-background, var(--wje-border-color));
+        border-radius: var(--wje-sliding-container-sheet-handle-radius, 999px);
+    }
 }

@@ -20,10 +20,17 @@
 .native-tab-group > header {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 
     & > nav {
         display: flex;
         align-items: center;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
     }
 }
 
@@ -92,4 +99,8 @@
             color: var(--wje-color-primary-8);
         }
     }
+}
+
+.more-tabs {
+    flex: 0 0 auto;
 }

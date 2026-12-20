@@ -2,18 +2,18 @@
 title: 'Item'
 ---
 
-import Props from '@ionic-internal/component-api/v1/item/props.md';
-import Events from '@ionic-internal/component-api/v1/item/events.md';
-import Methods from '@ionic-internal/component-api/v1/item/methods.md';
-import Parts from '@ionic-internal/component-api/v1/item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/item/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/item/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/item/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/item/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/item/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/item/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/item/slots.md';
 
 <head>
   <title>Item | Blocks List element with diverse content</title>
   <meta
     name="description"
-    content="Item components are blocks that can contain various types of content, including text, icons, avatars, images, inputs, and other standard or custom elements."
+    content="Komponenty Item sú bloky, ktoré môžu obsahovať rôzne typy obsahu vrátane textu, ikon, avatarov, obrázkov, inputov a iných štandardných alebo custom elementov."
   />
 </head>
 
@@ -25,7 +25,7 @@ Item components are blocks that can contain various types of content, including 
 
 ## Basic usage
 
-This example shows the most common `wje-item` shape: a single content row with the default spacing and without extra variants.
+The sample shows the most common form of `wje-item`, i.e. a single content line with the default layout and no additional variations.
 
 import Basic from '@site/static/usage/v1/item/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/item/basic/index.md';
 
 ## Separation lines
 
-The `lines` attribute controls how the bottom separator of each item is rendered. This is useful when you need softer or stronger visual division inside a list.
+The `lines` attribute controls how the bottom separation of an item is rendered. This is especially useful in lists where you need a more subtle or, conversely, more pronounced visual separation of content.
 
 import Lines from '@site/static/usage/v1/item/lines/index.md';
 
@@ -41,7 +41,7 @@ import Lines from '@site/static/usage/v1/item/lines/index.md';
 
 ## Use with images
 
-This example combines the item with media so it is clear how image or preview content sits next to text.
+The demo combines an item with a medium to make it clear how an image or thumbnail and text content work side by side.
 
 import Media from '@site/static/usage/v1/item/media/index.md';
 
@@ -49,7 +49,7 @@ import Media from '@site/static/usage/v1/item/media/index.md';
 
 ## Use with buttons
 
-This example adds actions to the item so you can see the recommended pattern for rows that also need quick controls.
+The sample adds action buttons to the item, so you can see the recommended pattern for a line that also has quick actions.
 
 import Buttons from '@site/static/usage/v1/item/buttons/index.md';
 
@@ -57,32 +57,31 @@ import Buttons from '@site/static/usage/v1/item/buttons/index.md';
 
 ## Use with icons
 
-This example focuses on icon placement inside an item and on keeping icons aligned with text and supporting content.
+The demonstration focuses on working with icons in the item and how to align them legibly with text and additional content.
 
 import Icons from '@site/static/usage/v1/item/icons/index.md';
 
 <Icons />
 
-
 ## When to use
 
-Use `wje-item` to improve readability, scannability, and contextual understanding of content.
+Use `wje-item` to display content that improves the readability, scannability, or context of the information.
 
 ## When not to use
 
-Do not replace structured interactive data with media-only presentation when precision is needed.
+Do not use it as a substitute for structured data where precise interaction is needed.
 
 ## Accessibility
 
-Provide alt text, maintain readable contrast, and include text equivalents for icon-only controls.
+Add alternative text for images, legible contrasts, and text equivalents for icons without descriptions.
 
-## Best Practices
+## Recommended practices
 
-- Compress media and use lazy loading in larger collections.
-- Keep information priority consistent across cards/lists.
-- Avoid duplicating the same meaning in icon and text without added value.
+- Compress media and use lazy loading for large lists.
+- Keep information priorities consistent for tabs and lists.
+- Do not repeat the same information in text and icon at the same time without adding value.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -94,11 +93,11 @@ Provide alt text, maintain readable contrast, and include text equivalents for i
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

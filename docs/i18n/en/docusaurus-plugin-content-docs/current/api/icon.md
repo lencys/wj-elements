@@ -2,18 +2,18 @@
 title: 'Icon'
 ---
 
-import Props from '@ionic-internal/component-api/v1/icon/props.md';
-import Events from '@ionic-internal/component-api/v1/icon/events.md';
-import Methods from '@ionic-internal/component-api/v1/icon/methods.md';
-import Parts from '@ionic-internal/component-api/v1/icon/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/icon/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/icon/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/icon/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/icon/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/icon/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/icon/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/icon/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/icon/slots.md';
 
 <head>
   <title>Icon | WebJET Element for displaying icons</title>
   <meta
     name="description"
-    content="API documentation for wje-icon, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Tento komponent poskytuje jednoduchý spôsob zobrazenia ikon zo sady SVG obrázkov, pričom umožňuje rôzne možnosti prispôsobenia. WebJET Elements využíva sadu ikon Tabler."
   />
 </head>
 
@@ -25,7 +25,7 @@ This component provides a simple way to display icons from a set of SVG images, 
 
 ## Basic usage
 
-This example shows icon usage in its simplest form, as a standalone visual element with a default icon name.
+The sample shows the use of the icon in its simplest form, i.e. as a standalone visual element with a default name.
 
 import Basic from '@site/static/usage/v1/icon/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/icon/basic/index.md';
 
 ## Style Outline / Filled
 
-This example demonstrates how the `lines` option changes visual separation inside the `wje-icon` component.
+The sample compares outline and filled variants of the same icon to make it easier to select the appropriate style for a particular context.
 
 import Styles from '@site/static/usage/v1/icon/style/index.md';
 
@@ -41,32 +41,31 @@ import Styles from '@site/static/usage/v1/icon/style/index.md';
 
 ## Custom
 
-This example focuses on using a custom icon outside the default set, which is useful for brand or project-specific iconography.
+The demonstration focuses on using a custom icon outside of the default set, which is useful for brand or project icons.
 
 import Custom from '@site/static/usage/v1/icon/custom/index.md';
 
 <Custom />
 
-
 ## When to use
 
-Use `wje-icon` to improve readability, scannability, and contextual understanding of content.
+Use `wje-icon` to display content that improves the readability, scannability, or context of the information.
 
 ## When not to use
 
-Do not replace structured interactive data with media-only presentation when precision is needed.
+Do not use it as a substitute for structured data where precise interaction is needed.
 
 ## Accessibility
 
-Provide alt text, maintain readable contrast, and include text equivalents for icon-only controls.
+Add alternative text for images, legible contrasts and text equivalents for icons without description.
 
-## Best Practices
+## Recommended practices
 
-- Compress media and use lazy loading in larger collections.
-- Keep information priority consistent across cards/lists.
-- Avoid duplicating the same meaning in icon and text without added value.
+- Compress media and use lazy loading for large lists.
+- Keep information priorities consistent for tabs and lists.
+- Do not repeat the same information in text and icon at the same time with no added value.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -78,11 +77,11 @@ Provide alt text, maintain readable contrast, and include text equivalents for i
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

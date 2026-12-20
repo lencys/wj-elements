@@ -37,14 +37,15 @@ describe('<wje-accordion>', () => {
         expect(headline.getAttribute('aria-expanded')).to.equal('false');
         expect(content.getAttribute('role')).to.equal('region');
         expect(content.getAttribute('aria-labelledby')).to.equal(headline.id);
+        expect(content.inert).to.be.true;
     });
 
-    it('updates aria-expanded when item expands and collapses', async () => {
+    it('updates aria-expanded and inert state when item expands and collapses', async () => {
         const el = await fixture(html`
       <wje-accordion>
         <wje-accordion-item>
           <span slot="headline">Title</span>
-          <div slot="content">Content</div>
+          <button slot="content" type="button">Content action</button>
         </wje-accordion-item>
       </wje-accordion>
     `);
@@ -52,12 +53,22 @@ describe('<wje-accordion>', () => {
         await item.updateComplete;
 
         const headline = item.shadowRoot.querySelector('[part="headline"]');
+        const content = item.shadowRoot.querySelector('[part="content"]');
+        const action = item.querySelector('[slot="content"]');
+
+        action.focus();
+        expect(document.activeElement).to.not.equal(action);
 
         headline.click();
         expect(headline.getAttribute('aria-expanded')).to.equal('true');
+        expect(content.inert).to.be.false;
+
+        action.focus();
+        expect(document.activeElement).to.equal(action);
 
         headline.click();
         expect(headline.getAttribute('aria-expanded')).to.equal('false');
+        expect(content.inert).to.be.true;
     });
 
     it('opens item by index on initial render', async () => {
@@ -78,6 +89,43 @@ describe('<wje-accordion>', () => {
         await items[1].updateComplete;
 
         expect(items[1].classList.contains('expanded')).to.be.true;
+        expect(items[1].shadowRoot.querySelector('[part="content"]').inert).to.be.false;
+    });
+
+    it('allows the content margin to be customized through a CSS token', async () => {
+        const item = await fixture(html`
+      <wje-accordion-item style="--wje-accordion-content-margin: 1px 2px 3px 4px">
+        <span slot="headline">Title</span>
+        <div slot="content">Content</div>
+      </wje-accordion-item>
+    `);
+        await item.updateComplete;
+
+        const contentSlot = item.shadowRoot.querySelector('[part="content"] slot');
+        const style = getComputedStyle(contentSlot);
+
+        expect(style.marginTop).to.equal('1px');
+        expect(style.marginRight).to.equal('2px');
+        expect(style.marginBottom).to.equal('3px');
+        expect(style.marginLeft).to.equal('4px');
+    });
+
+    it('preserves the default content margin without global spacing tokens', async () => {
+        const item = await fixture(html`
+      <wje-accordion-item>
+        <span slot="headline">Title</span>
+        <div slot="content">Content</div>
+      </wje-accordion-item>
+    `);
+        await item.updateComplete;
+
+        const contentSlot = item.shadowRoot.querySelector('[part="content"] slot');
+        const style = getComputedStyle(contentSlot);
+
+        expect(style.marginTop).to.equal('0px');
+        expect(style.marginRight).to.equal('12px');
+        expect(style.marginBottom).to.equal('12px');
+        expect(style.marginLeft).to.equal('12px');
     });
 
     it('keeps only one item open when multiple is not set', async () => {

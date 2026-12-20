@@ -6,20 +6,19 @@ title: CSS Shadow Parts
   <title>CSS Shadow Parts - Customize the styles of elements inside the Shadow DOM.</title>
   <meta
     name="description"
-    content="CSS Shadow Parts let you safely style internal pieces of WebJET components that use Shadow DOM."
+    content="CSS Shadow Parts umožňujú bezpečne štýlovať interné časti WebJET komponentov, ktoré používajú Shadow DOM."
   />
 </head>
 
-CSS Shadow Parts let you style specific pieces of components that use <a href="https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM" target="_blank" rel="noopener noreferrer">Shadow DOM</a>. This matters for WebJET components because their internal DOM is intentionally encapsulated and cannot normally be targeted from outside.
+CSS Shadow Parts allow you to style specific parts of components that use the <a href="https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM" target="_blank" rel="noopener noreferrer">Shadow DOM</a>. This is important in WebJET components where the internal DOM is intentionally encapsulated and classic selectors on the outside do not see the internal nodes.
 
 ## Benefits of Shadow parts
 
-Shadow Parts expose only the internal nodes that the component author explicitly marks as safe to style. This keeps encapsulation intact while still giving you fine control over the component’s appearance.
-
+Shadow Parts allow you to expose only those internal parts that the author of the component deems safe to modify. This preserves encapsulation while giving you control over the appearance of specific parts without rewriting the entire implementation.
 
 ## Using Shadow parts
 
-When a component uses Shadow DOM, you cannot target its internals with a normal selector. For example, `wje-button` renders its native button inside a shadow root.
+When using web components with Shadow DOM, it is not possible to target internal parts with the normal selector. For example, `wje-button` renders its internal native element inside the shadow root.
 
 ```html
 <wje-button>
@@ -28,7 +27,7 @@ When a component uses Shadow DOM, you cannot target its internals with a normal 
 </wje-button>
 ```
 
-That internal `<button>` is encapsulated, so the following selector does not work:
+This internal `<button>` is encapsulated, so the following selector will not work:
 
 ```css
 /* Non-functional selector */
@@ -37,7 +36,7 @@ wje-button .button-native {
 }
 ```
 
-This is where `::part()` helps. The component exposes an internal node with `part="native"`, so you can target it like this:
+This problem is solved by `::part()`. The component exposes an internal node with the `part="native"` attribute, so you can target it as follows:
 
 ```css
 wje-button::part(native) {
@@ -47,7 +46,7 @@ wje-button::part(native) {
 
 ### Practical example
 
-Some components expose multiple parts. For example, `wje-select` exposes parts such as `native`, `input`, `popup`, and `clear`.
+Some components expose multiple parts. For example, `wje-select` uses parts such as `native`, `input`, `popup` or `clear`, among others.
 
 ```css
 wje-select::part(input) {
@@ -58,19 +57,19 @@ wje-select::part(input) {
 
 ### How ::part works
 
-The <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/::part" target="_blank" rel="noopener noreferrer">`::part()`</a> pseudo-element works only for parts that a component explicitly exposes. This gives you styling hooks without coupling your app to the component’s full internal DOM structure.
+The <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/::part" target="_blank" rel="noopener noreferrer">`::part()`</a> pseudo-element only works on parts that are explicitly exposed by the component. This is so that you have control over the design, but at the same time are not tied to the entire internal DOM layout of the component.
 
-Styling via `::part()` lets you change any CSS property that the targeted internal element accepts.
+Styling via `::part()` allows you to change those CSS properties that the internal element supports.
 
 ## WebJET Elements parts
 
-You can find the full list of exposed parts on each component’s API page under **CSS Shadow Parts**.
+You can find a list of all exposed parts on the API page of the specific component in the **CSS Shadow Parts** section.
 
 ## Limitations
 
 ### Compatibility with browsers
 
-CSS Shadow Parts work in current versions of major browsers. If you need to support older environments, check <a href="https://caniuse.com/#feat=mdn-css_selectors_part" target="_blank" rel="noopener noreferrer">browser compatibility</a> and consider using [CSS Variables](../theming/css-variables.md) where possible.
+CSS Shadow Parts work in current versions of modern browsers. If you need to support legacy environments, check for <a href="https://caniuse.com/#feat=mdn-css_selectors_part" target="_blank" rel="noopener noreferrer">compatibility</a> and consider whether [CSS Variables](../theming/css-variables.md) will suffice.
 
 ### Support for browser-prefixed pseudoelements
 
@@ -88,7 +87,7 @@ my-component::part(scroll)::-webkit-scrollbar {
 }
 ```
 
-See <a href="https://github.com/w3c/csswg-drafts/issues/4530" target="_blank" rel="noopener noreferrer">this GitHub issue</a> for more details.
+See the <a href="https://github.com/w3c/csswg-drafts/issues/4530" target="_blank" rel="noopener noreferrer">GitHub discussion</a> for more information.
 
 ### Structural pseudo-classes
 
@@ -108,7 +107,7 @@ my-component::part(container):last-child {
 
 ### Chaining multiple Parts
 
-The `::part()` pseudo-element cannot chain multiple parts together. If you need to style something, target the exposed part directly.
+Pseudo-element `::part()` cannot be chained across multiple parts. If you need to stylize a specific part, use the part that exposes the component directly.
 
 ```css
 /* Not supported */

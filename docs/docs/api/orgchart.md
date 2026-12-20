@@ -44,6 +44,22 @@ import Group from '@site/static/usage/v1/orgchart/group/index.md';
 
 <Group />
 
+## Virtuálne uzly
+
+Ak dátový model obsahuje entitu, ktorá má podriadené položky, ale nemá sa zobraziť ako samostatná karta, použite `wje-orgchart-item virtual`.
+Vnorený `wje-orgchart` môže mať atribút `flat`, aby nepridal ďalší vstupný spacing a deti ostali vizuálne na rovnakej úrovni.
+Tento vzor je vhodný napríklad pre oddelenia bez vedúceho, kde chcete zobraziť iba skupinu používateľov alebo pododdelenia.
+
+```html
+<wje-orgchart-item virtual>
+  <wje-orgchart slot="child" flat>
+    <wje-orgchart-group title="Presales">
+      <wje-orgchart-item>Oliver Ardo</wje-orgchart-item>
+    </wje-orgchart-group>
+  </wje-orgchart>
+</wje-orgchart-item>
+```
+
 ## Line
 
 Ukážka sa sústreďuje na spojnice medzi uzlami, takže je lepšie vidieť, ako strom komunikuje nadradenosť a vzťahy.

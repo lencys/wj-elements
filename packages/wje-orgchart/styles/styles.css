@@ -21,3 +21,13 @@
         height: var(--wje-orgchart-height-line);
     }
 }
+
+:host([flat]) {
+    .native-orgchart {
+        padding-top: 0;
+    }
+
+    &::before {
+        display: none;
+    }
+}

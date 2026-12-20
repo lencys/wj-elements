@@ -7,7 +7,7 @@ function Example() {
     <>
       <wje-toolbar>
         <wje-breadcrumbs slot="start">
-          <wje-breadcrumb href="/home">
+          <wje-breadcrumb href="/home" title="Home" aria-label="Home">
             <wje-icon slot="start" name="home"></wje-icon>
           </wje-breadcrumb>
           <wje-breadcrumb href="/photography">Photography</wje-breadcrumb>

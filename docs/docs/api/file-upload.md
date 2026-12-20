@@ -31,6 +31,12 @@ import Basic from '@site/static/usage/v1/file-upload/basic/index.md';
 
 <Basic />
 
+## Validačné chyby
+
+Pri nepodporovanom type súboru, príliš veľkom súbore alebo prekročení limitu počtu súborov komponent zobrazí čitateľnú správu priamo v dropzone.
+Texty sa berú z lokalizačných kľúčov `wj.file.upload.error.invalid.type`, `wj.file.upload.error.file.too.large`, `wj.file.upload.error.max.files` a `wj.file.upload.error.generic`.
+Chybový blok je dostupný cez CSS shadow part `error-message`, takže ho môžete zladiť s dizajnom formulára bez zásahu do logiky uploadu.
+
 ## S ikonou
 
 Ukážka nahrádza náhľad ikonou, čo sa hodí najmä pre typy súborov, ktoré nemajú zmysluplný preview obrázok.

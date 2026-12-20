@@ -11,12 +11,33 @@
     background-color: var(--wje-toolbar-background);
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
     border-bottom: 1px solid var(--wje-toolbar-border-color);
     padding-inline: var(--wje-toolbar-padding-inline);
     padding-block: var(--wje-toolbar-padding-block);
+    margin-inline: var(--wje-toolbar-margin-inline);
+    margin-block: var(--wje-toolbar-margin-block);
     box-shadow: var(--wje-toolbar-shadow);
+    gap: var(--wje-toolbar-action-gap);
+    overflow: hidden;
+}
+
+slot[name='start'],
+slot[name='end'] {
+    display: flex;
+    align-items: center;
+    gap: var(--wje-toolbar-action-gap);
+}
+
+slot[name='start'] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+slot[name='end'] {
+    flex: 0 0 auto;
+    justify-content: flex-end;
 }
 
 ::slotted {
@@ -24,7 +45,11 @@
 }
 
 ::slotted([slot='start']) {
-    margin-right: auto;
+    min-width: 0;
+}
+
+::slotted([slot='end']) {
+    flex: 0 0 auto;
 }
 
 :host([sticky]) {

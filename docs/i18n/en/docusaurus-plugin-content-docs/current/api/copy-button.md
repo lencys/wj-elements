@@ -2,18 +2,18 @@
 title: 'Copy button'
 ---
 
-import Props from '@ionic-internal/component-api/v1/copy-button/props.md';
-import Events from '@ionic-internal/component-api/v1/copy-button/events.md';
-import Methods from '@ionic-internal/component-api/v1/copy-button/methods.md';
-import Parts from '@ionic-internal/component-api/v1/copy-button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/copy-button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/copy-button/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/copy-button/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/copy-button/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/copy-button/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/copy-button/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/copy-button/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/copy-button/slots.md';
 
 <head>
   <title>Copy button | Copy to clipboard in one click</title>
   <meta
     name="description"
-    content="API documentation for wje-copy-button, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Copy button lets users copy content to the clipboard with one click. Supported elements include input, textarea, wje-input, wje-label, and a."
   />
 </head>
 
@@ -25,7 +25,7 @@ The Copy button allows you to copy the desired content to the clipboard with one
 
 ## Basic usage
 
-This example shows the copy button in its simplest form: a button that copies a prepared value without extra surrounding logic.
+The sample shows a copy button in its simplest form, i.e. as a button that copies a prepared value without any additional logic around it. The tooltip is not shown automatically; enable it with the `tooltip` attribute.
 
 import Basic from '@site/static/usage/v1/copy-button/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/copy-button/basic/index.md';
 
 ## Custom label
 
-Adding the `label` and `label-success` properties will change the tooltip text after copying the value.
+The tooltip is rendered only when the `tooltip` attribute is present. The `label` attribute provides an accessible label and is also used as fallback tooltip text when `tooltip` is present without a custom value. The `label-success` attribute changes the tooltip text after a successful copy.
 
 import CustomLabel from '@site/static/usage/v1/copy-button/custom-label/index.md';
 
@@ -41,7 +41,7 @@ import CustomLabel from '@site/static/usage/v1/copy-button/custom-label/index.md
 
 ## Element
 
-This example copies text from a regular DOM element. It is useful when the source value is not an input but, for example, static code or an identifier.
+The sample copies text from a regular DOM element. It is useful when the source value is not an input but, for example, a static code or identifier.
 
 import Element from '@site/static/usage/v1/copy-button/element/index.md';
 
@@ -49,7 +49,7 @@ import Element from '@site/static/usage/v1/copy-button/element/index.md';
 
 ## Input
 
-This example copies the current value from a native input element, which is the most common form-related scenario.
+The sample copies the actual value from the classic input, so you can see a common form scenario.
 
 import Input from '@site/static/usage/v1/copy-button/input/index.md';
 
@@ -57,7 +57,7 @@ import Input from '@site/static/usage/v1/copy-button/input/index.md';
 
 ## WJE-Input
 
-This example does the same for `wje-input`, connecting the copy button directly to the value of the WebJET input component.
+The sample does the same for `wje-input`, i.e. it links the copy button directly to the value of the WebJET input component.
 
 import WJInput from '@site/static/usage/v1/copy-button/wj-input/index.md';
 
@@ -65,32 +65,31 @@ import WJInput from '@site/static/usage/v1/copy-button/wj-input/index.md';
 
 ## Hyperlink
 
-This example copies a value from a hyperlink, which is useful for share URLs or links to external resources.
+The preview copies the value from the link, which is useful, for example, for share URLs or links to external resources.
 
 import Hyperlink from '@site/static/usage/v1/copy-button/hyperlink/index.md';
 
 <Hyperlink />
 
-
 ## When to use
 
-Use `wje-copy-button` when users need to enter values, choose options, or trigger form-related actions.
+Use the `wje-copy-button` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to a description (`label`/`aria-label`) and keep keyboard control. The `label` attribute does not show a visual tooltip by itself; add the `tooltip` attribute when you want to display one.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -102,11 +101,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

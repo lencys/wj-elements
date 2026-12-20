@@ -139,7 +139,7 @@
     [ Skeleton ]
     */
     --wje-skeleton-bg: var(--wje-color-contrast-3);
-    --wje-skeleton-bg-strong: var(--wje-color-contrast-5);
+    --wje-skeleton-bg-strong: var(--wje-color-contrast-6);
     --wje-skeleton-highlight: rgba(255, 255, 255, 0.45);
 
     /*
@@ -171,6 +171,9 @@
     /* Divider */
     --wje-divider-border-color: var(--wje-border-color);
 
+    /* File Upload */
+    --wje-file-upload-padding: 0;
+
     /* File Upload - Item */
     --wje-file-upload-item-border-width: 1px;
     --wje-file-upload-item-border-style: solid;
@@ -191,6 +194,8 @@
     --wje-input-background-color: var(--wje-color-contrast-0);
     --wje-input-color: var(--wje-color);
     --wje-input-color-invalid: var(--wje-color-danger-9);
+    --wje-input-error-background-color: var(--wje-tooltip-background);
+    --wje-input-error-color: var(--wje-tooltip-color);
     --wje-input-border-color: var(--wje-border-color);
     --wje-input-border-color-focus: var(--wje-color-primary);
 
@@ -247,6 +252,8 @@
     --wje-select-background: var(--wje-color-contrast-0);
     --wje-select-options-background-color: var(--wje-color-contrast-0);
     --wje-select-options-border-color: var(--wje-border-color);
+    --wje-select-error-background-color: var(--wje-tooltip-background);
+    --wje-select-error-color: var(--wje-tooltip-color);
     --wje-select-color: var(--wje-color);
 
     /* Sliding - Container */
@@ -261,8 +268,27 @@
     --wje-textarea-background-color: var(--wje-background);
     --wje-textarea-color: var(--wje-color);
     --wje-textarea-color-invalid: var(--wje-color-danger-1);
+    --wje-textarea-error-background-color: var(--wje-tooltip-background);
+    --wje-textarea-error-color: var(--wje-tooltip-color);
     --wje-textarea-border-color: var(--wje-border-color);
     --wje-textarea-border-color-focus: var(--wje-color-primary-1);
+
+    /* Toast */
+    --wje-toast-stack-width: 300px;
+
+    /* Tree - Item */
+    --wje-tree-item-indent-guid-color: var(--wje-border-color);
+    --wje-tree-item-border-color: transparent;
+    --wje-tree-item-border-color-hover: transparent;
+    --wje-tree-item-border-color-selected: transparent;
+    --wje-tree-item-background: transparent;
+    --wje-tree-item-color: var(--wje-color);
+    --wje-tree-item-background-hover: var(--wje-color-contrast-1);
+    --wje-tree-item-color-hover: var(--wje-color-contrast-8);
+    --wje-tree-item-background-selected: var(--wje-color-primary-9);
+    --wje-tree-item-color-selected: var(--wje-color-contrast-0);
+    --wje-tree-item-drop-color: var(--wje-color-primary);
+    --wje-tree-item-drop-border-color: var(--wje-tree-item-drop-color);
 
     /* Toolbar */
     --wje-toolbar-background: var(--wje-background);

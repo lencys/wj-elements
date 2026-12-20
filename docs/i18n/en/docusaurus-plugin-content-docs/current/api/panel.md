@@ -2,40 +2,39 @@
 title: 'Panel'
 ---
 
-import Props from '@ionic-internal/component-api/v1/panel/props.md';
-import Events from '@ionic-internal/component-api/v1/panel/events.md';
-import Methods from '@ionic-internal/component-api/v1/panel/methods.md';
-import Parts from '@ionic-internal/component-api/v1/panel/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/panel/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/panel/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/panel/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/panel/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/panel/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/panel/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/panel/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/panel/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The `wje-panel` page was auto-generated to keep API documentation coverage in sync with the current component set.
-Detailed usage and best-practice guidance will be expanded in the next content phase.
-
+The page for `wje-panel` has been automatically updated so that the documentation covers the current version of the components.
+Detailed instructions for use and recommendations will be added in the next content phase.
 
 ## When to use
 
-Use `wje-panel` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-panel` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -47,11 +46,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

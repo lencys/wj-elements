@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tree: Expand and collapse control at the end of a row</title>
+    <script src="../../common.js"></script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+    <style>
+      .tree-toggle-end wje-tree-item::part(toggle) {
+        order: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <wje-tree class="tree-toggle-end" style="width: min(20rem, 90%);">
+        <wje-tree-item>
+          Documents
+          <wje-tree-item>Meeting notes</wje-tree-item>
+          <wje-tree-item>Project plan</wje-tree-item>
+        </wje-tree-item>
+      </wje-tree>
+    </div>
+  </body>
+</html>

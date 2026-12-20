@@ -2,18 +2,18 @@
 title: 'Input File'
 ---
 
-import Props from '@ionic-internal/component-api/v1/input-file/props.md';
-import Events from '@ionic-internal/component-api/v1/input-file/events.md';
-import Methods from '@ionic-internal/component-api/v1/input-file/methods.md';
-import Parts from '@ionic-internal/component-api/v1/input-file/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/input-file/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/input-file/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/input-file/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/input-file/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/input-file/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/input-file/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/input-file/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/input-file/slots.md';
 
 <head>
   <title>Input File: Extension of the standard Input element</title>
   <meta
     name="description"
-    content="API documentation for wje-input-file, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Input File element rozširuje Input element o možnosť nahrávania súborov."
   />
 </head>
 
@@ -25,32 +25,31 @@ The `Input File` element extends the `Input` element with the ability to upload 
 
 ## Basic use
 
-This example shows the file input in its default state as the simplest possible file selection control.
+The sample shows the input-file in its basic state, i.e. as the simplest input for selecting a file.
 
 import Basic from '@site/static/usage/v1/input-file/basic/index.md';
 
 <Basic />
 
-
 ## When to use
 
-Use `wje-input-file` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-input-file` when the user enters a value, selects options, or performs an action in a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -62,11 +61,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

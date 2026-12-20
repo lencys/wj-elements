@@ -92,6 +92,10 @@
     }
 }
 
+:host([virtual]:not(.parent-group)) {
+    padding-top: 0;
+}
+
 :host([boss]) {
     wje-card::part(native) {
         background: var(--wje-orgchart-item-boss-background);
@@ -131,9 +135,38 @@
 
 :host(:last-child)::before {
     border-right: 1px solid var(--wje-border-color);
-    border-radius: 0 var(--wje-orgchart-item-border-radius) 0 0;
+    border-radius: 0;
 }
 
 :host(:first-child)::after {
-    border-radius: var(--wje-orgchart-item-border-radius) 0 0 0;
+    border-radius: 0;
+}
+
+:host([virtual]:not(.parent-group))::before {
+    border-right: 0 none;
+    border-radius: 0;
+}
+
+:host([virtual]:not(.parent-group))::after {
+    border-left: 0 none;
+    border-radius: 0;
+}
+
+:host(.flat-child:only-child) {
+    padding-top: var(--wje-orgchart-item-height-line);
+}
+
+:host(.flat-child:only-child)::before {
+    display: none;
+}
+
+:host(.flat-child:only-child)::after {
+    display: block;
+    right: auto;
+    left: 50%;
+    width: 0;
+    height: calc(var(--wje-orgchart-item-height-line) - 1px);
+    border-top: 0 none;
+    border-left: 1px solid var(--wje-border-color);
+    border-radius: 0;
 }

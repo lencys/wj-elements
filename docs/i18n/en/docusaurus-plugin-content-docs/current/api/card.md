@@ -2,18 +2,18 @@
 title: 'Card'
 ---
 
-import Props from '@ionic-internal/component-api/v1/card/props.md';
-import Events from '@ionic-internal/component-api/v1/card/events.md';
-import Methods from '@ionic-internal/component-api/v1/card/methods.md';
-import Parts from '@ionic-internal/component-api/v1/card/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/card/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/card/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/card/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/card/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/card/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/card/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/card/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/card/slots.md';
 
 <head>
   <title>Card | Card format container</title>
   <meta
     name="description"
-    content="API documentation for wje-card, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element **Card** je flexibilný a rozšíriteľný kontajner formátu karty. Umožňuje zobraziť širokú škálu obsahu a skladá sa z hlavičky CardHeader a hlavnej časti CardContent."
   />
 </head>
 
@@ -21,11 +21,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The **Card** element is a flexible and expandable card format container. It allows you to display a wide range of content and consists of a [CardHeader](./card-header) and a [CardContent](./card-content) header.
+The **Card** element is a flexible and expandable card format container. It allows you to view a wide range of content and consists of a [CardHeader](./card-header) and a [CardContent](./card-content) header.
 
 ## Basic usage
 
-This example shows the most common card composition: header, content, and default spacing. It is a good starting point for informational or presentation blocks.
+The sample represents the most common card composition: header, content, and natural indentation. It's a good start for information or presentation blocks.
 
 import Basic from '@site/static/usage/v1/card/basic/index.md';
 
@@ -41,7 +41,7 @@ import Separator from '@site/static/usage/v1/card/separator/index.md';
 
 ## Card with picture
 
-This example adds visual media to the card so you can see how image-led content behaves together with text inside one block.
+The preview adds visual content to the card, so you can see how the combination of media and text content behaves in one block.
 
 import Media from '@site/static/usage/v1/card/media/index.md';
 
@@ -49,21 +49,21 @@ import Media from '@site/static/usage/v1/card/media/index.md';
 
 ## Card with list
 
-This example uses a card as a wrapper for denser list content. It is useful for summaries that should still feel visually grouped.
+The sample uses the card as a wrapper for more compact list content. It is suitable for reports that need to remain visually grouped.
 
 import List from '@site/static/usage/v1/card/list/index.md';
 
 <List />
 
-## Card with actions
+## Card with shares
 
-When a card needs primary or secondary actions, keep them in a single visual group directly inside the card content.
+If a card needs to contain primary or secondary actions, keep them in one visual group right in the card content.
 
 import Buttons from '@site/static/usage/v1/card/buttons/index.md';
 
 <Buttons />
 
-## Styling
+## Editing styles
 
 ### Preset color variants of the element Card
 
@@ -73,9 +73,9 @@ import Colors from '@site/static/usage/v1/card/theming/colors/index.md';
 
 <Colors />
 
-### CSS Custom Properties
+### CSS custom variables
 
-This example focuses on visual card customization through CSS variables instead of changing the HTML structure.
+The demonstration focuses on the visual debugging of the tab via CSS variables. It is useful when you want to change the appearance without affecting the HTML structure.
 
 import CssProperties from '@site/static/usage/v1/card/theming/css-properties/index.md';
 
@@ -104,26 +104,25 @@ import CssProperties from '@site/static/usage/v1/card/theming/css-properties/ind
 </style>
 ```
 
-
 ## When to use
 
-Use `wje-card` to improve readability, scannability, and contextual understanding of content.
+Use `wje-card` to display content that improves the readability, scannability, or context of the information.
 
 ## When not to use
 
-Do not replace structured interactive data with media-only presentation when precision is needed.
+Do not use it as a substitute for structured data where precise interaction is needed.
 
 ## Accessibility
 
-Provide alt text, maintain readable contrast, and include text equivalents for icon-only controls.
+Add alternative text for images, legible contrasts and text equivalents for icons without captions.
 
-## Best Practices
+## Recommended practices
 
-- Compress media and use lazy loading in larger collections.
-- Keep information priority consistent across cards/lists.
-- Avoid duplicating the same meaning in icon and text without added value.
+- Compress media and use lazy loading for large lists.
+- Keep information priorities consistent for tabs and lists.
+- Do not repeat the same information in text and icon at the same time with no added value.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -135,11 +134,11 @@ Provide alt text, maintain readable contrast, and include text equivalents for i
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

@@ -25,9 +25,10 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-accordion-border-expanded=var(--wje-color-contrast-0)] - Border color of the expanded item wrapper.
  * @cssproperty [--wje-accordion-headline-color=var(--wje-color-contrast-11)] - Text color of the headline area.
  * @cssproperty [--wje-accordion-content-color=var(--wje-color-contrast-6)] - Text color of the expandable content area.
+ * @cssproperty [--wje-accordion-content-margin=0 var(--wje-spacing-small, 0.75rem) var(--wje-spacing-small, 0.75rem)] - Margin around the slotted expandable content.
  * @cssproperty [--wje-accordion-marker-rotate=0deg] - Rotation applied to the toggle marker icon.
- * @fires wje-accordion-item:open - Dispatched when the item is expanded.
- * @fires wje-accordion-item:close - Dispatched when the item is collapsed.
+ * // @fires wje-accordion-item:open - Dispatched when the item is expanded.
+ * // @fires wje-accordion-item:close - Dispatched when the item is collapsed.
  * @tag wje-accordion-item
  */
 export default class AccordionItem extends WJElement {
@@ -67,6 +68,15 @@ export default class AccordionItem extends WJElement {
      */
     setupAttributes() {
         this.isShadowRoot = 'open';
+    }
+
+    /**
+     * Focus the header when the item itself is focused programmatically.
+     * @param {object} [options] Options passed to the native focus method.
+     */
+    focus(options) {
+        if (this.headline) this.headline.focus(options);
+        else super.focus(options);
     }
 
     /**
@@ -135,6 +145,8 @@ export default class AccordionItem extends WJElement {
     afterDraw() {
         if (!this.classList.contains('expanded')) this.classList.add('collapsed');
 
+        this.content.inert = !this.classList.contains('expanded');
+
         this.headline.setAttribute('role', 'button');
         this.headline.setAttribute('tabindex', '0');
         this.headline.setAttribute('aria-controls', this.content.id);
@@ -161,20 +173,22 @@ export default class AccordionItem extends WJElement {
     }
 
     /**
-     * Collapses the accordion item and updates the headline ARIA state.
+     * Collapses the accordion item, updates the headline ARIA state, and makes its content inert.
      */
     collapse() {
         this.classList.remove('expanded');
         this.classList.add('collapsed');
         this.headline?.setAttribute('aria-expanded', 'false');
+        if (this.content) this.content.inert = true;
     }
 
     /**
-     * Expands the accordion item and updates the headline ARIA state.
+     * Expands the accordion item, updates the headline ARIA state, and makes its content interactive.
      */
     expand() {
         this.classList.remove('collapsed');
         this.classList.add('expanded');
         this.headline?.setAttribute('aria-expanded', 'true');
+        if (this.content) this.content.inert = false;
     }
 }

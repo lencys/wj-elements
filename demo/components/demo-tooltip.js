@@ -4,9 +4,52 @@ import CodeSnippet from '../assets/js/code-snippet-builder.js';
 const template = document.createElement('template');
 
 template.innerHTML = `
+  <style>
+    .bulk {
+      box-sizing: border-box;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      padding-inline: 0.75rem;
+      padding-block: 0.75rem;
+      width: 100%;
+      border: 1px solid var(--wje-border-color);
+      border-radius: 0.75rem;
+    
+      > div {
+      display: flex;
+        overflow: hidden;
+      }
+    
+      wje-checkbox {
+        margin-bottom: 0;
+        padding-right: 1.25rem;
+        border-right: 1px solid var(--wje-border-color);
+      }
+
+      .close {
+        margin-left: auto;
+      }
+    }
+  </style>
 
   <h1>Tooltip</h1>
   <div class="container">
+    
+    <!-- BULK -->
+
+    <h2>Bulk</h2>
+    
+    <div class="playground">
+      <div class="content" style="display: flex; gap: 1rem;">
+        <div class="bulk">
+          <wje-checkbox color="primary" indeterminate="">Test:</wje-checkbox>
+          <div></div>
+          <wje-button fill="link" class="close"><wje-icon name="x""></wje-icon></wje-button>
+        </div>
+        <wje-button fill="link" class="add">Toggle</wje-button>
+      </div>
+    </div>
     
     <!-- BASIC -->
 
@@ -126,6 +169,20 @@ export default class DemoTooltip extends WJElement {
   async afterDraw() {
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
+
+    let bulk = this.querySelector('.bulk > div');
+    this.querySelector('.add').addEventListener('wje-button:click', (e) => {
+      if (bulk.children.length === 0) {
+        let button = document.createElement('wje-button');
+        button.setAttribute('fill', 'link');
+        button.setAttribute('tooltip', 'Tralala');
+        button.innerHTML = '<wje-icon name="trash" only-icon></wje-icon>';
+
+        bulk.append(button);
+      } else {
+        bulk.innerHTML = "";
+      }
+    });
 
     this.querySelector('#events').beforeShow = async (e) => {
       const response = await fetch('/demo/assets/test.json');

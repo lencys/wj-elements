@@ -25,6 +25,41 @@ Element Image slúži na zobrazovanie obrázkov. Pridáva obrázkom funkciu lazy
 
 Využíva Intersection Observer API, vďaka čomu načítava obrázky iba vtedy, keď sú viditeľné v okne prehliadača. To znižuje sieťové zaťaženie a zlepšuje výkon stránky.
 
+## Vypnutie lazy loadingu
+
+Ak potrebujete obrázok vykresliť okamžite, pridajte atribút `no-lazy` alebo nastavte property `noLazy`. Komponent vtedy nepoužije `IntersectionObserver`, preskočí loader a nastaví reálny `src` hneď pri renderovaní.
+
+```html
+<wje-img no-lazy src="/assets/hero.png" alt="Hero image"></wje-img>
+```
+
+## Loader a base path
+
+V lazy režime komponent pred načítaním obrázka zobrazí loader. Ak atribút
+`loader` nenastavíte, súbor `assets/img/image-loader.gif` sa načíta z base path
+knižnice. Pri vlastnom umiestnení adresára `dist/` nastavte base path a nasaďte
+aj jeho podadresár `assets`:
+
+```js
+import { setBasePath } from 'wj-elements';
+
+setBasePath('/vendor/wj-elements/dist');
+```
+
+Predvolený loader sa potom načíta z
+`/vendor/wj-elements/dist/assets/img/image-loader.gif`. Explicitná hodnota
+atribútu `loader` sa použije bez úpravy, takže môžete zadať aj vlastný asset:
+
+```html
+<wje-img
+  src="/assets/profile-photo.jpg"
+  loader="/assets/loaders/image.gif"
+  alt="Profilová fotografia"
+></wje-img>
+```
+
+Atribút `no-lazy` loader úplne preskočí.
+
 ## Basic Usage
 
 Ukážka zobrazuje obrázok v najjednoduchšom režime, teda bez fallback logiky a doplnkových scenárov.

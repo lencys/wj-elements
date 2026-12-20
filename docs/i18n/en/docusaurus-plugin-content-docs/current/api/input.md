@@ -2,18 +2,18 @@
 title: 'Input'
 ---
 
-import Props from '@ionic-internal/component-api/v1/input/props.md';
-import Events from '@ionic-internal/component-api/v1/input/events.md';
-import Methods from '@ionic-internal/component-api/v1/input/methods.md';
-import Parts from '@ionic-internal/component-api/v1/input/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/input/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/input/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/input/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/input/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/input/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/input/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/input/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/input/slots.md';
 
 <head>
   <title>Input: extension of the standard Input element</title>
   <meta
     name="description"
-    content="Input element extends the capabilities of standard HTML input with advanced features and customization options."
+    content="Input element rozširuje možnosti štandardného HTML inputu pokročilými funkciami a možnosťami prispôsobenia."
   />
 </head>
 
@@ -25,7 +25,7 @@ Input element extends the capabilities of standard HTML input with advanced feat
 
 ## Basic usage
 
-This example shows a plain input in its most common setup, so the default markup, spacing, and typing behavior are easy to inspect.
+The sample shows the input in its base state without the extended modes to make the default behavior and markup clear.
 
 import Basic from '@site/static/usage/v1/input/basic/index.md';
 
@@ -37,7 +37,7 @@ import Basic from '@site/static/usage/v1/input/basic/index.md';
 
 ## Use in the form
 
-This example places the input inside a real form so you can see submission flow and standard form interaction in context.
+The sample embeds the input into the actual form, so you can see the submit flow and the binding to the normal form behavior.
 
 import Form from '@site/static/usage/v1/input/form/index.md';
 
@@ -51,9 +51,20 @@ import Standard from '@site/static/usage/v1/input/standard/index.md';
 
 <Standard />
 
+## Number
+
+The sample shows `type="number"` with a decimal step `step="0.01"` and
+`inputmode="decimal"`. It compares the `clearable` variant with the plain one;
+when `clearable` is used, the native number controls remain visible and the clear
+button is placed before them.
+
+import Number from '@site/static/usage/v1/input/number/index.md';
+
+<Number />
+
 ## Standard in the form
 
-This example combines the standard input variant with a form context so it is clear how it behaves in a typical form layout.
+The sample combines the standard input variant with the form context to show how it behaves in a standard form layout.
 
 import StandardForm from '@site/static/usage/v1/input/standard-form/index.md';
 
@@ -73,7 +84,9 @@ import Search from '@site/static/usage/v1/input/search/index.md';
 
 ## Pickers
 
-In combination with the `Button` elementorm, it creates a full-featured search box.
+The sample interfaces `wje-input` with the `wje-icon-picker` and `wje-color-picker` components via
+`wje-dropdown` in the `start` slot. The trigger remains part of the input, the picker opens as an overlay
+and after the picker dispatches a `select` event that immediately updates the value of the parent input.
 
 import Pickers from '@site/static/usage/v1/input/pickers/index.md';
 
@@ -87,26 +100,27 @@ import Clearable from '@site/static/usage/v1/input/clearable/index.md';
 
 <Clearable />
 
+Clearable input reserves room for the clear button even with long values. With `type="number"` it also accounts for native number controls, so the clear button does not overlap the value steppers.
 
 ## When to use
 
-Use `wje-input` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-input` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -118,11 +132,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

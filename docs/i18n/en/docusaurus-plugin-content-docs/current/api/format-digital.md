@@ -2,18 +2,18 @@
 title: 'FormatDigital'
 ---
 
-import Props from '@ionic-internal/component-api/v1/format-digital/props.md';
-import Events from '@ionic-internal/component-api/v1/format-digital/events.md';
-import Methods from '@ionic-internal/component-api/v1/format-digital/methods.md';
-import Parts from '@ionic-internal/component-api/v1/format-digital/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/format-digital/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/format-digital/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/format-digital/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/format-digital/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/format-digital/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/format-digital/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/format-digital/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/format-digital/slots.md';
 
 <head>
   <title>Format Digital | Formatting numeric values</title>
   <meta
     name="description"
-    content="The FormatDigital component is designed to format numeric values into a human-readable digital format with respect to various unit prefixes such as kilo, mega, giga, etc."
+    content="Komponent FormatDigital je určený na formátovanie číselných hodnôt do ľudsky čitateľného digitálneho formátu s ohľadom na rôzne predpony jednotiek, ako sú kilo, mega, giga atď."
   />
 </head>
 
@@ -25,7 +25,7 @@ The FormatDigital component is designed to format numeric values into a human-re
 
 ## Basic usage
 
-This example shows the basic formatting of a numeric value without additional display options, making the default behavior easy to understand.
+The sample shows basic numeric value formatting without advanced options to make the default behavior of the component clear.
 
 import Basic from '@site/static/usage/v1/format-digital/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/format-digital/basic/index.md';
 
 ## Display options
 
-This example compares several display modes for the same value so the formatting differences are immediately visible.
+The preview compares different display modes for the same value, so you can quickly see the difference between the different formats.
 
 import FormattingDisplay from '@site/static/usage/v1/format-digital/formatting-display/index.md';
 
@@ -41,7 +41,7 @@ import FormattingDisplay from '@site/static/usage/v1/format-digital/formatting-d
 
 ## Byte formatting
 
-This example focuses on converting values to byte units, which is useful for file sizes or storage metrics.
+The demonstration focuses on converting values to byte units, which is useful when displaying file or storage sizes.
 
 import FormattingBytes from '@site/static/usage/v1/format-digital/formatting-bytes/index.md';
 
@@ -49,7 +49,7 @@ import FormattingBytes from '@site/static/usage/v1/format-digital/formatting-byt
 
 ## Formatting bits
 
-This example focuses on converting values to bit units, for example for network speeds or transfer limits.
+The demonstration focuses on the conversion of values into bit units, for example for network speeds or transmission limits.
 
 import FormattingBits from '@site/static/usage/v1/format-digital/formatting-bits/index.md';
 
@@ -57,32 +57,31 @@ import FormattingBits from '@site/static/usage/v1/format-digital/formatting-bits
 
 ## Use with slots
 
-This example shows how to place custom content before or after the formatted value with slots, without changing the formatting logic itself.
+The demonstration shows how to add custom content before or after the formatted value via slots without interfering with the calculation itself.
 
 import DisplaySlots from '@site/static/usage/v1/format-digital/slots/index.md';
 
 <DisplaySlots />
 
-
 ## When to use
 
-Use `wje-format-digital` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-format-digital` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an atypical case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -94,11 +93,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

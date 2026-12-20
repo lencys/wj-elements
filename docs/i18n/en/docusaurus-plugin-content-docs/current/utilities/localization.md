@@ -1,25 +1,25 @@
 ---
-title: Localization
-sidebar_label: Localization
+title: Located at
+sidebar_label: Located at
 ---
 
 <head>
   <title>Localization | WebJET Elements</title>
   <meta
     name="description"
-    content="Simple localization quick start for WebJET Elements and a complete Localizer function reference."
+    content="Jednoduchý quick start pre localization vo WebJET Elements a prehľad všetkých Localizer funkcií."
   />
 </head>
 
-`Localizer` is used for two things: translating text and locale-aware formatting of numbers, dates, and relative time.
+The `Localizer` is used for two things: text translation and locale-aware formatting of numbers, dates and relative time.
 
-## Quick Start
+## Quick start
 
-To get localization working in the simplest way:
+If you want to make localization as easy as possible, just:
 
-1. set `lang` on `<html>`,
+1. set `lang` to `<html>`,
 2. create `window.translations = new Map()`,
-3. register translations with `Localizer.registerTranslation(...)`,
+3. register the translation via `Localizer.registerTranslation(...)`,
 4. create `new Localizer(...)`,
 5. call `translate()`, `translateWithParams()`, `translatePlural()`, `formatNumber()`, `formatDate()`, and `relativeTime()`.
 
@@ -27,7 +27,7 @@ To get localization working in the simplest way:
 
 ```html
 <!doctype html>
-<html lang="en-gb">
+<html lang="sk-sk">
   <head>
     <script>
       window.translations = new Map();
@@ -45,19 +45,20 @@ import 'wj-elements';
 import { Localizer } from 'wj-elements';
 
 Localizer.registerTranslation({
-  code: 'en-gb',
-  name: 'English',
+  code: 'en-sk',
+  name: 'Slovak',
   dir: 'ltr',
-  'app.hello': 'Hello',
-  'app.greeting': 'Hello {name}',
+  'app.hello': 'Hi',
+  'app.greeting': 'Hi {name}',
   'cart.items.one': '{count} item',
+  'cart.items.few': '{count} items',
   'cart.items.other': '{count} items',
 });
 
 const localizer = new Localizer(document.documentElement);
 
 console.log(localizer.translate('app.hello'));
-console.log(localizer.translateWithParams('app.greeting', { name: 'John' }));
+console.log(localizer.translateWithParams('app.greeting', { name: 'Ján' }));
 
 const template = localizer.translatePlural('cart.items', 3);
 console.log(template.replace('{count}', 3));
@@ -71,23 +72,23 @@ console.log(localizer.formatDate(new Date(), { dateStyle: 'long' }));
 console.log(localizer.relativeTime(undefined, -1, 'day'));
 ```
 
-In this example, the language comes from `<html lang="en-gb">`, translations are registered once during app startup, and `localizer` can then be used anywhere in the code.
+In this example, the language is taken from `<html lang="sk-sk">`, the translations are registered when the application starts, and the `localizer` is then used anywhere in the code.
 
 ## Language
 
-`Localizer` resolves the language in this order:
+`Localizer` searches for language in the following order:
 
 1. `element.lang`
 2. `document.documentElement.lang`
 3. internal default `en-GB`
 
 :::important
-In practice, do not rely on the implicit default. Always set `lang` explicitly and use lowercase language codes such as `sk-sk` and `en-gb`. Registered translations are stored in lowercase and the current implementation expects the same format in `lang`.
+In practice, do not rely on the default. Always set `lang` explicitly and use lowercase language codes such as `en-eng` and `en-gb`. Registered translations are stored lowercase, and the current implementation expects the same form.
 :::
 
 ## Component
 
-Inside a web component, this is the most common pattern:
+The most common pattern in the web component is:
 
 ```js
 import { Localizer, WJElement } from 'wj-elements';
@@ -101,7 +102,7 @@ export default class AppGreeting extends WJElement {
   draw() {
     const div = document.createElement('div');
     div.textContent = this.localizer.translateWithParams('app.greeting', {
-      name: 'John',
+      name: 'Ján',
     });
 
     return div;
@@ -109,19 +110,19 @@ export default class AppGreeting extends WJElement {
 }
 ```
 
-Outside components, the usual pattern is `new Localizer(document.body)` or `new Localizer(document.documentElement)`.
+Outside of the component, `new Localizer(document.body)` or `new Localizer(document.documentElement)` is typically used.
 
 ## Setup
 
 ### `new Localizer()`
 
-Creates a new localizer instance.
+Creates a new instance of the localizer.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `element` | `HTMLElement \| Element \| { lang?: string; dir?: string }` | Element used to read `lang` and `dir`. |
+| Parameter | Type                                                            | Description                                                       |
+| --------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `element` | `HTMLElement \| Element \| object with optional lang and dir` | The element from which `lang` and `dir` are read. |
 
-Common usage:
+Most common use:
 
 ```js
 const appLocalizer = new Localizer(document.documentElement);
@@ -133,18 +134,18 @@ const componentLocalizer = new Localizer(this);
 
 Registers one or more translation objects.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `...translation` | `object[]` | One or more objects with a `code` field. |
+| Parameter        | Type       | Description                                                |
+| ---------------- | ---------- | ---------------------------------------------------------- |
+| `...translation` | `object[]` | One or more objects with the `code` field. |
 
-A translation is just a plain object:
+A translation object is an ordinary object:
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `code` | `string` | yes | Language code such as `sk-sk`, `en-gb`, `de-de`. |
-| `name` | `string` | no | Human-readable language name. |
-| `dir` | `string` | no | Text direction, usually `ltr` or `rtl`. |
-| other fields | `string` | no | Translation keys and values. |
+| Field        | Type     | Required | Description                                                                 |
+| ------------ | -------- | -------- | --------------------------------------------------------------------------- |
+| `code`       | `string` | Yes      | A language code, for example `en-eng`, `en-gb`, `de-de-de`. |
+| `name`       | `string` | No       | Legible name of the language.                               |
+| `dir`        | `string` | No       | The direction of the text, usually `ltr` or `rtl`.          |
+| other fields | `string` | No       | Translation keys and their values.                          |
 
 Example:
 
@@ -153,9 +154,9 @@ window.translations = new Map();
 
 Localizer.registerTranslation(
   {
-    code: 'sk-sk',
-    name: 'Slovenčina',
-    'global.save': 'Uložiť',
+    code: 'en-sk',
+    name: 'Slovak',
+    'global.save': 'Save',
   },
   {
     code: 'en-gb',
@@ -167,16 +168,16 @@ Localizer.registerTranslation(
 
 Behavior:
 
-- `window.translations` must exist before the first call,
-- registering the same language multiple times merges keys,
-- if the new object contains an existing key, it overrides it,
-- if the object has no `code`, an error is printed to the console.
+- The `window.translations` must exist before the first call,
+- if you register the same language multiple times, the keys will be merged,
+- if the new object contains an existing key, overwrites it,
+- if the object does not have a `code`, an error is printed to the console.
 
 ### `localizer.setLanguage()`
 
-Re-evaluates the active language from `localizer.lang`.
+Re-evaluates the active language according to `localizer.lang`.
 
-Use it after changing `lang` at runtime.
+Use it after you change the `lang` while the application is running.
 
 ```js
 document.documentElement.lang = 'en-gb';
@@ -186,11 +187,11 @@ localizer.setLanguage();
 
 ### `convertLangCode()`
 
-Converts a frontend language code into the shape often used in API payloads.
+Converts frontend language code to a form that is often used in API data.
 
 ```js
-localizer.convertLangCode('en-gb');
-// en_GB
+localizer.convertLangCode('en-sk');
+// en_SK
 ```
 
 Practical example:
@@ -200,56 +201,56 @@ const apiKey = localizer.convertLangCode(localizer.currentLang);
 const label = item.name?.values?.[apiKey];
 ```
 
-## Translation
+## Translations
 
 ### `translate()`
 
-Returns the translation for a key.
+Returns the translation for the given key.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `key` | `string` | Translation key. |
+| Parameter | Type     | Description                      |
+| --------- | -------- | -------------------------------- |
+| `key`     | `string` | Translation key. |
 
 If the key does not exist, the original key is returned.
 
 ```js
 localizer.translate('app.hello');
-// 'Hello'
+// 'hello'
 ```
 
 ### `translateWithParams()`
 
-Translates text and fills placeholders in the `{name}` format.
+Translates the text and adds placeholders in the format `{name}`.
 
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `key` | `string` | - | Translation key. |
-| `params` | `Record<string, unknown>` | `{}` | Placeholder values. |
+| Parameter | Type                      | Default value | Description                              |
+| --------- | ------------------------- | ------------- | ---------------------------------------- |
+| `key`     | `string`                  | -             | Translation key.         |
+| `params`  | `Record<string, unknown>` | `{}`          | Values for placeholders. |
 
 Behavior:
 
-- placeholders are replaced when values exist,
-- values are converted to strings,
-- if a value is missing or `null`, the placeholder stays unchanged.
+- placeholder is replaced if the value exists,
+- the value is converted to a string,
+- if the value is missing or `null`, the placeholder remains unchanged.
 
 ```js
 localizer.translateWithParams('app.greeting', {
-  name: 'John',
+  name: 'Jan',
 });
-// 'Hello John'
+// 'Hi Jan'
 ```
 
 ### `translatePlural()`
 
-Selects the correct plural form through `Intl.PluralRules`.
+Selects the correct pluralization form via `Intl.PluralRules`.
 
-| Parameter | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `key` | `string` | - | - | Base key without suffix. |
-| `count` | `number` | `0` | any number | Count used to select the form. |
-| `type` | `string` | `'cardinal'` | `'cardinal'`, `'ordinal'` | Pluralization type. |
+| Parameter | Type     | Default value | Possible values           | Description                                                |
+| --------- | -------- | ------------- | ------------------------- | ---------------------------------------------------------- |
+| `key`     | `string` | -             | -                         | Basic key without suffix.                  |
+| `count`   | `number` | `0`           | any number                | The number by which the shape is selected. |
+| `type`    | `string` | `'cardinal'`  | `'cardinal'`, `'ordinal'` | Type of pluralization.                     |
 
-The method looks for keys in this form:
+The method looks for keys in the shape:
 
 - `<key>.zero`
 - `<key>.one`
@@ -258,7 +259,7 @@ The method looks for keys in this form:
 - `<key>.many`
 - `<key>.other`
 
-If the exact form does not exist, it falls back to `<key>.other`.
+If the exact shape does not exist, it uses the fallback `<key>.other`.
 
 ```js
 const template = localizer.translatePlural('cart.items', 3);
@@ -267,45 +268,45 @@ const text = template.replace('{count}', 3);
 ```
 
 :::note
-`translatePlural()` only selects the correct string. If the string contains placeholders such as `{count}`, replace them afterwards yourself.
+`translatePlural()` just selects the correct string. If you have placeholders such as `{count}` in the text, fill them in yourself.
 :::
 
 ## Formatting
 
 ### `formatNumber()`
 
-The number-formatting function is called `formatNumber()`. There is no separate `translateNumber()` in this API.
+The function for numbers is called `formatNumber()` in the API. There is no separate `translateNumber()`.
 
-Formats a number through `Intl.NumberFormat`.
+Formats the number via `Intl.NumberFormat`.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `number` | `number` | Number to format. |
-| `options` | `Intl.NumberFormatOptions` | Formatting options. |
+| Parameter | Type                       | Description                            |
+| --------- | -------------------------- | -------------------------------------- |
+| `number`  | `number`                   | Number for formatting. |
+| `options` | `Intl.NumberFormatOptions` | Formatting options.    |
 
-Most common options:
+The most common choices:
 
-| Option | Allowed values |
-| --- | --- |
-| `style` | `'decimal'`, `'currency'`, `'percent'`, `'unit'` |
-| `currency` | for example `'EUR'`, `'USD'` |
-| `currencyDisplay` | `'code'`, `'symbol'`, `'narrowSymbol'`, `'name'` |
-| `currencySign` | `'standard'`, `'accounting'` |
-| `unit` | for example `'byte'`, `'kilobyte'`, `'meter'`, `'celsius'` |
-| `unitDisplay` | `'short'`, `'long'`, `'narrow'` |
-| `notation` | `'standard'`, `'scientific'`, `'engineering'`, `'compact'` |
-| `compactDisplay` | `'short'`, `'long'` |
-| `signDisplay` | `'auto'`, `'never'`, `'always'`, `'exceptZero'`, `'negative'` |
-| `useGrouping` | `true`, `false`, `'auto'`, `'always'`, `'min2'` |
-| `minimumIntegerDigits` | `number` |
-| `minimumFractionDigits` | `number` |
-| `maximumFractionDigits` | `number` |
-| `minimumSignificantDigits` | `number` |
-| `maximumSignificantDigits` | `number` |
-| `roundingPriority` | `'auto'`, `'morePrecision'`, `'lessPrecision'` |
-| `roundingIncrement` | `1`, `2`, `5`, `10`, `20`, `25`, `50`, `100`, `200`, `250`, `500`, `1000`, `2000`, `2500`, `5000` |
-| `roundingMode` | `'ceil'`, `'floor'`, `'expand'`, `'trunc'`, `'halfCeil'`, `'halfFloor'`, `'halfExpand'`, `'halfTrunc'`, `'halfEven'` |
-| `trailingZeroDisplay` | `'auto'`, `'stripIfInteger'` |
+| Option                     | Possible values                                                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `style`                    | `'decimal'`, `'currency'`, `'percent'`, `'unit'`                                                                     |
+| `currency`                 | for example `'EUR'`, `'USD'`                                                                                         |
+| `currencyDisplay`          | `'code'`, `'symbol'`, `'narrowSymbol'`, `'name'`                                                                     |
+| `currencySign`             | `'standard'`, `'accounting'`                                                                                         |
+| `unit`                     | for example `'byte'`, `'kilobyte'`, `'meter'`, `'celsius'`                                                           |
+| `unitDisplay`              | `'short'`, `'long'`, `'narrow'`                                                                                      |
+| `notation`                 | `'standard'`, `'scientific'`, `'engineering'`, `'compact'`                                                           |
+| `compactDisplay`           | `'short'`, `'long'`                                                                                                  |
+| `signDisplay`              | `'auto'`, `'never'`, `'always'`, `'exceptZero'`, `'negative'`                                                        |
+| `useGrouping`              | `true`, `false`, `'auto'`, `'always'`, `'min2'`                                                                      |
+| `minimumIntegerDigits`     | `number`                                                                                                             |
+| `minimumFractionDigits`    | `number`                                                                                                             |
+| `maximumFractionDigits`    | `number`                                                                                                             |
+| `minimumSignificantDigits` | `number`                                                                                                             |
+| `maximumSignificantDigits` | `number`                                                                                                             |
+| `roundingPriority`         | `'auto'`, `'morePrecision'`, `'lessPrecision'`                                                                       |
+| `roundingIncrement`        | `1`, `2`, `5`, `10`, `20`, `25`, `50`, `100`, `200`, `250`, `500`, `1000`, `2000`, `2500`, `5000`                    |
+| `roundingMode`             | `'ceil'`, `'floor'`, `'expand'`, `'trunc'`, `'halfCeil'`, `'halfFloor'`, `'halfExpand'`, `'halfTrunc'`, `'halfEven'` |
+| `trailingZeroDisplay`      | `'auto'`, `'stripIfInteger'`                                                                                         |
 
 Examples:
 
@@ -324,37 +325,37 @@ localizer.formatNumber(2048, {
 
 ### `formatDate()`
 
-Formats dates through `Intl.DateTimeFormat`.
+Formats the date via `Intl.DateTimeFormat`.
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `date` | `string \| Date \| number` | Date, timestamp, or parseable string. |
-| `options` | `Intl.DateTimeFormatOptions` | Formatting options. |
+| Parameter | Type                           | Description                                         |
+| --------- | ------------------------------ | --------------------------------------------------- |
+| `date`    | `string \\| Date \\| number` | Date, timestamp or parsable string. |
+| `options` | `Intl.DateTimeFormatOptions`   | Formatting options.                 |
 
-Most common options:
+The most common choices:
 
-| Option | Allowed values |
-| --- | --- |
-| `dateStyle` | `'full'`, `'long'`, `'medium'`, `'short'` |
-| `timeStyle` | `'full'`, `'long'`, `'medium'`, `'short'` |
-| `weekday` | `'long'`, `'short'`, `'narrow'` |
-| `era` | `'long'`, `'short'`, `'narrow'` |
-| `year` | `'numeric'`, `'2-digit'` |
-| `month` | `'numeric'`, `'2-digit'`, `'long'`, `'short'`, `'narrow'` |
-| `day` | `'numeric'`, `'2-digit'` |
-| `dayPeriod` | `'narrow'`, `'short'`, `'long'` |
-| `hour` | `'numeric'`, `'2-digit'` |
-| `minute` | `'numeric'`, `'2-digit'` |
-| `second` | `'numeric'`, `'2-digit'` |
-| `fractionalSecondDigits` | `1`, `2`, `3` |
-| `hour12` | `true`, `false` |
-| `hourCycle` | `'h11'`, `'h12'`, `'h23'`, `'h24'` |
-| `timeZone` | for example `'Europe/Bratislava'`, `'UTC'` |
-| `timeZoneName` | `'short'`, `'long'`, `'shortOffset'`, `'longOffset'`, `'shortGeneric'`, `'longGeneric'` |
-| `calendar` | for example `'gregory'` |
-| `numberingSystem` | for example `'latn'`, `'arab'` |
-| `localeMatcher` | `'lookup'`, `'best fit'` |
-| `formatMatcher` | `'basic'`, `'best fit'` |
+| Option                   | Possible values                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `dateStyle`              | `'full'`, `'long'`, `'medium'`, `'short'`                                               |
+| `timeStyle`              | `'full'`, `'long'`, `'medium'`, `'short'`                                               |
+| `weekday`                | `'long'`, `'short'`, `'narrow'`                                                         |
+| `era`                    | `'long'`, `'short'`, `'narrow'`                                                         |
+| `year`                   | `'numeric'`, `'2-digit'`                                                                |
+| `month`                  | `'numeric'`, `'2-digit'`, `'long'`, `'short'`, `'narrow'`                               |
+| `day`                    | `'numeric'`, `'2-digit'`                                                                |
+| `dayPeriod`              | `'narrow'`, `'short'`, `'long'`                                                         |
+| `hour`                   | `'numeric'`, `'2-digit'`                                                                |
+| `minute`                 | `'numeric'`, `'2-digit'`                                                                |
+| `second`                 | `'numeric'`, `'2-digit'`                                                                |
+| `fractionalSecondDigits` | `1`, `2`, `3`                                                                           |
+| `hour12`                 | `true`, `false`                                                                         |
+| `hourCycle`              | `'h11'`, `'h12'`, `'h23'`, `'h24'`                                                      |
+| `timeZone`               | for example `'Europe/Bratislava'`, `'UTC'`                                              |
+| `timeZoneName`           | `'short'`, `'long'`, `'shortOffset'`, `'longOffset'`, `'shortGeneric'`, `'longGeneric'` |
+| `calendar`               | for example `'gregory'`                                                                 |
+| `numberingSystem`        | For example, `'latn'`, `'arab'`                                                         |
+| `localeMatcher`          | `lookup`, `best fit`                                                                    |
+| `formatMatcher`          | `'basic'`, `'best fit'`                                                                 |
 
 Examples:
 
@@ -372,22 +373,22 @@ localizer.formatDate('2026-03-29T15:45:00Z', {
 
 ### `relativeTime()`
 
-Formats relative time through `Intl.RelativeTimeFormat`.
+Formats the relative time via `Intl.RelativeTimeFormat`.
 
-| Parameter | Type | Default | Allowed values | Description |
-| --- | --- | --- | --- | --- |
-| `lang` | `string` | `this.currentLang` | locale code or `undefined` | Output language. |
-| `value` | `number` | `0` | positive or negative numbers | Time delta. |
-| `unit` | `string` | `'day'` | `'year'`, `'years'`, `'quarter'`, `'quarters'`, `'month'`, `'months'`, `'week'`, `'weeks'`, `'day'`, `'days'`, `'hour'`, `'hours'`, `'minute'`, `'minutes'`, `'second'`, `'seconds'` | Time unit. |
-| `options` | `Intl.RelativeTimeFormatOptions` | `{ numeric: 'auto' }` | see below | Formatting options. |
+| Parameter | Type                             | Default value         | Possible values                                                                                                                                                            | Description                         |
+| --------- | -------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `lang`    | `string`                         | `this.currentLang`    | locale code or `undefined`                                                                                                                                                 | Output language.    |
+| `value`   | `number`                         | `0`                   | negative and positive numbers                                                                                                                                              | A shift in time.    |
+| `unit`    | `string`                         | `'day'`               | `'year'`, `'years'`, `'quarter'`, `'quarters'`, `'month'`, `'months'`, `'weeks'`, `'weeks'`, `'day'`, `'days'`, `'hour'`, `'hours'`, `'minutes'`, `'minutes'`, `'seconds'` | Unit of time.       |
+| `options` | `Intl.RelativeTimeFormatOptions` | `{ numeric: 'auto' }` | see below                                                                                                                                                                  | Formatting options. |
 
-`options` values:
+Options `options`:
 
-| Option | Allowed values |
-| --- | --- |
-| `numeric` | `'always'`, `'auto'` |
-| `style` | `'long'`, `'short'`, `'narrow'` |
-| `localeMatcher` | `'lookup'`, `'best fit'` |
+| Option          | Possible values                 |
+| --------------- | ------------------------------- |
+| `numeric`       | `'always'`, `'auto'`            |
+| `style`         | `'long'`, `'short'`, `'narrow'` |
+| `localeMatcher` | `lookup`, `best fit`            |
 
 Examples:
 
@@ -399,9 +400,9 @@ localizer.relativeTime('en-gb', 3, 'week', {
   numeric: 'always',
   style: 'short',
 });
-// 'in 3 wk.'
+// 'in 3 wk.
 ```
 
 :::note
-The first parameter is `lang`. If you want to use the current localizer language, pass `undefined`, `null`, or an empty string.
+The first parameter is `lang`. To use the current language of the localizer, send `undefined`, `null` or an empty string.
 :::

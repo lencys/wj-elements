@@ -31,9 +31,46 @@ import Basic from '@site/static/usage/v1/dropdown/basic/index.md';
 
 <Basic />
 
-## Dropdown s dialógom
+## Ponechanie otvoreného panelu
 
-Ukážka používa dropdown ako miesto, odkiaľ používateľ spustí ďalšiu akciu, konkrétne otvorenie dialógu.
+Boolean atribút `stay-open` zabráni zatvoreniu pri kliknutí mimo dropdownu aj na pozadie mobilného bottom sheetu.
+Platí aj pri použití `portaled`. Predvolene atribút nie je zapnutý, takže existujúce dropdowny sa naďalej zatvárajú kliknutím mimo.
+JavaScript property `stayOpen` umožňuje nastavenie meniť aj počas otvorenia bez prekreslenia obsahu; hodnotou `false` atribút odstránite.
+
+Tlačidlo X dodáva aplikácia a jeho obsluha volá `onClose()`, ako v ukážke. Zatvorenie cez spúšťač, výber položky menu a `onClose()` zostáva funkčné.
+Pri `trigger="hover"` sa panel naďalej zatvára po odchode kurzora. Atribút sám nepridáva obsluhu klávesu Escape.
+
+```html
+<wje-dropdown id="help-dropdown" stay-open portaled>
+  <wje-button slot="trigger">Pomoc</wje-button>
+  <div>
+    <wje-button id="close-help" label="Zavrieť">×</wje-button>
+    <p>Pomocný panel zostane otvorený pri práci na stránke.</p>
+  </div>
+</wje-dropdown>
+```
+
+```js
+const dropdown = document.querySelector('#help-dropdown');
+const close = dropdown.querySelector('#close-help');
+close.addEventListener('wje-button:click', () => dropdown.onClose());
+```
+
+## Mobilný bottom sheet
+
+Ukážka prepína dropdown do mobilnej prezentácie cez atribúty `mobile-presentation="bottom-sheet"` a `mobile-break-point`.
+Backdrop aj samotný sheet sú štýlované cez CSS vlastné premenné na úrovni použitia komponentu.
+Na mobile sa obsah portáluje mimo pôvodného layoutu, takže sa neoreže v kontajneroch s `overflow: hidden`.
+Backdrop je dostupný cez exportovaný part `backdrop` a panel cez `popup-native`.
+
+import MobileSheet from '@site/static/usage/v1/dropdown/mobile-sheet/index.md';
+
+<MobileSheet />
+
+## Vnorený dropdown v dialógu
+
+Ukážka používa dropdown ako miesto, odkiaľ používateľ otvorí dialóg s ďalším dropdownom.
+Kliknutie na položku vo vnorenom dropdowne zatvorí iba vnútorný dropdown a ponechá nadradený dropdown otvorený.
 
 import OpenDialog from '@site/static/usage/v1/dropdown/open-dialog/index.md';
 

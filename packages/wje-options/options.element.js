@@ -285,7 +285,7 @@ export default class Options extends WJElement {
 	}
 
 	/**
-	 * Draws the component.
+	 * Renders options and clears only the list when restarting a lazy search.
 	 * @returns {DocumentFragment}
 	 */
 	async draw() {
@@ -299,7 +299,7 @@ export default class Options extends WJElement {
 			if (this.contains(this.infiniteScroll)) {
 				this.drawPreloadedElements.forEach((el) => { el.remove() });
 				this.loadedOptions = [];
-				this.infiniteScroll.placementObj.innerHTML = '';
+				this.#getLazyList()?.replaceChildren();
 				this.infiniteScroll.totalPages = 0;
 				this.infiniteScroll.refresh();
 			}
@@ -500,9 +500,22 @@ export default class Options extends WJElement {
 		}
 
 		const item = this.htmlItem(optionData);
+		const lazyList = this.#getLazyList();
 		this.#drawPreloadedElements.push(item);
-		this.prepend(item);
+
+		if (lazyList) {
+			lazyList.appendChild(item);
+		} else {
+			this.prepend(item);
+		}
+
 		this.loadedOptions.push(optionData);
+	}
+
+	#getLazyList() {
+		if (!this.lazy) return null;
+
+		return this.infiniteScroll?.querySelector('wje-list') ?? this.querySelector(':scope > wje-infinite-scroll > wje-list');
 	}
 
 	/**

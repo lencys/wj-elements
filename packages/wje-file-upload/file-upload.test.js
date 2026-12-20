@@ -27,6 +27,10 @@ describe('<wje-file-upload>', () => {
     const slotItem = native.querySelector('slot[name="item"]');
     expect(slotItem).to.exist;
 
+    const errorMessage = native.querySelector('.file-error');
+    expect(errorMessage).to.exist;
+    expect(errorMessage.hidden).to.be.true;
+
     const label = native.querySelector('.file-label');
     expect(label).to.exist;
 
@@ -46,11 +50,11 @@ describe('<wje-file-upload>', () => {
     expect(button).to.not.exist;
   });
 
-  it('sets aria-label on upload button from label attribute', async () => {
+  it('sets label on upload button from label attribute', async () => {
     const el = await fixture(html`<wje-file-upload label="Upload files"></wje-file-upload>`);
     const native = el.shadowRoot.querySelector('.native-file-upload');
     const button = native.querySelector('wje-button');
-    expect(button.getAttribute('aria-label')).to.equal('Upload files');
+    expect(button.getAttribute('label')).to.equal('Upload files');
   });
 
   it('klik na tlačidlo vyvolá click na input[type=file]', async () => {
@@ -135,6 +139,11 @@ describe('<wje-file-upload>', () => {
     // detail môže byť Error alebo plain object – testujeme len kód
     const code = ev.detail?.code ?? ev.detail?.detail?.code;
     expect(code).to.equal('INVALID-FILE-TYPE');
+
+    const errorMessage = el.shadowRoot.querySelector('.file-error');
+    expect(errorMessage.hidden).to.be.false;
+    expect(errorMessage.textContent).to.include('not supported');
+    expect(errorMessage.textContent).to.include('image/png');
 
     expect(uploadStub.called).to.be.false;
   });
@@ -366,6 +375,31 @@ describe('<wje-file-upload>', () => {
     expect(ev.detail).to.have.length(2);
     expect(ev.detail[0].name).to.equal('a.txt');
     expect(ev.detail[1].name).to.equal('b.txt');
+  });
+
+  it('pri dropnutí súboru zruší default navigáciu a pridá súbor do queue', async () => {
+    const el = await fixture(html`<wje-file-upload auto-process-files="false"></wje-file-upload>`);
+
+    const native = el.shadowRoot.querySelector('.native-file-upload');
+    const file = new File(['a'], 'drop.png', { type: 'image/png' });
+    const dropEvent = new Event('drop', { bubbles: true, cancelable: true });
+
+    Object.defineProperty(dropEvent, 'dataTransfer', {
+      value: { files: [file] },
+      configurable: true,
+    });
+
+    const addedPromise = oneEventWithTimeout(el, 'wje-file-upload:files-added');
+
+    native.dispatchEvent(dropEvent);
+
+    const ev = await addedPromise;
+
+    expect(dropEvent.defaultPrevented).to.be.true;
+    expect(ev.detail).to.have.length(1);
+    expect(ev.detail[0].name).to.equal('drop.png');
+    expect(el._queuedFiles).to.have.length(1);
+    expect(el._queuedFiles[0].name).to.equal('drop.png');
   });
 
   [

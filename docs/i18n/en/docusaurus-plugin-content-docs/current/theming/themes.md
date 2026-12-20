@@ -9,34 +9,34 @@ import SteppedColorGenerator from '@components/page/theming/SteppedColorGenerato
   <title>WebJet Elements Templates | Change default themes and background colors of the application</title>
   <meta
     name="description"
-    content="WebJET Elements defines global design tokens for typography, surfaces, shadows, and semantic colors that you can override in your own theme."
+    content="WebJET Elements definuje globálne dizajnové tokeny pre typografiu, povrchy, tiene aj sémantické farby, ktoré môžete prepísať vo vlastnej téme."
   />
 </head>
 
-WebJET Elements defines its default theme through global CSS tokens. You will find them primarily in `light.css` and `dark.css`. When creating a custom theme, it is best to start from those tokens instead of overriding individual internal component styles.
+WebJET Elements defines a default theme using global CSS tokens. You can find them mainly in the `light.css` and `dark.css` files. When creating your own theme, we recommend starting with these tokens rather than manually overwriting each component's internal stylesheet.
 
-## What makes up a theme
+## What constitutes a theme
 
-In practice, a theme is built from several layers:
+In practice, the topic consists of several layers:
 
-1. **Global surfaces and text** – for example `--wje-background`, `--wje-color`, and `--wje-border-color`.
-2. **Typography and rhythm** – for example `--wje-font-family`, `--wje-font-size`, and `--wje-line-height-normal`.
-3. **Radius, spacing, and shadows** – for example `--wje-border-radius-medium`, `--wje-spacing-medium`, and `--wje-shadow-medium`.
-4. **Semantic color scales** – for example `--wje-color-primary-1` through `--wje-color-primary-11`.
-5. **Component tokens** – for example `--wje-card-background`, `--wje-input-border-color`, and `--wje-button-border-radius`.
+1. **Global surfaces and text** - for example `--wje-background`, `--wje-color`, `--wje-border-color`.
+2. **Typography and rhythm** - for example `--wje-font-family`, `--wje-font-size`, `--wje-line-height-normal`.
+3. **Rohy, spacing and shadows** - for example `--wje-border-radius-medium`, `--wje-spacing-medium`, `--wje-shadow-medium`.
+4. **Semantic color ranges** - for example `--wje-color-primary-1` to `--wje-color-primary-11`.
+5. **Component tokens** - for example `--wje-card-background`, `--wje-input-border-color`, `--wje-button-border-radius`.
 
 ## The most important global tokens
 
-| Token | Purpose |
-| --- | --- |
-| `--wje-background` | Base application or section background |
-| `--wje-color` | Default text color |
-| `--wje-border-color` | Default border color |
-| `--wje-font-family` | Primary font family |
-| `--wje-shadow-medium` | Medium-strength shadow |
-| `--wje-color-primary-1..11` | Primary color tone scale |
-| `--wje-color-success-1..11` | Success color tone scale |
-| `--wje-color-danger-1..11` | Danger color tone scale |
+| Token                       | Meaning of                                     |
+| --------------------------- | ---------------------------------------------- |
+| `--wje-background`          | Basic background of the application or section |
+| `--wje-color`               | Default text colour                            |
+| `--wje-border-color`        | Default border colour                          |
+| `--wje-font-family`         | Primary font                                   |
+| `--its-shadow-medium`       | Medium shade                                   |
+| `--wje-color-primary-1..11` | Tonal range of the primary colour              |
+| `--wje-color-success-1..11` | Tonal range of success colours                 |
+| `--wje-color-danger-1..11`  | Tonal range of danger colours                  |
 
 ## Example of a custom theme
 
@@ -57,15 +57,15 @@ In practice, a theme is built from several layers:
 }
 ```
 
-## Recommended workflow for theme creation
+## Recommended procedure for creating a topic
 
 1. Start with the global tokens (`--wje-background`, `--wje-color`, `--wje-border-color`).
-2. Then adapt the semantic color scales to your brand.
-3. Adjust component tokens only where global values are not enough.
-4. Test both light and dark mode and verify contrast on interactive states.
+2. Then adjust the semantic color palettes according to the brand manual.
+3. Then fine-tune the component tokens only where the global values are not sufficient.
+4. Test both light and dark modes and the contrast of interactive elements.
 
-## Tone scale generator
+## Graduated color generator
 
-If you want to experiment with surface and text tones, use the generator below as a helper while building your own theme.
+If you want to experiment with background tones and text, use the generator below as a tool to help you create your own theme.
 
 <SteppedColorGenerator />

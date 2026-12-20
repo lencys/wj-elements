@@ -1,5 +1,5 @@
 import '../../dist/wje-element.js';
-import { expect, fixture, html, oneEvent } from '@open-wc/testing';
+import { aTimeout, expect, fixture, html, oneEvent } from '@open-wc/testing';
 import '../../dist/wje-button.js';
 import '../../dist/wje-icon.js';
 import '../../dist/wje-input.js';
@@ -83,6 +83,16 @@ describe('<wje-input>', () => {
     expect(el.input.type).to.equal('password');
   });
 
+  it('syncs number step on initial render and attribute change', async () => {
+    const el = await fixture(html`<wje-input type="number" step="0.01"></wje-input>`);
+    await el.updateComplete;
+    expect(el.input.type).to.equal('number');
+    expect(el.input.getAttribute('step')).to.equal('0.01');
+
+    el.setAttribute('step', 'any');
+    expect(el.input.getAttribute('step')).to.equal('any');
+  });
+
   it('syncs name on attribute change', async () => {
     const el = await fixture(html`<wje-input></wje-input>`);
     await el.updateComplete;
@@ -116,5 +126,90 @@ describe('<wje-input>', () => {
     await evPromise;
     expect(el.input.value).to.equal('');
     expect(el.value).to.equal('');
+  });
+
+  it('offsets the clear button from native number controls', async () => {
+    const el = await fixture(html`<wje-input variant="standard" type="number" clearable value="12.50"></wje-input>`);
+    await el.updateComplete;
+
+    const clearBtn = el.context.querySelector('wje-button.clear');
+    const clearRight = parseFloat(getComputedStyle(clearBtn).right);
+    const inputPaddingRight = parseFloat(getComputedStyle(el.input).paddingRight);
+    const expectedClearSpace = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+
+    expect(clearRight).to.be.greaterThan(0);
+    expect(inputPaddingRight).to.be.greaterThan(clearRight + expectedClearSpace);
+  });
+
+  it('reserves clear button space for long text values', async () => {
+    const el = await fixture(html`
+      <wje-input
+        variant="standard"
+        clearable
+        value="ishkdhkjhaskjhddkhsajhdkjhsakhdjkhsahjdkh dsjahbjhd asdk"
+      ></wje-input>
+    `);
+    await el.updateComplete;
+
+    const clearBtn = el.context.querySelector('wje-button.clear');
+    const clearRight = parseFloat(getComputedStyle(clearBtn).right);
+    const inputPaddingRight = parseFloat(getComputedStyle(el.input).paddingRight);
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const expectedClearWidth = rootFontSize * 1.625;
+    const expectedClearGap = rootFontSize * 0.5;
+
+    expect(inputPaddingRight).to.be.closeTo(clearRight + expectedClearWidth + expectedClearGap, 1);
+  });
+
+  it('keeps focus when invalid state clears after the user starts typing', async () => {
+    const el = await fixture(html`<wje-input required label="Name"></wje-input>`);
+    await el.updateComplete;
+
+    el.invalid = true;
+    el.errorMessage.textContent = 'This field is required';
+
+    const initialInput = el.input;
+    initialInput.focus();
+
+    initialInput.value = 'A';
+    initialInput.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+
+    await aTimeout(0);
+
+    expect(el.input).to.equal(initialInput);
+    expect(el.hasAttribute('invalid')).to.equal(false);
+    expect(el.shadowRoot.activeElement).to.equal(el.input);
+  });
+
+  it('does not rewrite the native input value while handling number input', async () => {
+    const el = await fixture(html`<wje-input type="number" step="0.01"></wje-input>`);
+    await el.updateComplete;
+
+    const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    let writes = 0;
+
+    Object.defineProperty(el.input, 'value', {
+      configurable: true,
+      get() {
+        return descriptor.get.call(this);
+      },
+      set(value) {
+        writes += 1;
+        descriptor.set.call(this, value);
+      },
+    });
+
+    try {
+      el.input.value = '1.25';
+      writes = 0;
+
+      el.input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+
+      expect(writes).to.equal(0);
+      expect(el.value).to.equal('1.25');
+      expect(el.input.value).to.equal('1.25');
+    } finally {
+      delete el.input.value;
+    }
   });
 });

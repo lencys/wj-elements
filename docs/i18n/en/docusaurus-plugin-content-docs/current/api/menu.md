@@ -2,18 +2,18 @@
 title: 'Menu'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu/props.md';
-import Events from '@ionic-internal/component-api/v1/menu/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/menu/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/menu/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/menu/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/menu/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/menu/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/menu/slots.md';
 
 <head>
   <title>Menu | Element to display the menu</title>
   <meta
     name="description"
-    content="API documentation for wje-menu, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Menu element slúži na zobrazenie navigácie. V predvolenom stave je schovaný a zobrazí sa pridaním atribútu active napríklad po kliknutí na tlačidlo."
   />
 </head>
 
@@ -21,11 +21,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The menu element is used to display navigation. It is hidden by default and is shown by adding the `active` attribute, for example after a trigger click. The [MenuItem](./menu-item) and [MenuLabel](./menu-label) components are designed specifically for composing menu content.
+The menu element is used to display the navigation. It is hidden by default and is displayed by adding the `active` attribute, for example, when a button is clicked. The [MenuItem](./menu-item) and [MenuLabel](./menu-label) elements are designed specifically for use in Menus.
 
 ## Basic usage
 
-This example shows a basic menu with the most common item hierarchy and default spacing.
+The sample shows a basic menu with the most common layout of items and hierarchy.
 
 import Basic from '@site/static/usage/v1/menu/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/menu/basic/index.md';
 
 ## Inset
 
-This example adds inner padding to the menu so it does not feel attached directly to the container edges.
+The preview adds an internal indentation to the menu, so it doesn't feel stuck to the edges of the container.
 
 import Inset from '@site/static/usage/v1/menu/inset/index.md';
 
@@ -41,7 +41,7 @@ import Inset from '@site/static/usage/v1/menu/inset/index.md';
 
 ## Variant: Megamenu
 
-This example switches the menu to a megamenu variant suited to wider navigation structures and denser content.
+The demo switches the menu to the megamenu variant, which is suitable for wider navigation structures and more content at once.
 
 import Megamenu from '@site/static/usage/v1/menu/megamenu/index.md';
 
@@ -49,7 +49,7 @@ import Megamenu from '@site/static/usage/v1/menu/megamenu/index.md';
 
 ## Variant: Nav
 
-This example uses the navigation-oriented menu variant, which is a better fit for moving between sections of an app or site.
+The sample uses the nav menu variant, i.e. a form suitable for classic navigation between sections of an application or website.
 
 import Nav from '@site/static/usage/v1/menu/nav/index.md';
 
@@ -63,7 +63,25 @@ import Collapse from '@site/static/usage/v1/menu/collapse/index.md';
 
 <Collapse />
 
-## Attributes and Properties
+## When to use
+
+Use `wje-menu` when the user needs to navigate the application or switch between states/screens.
+
+## When not to use
+
+Do not use multiple parallel navigation patterns that compete with each other.
+
+## Accessibility
+
+Provide clear active/selected states, predictable tab order, and naming of controls.
+
+## Recommended practices
+
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
+
+## Attributes and properties
 
 <Props />
 
@@ -71,18 +89,18 @@ import Collapse from '@site/static/usage/v1/menu/collapse/index.md';
 
 <Events />
 
-## Methods
+## Metódy
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 
-## Slots
+## Sloty
 
 <Slots />

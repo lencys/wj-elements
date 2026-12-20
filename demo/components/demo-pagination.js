@@ -7,6 +7,9 @@ template.innerHTML = `<style>
     .content {
       justify-content: start; width: 100%; margin-inline: 1rem;
     }
+    .responsive-pagination {
+      width: min(100%, 700px);
+    }
   </style>
   <h1>Pagination</h1>
   <div class="container">
@@ -93,6 +96,20 @@ template.innerHTML = `<style>
     <div class="playground">
       <div class="content">
         <wje-pagination total-items="30" page-size="6" page-size-options="2,4,6,8,10" show-info show-page-size-options hide-empty></wje-pagination>
+      </div>
+    </div>
+
+    <!-- RESPONSIVE -->
+
+    <h2>Responsive</h2>
+    <p class="description">
+      Komponent sa pri šírke menšej ako <span class="tok attr">md</span> automaticky
+      rozdelí na súhrnný a navigačný riadok. Reaguje na vlastnú šírku cez CSS
+      container query, preto nepotrebuje responzívny atribút ani JavaScript.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-pagination class="responsive-pagination" total-items="231" page-size="10" max-pages="3" page-size-options="10,15,25,50" show-info show-page-size-options></wje-pagination>
       </div>
     </div>
   </div>`;

@@ -64,7 +64,10 @@ describe('Tab group', () => {
             });
         });
 
-        sinon.stub(el.moreDropdown, 'offsetWidth').value(48);
+        sinon.stub(el.moreDropdown, 'getBoundingClientRect').returns({
+            width: 48,
+            right: 48,
+        });
 
         el.initTabMetrics();
 
@@ -148,12 +151,114 @@ describe('Tab group', () => {
     });
 
     it('does not overflow when tabs exactly fit available width (edge case)', async () => {
-        // 4 tabs × 150 = 600, more = 48 → presne sa zmestia pri 648
-        const el = await createGroup({ navWidth: 648 });
+        // 4 tabs × 150 = 600 → presne sa zmestia bez rezervovania "more" triggera
+        const el = await createGroup({ navWidth: 600 });
 
         el.checkOverflow();
 
         expect(el.querySelectorAll('wje-tab[slot="more"]').length).to.equal(0);
+        expect(el.moreDropdown.hidden).to.equal(true);
+    });
+
+    it('does not reserve more trigger width when all tabs fit', async () => {
+        const el = await createGroup({ navWidth: 620 });
+
+        el.checkOverflow();
+
+        expect(el.querySelectorAll('wje-tab[slot="nav"]').length).to.equal(4);
+        expect(el.querySelectorAll('wje-tab[slot="more"]').length).to.equal(0);
+        expect(el.moreDropdown.hidden).to.equal(true);
+    });
+
+    it('shows more trigger as soon as total tab width exceeds nav width', async () => {
+        const el = await createGroup({ navWidth: 599 });
+
+        el.checkOverflow();
+
+        expect(el.querySelectorAll('wje-tab[slot="nav"]').length).to.equal(3);
+        expect(el.querySelectorAll('wje-tab[slot="more"]').length).to.equal(1);
+        expect(el.moreDropdown.hidden).to.equal(false);
+    });
+
+    it('keeps horizontal nav layout constraints without forcing host display mode', async () => {
+        const wrapper = await fixture(html`
+            <div style="width: 620px;">
+                <wje-tab-group variant="top">
+                    <wje-tab panel="a" active>Tab A</wje-tab>
+                    <wje-tab-panel name="a">Panel A</wje-tab-panel>
+                </wje-tab-group>
+            </div>
+        `);
+        const el = wrapper.querySelector('wje-tab-group');
+        await el.updateComplete;
+
+        const header = el.context.querySelector('header');
+        const nav = el.nav;
+
+        expect(getComputedStyle(header).minWidth).to.equal('0px');
+        expect(getComputedStyle(header).boxSizing).to.equal('border-box');
+        expect(getComputedStyle(nav).minWidth).to.equal('0px');
+        expect(getComputedStyle(nav).boxSizing).to.equal('border-box');
+        expect(getComputedStyle(nav).overflowX).to.equal('hidden');
+    });
+
+    it('re-measures tab widths when content width changes', async () => {
+        const el = await createGroup({ navWidth: 508 });
+        const tabs = Array.from(el.querySelectorAll('wje-tab'));
+
+        tabs.forEach((tab, index) => {
+            tab.getBoundingClientRect.returns({
+                width: index === 0 ? 220 : 120,
+                right: 0,
+            });
+        });
+
+        el.checkOverflow();
+
+        expect(el.querySelectorAll('wje-tab[slot="nav"]').length).to.equal(3);
+        expect(el.querySelectorAll('wje-tab[slot="more"]').length).to.equal(1);
+        expect(el.moreDropdown.hidden).to.equal(false);
+    });
+
+    it('uses measured more trigger width even after the dropdown becomes hidden', async () => {
+        const el = await createGroup({ navWidth: 600 });
+        const tabs = Array.from(el.querySelectorAll('wje-tab'));
+
+        tabs.forEach(tab => {
+            tab.getBoundingClientRect.returns({
+                width: 120,
+                right: 0,
+            });
+        });
+
+        el.moreDropdown.getBoundingClientRect.returns({ width: 30, right: 30 });
+
+        el.initTabMetrics();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+
+        el.moreDropdown.getBoundingClientRect.returns({ width: 0, right: 0 });
+        el.nav.getBoundingClientRect.returns({ width: 390, right: 390 });
+
+        el.checkOverflow();
+
+        expect(el.querySelectorAll('wje-tab[slot="nav"]').length).to.equal(3);
+        expect(el.querySelectorAll('wje-tab[slot="more"]').length).to.equal(1);
+    });
+
+    it('can measure the hidden more trigger without leaving it visible', async () => {
+        const el = await createGroup({ navWidth: 600 });
+
+        el.moreDropdown.getBoundingClientRect.callsFake(() => ({
+            width: el.moreDropdown.hidden ? 0 : 30,
+            right: 30,
+        }));
+
+        el._moreWidth = 0;
+        el.moreDropdown.hidden = true;
+
+        el.measureMoreWidth();
+
+        expect(el._moreWidth).to.equal(30);
         expect(el.moreDropdown.hidden).to.equal(true);
     });
 

@@ -2,18 +2,18 @@
 title: 'Layout'
 ---
 
-import Props from '@ionic-internal/component-api/v1/layout/props.md';
-import Events from '@ionic-internal/component-api/v1/layout/events.md';
-import Methods from '@ionic-internal/component-api/v1/layout/methods.md';
-import Parts from '@ionic-internal/component-api/v1/layout/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/layout/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/layout/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/layout/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/layout/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/layout/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/layout/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/layout/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/layout/slots.md';
 
 <head>
   <title>Layout | Element to easily build a page layout</title>
   <meta
     name="description"
-    content="Guide to composing page layout in WebJET Elements using Container, Header, Main, Aside, Footer, and Grid primitives."
+    content="**WebJET Elements** umožňuje si jednoducho zostaviť rozvrhnutie stránok pomocou 5 základných elementov: Container, Header, Main, Aside a Footer."
   />
 </head>
 
@@ -21,11 +21,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-**WebJET Elements** makes it easy to compose page structure using five layout primitives: [Container](./container), [Header](./header), [Main](./main), [Aside](./aside), and [Footer](./footer). For more complex screens, you can combine them with the [Grid](./grid) system.
+**WebJET Elements** makes it easy to compose page layouts using five basic building blocks: [Container](./container), [Header](./header), [Main](./main), [Aside](./aside), and [Footer](./footer). For more complex pages, you can also combine them with [Grid](./grid).
 
 ## Examples of use
 
-This example combines typical layout building blocks such as header, main, aside, and footer so their composition is easy to read.
+The sample consists of a typical layout combination of header, main, aside and footer to make it clear how these building blocks combine.
 
 import Basic from '@site/static/usage/v1/layout/basic/index.md';
 
@@ -35,26 +35,25 @@ import Basic from '@site/static/usage/v1/layout/basic/index.md';
 
 </div>
 
-
 ## When to use
 
-Use the layout primitives when you need a stable page structure with a clear hierarchy of header, main content, sidebar, and footer.
+Use the WebJET Elements layout primitives when you need a stable page structure with a clear hierarchy of header, main content, sidebar and footer.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application state orchestration. Their role is structure and composition.
+Do not use these elements to solve business logic or orchestrate application state. Their role is structure and layout.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order. A page should have only one primary `main` region.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements. There should always be just one `main` content region on a page.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -66,11 +65,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

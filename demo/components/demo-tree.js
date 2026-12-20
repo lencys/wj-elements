@@ -55,17 +55,19 @@ template.innerHTML = `
     <p class="description">
       Ukážka použitia slotov <span class="tok attr">start</span> a
       <span class="tok attr">end</span> na <span class="tok tag">&lt;wje-tree-item&gt;</span>.
-      Šablóna <span class="tok tag">&lt;template&gt;</span> definuje handle
+      Atribút <span class="tok attr">reorder</span> zapína presúvanie položiek. Šablóna
+      <span class="tok tag">&lt;template&gt;</span> definuje handle
       <span class="tok tag">&lt;wje-icon name="grip-vertical" slot="start"&gt;</span>
       a kontextové menu v slote <span class="tok attr">end</span> cez
       <span class="tok tag">&lt;wje-dropdown&gt;</span> s
       <span class="tok attr">stop-propagation</span> a variantom
       <span class="tok attr">variant="context"</span> na
-      <span class="tok tag">&lt;wje-menu&gt;</span>.
+      <span class="tok tag">&lt;wje-menu&gt;</span>. Zvýraznenie drop pozície sa dá meniť
+      cez CSS token <span class="tok css">--wje-tree-item-drop-color</span>.
     </p>
     <div class="playground" style="display: block;">
-      <div class="content" style="justify-content: start; width: 240px;">
-        <wje-tree id="example">
+      <div class="content" style="justify-content: start; width: 260px;">
+        <wje-tree id="example" reorder>
           <template>
             <wje-icon name="grip-vertical" slot="start"></wje-icon>
             <wje-dropdown label="Start" placement="bottom-start" offset="5" collapsible id="custom-dropdown-basic" slot="end">
@@ -78,62 +80,62 @@ template.innerHTML = `
               </wje-menu>
             </wje-dropdown>
           </template>
-          <wje-tree-item expanded>
+          <wje-tree-item value="deciduous" expanded>
             <wje-icon name="folder" filled></wje-icon>
             Deciduous
-            <wje-tree-item>
+            <wje-tree-item value="birch">
               <wje-icon name="folder" filled></wje-icon>
               Birch
             </wje-tree-item>
-            <wje-tree-item expanded>
+            <wje-tree-item value="maple" expanded>
               <wje-icon name="folder" filled></wje-icon>
               Maple
-              <wje-tree-item>
+              <wje-tree-item value="field-maple">
                 <wje-icon name="folder" filled></wje-icon>
                 Field maple
               </wje-tree-item>
-              <wje-tree-item>
+              <wje-tree-item value="red-maple">
                 <wje-icon name="folder" filled></wje-icon>
                 Red maple
               </wje-tree-item>
-              <wje-tree-item>
+              <wje-tree-item value="sugar-maple">
                 <wje-icon name="folder" filled></wje-icon>
                 Sugar maple
               </wje-tree-item>
             </wje-tree-item>
-            <wje-tree-item>
+            <wje-tree-item value="oak">
               <wje-icon name="folder" filled></wje-icon>
               Oak
             </wje-tree-item>
           </wje-tree-item>
-          <wje-tree-item>
+          <wje-tree-item value="coniferous">
             <wje-icon name="folder" filled></wje-icon>
             Coniferous
-            <wje-tree-item>
+            <wje-tree-item value="cedar">
               <wje-icon name="folder" filled></wje-icon>
               Cedar
             </wje-tree-item>
-            <wje-tree-item>
+            <wje-tree-item value="pine">
               <wje-icon name="folder" filled></wje-icon>
               Pine
             </wje-tree-item>
-            <wje-tree-item>
+            <wje-tree-item value="spruce">
               <wje-icon name="folder" filled></wje-icon>
               Spruce
             </wje-tree-item>
           </wje-tree-item>
-          <wje-tree-item>
+          <wje-tree-item value="non-trees">
             <wje-icon name="folder" filled></wje-icon>
             Non-trees
-            <wje-tree-item>
+            <wje-tree-item value="bamboo">
               <wje-icon name="folder" filled></wje-icon>
               Bamboo
             </wje-tree-item>
-            <wje-tree-item>
+            <wje-tree-item value="cactus">
               <wje-icon name="folder" filled></wje-icon>
               Cactus
             </wje-tree-item>
-            <wje-tree-item>
+            <wje-tree-item value="fern">
               <wje-icon name="folder" filled></wje-icon>
               Fern
             </wje-tree-item>
@@ -227,17 +229,23 @@ template.innerHTML = `
     
     <!-- BUTTON -->
 
-    <h2>Button</h2>
+    <h2>Ovládač rozbalenia</h2>
     <p class="description">
       Vlastné ikony pre rozbalenie a zbalenie vetvy pomocou slotov
       <span class="tok attr">expand</span> a <span class="tok attr">collapse</span>
       na <span class="tok tag">&lt;wje-tree&gt;</span>. V šablóne sú použité ikony
       <span class="tok tag">&lt;wje-icon name="plus"&gt;</span> a
-      <span class="tok tag">&lt;wje-icon name="minus"&gt;</span>.
+      <span class="tok tag">&lt;wje-icon name="minus"&gt;</span>. Pravidlo
+      <span class="tok css">::part(toggle)</span> presunie ovládač na koniec riadka.
     </p>
     <div class="playground" style="display: block;">
       <div class="content" style="justify-content: start; width: 240px;">
-        <wje-tree>
+        <style>
+          .example-toggle wje-tree-item::part(toggle) {
+            order: 1;
+          }
+        </style>
+        <wje-tree class="example-toggle">
           <template>
             <wje-icon name="plus" slot="expand"></wje-icon>
             <wje-icon name="minus" slot="collapse"></wje-icon>
@@ -324,6 +332,28 @@ export default class DemoTree extends WJElement {
   afterDraw() {
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
+
+    const tree = this.context.querySelector('#example');
+
+    tree?.addEventListener('wje-tree:move', (e) => {
+      const detail = e.detail;
+
+      console.log('Tree moved:', {
+        from: detail.from,
+        to: detail.to,
+        order: detail.order,
+        orderElements: detail.orderElements.map((element) => ({
+          value: element.getAttribute('value'),
+          text: element.innerText.trim(),
+        })),
+        itemId: detail.itemId,
+        targetId: detail.targetId,
+        fromParentId: detail.fromParentId,
+        toParentId: detail.toParentId,
+        position: detail.position,
+        orderIds: detail.orderIds,
+      });
+    });
 
     setTimeout(() => {
       this.querySelectorAll("wje-menu-item").forEach((item) => {

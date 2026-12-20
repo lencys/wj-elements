@@ -2,18 +2,18 @@
 title: 'Stepper'
 ---
 
-import Props from '@ionic-internal/component-api/v1/stepper/props.md';
-import Events from '@ionic-internal/component-api/v1/stepper/events.md';
-import Methods from '@ionic-internal/component-api/v1/stepper/methods.md';
-import Parts from '@ionic-internal/component-api/v1/stepper/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/stepper/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/stepper/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/stepper/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/stepper/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/stepper/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/stepper/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/stepper/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/stepper/slots.md';
 
 <head>
   <title>Stepper | Tab navigation button</title>
   <meta
     name="description"
-    content="API documentation for wje-stepper, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Komponent Stepper zobrazuje pokrok prostredníctvom očíslovaných krokov. Poskytuje workflow podobný sprievodcovi. Steppery zobrazujú pokrok prostredníctvom sekvencie očíslovaných krokov."
   />
 </head>
 
@@ -26,7 +26,7 @@ Steppers show progress through a sequence of numbered steps.
 
 ## Basic use
 
-This example presents the stepper in a standard multi-step flow with the default navigation controls.
+The sample represents the stepper in its basic flow with default navigation between steps.
 
 import Basic from '@site/static/usage/v1/stepper/basic/index.md';
 
@@ -34,7 +34,7 @@ import Basic from '@site/static/usage/v1/stepper/basic/index.md';
 
 ## Disabled (Deactivated) steps
 
-This example disables selected steps so you can see how the stepper communicates unavailable navigation.
+The sample blocks some steps of the stepper, so you can see how the component communicates unavailable navigation.
 
 import Disabled from '@site/static/usage/v1/stepper/disabled/index.md';
 
@@ -42,32 +42,31 @@ import Disabled from '@site/static/usage/v1/stepper/disabled/index.md';
 
 ## Custom buttons
 
-This example replaces the default controls with custom buttons, which is useful in more specialized wizard flows.
+The demo replaces the default control with custom buttons, which is useful for more complex forms or wizard flow.
 
 import Custom from '@site/static/usage/v1/stepper/custom/index.md';
 
 <Custom />
 
-
 ## When to use
 
-Use `wje-stepper` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-stepper` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -79,11 +78,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

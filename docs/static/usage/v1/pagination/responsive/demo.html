@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive pagination</title>
+
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary } from '/wje-elementy/wje-icon-library.js';
+
+      registerIconLibrary('default', {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`,
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+    <style>
+      .content {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <wje-pagination
+          style="width: min(100%, 700px)"
+          total-items="231"
+          page-size="10"
+          max-pages="3"
+          page-size-options="10,15,25,50"
+          show-info
+          show-page-size-options
+        ></wje-pagination>
+      </div>
+    </div>
+  </body>
+</html>

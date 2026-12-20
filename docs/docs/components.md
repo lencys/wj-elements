@@ -14,19 +14,7 @@ import DocsCards from '@components/global/DocsCards';
   name="description"
   content=" WebJET Elements obsahuje širokú škálu komponentov, ktoré sú optimalizované pre webové rozhrania. Tieto komponenty pokrývajú rôzne funkcie a sú navrhnuté tak, aby sa dali ľahko integrovať do akejkoľvek webovej aplikácie."
 />
-<style>{`
-    :root {
-      --doc-item-container-width: 60rem;
-    };
-    wje-icon {
-      padding: 12px;
-      --wje-icon-size: 32px;
-    };
-    docs-cards > a {
-      display: flex;
-        color: var(--wje-color-primary-9)!important;
-    };
-  `}</style>
+<style>{':root { --doc-item-container-width: 60rem; } wje-icon { padding: 12px; --wje-icon-size: 32px; } docs-cards > a { display: flex; color: var(--wje-color-primary-9) !important; }'}</style>
 
 {' '}
 
@@ -417,7 +405,7 @@ WebJET Elements obsahuje širokú škálu komponentov, ktoré sú optimalizovan�
 </a>
 
 <a href="../api/toast">
-  <wje-card href="../api/menu">
+  <wje-card href="../api/toast">
     <wje-card-header>
       <wje-icon name="message-2-up" size="large"></wje-icon>
       <wje-card-title>Toast</wje-card-title>

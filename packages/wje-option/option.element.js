@@ -58,7 +58,7 @@ export default class Option extends WJElement {
 	 * @returns {boolean} True if the closest 'wje-select' element has a 'checkbox' attribute; otherwise, false.
 	 */
 	get checkbox() {
-		return this.closest('wje-select')?.hasAttribute('checkbox');
+		return this.ownerSelect?.hasAttribute('checkbox');
 	}
 
 	/**
@@ -66,7 +66,15 @@ export default class Option extends WJElement {
 	 * @returns {boolean} Returns true if the 'wje-select' element has the 'multiple' attribute, otherwise false.
 	 */
 	get multiple() {
-		return this.closest('wje-select')?.hasAttribute('multiple') || false;
+		return this.ownerSelect?.hasAttribute('multiple') || false;
+	}
+
+	get ownerSelect() {
+		return this._ownerSelect || this.closest('wje-select');
+	}
+
+	set ownerSelect(value) {
+		this._ownerSelect = value;
 	}
 
 	/**

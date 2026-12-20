@@ -53,7 +53,7 @@ import { setBasePath } from 'wj-elements';
 setBasePath('/vendor/wj-elements/dist');
 ```
 
-Takéto nastavenie je užitočné najmä pri práci s ikonami alebo komponentmi, ktoré načítavajú súbory z `dist/assets`.
+Takéto nastavenie je užitočné najmä pri práci s ikonami alebo komponentmi, ktoré načítavajú súbory z `dist/assets`. Patrí sem aj predvolený loader komponentu `wje-img`, ktorý sa pri uvedenom nastavení načíta z `/vendor/wj-elements/dist/assets/img/image-loader.gif`. Spolu s modulmi preto nasaďte aj adresár `dist/assets`.
 
 ## Inštalácia s CDN
 
@@ -67,18 +67,18 @@ Odporúčané je načítať:
 - prípadne aj `dark.css`, ak chcete prepínať tmavý režim.
 
 ```html
-<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/"></script>
+<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/"></script>
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/wje-master.js"
+  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/wje-master.js"
 ></script>
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/styles.css"
+  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/styles.css"
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/light.css"
+  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/light.css"
 />
 ```
 

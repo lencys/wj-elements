@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import terser from '@rollup/plugin-terser';
 import dotenv from 'dotenv';
 import path from 'path';
 import dts from 'vite-plugin-dts'
@@ -51,11 +52,14 @@ export default defineConfig(({ mode }) => {
       dts({
         entryRoot: '.',
         outDir: 'dist',
-      })
+      }),
+      ...(mode === 'production' ? [terser()] : []),
     ],
     build: {
       assetsInlineLimit: 0,
+      target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
       minify: false,
+      cssMinify: mode === 'production' ? 'esbuild' : false,
       sourcemap: true,
       cssCodeSplit: true,
       outDir: './dist',

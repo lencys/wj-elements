@@ -25,7 +25,7 @@ Copy button umožňuje jedným kliknutím skopírovať želaný obsah do clipboa
 
 ## Základné použitie
 
-Ukážka zobrazuje copy button v najjednoduchšej forme, teda ako tlačidlo, ktoré kopíruje pripravenú hodnotu bez ďalšej logiky okolo.
+Ukážka zobrazuje copy button v najjednoduchšej forme, teda ako tlačidlo, ktoré kopíruje pripravenú hodnotu bez ďalšej logiky okolo. Tooltip sa nezobrazuje automaticky; zapnete ho až atribútom `tooltip`.
 
 import Basic from '@site/static/usage/v1/copy-button/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/copy-button/basic/index.md';
 
 ## Custom label
 
-Pridaním vlastnosti `label` a `label-success` zmeníte text tooltipu po skopírovaní hodnoty.
+Tooltip sa zobrazí iba vtedy, keď je prítomný atribút `tooltip`. Atribút `label` slúži ako prístupný popis a zároveň ako fallback text tooltipu, keď je `tooltip` pridaný bez vlastnej hodnoty. Atribút `label-success` zmení text tooltipu po úspešnom skopírovaní.
 
 import CustomLabel from '@site/static/usage/v1/copy-button/custom-label/index.md';
 
@@ -82,7 +82,7 @@ Nepoužívajte ho len ako vizuálny dekoratívny prvok bez interakcie. V takom p
 
 ## Prístupnosť
 
-Vždy prepojte komponent s popisom (`label`/`aria-label`), zachovajte ovládanie klávesnicou a pri validačných chybách zobrazte zrozumiteľnú správu.
+Vždy prepojte komponent s popisom (`label`/`aria-label`) a zachovajte ovládanie klávesnicou. Atribút `label` nezobrazuje vizuálny tooltip sám o sebe; ak chcete používateľovi zobraziť tooltip, pridajte aj atribút `tooltip`.
 
 ## Odporúčané postupy
 

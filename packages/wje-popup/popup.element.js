@@ -3,6 +3,8 @@ import { arrow, autoUpdate, computePosition, flip, offset, size } from '@floatin
 import { default as WJElement, event } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
+const POPUP_MOBILE_SHEET_TRANSITION_FALLBACK_MS = 250;
+
 /**
  * `Popup` is a custom web component that represents a popup.
  * @summary This element represents a popup.
@@ -10,12 +12,29 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments {WJElement}
  * @csspart native - The native part of the popup.
+ * @csspart backdrop - The backdrop used by mobile bottom sheet presentation.
  * @slot anchor - The slot for the anchor of the popup.
  * @slot arrow - The slot for the arrow of the popup.
  * @slot - The default slot for the popup.
+ * @property {boolean} contentAwareSize - Allows a size popup to grow to its content instead of locking to the anchor width.
+ * @property {boolean} stayOpen - Ponechá panel otvorený pri kliknutí mimo alebo na mobilné pozadie; explicitné zatvorenie zostáva funkčné.
+ * @attribute {boolean} stay-open - Vypína zatváranie kliknutím mimo; predvolene je vypnutý.
+ * @property {string} mobilePresentation - Enables a responsive presentation, currently "bottom-sheet".
+ * @property {string} mobileBreakPoint - Viewport width where the mobile presentation becomes active. Defaults to "768".
+ * @attribute {string} mobile-presentation - Enables a responsive presentation, currently "bottom-sheet".
+ * @attribute {string} mobile-break-point - Viewport width where the mobile presentation becomes active. Defaults to "768".
  * // @fires wje-popup:reposition - Event fired when the popup is repositioned.
  * // @fires wje-popup:show - Event fired when the popup is shown.
  * // @fires wje-popup:hide - Event fired when the popup is hidden.
+ * @cssproperty [--wje-popup-backdrop-background=var(--wje-backdrop)] - Backdrop background used by mobile bottom sheet popups.
+ * @cssproperty [--wje-popup-backdrop-opacity=1] - Backdrop opacity used by mobile bottom sheet popups.
+ * @cssproperty [--wje-popup-mobile-background=var(--wje-select-options-background-color)] - Background of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-border-radius=var(--wje-border-radius-large) var(--wje-border-radius-large) 0 0] - Border radius of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-box-shadow=0 -8px 32px rgba(0, 0, 0, 0.16)] - Shadow of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-max-height=90vh] - Maximum height of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-transition-duration=250ms] - Transition duration for the mobile bottom sheet and backdrop.
+ * @cssproperty [--wje-popup-mobile-transition-easing=ease] - Transition easing for the mobile bottom sheet and backdrop.
+ * @cssproperty [--wje-popup-loader-inset=0] - Inset used by the popup loader overlay.
  * @tag wje-popup
  */
 export default class Popup extends WJElement {
@@ -26,13 +45,18 @@ export default class Popup extends WJElement {
     constructor() {
         super();
         this._manual = false;
+        this._contentAwareSize = false;
+        this._contentReadyHandler = () => this.markContentReady();
+        this._bottomSheetRestoreTimeout = null;
     }
 
     set loader(value) {
-        if(value) {
+        if (value) {
             this.setAttribute('loader', '');
+            this._showLoader();
         } else {
             this.removeAttribute('loader');
+            this._hideLoader();
         }
     }
 
@@ -40,12 +64,20 @@ export default class Popup extends WJElement {
         return this.hasAttribute('loader');
     }
 
+    set contentAwareSize(value) {
+        this._contentAwareSize = Boolean(value);
+    }
+
+    get contentAwareSize() {
+        return this._contentAwareSize === true;
+    }
+
     /**
      * Sets the manual property of the popup.
      * @param {boolean} value The value to set.
      */
     set manual(value) {
-        if(value) {
+        if (value) {
             this.setAttribute('manual', '');
         } else {
             this.removeAttribute('manual');
@@ -58,6 +90,22 @@ export default class Popup extends WJElement {
      */
     get manual() {
         return this.hasAttribute('manual');
+    }
+
+    /**
+     * Zapne alebo vypne blokovanie zatvorenia kliknutím mimo panelu.
+     * @param {boolean} value Či má panel zostať otvorený pri kliknutí mimo.
+     */
+    set stayOpen(value) {
+        this.toggleAttribute('stay-open', Boolean(value));
+    }
+
+    /**
+     * Určuje, či panel ignoruje kliknutia mimo vrátane mobilného pozadia.
+     * @returns {boolean} True, ak je blokovanie zapnuté.
+     */
+    get stayOpen() {
+        return this.hasAttribute('stay-open');
     }
 
     /**
@@ -79,8 +127,30 @@ export default class Popup extends WJElement {
         return this.hasAttribute('portal');
     }
 
+    set mobilePresentation(value) {
+        if (value) this.setAttribute('mobile-presentation', value);
+        else this.removeAttribute('mobile-presentation');
+    }
+
+    get mobilePresentation() {
+        return this.getAttribute('mobile-presentation');
+    }
+
+    set mobileBreakPoint(value) {
+        if (value) this.setAttribute('mobile-break-point', value);
+        else this.removeAttribute('mobile-break-point');
+    }
+
+    get mobileBreakPoint() {
+        return this.getAttribute('mobile-break-point') || '768';
+    }
+
     get floatingEl() {
         return this._floatingEl || this.native;
+    }
+
+    get backdropEl() {
+        return this._portaled ? this._portalBackdrop : this.backdrop;
     }
 
     className = 'Popup';
@@ -108,11 +178,45 @@ export default class Popup extends WJElement {
      */
     setupAttributes() {
         this.isShadowRoot = 'open';
+        this._hideFloatingLightDomContentBeforeRender();
+    }
+
+    _hideFloatingLightDomContentBeforeRender() {
+        if (this._hiddenFloatingLightDomContent) return;
+
+        const floatingChildren = Array.from(this.children).filter((el) => el.getAttribute('slot') !== 'anchor');
+        if (floatingChildren.length === 0) return;
+
+        this._hiddenFloatingLightDomContent = floatingChildren.map((el) => {
+            const display = el.style.getPropertyValue('display');
+            const priority = el.style.getPropertyPriority('display');
+
+            el.style.setProperty('display', 'none');
+
+            return { el, display, priority };
+        });
+    }
+
+    _restoreFloatingLightDomContentAfterRender() {
+        this._hiddenFloatingLightDomContent?.forEach(({ el, display, priority }) => {
+            if (display) {
+                el.style.setProperty('display', display, priority);
+            } else {
+                el.style.removeProperty('display');
+            }
+        });
+        this._hiddenFloatingLightDomContent = null;
     }
 
     afterDisconnect() {
+        this.clearBottomSheetRestoreTimeout();
+        window.removeEventListener('resize', this.handleViewportResize);
         event.removeListener(this.anchorEl, 'click', this.manualCallback);
         document.removeEventListener('click', this.clickHandler, { capture: true });
+        this.removeEventListener('wje-popup:content-ready', this._contentReadyHandler);
+        this._contentReadyListenerAttached = false;
+        this.backdrop?.removeEventListener('click', this.handleBackdropClick);
+        this._portalBackdrop?.removeEventListener('click', this.handleBackdropClick);
         this._restoreContentFromPortal();
         this.cleanup?.();
     }
@@ -134,6 +238,11 @@ export default class Popup extends WJElement {
         let slotArrow = document.createElement('slot');
         slotArrow.setAttribute('name', 'arrow');
 
+        let backdrop = document.createElement('div');
+        backdrop.setAttribute('part', 'backdrop');
+        backdrop.classList.add('popup-backdrop');
+        backdrop.addEventListener('click', this.handleBackdropClick);
+
         let native = document.createElement('div');
         native.setAttribute('part', 'native');
         native.classList.add('native-popup');
@@ -151,10 +260,13 @@ export default class Popup extends WJElement {
         native.append(slotArrow);
 
         fragment.append(slotAnchor);
+        fragment.append(backdrop);
         fragment.append(native);
 
         this.slotAnchor = slotAnchor;
         this.slotArrow = slotArrow;
+        this.defaultSlot = slot;
+        this.backdrop = backdrop;
         this.native = native;
         this.loaderEl = loader;
 
@@ -165,11 +277,15 @@ export default class Popup extends WJElement {
      * After Draws the component.
      */
     afterDraw() {
+        this._restoreFloatingLightDomContentAfterRender();
         this.setAnchor();
+        window.removeEventListener('resize', this.handleViewportResize);
+        window.addEventListener('resize', this.handleViewportResize);
 
-        this.addEventListener('wje-popup:content-ready', () => {
-          this.markContentReady();
-        }, { once: true });
+        if (!this._contentReadyListenerAttached) {
+            this.addEventListener('wje-popup:content-ready', this._contentReadyHandler);
+            this._contentReadyListenerAttached = true;
+        }
 
         if (this.hasAttribute('active')) this.show(false);
         if (!this.hasAttribute('active')) this.hide(false);
@@ -196,25 +312,170 @@ export default class Popup extends WJElement {
         if (this.hasAttribute('disabled')) return;
 
         this.showHide();
-    }
+    };
 
+    /**
+     * Zatvorí popup pri kliknutí mimo, pokiaľ to nastavenie povoľuje.
+     * @param {MouseEvent} e Kliknutie zachytené na dokumente.
+     */
     clickHandler = (e) => {
+        if (this.stayOpen) return;
+
         const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
 
         // If the click originated on any WJE menu/dropdown elements, treat it as an
         // internal interaction and DO NOT trigger outside-close. This keeps <wje-select>
         // open when a nested <wje-dropdown>/<wje-menu-item> is clicked, even if those
         // menus are portaled into <body>.
-        const isMenuClick = path.some((n) => n && (
-            n.tagName === 'WJE-MENU-ITEM' ||
-            n.tagName === 'WJE-MENU'
+        const isMenuClick = path.some(
+            (n) => n && (n.tagName === 'WJE-MENU-ITEM' || n.tagName === 'WJE-MENU')
             // ||
             // n.tagName === 'WJE-DROPDOWNs'
-        ));
+        );
         if (isMenuClick) return;
 
         const inside = path.includes(this) || (this.floatingEl && path.includes(this.floatingEl));
-	      if (!inside && this.hasAttribute('active')) this.hide(true);
+        if (!inside && this.hasAttribute('active')) this.hide(true);
+    };
+
+    /**
+     * Spracuje kliknutie na mobilné pozadie a rešpektuje blokovanie zatvorenia kliknutím mimo.
+     * @param {MouseEvent} e Kliknutie na pozadie.
+     */
+    handleBackdropClick = (e) => {
+        if (!this.hasAttribute('active') || !this.floatingEl?.classList.contains('popup-mobile-sheet')) return;
+
+        e.stopPropagation();
+        if (!this.stayOpen) this.hide(true);
+    };
+
+    clearBottomSheetRestoreTimeout() {
+        if (this._bottomSheetRestoreTimeout === null) return;
+
+        window.clearTimeout(this._bottomSheetRestoreTimeout);
+        this._bottomSheetRestoreTimeout = null;
+    }
+
+    handleViewportResize = () => {
+        if (!this.mobilePresentation || !this.hasAttribute('active')) return;
+
+        this.syncResponsivePresentation();
+    };
+
+    isBottomSheetActive() {
+        return this.mobilePresentation === 'bottom-sheet' && window.innerWidth <= +this.mobileBreakPoint;
+    }
+
+    setBottomSheetState(isActive) {
+        const native = this.floatingEl;
+        const backdrop = this.backdropEl;
+
+        if (!native || !backdrop) return;
+
+        native.classList.add('popup-mobile-sheet');
+        backdrop.classList.add('popup-mobile-sheet');
+        native.classList.toggle('popup-active', isActive);
+        backdrop.classList.toggle('popup-active', isActive);
+    }
+
+    clearBottomSheetState() {
+        [this.native, this.backdrop, this._portalNative, this._portalBackdrop].forEach((el) => {
+            el?.classList.remove('popup-mobile-sheet', 'popup-active');
+        });
+    }
+
+    rebindPortaledRouter() {
+        if (!this._portalShadow) return;
+
+        const detail = {
+            root: this._portalShadow,
+            container: this._portalContainer,
+            floating: this._portalNative,
+        };
+
+        document.dispatchEvent(new CustomEvent('wje-router:rebind', { bubbles: true, composed: true, detail }));
+        if (typeof window.bindRouterLinks === 'function') {
+            window.bindRouterLinks(this._portalShadow);
+        }
+    }
+
+    syncResponsivePresentation() {
+        const shouldUseBottomSheet = this.isBottomSheetActive();
+        const isUsingBottomSheet = this.floatingEl?.classList?.contains('popup-mobile-sheet');
+
+        if (shouldUseBottomSheet) {
+            this.cleanup?.();
+            this.cleanup = undefined;
+
+            if (!this._portaled) {
+                this._mountContentToPortal();
+                this.rebindPortaledRouter();
+            }
+
+            this.setBottomSheetState(false);
+            this.floatingEl?.getBoundingClientRect();
+            this.backdropEl?.getBoundingClientRect();
+
+            requestAnimationFrame(() => {
+                if (!this.hasAttribute('active') || !this.isBottomSheetActive()) return;
+                this.setBottomSheetState(true);
+            });
+
+            return;
+        }
+
+        if (isUsingBottomSheet) {
+            this.clearBottomSheetRestoreTimeout();
+            this.clearBottomSheetState();
+
+            if (!this.portal && this._portaled) {
+                this._restoreContentFromPortal();
+            }
+        }
+
+        if (this.anchorEl && this.floatingEl) {
+            this.floatingEl.classList.add('popup-active');
+            this.cleanup?.();
+            this.cleanup = autoUpdate(this.anchorEl, this.floatingEl, () => {
+                this.reposition();
+            });
+            this.reposition();
+        }
+    }
+
+    getBottomSheetTransitionDurationMs() {
+        const parseDuration = (value) => {
+            const trimmedValue = value?.trim();
+            if (!trimmedValue) return 0;
+            if (trimmedValue.endsWith('ms')) return Number.parseFloat(trimmedValue) || 0;
+            if (trimmedValue.endsWith('s')) return (Number.parseFloat(trimmedValue) || 0) * 1000;
+
+            return Number.parseFloat(trimmedValue) || 0;
+        };
+
+        const getMaxDuration = (el) => {
+            if (!el) return 0;
+
+            const computedStyles = getComputedStyle(el);
+            const durations = computedStyles.transitionDuration.split(',');
+            const delays = computedStyles.transitionDelay.split(',');
+            const count = Math.max(durations.length, delays.length);
+
+            let maxDuration = 0;
+
+            for (let i = 0; i < count; i++) {
+                const duration = parseDuration(durations[i] || durations[durations.length - 1]);
+                const delay = parseDuration(delays[i] || delays[delays.length - 1]);
+
+                maxDuration = Math.max(maxDuration, duration + delay);
+            }
+
+            return maxDuration;
+        };
+
+        const transitionDuration = Math.max(getMaxDuration(this.floatingEl), getMaxDuration(this.backdropEl));
+
+        return transitionDuration || POPUP_MOBILE_SHEET_TRANSITION_FALLBACK_MS;
     }
 
     /**
@@ -235,6 +496,8 @@ export default class Popup extends WJElement {
      * Uses the floating-ui library to compute the position.
      */
     reposition() {
+        if (this.floatingEl?.classList?.contains('popup-mobile-sheet')) return;
+
         const middleware = [];
 
         this.offsetCalc = +this.offset || 0;
@@ -261,8 +524,17 @@ export default class Popup extends WJElement {
         if (this.hasAttribute('size')) {
             middleware.push(
                 size({
-                    apply({ availableWidth, availableHeight, elements }) {
+                    apply: ({ elements }) => {
+                        if (this.contentAwareSize) {
+                            Object.assign(elements.floating.style, {
+                                minWidth: `${elements.reference.offsetWidth}px`,
+                                width: '',
+                            });
+                            return;
+                        }
+
                         Object.assign(elements.floating.style, {
+                            minWidth: '',
                             width: `${elements.reference.offsetWidth}px`,
                         });
                     },
@@ -322,6 +594,11 @@ export default class Popup extends WJElement {
         this._ensurePortalRoot();
 
         if (!this._portalNative) {
+            this._portalBackdrop = document.createElement('div');
+            this._portalBackdrop.setAttribute('part', 'backdrop');
+            this._portalBackdrop.classList.add('popup-backdrop');
+            this._portalBackdrop.addEventListener('click', this.handleBackdropClick);
+
             this._portalNative = document.createElement('div');
             this._portalNative.setAttribute('part', 'native');
             this._portalNative.classList.add('native-popup');
@@ -332,11 +609,13 @@ export default class Popup extends WJElement {
             this._portalNative.append(this._portalSlot, this._portalArrowSlot);
         }
 
+        this._portalShadow.append(this._portalBackdrop);
         this._portalShadow.append(this._portalNative);
 
         // Mirror host classes/attributes onto the portal host so :host(...) CSS works
         const mirrorAll = () => {
             for (const { name } of Array.from(this._portalContainer.attributes)) {
+                if (name === 'data-wje-popup-portal') continue;
                 this._portalContainer.removeAttribute(name);
             }
             for (const attr of Array.from(this.attributes)) {
@@ -358,26 +637,28 @@ export default class Popup extends WJElement {
         this._portalAttrObserver.observe(this, { attributes: true });
 
         // Move default slot content
-        const defaultSlot = this.shadowRoot.querySelector('slot:not([name])');
-        const defNodes = (defaultSlot ? defaultSlot.assignedNodes({ flatten: true }) : [])
-            .filter(n => n && n.nodeType === Node.ELEMENT_NODE || n && n.nodeType === Node.TEXT_NODE);
+        const defaultSlot = this.defaultSlot;
+        const defNodes = (defaultSlot ? defaultSlot.assignedNodes({ flatten: true }) : []).filter(
+            (n) => (n && n.nodeType === Node.ELEMENT_NODE) || (n && n.nodeType === Node.TEXT_NODE)
+        );
         this._defPlaceholders = [];
         for (const n of defNodes) {
             const ph = document.createComment('wje-portal-default');
             this._defPlaceholders.push({ node: n, ph });
-            n.parentNode && n.parentNode.insertBefore(ph, n.nextSibling);
+            if (n.parentNode) n.parentNode.insertBefore(ph, n.nextSibling);
             // move the actual content to the portal host (light DOM)
             this._portalContainer.append(n);
         }
 
         // Move arrow slot content if any
-        const arrowNodes = (this.slotArrow instanceof HTMLSlotElement ? this.slotArrow.assignedNodes({ flatten: true }) : [])
-            .filter(n => n && n.nodeType === Node.ELEMENT_NODE || n && n.nodeType === Node.TEXT_NODE);
+        const arrowNodes = (
+            this.slotArrow instanceof HTMLSlotElement ? this.slotArrow.assignedNodes({ flatten: true }) : []
+        ).filter((n) => (n && n.nodeType === Node.ELEMENT_NODE) || (n && n.nodeType === Node.TEXT_NODE));
         this._arrowPlaceholders = [];
         for (const n of arrowNodes) {
             const ph = document.createComment('wje-portal-arrow');
             this._arrowPlaceholders.push({ node: n, ph });
-            n.parentNode && n.parentNode.insertBefore(ph, n.nextSibling);
+            if (n.parentNode) n.parentNode.insertBefore(ph, n.nextSibling);
             // move arrow light child next to others; it will project into <slot name="arrow">
             this._portalContainer.append(n);
         }
@@ -389,7 +670,11 @@ export default class Popup extends WJElement {
         this._floatingEl = this._portalNative;
         this._portaled = true;
 
-        event.dispatchCustomEvent(this, 'wje-router:rebind', { root: this._portalShadow, container: this._portalContainer, floating: this._portalNative });
+        event.dispatchCustomEvent(this, 'wje-router:rebind', {
+            root: this._portalShadow,
+            container: this._portalContainer,
+            floating: this._portalNative,
+        });
     }
 
     /**
@@ -433,6 +718,9 @@ export default class Popup extends WJElement {
         // Remove portal native from DOM
         if (this._portalNative && this._portalNative.parentNode) {
             this._portalNative.remove();
+        }
+        if (this._portalBackdrop && this._portalBackdrop.parentNode) {
+            this._portalBackdrop.remove();
         }
 
         this._floatingEl = undefined;
@@ -484,13 +772,15 @@ export default class Popup extends WJElement {
                 shadow.adoptedStyleSheets = [sheet];
             } else {
                 const style = document.createElement('style');
-                style.textContent = typeof sheetCandidate === 'string' ? sheetCandidate : (sheetCandidate?.toString?.() || '');
+                style.textContent =
+                    typeof sheetCandidate === 'string' ? sheetCandidate : sheetCandidate?.toString?.() || '';
                 shadow.append(style);
             }
         } catch (e) {
             // Fallback if constructable stylesheets are not supported
             const style = document.createElement('style');
-            style.textContent = typeof sheetCandidate === 'string' ? sheetCandidate : (sheetCandidate?.toString?.() || '');
+            style.textContent =
+                typeof sheetCandidate === 'string' ? sheetCandidate : sheetCandidate?.toString?.() || '';
             shadow.append(style);
         }
 
@@ -503,10 +793,10 @@ export default class Popup extends WJElement {
             }
         }
 
-        if(this.getAttribute('portal') === 'dialog') {
+        if (this.getAttribute('portal') === 'dialog' || (this.isBottomSheetActive() && this.findDialog(this))) {
             const dialog = this.findDialog(this);
 
-            if (this.getAttribute('portal') === 'dialog' && dialog) {
+            if (dialog) {
                 dialog.append(host);
             } else {
                 document.body.append(host);
@@ -535,27 +825,21 @@ export default class Popup extends WJElement {
      * @returns {void} Does not return any value.
      */
     show(dispatchEvent = true) {
+        this.clearBottomSheetRestoreTimeout();
+
         // Notify globally that a popup is being opened
         event.dispatchCustomEvent(document, 'wje-popup:opened', { popup: this });
 
         // 1) If portal is enabled, mount lazily on open
-        if (this.portal) {
+        if (this.portal || this.isBottomSheetActive()) {
             this._mountContentToPortal();
 
-            if (this.portal && this._portalShadow) {
-                const detail = { root: this._portalShadow, container: this._portalContainer, floating: this._portalNative };
-                document.dispatchEvent(new CustomEvent('wje-router:rebind', { bubbles: true, composed: true, detail }));
-                if (typeof window.bindRouterLinks === 'function') {
-                    window.bindRouterLinks(this._portalShadow);
-                }
-            }
+            this.rebindPortaledRouter();
         }
 
-        // 2) Loader handling (unchanged)
+        // 2) Loader handling
         if (this.loader) {
-            this.floatingEl?.classList?.add('loading');
-            this.loaderEl?.classList?.remove('fade-out');
-            this.floatingEl?.prepend(this.loaderEl);
+            this._showLoader();
         }
 
         // 3) Fire event (unchanged)
@@ -564,7 +848,19 @@ export default class Popup extends WJElement {
         }
 
         // 4) Activate and start autoUpdate
-        if (this.anchorEl && this.floatingEl) {
+        if (this.isBottomSheetActive()) {
+            this.setBottomSheetState(false);
+            this.floatingEl?.getBoundingClientRect();
+            this.backdropEl?.getBoundingClientRect();
+
+            requestAnimationFrame(() => {
+                if (!this.hasAttribute('active')) return;
+                this.setBottomSheetState(true);
+            });
+
+            document.addEventListener('click', this.clickHandler, { capture: true });
+        } else if (this.anchorEl && this.floatingEl) {
+            this.clearBottomSheetState();
             this.floatingEl?.classList?.add('popup-active');
 
             this.cleanup?.();
@@ -590,16 +886,34 @@ export default class Popup extends WJElement {
             event.dispatchCustomEvent(this, 'wje-popup:hide');
         }
 
-        this.floatingEl?.classList?.remove('popup-active');
-
         this.cleanup?.();
         this.cleanup = undefined;
 
         document.removeEventListener('click', this.clickHandler, { capture: true });
 
-        // If content is in portal, restore it lazily on close back into the element
-        if (this.portal && this._portaled) {
-            this._restoreContentFromPortal();
+        const shouldAnimateBottomSheetClose = this.floatingEl?.classList?.contains('popup-mobile-sheet');
+
+        if (shouldAnimateBottomSheetClose) {
+            this.backdropEl?.classList?.remove('popup-active');
+            this.floatingEl?.classList?.remove('popup-active');
+            this.clearBottomSheetRestoreTimeout();
+            this._bottomSheetRestoreTimeout = window.setTimeout(() => {
+                this.clearBottomSheetState();
+
+                if (this._portaled) {
+                    this._restoreContentFromPortal();
+                }
+
+                this._bottomSheetRestoreTimeout = null;
+            }, this.getBottomSheetTransitionDurationMs());
+        } else {
+            this.floatingEl?.classList?.remove('popup-active');
+            this.clearBottomSheetState();
+
+            // If content is in portal, restore it lazily on close back into the element
+            if (this._portaled) {
+                this._restoreContentFromPortal();
+            }
         }
 
         if (this.hasAttribute('active')) {
@@ -614,14 +928,31 @@ export default class Popup extends WJElement {
         this.removeAttribute('active');
     };
 
+    _showLoader() {
+        const floating = this.floatingEl;
+
+        if (!(floating instanceof HTMLElement) || !(this.loaderEl instanceof HTMLElement)) return;
+
+        floating.classList.add('loading');
+        this.loaderEl.classList.remove('fade-out');
+
+        if (this.loaderEl.parentElement !== floating) {
+            floating.prepend(this.loaderEl);
+        }
+    }
+
+    _hideLoader() {
+        this.native?.classList?.remove('loading');
+        this._portalNative?.classList?.remove('loading');
+        this.floatingEl?.classList?.remove('loading');
+
+        if (this.loaderEl instanceof HTMLElement) {
+            this.loaderEl.classList.remove('fade-out');
+            this.loaderEl.remove();
+        }
+    }
+
     markContentReady() {
-      this.native.classList.remove('loading');
-      if (this.loader) {
-        this.loaderEl.classList.add('fade-out');
-        setTimeout(() => {
-          this.loaderEl?.remove();
-          this.loader = false;
-        }, 300);
-      }
+        this.loader = false;
     }
 }

@@ -3,7 +3,16 @@
 */
 
 :host {
+    --wje-breadcrumbs-breakpoint-sm: 576px;
+    --wje-breadcrumbs-breakpoint-md: 768px;
+    --wje-breadcrumbs-breakpoint-lg: 992px;
+    --wje-breadcrumbs-breakpoint-xl: 1200px;
+    --wje-breadcrumbs-breakpoint-2xl: 1450px;
+    --wje-breadcrumbs-breakpoint-xxl: 1450px;
+
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
+    min-width: 0;
+    overflow: hidden;
 }

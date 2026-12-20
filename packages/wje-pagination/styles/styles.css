@@ -1,11 +1,41 @@
 :host {
+    --wje-pagination-gap: 1rem;
+    --wje-pagination-summary-gap: 1rem;
+    --wje-pagination-page-size-gap: var(--wje-spacing-small, 0.5rem);
+    --wje-pagination-mobile-gap: var(--wje-spacing-x-large, 2rem);
+    --wje-pagination-page-size-width: 68px;
+    --wje-pagination-page-button-width: 32px;
+    --wje-pagination-page-button-gap: 0.5rem;
+
+    display: block;
+    container: wje-pagination / inline-size;
+
     .native-pagination {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: var(--wje-pagination-gap);
+
+        .summary,
+        .page-size {
+            display: flex;
+            align-items: center;
+        }
+
+        .summary {
+            gap: var(--wje-pagination-summary-gap);
+        }
+
+        .page-size {
+            gap: var(--wje-pagination-page-size-gap);
+        }
+
+        .page-size-label {
+            display: none;
+            white-space: nowrap;
+        }
 
         wje-select {
-            width: 68px;
+            width: var(--wje-pagination-page-size-width);
             margin-block: 0;
             wje-option {
                 &::part(native) {
@@ -26,23 +56,50 @@
 
         .pages {
             display: flex;
+            align-items: center;
+            gap: var(--wje-pagination-page-button-gap);
 
             .dots {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                margin-inline: 0.25rem;
-                width: 32px;
+                width: var(--wje-pagination-page-button-width);
                 &::before {
                     content: '...';
                 }
             }
             wje-button {
-                width: 32px;
-                margin-inline: 0.25rem;
+                width: var(--wje-pagination-page-button-width);
                 &[disabled] {
                     cursor: default;
                 }
+            }
+        }
+    }
+}
+
+@container wje-pagination (max-width: 768px) {
+    :host {
+        .native-pagination {
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+            gap: var(--wje-pagination-mobile-gap);
+
+            .summary {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .page-size-label {
+                display: inline;
+            }
+
+            .pages {
+                width: 100%;
+                max-width: 100%;
+                justify-content: safe center;
+                overflow-x: auto;
             }
         }
     }

@@ -2,18 +2,18 @@
 title: 'Animation'
 ---
 
-import Props from '@ionic-internal/component-api/v1/animation/props.md';
-import Events from '@ionic-internal/component-api/v1/animation/events.md';
-import Methods from '@ionic-internal/component-api/v1/animation/methods.md';
-import Parts from '@ionic-internal/component-api/v1/animation/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/animation/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/animation/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/animation/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/animation/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/animation/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/animation/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/animation/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/animation/slots.md';
 
 <head>
-  <title>Animation: animating the first slotted element with Animate.css</title>
+  <title>Animation: animating the first inserted element using Animate.css</title>
   <meta
     name="description"
-    content="The wje-animation component wraps one main element, loads keyframes from Animate.css, and plays them through the Web Animations API with optional imperative control."
+    content="Komponent wje-animation obalí jeden hlavný element, načíta keyframy z Animate.css a prehrá ich cez Web Animations API s možnosťou programového ovládania."
   />
 </head>
 
@@ -21,37 +21,37 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-`wje-animation` is a lightweight wrapper for playing Animate.css animations around slotted content. It applies keyframes to the first element in the default slot and plays them through the Web Animations API.
+`wje-animation` is a simple wrapper for playing Animate.css animations over embedded content. It applies keyframes to the first element from the default slot and plays them through the Web Animations API.
 
 ## Basic usage
 
-The example below wraps a `wje-avatar` in `wje-animation` and shows both basic animation setup through the `name` attribute and imperative control through `play()` and `cancel()`.
+The sample below wraps `wje-avatar` in `wje-animation` and shows basic animation setup via the `name` attribute as well as programmatic control via `play()` and `cancel()`.
 
 import Basic from '@site/static/usage/v1/animation/basic/index.md';
 
 <Basic />
 
-## Things To Keep In Mind
+## What's worth thinking about
 
-- The animation is applied to the first assigned element from the default slot, so it works best with one main wrapper.
+- The animation is applied to the first assigned element from the default slot, so insert one main wrapper into the component.
 - The default animation name is `heartBeat`.
-- The current implementation uses `endDelay` and `iterationStart` as camelCase attribute names.
-- The host itself is not interactive; it sets `role="presentation"`.
-- Use `getAnimationsArray()` when you need to surface the available animation names in your own UI.
+- The `endDelay` and `iterationStart` attributes are written in camelCase in the current implementation.
+- The component itself is not an interactive element; the host sets `role="presentation"`.
+- The list of available animations is obtained via `getAnimationsArray()`.
 
 ## Accessibility
 
 - Animation should support meaning, not replace it.
-- In important flows, consider reduced-motion behavior.
-- If the animated content is interactive, accessibility is handled by the slotted child.
+- For important flows, think reduced motion.
+- If the animated content is interactive, accessibility is handled by the embedded element.
 
-## Best Practices
+## Recommended practices
 
-- Use `play()` and `cancel()` for repeated control.
-- If you change `name` at runtime, verify that the component refreshes correctly in your specific use case.
-- For long-running or infinite animations, evaluate both distraction and performance, especially inside lists.
+- Use `play()` and `cancel()` for repeated triggering.
+- When changing the `name` on the fly, verify the refresh of the component in the specific use-case.
+- For longer or infinite animations, watch for interference and performance, especially in lists.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -63,11 +63,11 @@ import Basic from '@site/static/usage/v1/animation/basic/index.md';
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

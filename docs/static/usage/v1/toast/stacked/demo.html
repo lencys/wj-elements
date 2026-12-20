@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast stacked</title>
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary } from "/wje-elementy/wje-icon-library.js";
+
+      registerIconLibrary("default", {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+    <style>
+      .wje-toast-stack[data-position$="center"] {
+        --wje-toast-stack-width: 380px;
+      }
+
+      .actions {
+        display: grid;
+        gap: 0.5rem;
+        width: min(100%, 56rem);
+      }
+
+      .actions-grid {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        align-items: end;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <div class="actions">
+          <div class="actions-grid">
+            <wje-select id="toast-mode" label="Mode" variant="standard" max-options="1" value="stacked">
+              <wje-option value="stacked" selected>Stacked</wje-option>
+              <wje-option value="default">Default</wje-option>
+            </wje-select>
+
+            <wje-select id="toast-position" label="Position" variant="standard" max-options="1" value="top-center">
+              <wje-option value="top-start">Top left</wje-option>
+              <wje-option value="top-center" selected>Top center</wje-option>
+              <wje-option value="top-end">Top right</wje-option>
+              <wje-option value="bottom-start">Bottom left</wje-option>
+              <wje-option value="bottom-center">Bottom center</wje-option>
+              <wje-option value="bottom-end">Bottom right</wje-option>
+            </wje-select>
+
+            <wje-select id="toast-color" label="Color" variant="standard" max-options="1" value="primary">
+              <wje-option value="primary" selected>Primary</wje-option>
+              <wje-option value="complete">Complete</wje-option>
+              <wje-option value="success">Success</wje-option>
+              <wje-option value="warning">Warning</wje-option>
+              <wje-option value="danger">Danger</wje-option>
+              <wje-option value="info">Info</wje-option>
+              <wje-option value="contrast">Contrast</wje-option>
+            </wje-select>
+          </div>
+
+          <div>
+            <wje-button id="show-toast" color="primary">Show configured toast</wje-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      let count = 0;
+
+      const notify = ({ stackPosition, color, stacked }) => {
+        const toast = Object.assign(document.createElement("wje-toast"), {
+          headline: "Notification",
+          color,
+          countdown: true,
+          closable: true,
+          duration: 30000,
+          innerHTML: `Notify body ${count++}`,
+          stacked,
+          stackDepth: 3,
+          stackPosition
+        });
+
+        toast.start();
+      };
+
+      document.querySelector("#show-toast")?.addEventListener("wje-button:click", () => {
+        const stackPosition = document.querySelector("#toast-position")?.value?.[0] || "top-center";
+        const color = document.querySelector("#toast-color")?.value?.[0] || "primary";
+        const mode = document.querySelector("#toast-mode")?.value?.[0] || "stacked";
+
+        notify({
+          stackPosition,
+          color,
+          stacked: mode === "stacked"
+        });
+      });
+    </script>
+  </body>
+</html>

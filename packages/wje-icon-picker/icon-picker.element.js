@@ -28,6 +28,8 @@ import styles from './styles/styles.css?inline';
  */
 
 export default class IconPicker extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Creates an instance of IconPicker.
      * @class

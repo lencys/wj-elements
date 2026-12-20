@@ -13,7 +13,7 @@
 	display: flex;
 	padding: var(--wje-spacing-medium);
 	gap: var(--wje-spacing-x-small);
-	color: var(--wje-color-contrast-5);
+	color: var(--wje-color-contrast-6);
 	flex-grow: var(--wje-stepper-grow);
 	text-align: center;
 }

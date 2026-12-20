@@ -21,6 +21,8 @@ import styles from './styles/styles.css?inline';
  * @tag wje-img-comparer
  */
 export default class ImgComparer extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Creates an instance of ImgComparer.
      * @class

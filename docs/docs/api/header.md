@@ -22,6 +22,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 <EncapsulationPill type="shadow" />
 
 Header je súčasťou elementov určených na tvorbu layoutov a zobrazuje sa v hornej časti. Používa sa väčšinou na zobrazenie navigácie, loga a pod.
+Pri sticky použití sa poradie vrstiev nastavuje cez CSS premennú `--wje-header-z-index`, aby header vedel spolupracovať s overlay komponentmi a mobilnými panelmi.
 
 ## Základné použitie
 

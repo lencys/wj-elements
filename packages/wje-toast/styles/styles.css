@@ -3,11 +3,25 @@
 */
 
 :host {
+    --wje-toast-stack-z: 9999;
+    --wje-toast-stack-host-margin-top: 0.5rem;
+    --wje-toast-stack-host-margin-bottom: 0.5rem;
+    --wje-toast-stack-layout-duration: 0.2s;
+    --wje-toast-stack-visual-duration: 0.2s;
+    --wje-toast-stack-opacity: 1;
+    --wje-toast-stack-shift: 0px;
+    --wje-toast-enter-offset: 0px;
+    --wje-toast-stack-scale: 1;
+    --wje-toast-stack-origin: center top;
     position: relative;
-    z-index: 9999;
+    z-index: var(--wje-toast-stack-z);
     width: 300px;
-    margin: 0.5rem 0;
+    max-width: min(100%, calc(100vw - 1rem));
+    margin: var(--wje-toast-stack-host-margin-top) 0 var(--wje-toast-stack-host-margin-bottom);
     display: none;
+    transition:
+        margin-top var(--wje-toast-stack-layout-duration) ease,
+        margin-bottom var(--wje-toast-stack-layout-duration) ease;
 }
 
 :host([open]) {
@@ -24,6 +38,12 @@
     border-style: solid;
     border-radius: var(--wje-border-radius-large);
     position: relative;
+    opacity: var(--wje-toast-stack-opacity);
+    transform: translateY(calc(var(--wje-toast-stack-shift) + var(--wje-toast-enter-offset))) scale(var(--wje-toast-stack-scale));
+    transform-origin: var(--wje-toast-stack-origin);
+    transition:
+        transform var(--wje-toast-stack-visual-duration) ease,
+        opacity var(--wje-toast-stack-visual-duration) ease;
 
     &.has-media slot[name='media'] {
         flex: 0 0 1.5rem;

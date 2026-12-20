@@ -1,0 +1,210 @@
+[
+  {
+    "body": "<p>WebJET Elements 0.12.0 fixes select footers, remote search, and scroll jumps after a click outside a menu. It also exposes a new CSS part for the tree toggle.</p><ul><li><code>wje-select portaled</code> moves the contents of the <code>footer</code> slot below the list of options. The original buttons work in the portal and return to their original position when the dropdown closes.</li><li>In remote search, a new query can supersede the initial request while the first page is loading.</li><li>Clicking a blank area of a layout container no longer moves focus to its first off-screen control. Custom controls derived from <code>WJElement</code> can opt in with <code>static delegatesFocus = true</code>.</li><li><code>wje-tree-item::part(toggle)</code> exposes the expand and collapse control for styling. The documentation example shows how to move it to the end of the row.</li></ul>",
+    "name": "v0.12.0",
+    "published_at": "November 21 2026",
+    "tag_name": "v0.12.0",
+    "type": "minor",
+    "version": "0.12.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.11.0 adds optional server-response notifications and fixes multiline textarea values.</p><ul><li><code>UniversalService</code> supports <code>notify: true</code> in <code>data</code> and <code>blob</code> modes. Non-blank messages from JSON envelopes or HTTP errors are passed to the existing <code>window.notify</code> function with success, warning or error severity. Notifications are disabled by default.</li><li>Errors already displayed include <code>error.notified: true</code>, allowing callers to avoid duplicate notifications. Return values and error handling remain unchanged. Binary exports, empty responses, default JSON handling and <code>response</code> mode do not trigger notifications.</li><li><code>wje-textarea</code> preserves line breaks, blank lines and a trailing newline from the <code>value</code> attribute or property during its initial render. Saving to JSON and reopening preserves paragraphs and literal HTML tag text.</li><li>Slovak and English documentation covers the new API, error handling without duplicate notifications, and interactive examples for notifications and saving multiline text. Regression tests cover both changes. Existing calls require no migration.</li></ul>",
+    "name": "v0.11.0",
+    "published_at": "October 27 2026",
+    "tag_name": "v0.11.0",
+    "type": "minor",
+    "version": "0.11.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.10.0 adds control over dropdown dismissal, extends the HTTP service, and fixes notifications above modal dialogs.</p><ul><li><code>wje-dropdown</code> and <code>wje-popup</code> support the new boolean <code>stay-open</code> attribute and <code>stayOpen</code> property. Panels can stay open when clicking outside or on the mobile backdrop; explicit closing through an X button still works. Default behavior is unchanged.</li><li><code>UniversalService</code> adds optional headers and the <code>response</code>, <code>data</code>, and <code>blob</code> response modes. It supports version headers, empty responses, JSON error validation, and exports with a filename. Default JSON processing and existing <code>this.service</code> calls remain unchanged; the API documentation includes examples of each mode.</li><li><code>wje-toast</code> displays notifications started through <code>start()</code> above modal dialogs and keeps their close buttons usable while the dialog is open. Existing <code>window.notify(...)</code> calls remain unchanged.</li></ul>",
+    "name": "v0.10.0",
+    "published_at": "October 20 2026",
+    "tag_name": "v0.10.0",
+    "type": "minor",
+    "version": "0.10.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.9.0 expands <code>wje-sliding-container</code> into a full drawer with an optional second panel, a unified backdrop, and a bottom presentation that works on both desktop and mobile.</p><ul><li>The new <code>expanded</code> slot together with <code>expanded-width</code>, <code>expanded-direction</code>, and <code>expanded-trigger</code> adds independently animated content, such as a PDF preview, next to an open side panel. Public <code>canExpand()</code>, <code>expand()</code>, <code>collapse()</code>, <code>toggleExpanded()</code>, and <code>resetExpanded()</code> methods expose the state and safely reject expansion that would not fit in the viewport.</li><li><code>direction</code> supports <code>bottom</code> on desktop and mobile. The bottom drawer uses overlay geometry, optional container or viewport scope, and the existing <code>sheet-height</code>, <code>sheet-min-height</code>, <code>sheet-max-height</code>, and <code>sheet-resizable</code> settings.</li><li>The new boolean <code>backdrop</code> attribute enables the same portaled backdrop for <code>left</code>, <code>right</code>, and <code>bottom</code> directions. <code>backdrop-dismiss</code> works consistently, and background, opacity, filter, and z-index tokens customize the layer.</li><li>Existing mobile usage remains compatible: <code>mobile-presentation=\"bottom-sheet\"</code>, breakpoints, scope, resizing, the <code>bottom-sheet</code> class, the <code>isBottomSheet()</code> method, and the original implicit backdrop paired with <code>backdrop-dismiss</code> are preserved.</li><li>The component is split into dedicated presentation, view, transition, and backdrop layers. Closed panels are inert, do not intercept underlying clicks, interrupted animations always settle, and a container-scoped bottom drawer no longer leaks below its host layout after closing.</li><li>A single interactive demo can change directions, variant, dimensions, scope, backdrop, and resize settings, while the Slovak and English documentation covers the new API, geometry, compatibility contract, and CSS tokens.</li></ul>",
+    "name": "v0.9.0",
+    "published_at": "August 23 2026",
+    "tag_name": "v0.9.0",
+    "type": "minor",
+    "version": "0.9.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.8.1 fixes the page-size selector in responsive pagination embedded in data views and other container-query layouts.</p><ul><li>The internal <code>wje-select</code> used for page size now renders its options popup through a portal outside the pagination container.</li><li>Near the bottom edge of the viewport, the popup now flips above the select correctly instead of being positioned outside the visible area.</li><li>The responsive pagination <code>@container</code> behavior remains intact, and a regression test verifies that the page-size select is portaled.</li></ul>",
+    "name": "v0.8.1",
+    "published_at": "August 20 2026",
+    "tag_name": "v0.8.1",
+    "type": "patch",
+    "version": "0.8.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.8.0 improves the accessibility of collapsed <code>wje-accordion-item</code> content, adds a public CSS token for its margin, and reduces the production package size.</p><ul><li>Collapsed <code>wje-accordion-item</code> content is now inert, preventing nested controls from receiving focus or interaction. The component automatically re-enables the content when expanded, including programmatic <code>expand()</code> and <code>collapse()</code> calls.</li><li>The expandable content margin can now be customized through the new <code>--wje-accordion-content-margin</code> CSS token, while the default spacing remains visually unchanged.</li><li>The production build now fully minifies every JavaScript entry with Terser and every CSS entry with esbuild. Source maps remain available for debugging, while development and watch builds stay readable.</li><li>The build toolchain is updated to Vite 7.3.6 and explicitly preserves the previous Vite 6 browser target so the upgrade does not reduce compatibility for the published package.</li><li>Documentation, demos, and automated tests cover inert behavior, focus handling, and custom content margins.</li></ul>",
+    "name": "v0.8.0",
+    "published_at": "August 17 2026",
+    "tag_name": "v0.8.0",
+    "type": "minor",
+    "version": "0.8.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.7 aligns accessible names for internal buttons and fixes the default <code>wje-img</code> loader path when the library is deployed under a custom base path.</p><ul><li>Internal icon-only <code>wje-button</code> controls in <code>wje-breadcrumb</code>, <code>wje-chip</code>, <code>wje-dialog</code>, <code>wje-file-upload</code>, <code>wje-file-upload-item</code>, <code>wje-pagination</code>, <code>wje-toast</code>, and <code>wje-toolbar-action</code> now use the supported <code>label</code> contract instead of applying <code>aria-label</code> directly to the host element.</li><li>Accessible names remain forwarded to the native controls, preserving their meaning for assistive technologies. An explicitly configured <code>aria-label</code> on a file upload item action is no longer replaced by its generated label.</li><li><code>wje-img</code> now resolves its default <code>assets/img/image-loader.gif</code> file through <code>setBasePath()</code>; explicitly configured <code>loader</code> values remain unchanged.</li></ul>",
+    "name": "v0.7.7",
+    "published_at": "August 15 2026",
+    "tag_name": "v0.7.7",
+    "type": "patch",
+    "version": "0.7.7"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.6 makes icon-only buttons accessible and adds a responsive pagination layout based on the component's own width.</p><ul><li><code>wje-button</code> supports the <code>label</code> attribute, forwarding the accessible name to its internal native <code>button</code> or <code>a</code>; <code>aria-label</code> remains supported.</li><li>Disabled and toggle states are now applied directly to the native control. A disabled link removes its <code>href</code>, sets <code>aria-disabled</code>, and leaves the tab order.</li><li>Below 768 px, <code>wje-pagination</code> uses a CSS container query to split into summary and navigation rows. The page-size selector now has a localized label in both English and Slovak.</li><li>Pagination exports new shadow parts and CSS custom properties for spacing and dimensions. The English and Slovak documentation include new accessible Button label and responsive Pagination examples.</li></ul>",
+    "name": "v0.7.6",
+    "published_at": "August 2 2026",
+    "tag_name": "v0.7.6",
+    "type": "patch",
+    "version": "0.7.6"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.5 fixes <code>wje-select multiple</code> behavior during lazy search and tightens contrast across the base themes.</p><ul><li><code>wje-select lazy find multiple</code> now preserves selected items after the search term changes, even when the currently loaded results do not contain every selected option.</li><li>The select value, form data, and chips stay synchronized when adding another option or removing a chip after searching.</li><li>The skeleton strong token, default outline button border, checkbox indicator, stepper text, and timeline icon now use the stronger <code>--wje-color-contrast-6</code> value for improved readability in both light and dark themes.</li><li><code>wje-store</code> no longer reports invalid object actions for <code>LOAD</code> actions that belong to another state entry.</li></ul>",
+    "name": "v0.7.5",
+    "published_at": "July 20 2026",
+    "tag_name": "v0.7.5",
+    "type": "patch",
+    "version": "0.7.5"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.4 adds item reordering to <code>wje-tree</code> and themeable drop indicators for tree items.</p><ul><li><code>wje-tree</code> now supports the boolean <code>reorder</code> attribute, which turns direct <code>start</code> slot content into a drag handle and allows items to be moved before, after, or inside another item.</li><li>After a move, <code>wje-tree:move</code> is dispatched with a detail payload similar to <code>wje-reorder:change</code>: <code>from</code>, <code>to</code>, <code>order</code>, <code>orderElements</code>, plus tree-specific fields <code>itemId</code>, <code>targetId</code>, <code>fromParentId</code>, <code>toParentId</code>, <code>position</code>, and <code>orderIds</code>.</li><li>Expanded state is preserved after moving an item, and nesting metadata is resynchronized after DOM changes.</li><li><code>wje-tree-item</code> now uses theme tokens for borders, indent guides, and drop indicators; defaults live in <code>light.css</code>, while <code>dark.css</code> only provides color overrides.</li><li>The <code>Start, End slots</code> demo shows <code>reorder</code>, item values, and logs the move event payload to the console.</li></ul>",
+    "name": "v0.7.4",
+    "published_at": "July 10 2026",
+    "tag_name": "v0.7.4",
+    "type": "patch",
+    "version": "0.7.4"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.3 adds a dedicated padding token for <code>wje-file-upload</code>, so the dropzone can be used without internal spacing in denser form layouts.</p><ul><li><code>wje-file-upload</code> now uses the <code>--wje-file-upload-padding</code> CSS variable with a default value of <code>0</code> instead of applying <code>--wje-spacing-medium</code> directly.</li><li>Both light and dark themes define the new token, and the API documentation exports it as a custom property.</li><li>The demo and usage examples set <code>--wje-file-upload-padding: var(--wje-spacing-medium)</code>, preserving the sample visual while keeping the production default padding-free.</li></ul>",
+    "name": "v0.7.3",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.3",
+    "type": "patch",
+    "version": "0.7.3"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.2 fixes an intrinsic sizing regression in <code>wje-chip</code> after the 0.7.1 overflow update.</p><ul><li><code>wje-chip</code> now keeps its natural content width when placed inside stretched column layouts, including mobile bottom sheets and sliding-container detail panels.</li><li>The chip still preserves the 0.7.1 truncation behavior for constrained layouts, so long labels can ellipsize without stretching short status chips across the whole row.</li><li>A regression test now covers chips inside a flex-column parent to protect the compact status-chip layout.</li></ul>",
+    "name": "v0.7.2",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.2",
+    "type": "patch",
+    "version": "0.7.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.1 polishes the 0.7 mobile overlay release and tightens production form layouts before publishing the next package version.</p><ul><li><code>wje-sliding-container</code> now uses a body-level backdrop in mobile bottom sheet mode, so the backdrop dims the full viewport while scoped panels can still be bounded by <code>sheet-scope</code>/<code>sheet-boundary</code>. The component no longer locks document scroll and adds z-index CSS variables for the host, panel, backdrop, and portaled backdrop layers.</li><li><code>wje-chip</code> adds explicit <code>start</code> and <code>end</code> slots and truncates long chip content so avatars, icons, labels, and remove buttons stay aligned in constrained layouts.</li><li><code>wje-select multiple</code> keeps selected chips in the value column ahead of clear and arrow controls, preventing long labels from pushing controls out of line.</li><li><code>wje-file-upload</code> now shows localized validation errors in the dropzone, exposes an <code>error-message</code> part, clears stale errors after valid files are added, and prevents browser navigation during drag-and-drop.</li><li><code>wje-header</code> exposes <code>--wje-header-z-index</code>, and the demo navigation uses the same lower z-index scale as the updated mobile overlays.</li><li>English and Slovak documentation now describe the chip slot contract, upload validation messages, select chip overflow behavior, sliding-container backdrop behavior, and header z-index token.</li></ul>",
+    "name": "v0.7.1",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.1",
+    "type": "patch",
+    "version": "0.7.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.0 adds responsive mobile overlay behavior for dropdowns and sliding containers, with documentation and tests for the new release surface.</p><ul><li><code>wje-dropdown</code> can switch to a mobile bottom sheet with <code>mobile-presentation=\"bottom-sheet\"</code> and <code>mobile-break-point</code>, including exported popup/backdrop parts and CSS variables for backdrop, panel, height, radius, shadow, and transition tuning.</li><li><code>wje-popup</code> now supports the shared mobile bottom sheet presentation, keeps portaled content and router rebinding in sync, animates the backdrop safely, and supports content-aware sizing for loading select options.</li><li><code>wje-sliding-container</code> can present as a mobile bottom sheet with <code>backdrop-dismiss</code>, optional <code>sheet-resizable</code>, viewport or container scoping through <code>sheet-scope</code>/<code>sheet-boundary</code>, and configurable sheet height limits.</li><li><code>wje-select</code> keeps the empty state hidden while remote options are loading, removes the popup loader after data arrives, and lets the popup grow to wider async option content when needed.</li><li><code>wje-breadcrumbs</code>, <code>wje-toolbar-action</code>, and <code>wje-toolbar</code> receive smaller fixes for icon-only data titles, collapsed dropdown synchronization, overflow icon slot placement, and aligned start/end toolbar slots; the demo navigation was also tightened for mobile use.</li></ul>",
+    "name": "v0.7.0",
+    "published_at": "July 5 2026",
+    "tag_name": "v0.7.0",
+    "type": "minor",
+    "version": "0.7.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.6.1 refines <code>wje-orgchart</code> after the technical-node release and adds safe item click handling.</p><ul><li><code>wje-orgchart-item</code> dispatches <code>wje-orgchart-item:click</code> when the card is clicked; clicking the expander remains reserved for collapsing or expanding the subtree.</li><li>Nested flat charts with a single visible item keep the incoming connector, and edge items and groups now use square connector corners.</li><li>The demo and regression tests cover single and multiple virtual branches, including expander behavior and connector rendering.</li></ul>",
+    "name": "v0.6.1",
+    "published_at": "June 24 2026",
+    "tag_name": "v0.6.1",
+    "type": "patch",
+    "version": "0.6.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.6.0 adds support for technical nodes in <code>wje-orgchart</code>, allowing organizational data entities without their own card to render without empty blue tiles.</p><ul><li><code>wje-orgchart-item</code> supports the <code>virtual</code> attribute, keeping the child tree in the structure while omitting its own card and expander.</li><li><code>wje-orgchart</code> supports the <code>flat</code> attribute, removing incoming vertical connector spacing for nested trees that should continue on the same visual level.</li><li>Virtual items preserve the horizontal connector between visible siblings and no longer draw their own vertical connectors or rounded corners on the technical bridge.</li><li>Documentation, demo coverage, and regression tests cover the <code>virtual</code> + <code>flat</code> composition, including alignment and edge connector behavior.</li></ul>",
+    "name": "v0.6.0",
+    "published_at": "June 24 2026",
+    "tag_name": "v0.6.0",
+    "type": "minor",
+    "version": "0.6.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.2 expands <code>wje-breadcrumbs</code> with compact mobile collapsed variants for narrow headers and file-manager scenarios.</p><ul><li><code>collapsed-variant</code> now supports <code>text</code>, <code>back</code>, <code>parent-title</code>, <code>menu-title</code>, and <code>sheet</code>; the existing <code>dropdown</code> value and default button mode remain backward compatible.</li><li>Mobile variants under <code>breakpoint-collapse=\"menu\"</code> render the full breadcrumb trail compactly as the current title, a parent back action, parent context, or a menu/sheet fallback with the full path.</li><li>Compact controls preserve clicks on the original breadcrumb items, data-driven <code>wje-breadcrumbs:item-click</code> events, href navigation, keyboard support, and accessible labels for back and menu actions.</li><li><code>wje-toolbar-action</code> now adds readable text for icon-only actions in the overflow menu from <code>aria-label</code>, <code>title</code>, <code>label</code>, <code>data-label</code>, or <code>tooltip</code>.</li><li>New mobile CSS classes and tokens support ellipsis and text tuning inside toolbars, and the toolbar demo now includes a <code>variant=\"standard\"</code> select for switching collapsed variants.</li></ul>",
+    "name": "v0.5.2",
+    "published_at": "June 20 2026",
+    "tag_name": "v0.5.2",
+    "type": "patch",
+    "version": "0.5.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.1 refines breadcrumbs in toolbars, responsive trail collapsing, and theming for the native breadcrumb wrapper.</p><ul><li><code>wje-breadcrumbs</code> supports <code>breakpoint-collapse=\"menu\"</code>, allowing the whole trail to move into one menu below the breakpoint while regular <code>max-items</code> shortening remains active above it.</li><li>The default hamburger for the breakpoint menu can be changed with <code>breakpoint-collapse-icon</code> or fully replaced through the <code>breakpoint-collapse-trigger</code> slot; without the slot, the default <code>wje-button</code> remains in place.</li><li><code>collapsed-variant=\"dropdown\"</code> registers the required dropdown dependencies, switches the active indicator correctly across breakpoint changes, removes orphan separators, and adds readable labels for icon-only menu items from <code>aria-label</code> or <code>title</code>.</li><li><code>wje-breadcrumb</code> syncs <code>title</code> and <code>aria-label</code> to the internal anchor and adds the <code>--wje-breadcrumb-line-height</code>, <code>--wje-breadcrumb-native-line-height</code>, <code>--wje-breadcrumb-native-margin</code>, and <code>--wje-breadcrumb-native-padding</code> CSS tokens with compatible aliases for the previous padding and margin variables.</li><li>The toolbar demo and documentation were aligned with the current breadcrumb behavior, overflow actions, and labelled icon-only Home breadcrumbs.</li></ul>",
+    "name": "v0.5.1",
+    "published_at": "June 16 2026",
+    "tag_name": "v0.5.1",
+    "type": "patch",
+    "version": "0.5.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.0 adds data-driven breadcrumbs, immediate image loading, and layout refinements across forms and toolbar composition.</p><ul><li><code>wje-breadcrumbs</code> supports data-driven items through <code>items</code>, incrementally updates DOM by <code>id</code>, and dispatches <code>wje-breadcrumbs:item-click</code> with the original item and index.</li><li><code>wje-breadcrumb</code> syncs link attributes to the internal anchor, and disabled items no longer navigate.</li><li><code>wje-img</code> supports <code>no-lazy</code>/<code>noLazy</code> for applying the real <code>src</code> immediately.</li><li><code>wje-select</code>, <code>wje-option</code>, and <code>wje-input clearable</code> handle long text, end-slot actions, and clear buttons beside number inputs more reliably.</li><li><code>wje-toolbar</code> adds the <code>--wje-toolbar-margin-inline</code> and <code>--wje-toolbar-margin-block</code> CSS variables.</li></ul>",
+    "name": "v0.5.0",
+    "published_at": "June 15 2026",
+    "tag_name": "v0.5.0",
+    "type": "minor",
+    "version": "0.5.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.8 refines the responsive behavior of toolbars, breadcrumbs, and toolbar actions so they stay predictable across real layout changes.</p><ul><li><code>wje-toolbar-action</code> supports responsive collapsing via the <code>breakpoint</code> attribute, can move overflow actions into an existing <code>wje-dropdown</code> with a separating <code>wje-divider</code>, supports custom actions marked with <code>data-toolbar-action</code>, and now fills the external dropdown correctly on first page load.</li><li><code>wje-breadcrumbs</code> supports breakpoint-aware collapsing, derives trailing items from <code>max-items</code> correctly, and no longer flickers on resize in either button or dropdown mode.</li><li><code>wje-toolbar</code> no longer overrides self-managed breadcrumbs or actions, so explicit <code>max-items</code> and <code>breakpoint</code> settings remain intact even when combined with a custom dropdown menu.</li></ul>",
+    "name": "v0.4.8",
+    "published_at": "May 19 2026",
+    "tag_name": "v0.4.8",
+    "type": "patch",
+    "version": "0.4.8"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.5 fine-tunes horizontal overflow in <code>wje-tab-group</code> after real-world use in narrower and nested layouts.</p><ul><li><code>wje-tab-group</code> no longer forces its own outer display mode, so it respects the parent layout more reliably.</li><li>Tabs are remeasured against the current content and available width before moving into the three-dot menu.</li><li>The width of the three-dot trigger is measured even while the menu is hidden, so tabs do not collapse earlier than necessary.</li></ul>",
+    "name": "v0.4.5",
+    "published_at": "May 18 2026",
+    "tag_name": "v0.4.5",
+    "type": "patch",
+    "version": "0.4.5"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.4 fixes horizontal overflow in <code>wje-tab-group</code> so tabs behave predictably even in more complex layouts.</p><ul><li>Horizontal <code>wje-tab-group</code> now reliably uses the component's full available width instead of a width inferred from content.</li><li>The three-dot dropdown appears exactly when tabs no longer fit and does not reserve space in advance while all tabs still fit.</li><li>The active tab and items moved into the menu keep the correct order and state.</li></ul>",
+    "name": "v0.4.4",
+    "published_at": "May 16 2026",
+    "tag_name": "v0.4.4",
+    "type": "patch",
+    "version": "0.4.4"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.3 fixes numeric input behavior and lazy-loaded select options.</p><ul><li><code>wje-input</code> with <code>type=\"number\"</code> now preserves decimal values while typing and keeps attributes such as <code>step</code>, <code>min</code>, <code>max</code>, and <code>inputmode</code> in sync.</li><li><code>clearable</code> no longer overlaps native number steppers, and both docs and demo now include dedicated number examples with and without clearable mode.</li><li><code>wje-select</code> automatically focuses the find input on open, and <code>wje-options lazy</code> appends dynamic options directly into <code>wje-infinite-scroll</code> / <code>wje-list</code>.</li></ul>",
+    "name": "v0.4.3",
+    "published_at": "May 13 2026",
+    "tag_name": "v0.4.3",
+    "type": "patch",
+    "version": "0.4.3"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.2 improves overlay behavior for forms and nested menus.</p><ul><li><code>wje-select</code> now supports the <code>portaled</code> attribute, allowing its option list to render outside the local container and work correctly in layouts with <code>overflow: hidden</code>, dialogs, or other overlays.</li><li>Portaled <code>wje-select</code> moves real <code>wje-option</code> elements instead of cloning them, preserving selection state, checkbox/multiple behavior, and options loaded through <code>wje-options</code>.</li><li><code>wje-dropdown</code> no longer closes its parent dropdown when a nested dropdown item is clicked inside a dialog.</li></ul>",
+    "name": "v0.4.2",
+    "published_at": "April 23 2026",
+    "tag_name": "v0.4.2",
+    "type": "patch",
+    "version": "0.4.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.1 expands the toast system with a new stacked mode and aligns both documentation and demos.</p><ul><li><code>wje-toast</code> now supports layered stacking via <code>stacked</code>, new positions via <code>stack-position</code>, and depth configuration via <code>stack-depth</code>, including centered and corner layouts.</li><li>The stacked toast demo and API docs were expanded with a configurable playground, corner positions, and both English and Slovak examples.</li><li>Picker examples in <code>wje-input</code> were fixed so selected values are written immediately and the layout no longer breaks in demo or docs.</li></ul>",
+    "name": "v0.4.1",
+    "published_at": "April 10 2026",
+    "tag_name": "v0.4.1",
+    "type": "patch",
+    "version": "0.4.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.0 brings more flexibility for composing interfaces and significantly expands the documentation.</p><ul><li>Carousel now supports a gap-aware multi-slide layout via <code>slide-per-page</code>, full-width custom content in single-slide mode, and a new opt-in <code>continuous-loop</code> mode for continuous strips.</li><li>The documentation was expanded with design tokens, skeleton loading scenarios, localization guides, and a visible changelog directly in docs.</li><li>New demos and improved development aliases were added so the local demo no longer loads an outdated build from <code>/dist</code>.</li></ul>",
+    "name": "v0.4.0",
+    "published_at": "April 1 2026",
+    "tag_name": "v0.4.0",
+    "type": "minor",
+    "version": "0.4.0"
+  }
+]

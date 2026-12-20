@@ -14,6 +14,7 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-header-border-style=solid] - The border styles of the header
  * @cssproperty [--wje-header-top=0] - The position top of the header
  * @cssproperty [--wje-header-height=60px] - The height of the header element.
+ * @cssproperty [--wje-header-z-index=100] - The z-index used when the header is sticky.
  * @tag wje-header
  */
 export default class Header extends WJElement {

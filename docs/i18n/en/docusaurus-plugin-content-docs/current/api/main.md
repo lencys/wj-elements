@@ -2,18 +2,18 @@
 title: 'Main'
 ---
 
-import Props from '@ionic-internal/component-api/v1/main/props.md';
-import Events from '@ionic-internal/component-api/v1/main/events.md';
-import Methods from '@ionic-internal/component-api/v1/main/methods.md';
-import Parts from '@ionic-internal/component-api/v1/main/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/main/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/main/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/main/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/main/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/main/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/main/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/main/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/main/slots.md';
 
 <head>
   <title>Main | Element for creating layouts</title>
   <meta
     name="description"
-    content="API documentation for wje-main, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Main je prvok na tvorbu layoutov a zobrazuje sa vedľa Aside elementu. Používa sa väčšinou na zobrazenie hlavného obsahu."
   />
 </head>
 
@@ -26,29 +26,28 @@ Main is a layout element and is displayed next to the [Aside](./aside) element. 
 ## Examples of use
 
 :::note
-For information on using the **Main** element, navigate to the [**Layout**](./layout) documentation.
+For information on using the **Main** element, navigate to the [**Layout**] documentation(./layout).
 :::
-
 
 ## When to use
 
-Use `wje-main` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-main` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -60,11 +59,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

@@ -2,18 +2,18 @@
 title: 'Radio'
 ---
 
-import Props from '@ionic-internal/component-api/v1/radio/props.md';
-import Events from '@ionic-internal/component-api/v1/radio/events.md';
-import Methods from '@ionic-internal/component-api/v1/radio/methods.md';
-import Parts from '@ionic-internal/component-api/v1/radio/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/radio/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/radio/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/radio/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/radio/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/radio/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/radio/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/radio/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/radio/slots.md';
 
 <head>
   <title>Radio component | Improved version of standard HTML radio element</title>
   <meta
     name="description"
-    content="API documentation for wje-radio, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Radio element je upravená verzia štandardného HTML radio elementu, rozšírená o štýly pre dosiahnutie vizuálne konzistentnejšieho používateľského rozhrania naprieč rôznymi zariadeniami."
   />
 </head>
 
@@ -25,7 +25,7 @@ The radio element is a modified version of the standard HTML radio element, enha
 
 ## Basic usage
 
-This example shows the radio in its default state without extra variants or grouping behavior.
+The demo shows the radio in its default state with no additional variants or group behaviour.
 
 import Basic from '@site/static/usage/v1/radio/basic/index.md';
 
@@ -39,7 +39,7 @@ import Inline from '@site/static/usage/v1/radio/inline/index.md';
 
 <Inline />
 
-## Styling
+## Editing styles
 
 ### color
 
@@ -49,26 +49,25 @@ import Color from '@site/static/usage/v1/radio/color/index.md';
 
 <Color />
 
-
 ## When to use
 
-Use `wje-radio` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-radio` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -80,11 +79,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

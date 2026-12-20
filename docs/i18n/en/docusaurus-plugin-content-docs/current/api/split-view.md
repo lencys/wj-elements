@@ -2,18 +2,18 @@
 title: 'SplitView'
 ---
 
-import Props from '@ionic-internal/component-api/v1/split-view/props.md';
-import Events from '@ionic-internal/component-api/v1/split-view/events.md';
-import Methods from '@ionic-internal/component-api/v1/split-view/methods.md';
-import Parts from '@ionic-internal/component-api/v1/split-view/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/split-view/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/split-view/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/split-view/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/split-view/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/split-view/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/split-view/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/split-view/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/split-view/slots.md';
 
 <head>
   <title>SplitView | individual options within the Select component</title>
   <meta
     name="description"
-    content="API documentation for wje-split-view, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element Split view je všestranný komponent, ktorý umožňuje vytvoriť delené zobrazenie s dvoma alebo viacerými sekciami."
   />
 </head>
 
@@ -25,7 +25,7 @@ The Split view element is a versatile component that allows you to create a spli
 
 ## Basic usage
 
-This example presents split-view in its default two-panel arrangement so the relationship between the panels is easy to read.
+The sample represents split-view in its default split to make clear the behavior of two panels side by side.
 
 import Basic from '@site/static/usage/v1/split-view/basic/index.md';
 
@@ -63,34 +63,33 @@ import Split from '@site/static/usage/v1/split-view/split/index.md';
 
 <Split />
 
-## Styling
+## Editing styles
 
-This example focuses on custom split-view styling, especially when the layout must adapt to a specific design system.
+The demonstration focuses on custom split-view visuals, especially when you need to customize the layout to the design system.
 
 import Custom from '@site/static/usage/v1/split-view/custom/index.md';
 
 <Custom />
 
-
 ## When to use
 
-Use `wje-split-view` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-split-view` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -102,11 +101,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

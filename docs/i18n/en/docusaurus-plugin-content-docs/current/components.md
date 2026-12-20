@@ -15,23 +15,12 @@ import DocsCards from '@components/global/DocsCards';
   name="description"
   content=" WebJET Elements obsahuje širokú škálu komponentov, ktoré sú optimalizované pre webové rozhrania. Tieto komponenty pokrývajú rôzne funkcie a sú navrhnuté tak, aby sa dali ľahko integrovať do akejkoľvek webovej aplikácie."
 />
-<style>{ `
-    :root {
-      --doc-item-container-width: 60rem;
-    };
-    wje-icon {
-      padding: 12px;
-      --wje-icon-size: 32px;
-    };
-    docs-cards > a {
-      display: flex;
-        color: var(--wje-color-primary-9)!important;
-    };
-`}</style>
+<style>{':root { --doc-item-container-width: 60rem; } wje-icon { padding: 12px; --wje-icon-size: 32px; } docs-cards > a { display: flex; color: var(--wje-color-primary-9) !important; }'}</style>
 
 {' '}
 
 <script type="module" src="/wje-set-base-path.js"></script>
+
 <script type="module" src="/wje-elementy/wje-master.js"></script>
 
 <link rel="stylesheet" href="/wje-elementy/light.css" />
@@ -40,7 +29,7 @@ import DocsCards from '@components/global/DocsCards';
 
 </head>
 
-WebJET Elements includes a wide range of components that are optimized for web interfaces. These components cover a variety of functions and are designed to be easily integrated into any web application.
+WebJET Elements contains a wide range of components that are optimized for web interfaces. These components cover a variety of functions and are designed to be easily integrated into any web application.
 
 <intro-end />
 
@@ -293,7 +282,7 @@ WebJET Elements includes a wide range of components that are optimized for web i
       <wje-card-title>Item</wje-card-title>
     </wje-card-header>
     <wje-card-content>
-      <p>Item components are blocks that can contain different types of content including text, icons, avatars, images, and much more.</p>
+      <p>Item components are blocks that can contain various types of content including text, icons, avatars, images, and more.</p>
     </wje-card-content>
   </wje-card>
 </a>
@@ -419,7 +408,7 @@ WebJET Elements includes a wide range of components that are optimized for web i
 </a>
 
 <a href="../api/toast">
-  <wje-card href="../api/menu">
+  <wje-card href="../api/toast">
     <wje-card-header>
       <wje-icon name="message-2-up" size="large"></wje-icon>
       <wje-card-title>Toast</wje-card-title>

@@ -2,18 +2,18 @@
 title: 'Progress bar'
 ---
 
-import Props from '@ionic-internal/component-api/v1/progress-bar/props.md';
-import Events from '@ionic-internal/component-api/v1/progress-bar/events.md';
-import Methods from '@ionic-internal/component-api/v1/progress-bar/methods.md';
-import Parts from '@ionic-internal/component-api/v1/progress-bar/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/progress-bar/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/progress-bar/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/progress-bar/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/progress-bar/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/progress-bar/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/progress-bar/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/progress-bar/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/progress-bar/slots.md';
 
 <head>
   <title>Progress Bar | Progress visualization component</title>
   <meta
     name="description"
-    content="API documentation for wje-progress-bar, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Progress Bar element je komponent navrhnutý na vizualizáciu priebehu. Ponúka možnosť vytvárať prispôsobiteľné kruhové alebo rovné ukazovatele s rôznymi možnosťami konfigurácie."
   />
 </head>
 
@@ -87,34 +87,33 @@ import Colors from '@site/static/usage/v1/progress-bar/colors/index.md';
 
 <Colors />
 
-## Theming colors
+## Theming of colours
 
-Even the smaller circular variants can reuse the same progress value across different semantic colors depending on the process state or result.
+Even with smaller circular variations, you can reorder the same progress in different meaning colors according to the process state or outcome.
 
 import ThemingColors from '@site/static/usage/v1/progress-bar/theming/colors/index.md';
 
 <ThemingColors />
 
-
 ## When to use
 
-Use `wje-progress-bar` when you need to show the current progress of loading, processing, or another task in either a linear or circular form.
+Use `wje-progress-bar` when you need to continuously show the progress of a job, load or other process in linear or circular form.
 
 ## When not to use
 
-Do not rely on it alone when users need an exact textual status. In those cases, pair it with a clear label or additional text.
+Do not use it where the user needs precise textual status information without a visual indicator. In this case, add or prefer a text status.
 
 ## Accessibility
 
-The component sets the `progressbar` role, so it is important that `progress` reflects the real task state and that important steps are still explained in text when needed.
+The component sets the `progressbar` role, so it makes sense to keep `progress` in a range that corresponds to the real state, and to add a textual description for important steps.
 
-## Best Practices
+## Recommended practices
 
-- Keep the same indicator style within a single flow unless there is a clear reason to switch between linear and circular variants.
-- If progress meaning matters for decisions, supplement it with text or labels in the `start` and `end` slots.
-- Use color variants to reinforce meaning, not as the only source of meaning.
+- Use the same type of indicator within a single flow so that the user does not have to switch between linear and circular variants for no reason.
+- If progress is key to the user's decision making, add text or labels in the `start' and `end' slots.
+- Use color variations for meaning, not as the sole carrier of information.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -126,11 +125,11 @@ The component sets the `progressbar` role, so it is important that `progress` re
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

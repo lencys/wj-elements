@@ -15,6 +15,55 @@ document.querySelector('.dark-light-mode').addEventListener('wje-button:click', 
 });
 loadModePreference();
 
+const mobileMenuBreakpoint = window.matchMedia('(max-width: 768px)');
+const sidebar = document.querySelector('#sidebar');
+const openMenuButton = document.querySelector('#open');
+const closeMenuButton = document.querySelector('#close');
+const menuBackdrop = document.querySelector('.demo-menu-backdrop');
+const navigation = document.querySelector('#navigation');
+
+function syncMobileMenuState() {
+  const isOpen = mobileMenuBreakpoint.matches && sidebar?.classList.contains('open');
+
+  document.body.classList.toggle('demo-menu-open', Boolean(isOpen));
+  openMenuButton?.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  closeMenuButton?.setAttribute('aria-expanded', String(Boolean(isOpen)));
+}
+
+function closeMobileMenu() {
+  sidebar?.classList.remove('open');
+  syncMobileMenuState();
+}
+
+function syncMobileMenuAfterToggle() {
+  requestAnimationFrame(syncMobileMenuState);
+}
+
+openMenuButton?.addEventListener('click', syncMobileMenuAfterToggle);
+closeMenuButton?.addEventListener('click', syncMobileMenuAfterToggle);
+menuBackdrop?.addEventListener('click', closeMobileMenu);
+navigation?.addEventListener('wje-menu-item:click', closeMobileMenu);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeMobileMenu();
+  }
+});
+
+mobileMenuBreakpoint.addEventListener('change', () => {
+  if (mobileMenuBreakpoint.matches) {
+    sidebar?.classList.remove('open');
+  }
+
+  syncMobileMenuState();
+});
+
+if (mobileMenuBreakpoint.matches) {
+  sidebar?.classList.remove('open');
+}
+
+syncMobileMenuState();
+
 function saveModePreference() {
   const body = document.body;
   let isDarkMode = body.classList.contains('wje-theme-dark');
@@ -40,12 +89,11 @@ export class ShadowElement extends WJElement {
 
   /**
    * Returns the CSS styles for the component.
-   *
    * @static
    * @returns {CSSStyleSheet}
    */
   static get cssStyleSheet() {
-    return;
+    return undefined;
   }
 
   /**

@@ -10,7 +10,7 @@
     <wje-icon slot="end" name="star"></wje-icon>
   </wje-button>
 
-  <wje-button>
+  <wje-button label="Favorite">
     <wje-icon slot="icon-only" name="star"></wje-icon>
   </wje-button>
 
@@ -24,7 +24,7 @@
     <wje-icon slot="end" name="star"></wje-icon>
   </wje-button>
 
-  <wje-button fill="outline">
+  <wje-button fill="outline" label="Favorite">
     <wje-icon slot="icon-only" name="star"></wje-icon>
   </wje-button>
 </template>

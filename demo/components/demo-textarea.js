@@ -36,6 +36,20 @@ template.innerHTML = `
       </div>
     </div>
     
+    <h2>Viacriadková hodnota</h2>
+    <p class="description">
+      Hodnota zachová zalomenia riadkov, prázdne riadky aj koncový nový riadok.
+      Upravte text a uložte ho do JSON v pamäti. Opätovné otvorenie vytvorí novú textareu
+      s uloženou hodnotou; HTML značky v texte sa neinterpretujú.
+    </p>
+    <div class="playground">
+      <div class="content" style="display: grid; gap: 1rem; width: 100%;">
+        <div id="multiline-editor"></div>
+        <wje-button id="multiline-reopen">Uložiť a znovu otvoriť</wje-button>
+        <p id="multiline-result" role="status">Upravte text a overte zachovanie odsekov.</p>
+      </div>
+    </div>
+
     <!-- STANDARD -->
 
     <h2>Standard</h2>
@@ -129,6 +143,26 @@ export default class DemoTextarea extends WJElement {
   }
 
   afterDraw() {
+    const editor = this.context.querySelector('#multiline-editor');
+    const result = this.context.querySelector('#multiline-result');
+    const openEditor = (value) => {
+      const textarea = document.createElement('wje-textarea');
+      textarea.setAttribute('label', 'Viacriadkový text');
+      textarea.setAttribute('name', 'description');
+      textarea.setAttribute('rows', '6');
+      textarea.value = value;
+      editor.replaceChildren(textarea);
+      return textarea;
+    };
+    openEditor('Prvý riadok\nDruhý riadok\n\nPosledný odsek\nDoslovný text <br> & text\n');
+    this.context.querySelector('#multiline-reopen').addEventListener('wje-button:click', async () => {
+      const value = editor.querySelector('wje-textarea').value;
+      const saved = JSON.stringify({ description: value });
+      const reopened = openEditor(JSON.parse(saved).description);
+      await reopened.updateComplete;
+      result.textContent = reopened.value === value ? 'Text aj odseky zostali zachované.' : 'Text sa zmenil.';
+    });
+
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
   }

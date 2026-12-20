@@ -298,5 +298,37 @@
   "sidebar.api.category.Stepper": {
     "message": "Stepper",
     "description": "The label for category Stepper in sidebar api"
+  },
+  "sidebar.api.category.Form": {
+    "message": "Form",
+    "description": "The label for category Form in sidebar api"
+  },
+  "sidebar.api.category.Panel": {
+    "message": "Panel",
+    "description": "The label for category Panel in sidebar api"
+  },
+  "sidebar.api.category.Popup": {
+    "message": "Popup",
+    "description": "The label for category Popup in sidebar api"
+  },
+  "sidebar.api.category.Rate": {
+    "message": "Rate",
+    "description": "The label for category Rate in sidebar api"
+  },
+  "sidebar.api.category.Sliding Container": {
+    "message": "Sliding Container",
+    "description": "The label for category Sliding Container in sidebar api"
+  },
+  "sidebar.api.category.Timeline": {
+    "message": "Timeline",
+    "description": "The label for category Timeline in sidebar api"
+  },
+  "sidebar.api.category.Accessibility": {
+    "message": "Accessibility",
+    "description": "The label for category Accessibility in sidebar api"
+  },
+  "sidebar.api.category.Toast": {
+    "message": "Toast",
+    "description": "The label for category Toast in sidebar api"
   }
 }

@@ -17,6 +17,8 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-input-background-color=var(--wje-background)] - Specifies the background color of the input field.
  * @cssproperty [--wje-input-color=var(--wje-color)] - Sets the text color within the input field.
  * @cssproperty [--wje-input-color-invalid=var(--wje-color-danger)] - Changes the text color when the input value is invalid.
+ * @cssproperty [--wje-input-error-background-color=var(--wje-tooltip-background)] - Controls the background color of the validation error bubble.
+ * @cssproperty [--wje-input-error-color=var(--wje-tooltip-color)] - Controls the text color of the validation error bubble.
  * @cssproperty [--wje-input-border-color=var(--wje-border-color)] - Defines the border color of the input field.
  * @cssproperty [--wje-input-border-color-focus=var(--wje-color-primary)] - Specifies the border color when the input is focused.
  * @cssproperty [--wje-input-border-width=1px] - Sets the width of the input border.
@@ -46,9 +48,11 @@ export default class Input extends FormAssociatedElement {
      * @param {string} value The value to set.
      */
     set value(value) {
+        value = value ?? '';
+
         this.internals.setFormValue(value);
 
-        if (this.input) this.input.value = value;
+        if (this.input && this.input.value !== value) this.input.value = value;
 
         this.pristine = false;
         this._value = value;
@@ -231,7 +235,23 @@ export default class Input extends FormAssociatedElement {
      * @returns {Array} The attributes to observe for changes.
      */
     static get observedAttributes() {
-        return ['type', 'value', 'name', 'disabled', 'placeholder', 'label', 'message', 'error-inline', 'required', 'readonly', 'invalid'];
+        return [
+            'type',
+            'value',
+            'name',
+            'disabled',
+            'placeholder',
+            'label',
+            'message',
+            'error-inline',
+            'required',
+            'readonly',
+            'invalid',
+            'min',
+            'max',
+            'step',
+            'inputmode',
+        ];
     }
 
     /**
@@ -248,8 +268,14 @@ export default class Input extends FormAssociatedElement {
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue === newValue) return;
+
+        const labelVisibilityChanged = Boolean(oldValue) !== Boolean(newValue);
+
+        if (name === 'label' && labelVisibilityChanged) {
+            super.attributeChangedCallback?.(name, oldValue, newValue);
+            return;
+        }
 
         if (!this.input) {
             this.syncAria();
@@ -258,8 +284,8 @@ export default class Input extends FormAssociatedElement {
 
         if (name === 'value') {
             this._value = newValue ?? '';
-            this.input.value = this.value;
-            this.internals.setFormValue(this.value);
+            if (this.input.value !== this._value) this.input.value = this._value;
+            this.internals.setFormValue(this._value);
         } else if (name === 'type') {
             this.input.type = this.getAttribute('type') || 'text';
         } else if (name === 'name') {
@@ -272,8 +298,18 @@ export default class Input extends FormAssociatedElement {
             this.input.readOnly = this.hasAttribute('readonly');
         } else if (name === 'placeholder') {
             this.input.placeholder = this.placeholder;
+        } else if (['min', 'max', 'step', 'inputmode'].includes(name)) {
+            this.#syncNativeAttribute(name, newValue);
         } else if (name === 'label') {
             if (this.labelElement) this.labelElement.innerText = this.label || '';
+        } else if (name === 'invalid') {
+            this.native?.classList.toggle('has-error', this.invalid);
+
+            if (this.invalid && this.validationMessage) {
+                this.showInvalidMessage();
+            } else if (!this.invalid && this.errorMessage) {
+                this.errorMessage.textContent = '';
+            }
         }
 
         this.syncAria();
@@ -432,7 +468,10 @@ export default class Input extends FormAssociatedElement {
                 value: this.input.value,
             });
 
-            this.value = this.input.value;
+            this.pristine = false;
+            this._value = this.input.value;
+            this.internals.setFormValue(this._value);
+            this.syncAria();
         });
 
         this.addEventListener('invalid', (e) => {
@@ -492,5 +531,20 @@ export default class Input extends FormAssociatedElement {
         let selector = slotName ? `[slot="${slotName}"]` : '[slot]';
 
         return el.querySelectorAll(selector).length > 0 ? true : false;
+    }
+
+    /**
+     * Syncs an attribute from the host element to the native input without redrawing.
+     * @param {string} name The attribute name.
+     * @param {string|null} value The new attribute value.
+     */
+    #syncNativeAttribute(name, value) {
+        if (!(this.input instanceof HTMLInputElement)) return;
+
+        if (value === null) {
+            this.input.removeAttribute(name);
+        } else {
+            this.input.setAttribute(name, value);
+        }
     }
 }

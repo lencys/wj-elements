@@ -413,12 +413,12 @@ module.exports = {
       collapsed: false,
       items: ['api/thumbnail'],
     },
-    // {
-    //   type: 'category',
-    //   label: 'Toast TODO',
-    //   collapsed: false,
-    //   items: ['api/toast'],
-    // },
+    {
+      type: 'category',
+      label: 'Toast',
+      collapsed: false,
+      items: ['api/toast'],
+    },
     {
       type: 'category',
       label: 'Toggle',

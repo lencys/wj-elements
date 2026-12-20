@@ -34,13 +34,13 @@ describe('<wje-dialog>', () => {
     expect(el.dialog.getAttribute('aria-label')).to.equal('Title');
   });
 
-  it('sets aria-label on close button', async () => {
+  it('sets label on close button', async () => {
     const el = await fixture(html`<wje-dialog headline="Title"></wje-dialog>`);
     await el.updateComplete;
     el.htmlDialogBody(el.dialog);
     const closeBtn = el.shadowRoot.querySelector('[part="close"]');
     expect(closeBtn).to.exist;
-    expect(closeBtn.getAttribute('aria-label')).to.equal('Close dialog');
+    expect(closeBtn.getAttribute('label')).to.equal('Close dialog');
   });
 
   it('hides footer when no footer slot content', async () => {
@@ -94,6 +94,55 @@ describe('<wje-dialog>', () => {
     expect(el.dialog.open).to.equal(false);
     expect(el.dialog.hasAttribute('aria-modal')).to.equal(false);
     expect(el.hasAttribute('open')).to.equal(false);
+  });
+
+  it('does not duplicate internal structure for rapid duplicate open requests', async () => {
+    const el = await fixture(html`<wje-dialog headline="Title"></wje-dialog>`);
+    await el.updateComplete;
+
+    el.onOpen();
+    el.onOpen();
+    await aTimeout(0);
+
+    expect(el.dialog.querySelectorAll('.dialog-header')).to.have.lengthOf(1);
+    expect(el.dialog.querySelectorAll('.dialog-content')).to.have.lengthOf(1);
+    expect(el.dialog.querySelectorAll('.dialog-footer')).to.have.lengthOf(1);
+
+    el.close();
+    await aTimeout(0);
+  });
+
+  it('clears opening guard when beforeOpen throws', async () => {
+    const el = await fixture(html`<wje-dialog headline="Title"></wje-dialog>`);
+    await el.updateComplete;
+
+    const originalConsoleError = console.error;
+    let shouldThrow = true;
+    el.beforeOpen = () => {
+      if (!shouldThrow) return;
+
+      shouldThrow = false;
+      throw new Error('beforeOpen failed');
+    };
+
+    console.error = () => {};
+
+    try {
+      el.onOpen();
+      await aTimeout(0);
+
+      expect(el.dialog.open).to.equal(false);
+      expect(el._opening).to.equal(false);
+
+      el.onOpen();
+      await aTimeout(0);
+
+      expect(el.dialog.open).to.equal(true);
+    } finally {
+      console.error = originalConsoleError;
+      el.close();
+      await aTimeout(0);
+    }
   });
 
   it('removes host open attribute when dialog close event is fired', async () => {

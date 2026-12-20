@@ -14,8 +14,63 @@ import styles from './styles/styles.css?inline';
 
 export class Select extends FormAssociatedElement {
 	static _instanceId = 0;
+	static portalStyles = `
+		[data-wje-select-portal] .options-wrapper {
+			display: grid;
+			grid-template-rows: minmax(0, 1fr) auto;
+			box-sizing: border-box;
+			min-width: 100%;
+			border-width: var(--wje-select-options-border-width, 1px);
+			border-style: var(--wje-select-options-border-style, solid);
+			border-color: var(--wje-select-options-border-color, var(--wje-border-color, #dcdfe3));
+			border-radius: var(--wje-select-options-border-radius, var(--wje-border-radius, 4px));
+			margin-top: calc(0px - var(--wje-select-border-width, 1px));
+			background-color: var(--wje-select-options-background-color, var(--wje-color-contrast-0, #fff));
+			overflow: hidden;
+		}
+
+		[data-wje-select-portal] .find {
+			margin-block: var(--wje-select-find-margin-block, .5rem);
+			margin-inline: var(--wje-select-find-margin-inline, .5rem);
+			width: var(--wje-select-find-width, calc(100% - 1rem));
+		}
+
+		[data-wje-select-portal] .list {
+			overflow: auto;
+			position: relative;
+		}
+
+		[data-wje-select-portal] .list:has(.empty:not([hidden])) {
+			min-height: 44px;
+		}
+
+		[data-wje-select-portal] .empty {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: var(--wje-spacing-small, 1rem);
+			color: var(--wje-select-color, inherit);
+			text-align: center;
+			background-color: var(--wje-select-options-background-color, var(--wje-color-contrast-0, #fff));
+			pointer-events: none;
+		}
+
+		[data-wje-select-portal] .empty[hidden] {
+			display: none;
+		}
+
+		[data-wje-select-portal] .options-wrapper:has(> .find) {
+			grid-template-rows: auto minmax(0, 1fr) auto;
+		}
+	`;
 	#addedOptions = [];
 	#htmlOptions = [];
+	#portaledOptionRecords = [];
+	#portaledFooterRecords = [];
+	#remoteOptionsLoaded = false;
+	#isRemoteOptionsLoading = false;
 
 	constructor() {
 		super();
@@ -70,6 +125,12 @@ export class Select extends FormAssociatedElement {
 		 * @description A reference to the input element, initially null.
 		 */
 		this.input = null;
+
+		/**
+		 * @type {HTMLElement|null}
+		 * @description A reference to the visible selected text element, initially null.
+		 */
+		this.displayText = null;
 
 		/**
 		 * @type {HTMLElement|null}
@@ -215,6 +276,35 @@ export class Select extends FormAssociatedElement {
 	 */
 	get defaultValue() {
 		return this.getAttribute('value') ?? '';
+	}
+
+	/**
+	 * Sets or removes the `portaled` attribute on the select.
+	 * Mirrors the dropdown API so popup content can be rendered in a portal root.
+	 * @param {boolean|string} value Determines whether and where the popup should be portaled.
+	 */
+	set portaled(value) {
+		if (value) {
+			this.setAttribute('portaled', value);
+		} else {
+			this.removeAttribute('portaled');
+		}
+	}
+
+	/**
+	 * Getter for the `portaled` attribute value.
+	 * @returns {string} The configured portal target or an empty string for the default body portal.
+	 */
+	get portaled() {
+		return this.getAttribute('portaled') || '';
+	}
+
+	/**
+	 * Checks whether popup content should be portaled.
+	 * @returns {boolean} True when the `portaled` attribute is present.
+	 */
+	get isPortaled() {
+		return this.hasAttribute('portaled');
 	}
 
 	/**
@@ -442,7 +532,7 @@ export class Select extends FormAssociatedElement {
 	 * @returns {Array<string>}
 	 */
 	static get observedAttributes() {
-		return ['active', 'disabled', 'readonly'];
+		return ['active', 'disabled', 'readonly', 'portaled'];
 	}
 
 	/**
@@ -511,6 +601,18 @@ export class Select extends FormAssociatedElement {
 		display.setAttribute('autocomplete', 'off');
 		display.setAttribute('readonly', '');
 		display.setAttribute('placeholder', this.placeholder || '');
+		display.classList.add('display-input');
+
+		let displayWrapper = document.createElement('span');
+		displayWrapper.classList.add('display-wrapper');
+
+		let displayText = document.createElement('span');
+		displayText.setAttribute('part', 'input selected-text');
+		displayText.classList.add('display-text');
+		displayText.dataset.placeholder = this.placeholder || '';
+		displayText.toggleAttribute('data-placeholder-visible', Boolean(this.placeholder));
+		displayText.setAttribute('aria-hidden', 'true');
+		displayWrapper.append(display, displayText);
 
 		if (this.required) {
 			input.setAttribute('required', '');
@@ -577,15 +679,31 @@ export class Select extends FormAssociatedElement {
 		let errorSlot = document.createElement('slot');
 		errorSlot.setAttribute('name', 'error');
 
+		const optionsElement = this.querySelector('wje-options');
+		const hasRemoteOptions = optionsElement instanceof HTMLElement;
+
+		if (hasRemoteOptions) {
+			this.#isRemoteOptionsLoading = !this.#remoteOptionsLoaded;
+		} else {
+			this.#remoteOptionsLoaded = false;
+			this.#isRemoteOptionsLoading = false;
+		}
+
 		// vytvorime popup
 		let popup = document.createElement('wje-popup');
 		popup.setAttribute('placement', 'bottom-start');
-		if (!this.noSize)
+		if (!this.noSize) {
 			popup.setAttribute('size', '');
+			popup.contentAwareSize = true;
+			popup.style.setProperty('--wje-popup-loader-inset', 'var(--wje-select-options-border-width, 1px)');
+		}
 		popup.setAttribute('part', 'popup');
 		popup.setAttribute('offset', this.offset);
+		if (this.isPortaled) {
+			popup.setAttribute('portal', this.portaled);
+		}
 
-		if ((this.lazy || this.querySelector('wje-options')) && !this._wasOppened) {
+		if ((this.lazy && !this._wasOppened) || (hasRemoteOptions && !this.#remoteOptionsLoaded)) {
 			popup.setAttribute('loader', '');
 		} else {
 			popup.removeAttribute('loader');
@@ -604,7 +722,7 @@ export class Select extends FormAssociatedElement {
 		}
 
 		inputWrapper.append(slotStart);
-		inputWrapper.append(display);
+		inputWrapper.append(displayWrapper);
 		inputWrapper.append(input);
 
 		clear.append(clearIcon);
@@ -626,17 +744,18 @@ export class Select extends FormAssociatedElement {
 			find.clearable = true;
 			find.classList.add('find');
 
-			optionsWrapper.appendChild(find);
+			optionsWrapper.append(find);
 
 			this.findEl = find;
 		}
 
 		let slotFooter = document.createElement('slot');
 		slotFooter.setAttribute('name', 'footer');
+		const footer = document.createElement('div');
+		footer.append(slotFooter);
 
 		// APPEND
-		optionsWrapper.append(list);
-		optionsWrapper.append(slotFooter);
+		optionsWrapper.append(list, footer);
 
 		wrapper.append(inputWrapper);
 
@@ -659,6 +778,7 @@ export class Select extends FormAssociatedElement {
 		this.slotEnd = slotEnd;
 		this.input = input;
 		this.displayInput = display;
+		this.displayText = displayText;
 		this.chips = chips;
 		this.clear = clear;
 		this.list = list;
@@ -686,8 +806,12 @@ export class Select extends FormAssociatedElement {
 		this.syncAria();
 
 		this.getAllOptions()?.forEach((option) => {
+			option.ownerSelect = this;
 			this.optionCheckSlot(option);
 		});
+
+		event.addListener(this.popup, 'wje-router:rebind', null, this.#syncPortalStyles);
+		event.addListener(this.popup, 'wje-portal:restored', null, this.#restorePortaledContent);
 
 		this.selectedOptions = this.#getSelectedOptions();
 		this.selectOptions(this.value, true);
@@ -725,6 +849,8 @@ export class Select extends FormAssociatedElement {
 
 				this.list.style.height = `calc(100% - ${subtractHeight}px)`;
 			}
+
+			this.#focusFindInput();
 		});
 
 		this.#htmlOptions = Array.from(this.querySelectorAll(':scope > wje-option')).map((option) => {
@@ -770,32 +896,8 @@ export class Select extends FormAssociatedElement {
 			this.clearSelections();
 		});
 
-		this.list.addEventListener('wje-options:load', (e) => {
-			this.selectedOptions.forEach((option) => {
-				this.getAllOptions().forEach((el) => {
-					if (el.value === option.value) {
-						el.selected = true;
-					}
-				});
-			});
-
-			// Ensure values from the value attribute are (re)selected after lazy-loaded pages
-			const attrValue = this.getAttribute('value')?.split(' ') || [];
-
-			attrValue.forEach(val => {
-				const existingOption = Array.from(this.getAllOptions()).find(el => el.value === val);
-				if (existingOption) {
-					existingOption.selected = true;
-				}
-			});
-
-			this.selectedOptions = this.#getSelectedOptions();
-			this.selections(true);
-			this.#updateEmptyState();
-
-			this.list.scrollTo(0, 0);
-			event.dispatchCustomEvent(this.popup, 'wje-popup:content-ready'); // Notify that the content is ready
-		});
+		this.list.addEventListener('wje-options:load', this.#handleOptionsLoad);
+		this.addEventListener('wje-options:load', this.#handleOptionsLoad);
 
 		// skontrolujeme ci ma select atribut find
 		if (this.hasAttribute('find') && this.findEl instanceof HTMLElement) {
@@ -867,7 +969,7 @@ export class Select extends FormAssociatedElement {
 		const isSelected = option.hasAttribute('selected');
 		option.selected = !isSelected;
 
-		this.selectedOptions = this.#getSelectedOptions();
+		this.selectedOptions = this.#getSelectedOptions(multiple ? this.selectedOptions : []);
 		this.syncAria();
 	}
 
@@ -876,7 +978,10 @@ export class Select extends FormAssociatedElement {
 	 * @returns {NodeList} The options as HTML.
 	 */
 	getAllOptions() {
-		return this.querySelectorAll('wje-option');
+		const localOptions = Array.from(this.querySelectorAll('wje-option'));
+		const portaledOptions = this.#portaledOptionRecords.map(({ option }) => option);
+
+		return Array.from(new Set([...localOptions, ...portaledOptions]));
 	}
 
 	/**
@@ -906,7 +1011,10 @@ export class Select extends FormAssociatedElement {
 
 			this.value = options?.map((el) => el.value)?.at(0) || '';
 			this.input.value = this.value[0] || '';
-			this.displayInput.value = options[0]?.textContent?.trim() || '';
+			const displayValue = options[0]?.textContent?.trim() || '';
+			this.displayInput.value = displayValue;
+			this.displayText.textContent = displayValue;
+			this.displayText.toggleAttribute('data-placeholder-visible', !displayValue && Boolean(this.placeholder));
 
 			this.slotStart.innerHTML = '';
 			this.slotEnd.innerHTML = '';
@@ -1107,7 +1215,9 @@ export class Select extends FormAssociatedElement {
 			if (!option.hasAttribute('selected')) {
 				option.selected = true;
 			}
-			this.selectedOptions = this.#getSelectedOptions();
+			this.selectedOptions = this.#getSelectedOptions(
+				this.hasAttribute('multiple') ? this.selectedOptions : []
+			);
 		} else {
 			this.processClickedOption(option, this.hasAttribute('multiple'));
 		}
@@ -1210,11 +1320,29 @@ export class Select extends FormAssociatedElement {
 	}
 
 	/**
-	 * Retrieves the list of selected options within the component.
-	 * @returns {Array<Element>} An array of elements representing the options that are currently selected.
+	 * Retrieves the selected options while retaining selections that are temporarily absent from the rendered list.
+	 * Lazy search and pagination replace option elements, so the currently rendered DOM cannot be the sole source of
+	 * truth for a multiple selection. Rendered options override retained options with the same value, including when
+	 * a rendered option has been explicitly deselected.
+	 * @param {Array<Element>} [retainedOptions] Previously selected option elements that may no longer be rendered.
+	 * @returns {Array<Element>} An array of selected option elements, deduplicated by value.
 	 */
-	#getSelectedOptions() {
-		return Array.from(this.querySelectorAll('wje-option[selected]'));
+	#getSelectedOptions(retainedOptions = []) {
+		const renderedOptions = this.getAllOptions();
+		const renderedValues = new Set(renderedOptions.map((option) => option.value));
+		const selectedByValue = new Map(
+			renderedOptions
+				.filter((option) => option.hasAttribute('selected'))
+				.map((option) => [option.value, option])
+		);
+
+		retainedOptions.forEach((option) => {
+			if (option?.hasAttribute('selected') && !renderedValues.has(option.value)) {
+				selectedByValue.set(option.value, option);
+			}
+		});
+
+		return Array.from(selectedByValue.values());
 	}
 
 	/**
@@ -1237,6 +1365,11 @@ export class Select extends FormAssociatedElement {
 	 */
 	#updateEmptyState() {
 		if (!(this.emptyState instanceof HTMLElement)) return;
+
+		if (this.#isRemoteOptionsLoading) {
+			this.emptyState.hidden = true;
+			return;
+		}
 
 		this.emptyState.hidden = this.#hasVisibleOptions();
 	}
@@ -1271,7 +1404,40 @@ export class Select extends FormAssociatedElement {
 		}
 	}
 
+	#handleOptionsLoad = (e) => {
+		this.#remoteOptionsLoaded = true;
+		this.#isRemoteOptionsLoading = false;
+
+		this.selectedOptions.forEach((option) => {
+			this.getAllOptions().forEach((el) => {
+				if (el.value === option.value) {
+					el.selected = true;
+				}
+			});
+		});
+
+		// Ensure values from the value attribute are (re)selected after lazy-loaded pages
+		const attrValue = this.getAttribute('value')?.split(' ') || [];
+
+		attrValue.forEach(val => {
+			const existingOption = Array.from(this.getAllOptions()).find(el => el.value === val);
+			if (existingOption) {
+				existingOption.selected = true;
+			}
+		});
+
+		this.selectedOptions = this.#getSelectedOptions(this.selectedOptions);
+		this.selections(true);
+		this.#updateEmptyState();
+		this.#syncOptionOwners();
+		this.#portalOptions();
+
+		this.list.scrollTo(0, 0);
+		event.dispatchCustomEvent(this.popup, 'wje-popup:content-ready'); // Notify that the content is ready
+	}
+
 	disconnectedCallback() {
+		this.#restorePortaledContent();
 		document.removeEventListener('mousedown', this.#onMenuItemClickCapture, true);
 	}
 
@@ -1310,6 +1476,105 @@ export class Select extends FormAssociatedElement {
 		}
 
 		e.stopPropagation();
+	}
+
+	#syncPortalStyles = (e) => {
+		const container = e.detail?.container;
+
+		if (!(container instanceof HTMLElement) || container !== this.popup._portalContainer) return;
+
+		container.setAttribute('data-wje-select-portal', '');
+		this.#copyPortalCustomProperties(container);
+		for (const footer of this.querySelectorAll(':scope > [slot="footer"]')) {
+			const placeholder = document.createComment('wje-select-portaled-footer');
+			footer.replaceWith(placeholder);
+			this.#portaledFooterRecords.push({ footer, placeholder, parent: this.slotFooter.parentElement });
+			this.slotFooter.before(footer);
+		}
+		this.#portalOptions(container);
+
+		if (container.querySelector('style[data-wje-select-portal-style]')) return;
+
+		const style = document.createElement('style');
+		style.setAttribute('data-wje-select-portal-style', '');
+		style.textContent = Select.portalStyles;
+
+		container.prepend(style);
+	}
+
+	#copyPortalCustomProperties(container) {
+		const style = getComputedStyle(this);
+
+		for (let i = 0; i < style.length; i++) {
+			const prop = style[i];
+
+			if (prop.startsWith('--')) {
+				container.style.setProperty(prop, style.getPropertyValue(prop));
+			}
+		}
+	}
+
+	#syncOptionOwners() {
+		this.getAllOptions().forEach((option) => {
+			option.ownerSelect = this;
+		});
+	}
+
+	#portalOptions(container = this.popup?._portalContainer) {
+		if (!(container instanceof HTMLElement)) return;
+
+		const list = container.querySelector('.list');
+		if (!(list instanceof HTMLElement)) return;
+
+		const options = this.getAllOptions();
+
+		options.forEach((option) => {
+			if (this.#portaledOptionRecords.some((record) => record.option === option)) return;
+			if (!option.parentNode) return;
+
+			const placeholder = document.createComment('wje-select-portaled-option');
+			option.parentNode.insertBefore(placeholder, option);
+
+			option.ownerSelect = this;
+			option.setAttribute('data-wje-select-portaled-option', '');
+			option.addEventListener('wje-option:change', this.optionChange);
+
+			this.#portaledOptionRecords.push({ option, placeholder });
+			list.insertBefore(option, this.emptyState);
+		});
+	}
+
+	#restorePortaledContent = (e) => {
+		if (e && e.composedPath()[0] !== e.currentTarget) return;
+		for (const { footer, placeholder, parent } of this.#portaledFooterRecords) {
+			if (footer.parentNode === parent) placeholder.replaceWith(footer);
+			else placeholder.remove();
+		}
+		this.#portaledFooterRecords = [];
+
+		this.#portaledOptionRecords.forEach(({ option, placeholder }) => {
+			option.removeEventListener('wje-option:change', this.optionChange);
+			option.removeAttribute('data-wje-select-portaled-option');
+
+			if (placeholder.parentNode) {
+				placeholder.parentNode.insertBefore(option, placeholder);
+				placeholder.remove();
+			}
+		});
+
+		this.#portaledOptionRecords = [];
+	}
+
+	#focusFindInput() {
+		if (!this.hasAttribute('find') || !(this.findEl instanceof HTMLElement)) return;
+
+		requestAnimationFrame(() => {
+			const input = this.findEl.input || this.findEl.shadowRoot?.querySelector('input');
+
+			if (input instanceof HTMLElement) {
+				input.focus();
+			}
+		});
 	}
 
 	#syncOptionCheckbox(option) {

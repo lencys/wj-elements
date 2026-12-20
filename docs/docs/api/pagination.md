@@ -59,10 +59,28 @@ import Info from '@site/static/usage/v1/pagination/info/index.md';
 
 <Info />
 
+## Responzívne rozloženie
+
+Ak má komponent menej ako 768 px (`md`), automaticky rozdelí výber počtu záznamov
+a informáciu o rozsahu do súhrnného riadka a navigáciu zobrazí pod nimi. Používa
+CSS container query, takže reaguje na vlastnú dostupnú šírku a nepotrebuje
+responzívny atribút ani JavaScript.
+
+Rozostupy a veľkosti je možné meniť cez CSS custom properties. Jednotlivé časti
+sa dajú cielene štylovať cez `::part()`, napríklad
+`wje-pagination::part(page-size-label)` alebo
+`wje-pagination::part(page-button)`.
+
+import Responsive from '@site/static/usage/v1/pagination/responsive/index.md';
+
+<Responsive />
 
 ## Kedy použiť
 
-Použite `wje-pagination`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.
+Použite `wje-pagination` pri zoznamoch a tabuľkách, ktorých výsledky sú rozdelené
+na viac stránok. Komponent zobrazuje navigáciu, voliteľný rozsah výsledkov
+a voliteľný výber počtu záznamov na stránke; načítanie dát zostáva zodpovednosťou
+nadradenej aplikácie.
 
 ## Kedy nepoužiť
 
@@ -70,13 +88,15 @@ Nepoužívajte ho len ako vizuálny dekoratívny prvok bez interakcie. V takom p
 
 ## Prístupnosť
 
-Vždy prepojte komponent s popisom (`label`/`aria-label`), zachovajte ovládanie klávesnicou a pri validačných chybách zobrazte zrozumiteľnú správu.
+Komponent používa navigačnú rolu, pomenované predchádzajúce a nasledujúce akcie
+a `aria-current="page"` pre aktuálnu stránku. Ak je na jednej obrazovke viac
+paginácií, nastavte každej zrozumiteľný `aria-label`.
 
 ## Odporúčané postupy
 
-- Majte jednotné validačné pravidlá a error stavy naprieč celým formulárom.
-- Pri asynchrónnych operáciách zobrazte stav načítania alebo disabled stav.
-- Pri zložitých formulároch preferujte menšie sekcie a okamžitú spätnú väzbu.
+- Pri veľkom počte stránok obmedzte počet viditeľných tlačidiel cez `max-pages`.
+- Pri načítavaní ďalšej stránky zabráňte opakovaným požiadavkám v nadradenej aplikácii.
+- Pri úpravách vzhľadu preferujte CSS custom properties a shadow parts.
 
 ## Atribúty a vlastnosti
 

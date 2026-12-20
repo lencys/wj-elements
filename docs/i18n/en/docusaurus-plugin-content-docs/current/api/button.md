@@ -2,18 +2,18 @@
 title: 'Button'
 ---
 
-import Props from '@ionic-internal/component-api/v1/button/props.md';
-import Events from '@ionic-internal/component-api/v1/button/events.md';
-import Methods from '@ionic-internal/component-api/v1/button/methods.md';
-import Parts from '@ionic-internal/component-api/v1/button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/button/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/button/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/button/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/button/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/button/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/button/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/button/slots.md';
 
 <head>
   <title>Button | Button</title>
   <meta
     name="description"
-    content="API documentation for wje-button, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Tlačidlá sú klikateľný element, ktorý umožňuje zobraziť text, ikonu, prípadne oboje. Tlačidlá si je možné jednoducho prispôsobiť použitím rôznych atribútov a CSS vlastností."
   />
 </head>
 
@@ -56,7 +56,7 @@ import Caret from '@site/static/usage/v1/button/caret/index.md';
 
 <Caret />
 
-## Button Shape
+## The shape of the button
 
 The `round` property allows you to adjust the shape of the button. By default, the buttons are rectangular with slightly rounded edges. Adding this attribute will increase the roundness of the button.
 
@@ -72,7 +72,7 @@ import FormButton from '@site/static/usage/v1/button/form-button/index.md';
 
 <FormButton />
 
-## Button Fill
+## Button filling
 
 The `Fill` property specifies the background and border fill of the button. By default, the buttons have a `solid` background. Other options are `link` and `outline`.
 
@@ -98,7 +98,22 @@ import Icons from '@site/static/usage/v1/button/icons/index.md';
 
 <Icons />
 
-## Styling
+## Accessible name
+
+When a button has no visible text, for example when it only contains an icon,
+name it with the `label` attribute. The component forwards this value as the
+accessible name of its internal native `button` or `a` element. The standard
+`aria-label` attribute remains supported; when both are set, `label` takes
+precedence.
+
+`label` does not render visible text or a tooltip. To make the description
+visible on hover as well, set the `tooltip` attribute separately.
+
+import AccessibleLabel from '@site/static/usage/v1/button/accessible-label/index.md';
+
+<AccessibleLabel />
+
+## Editing styles
 
 ### Button colors
 
@@ -116,34 +131,35 @@ import Outline from '@site/static/usage/v1/button/outline/index.md';
 
 <Outline />
 
-### CSS Custom Properties
+### CSS custom variables
 
-This example focuses on visual tuning. It changes the appearance with CSS variables or custom styles without changing the HTML structure.
+The demonstration focuses on visual tuning. The appearance changes via CSS variables or custom styles without the need to change the HTML structure.
 
 import Custom from '@site/static/usage/v1/button/theming/css-properties/index.md';
 
 <Custom />
 
-
 ## When to use
 
-Use `wje-button` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-button` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an atypical case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Visible button text usually provides its accessible name automatically. For
+icon-only buttons, use `label` or `aria-label`. The component forwards disabled
+and toggle states to its internal native control.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -155,11 +171,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

@@ -2,7 +2,7 @@
 <template>
   <wje-toolbar>
     <wje-breadcrumbs slot="start" max-items="3" items-before-collapse="1" routerlinks>
-      <wje-breadcrumb route="">
+      <wje-breadcrumb route="" title="Home" aria-label="Home">
         <wje-icon slot="start" name="home"></wje-icon>
         <wje-icon slot="separator" name="minus" size="small" class="custom"></wje-icon>
       </wje-breadcrumb>

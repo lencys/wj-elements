@@ -2,18 +2,18 @@
 title: 'Pagination'
 ---
 
-import Props from '@ionic-internal/component-api/v1/pagination/props.md';
-import Events from '@ionic-internal/component-api/v1/pagination/events.md';
-import Methods from '@ionic-internal/component-api/v1/pagination/methods.md';
-import Parts from '@ionic-internal/component-api/v1/pagination/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/pagination/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/pagination/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/pagination/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/pagination/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/pagination/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/pagination/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/pagination/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/pagination/slots.md';
 
 <head>
   <title>Pagination | Pagination component in applications</title>
   <meta
     name="description"
-    content="API documentation for wje-pagination, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="API dokumentácia pre wje-pagination vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
   />
 </head>
 
@@ -21,7 +21,7 @@ The `Pagination` component is used to display pagination in applications. It all
 
 ## Basic use
 
-This example presents the simplest pagination with default controls and page display.
+The sample represents the simplest pagination with default controls and page view.
 
 import Basic from '@site/static/usage/v1/pagination/basic/index.md';
 
@@ -29,7 +29,7 @@ import Basic from '@site/static/usage/v1/pagination/basic/index.md';
 
 ## Max pages
 
-This example limits how many page links stay visible at once, making it easier to see how long paginations are condensed.
+The preview limits the number of pages displayed at a time, so you can clearly see the truncation of longer pagination.
 
 import MaxPages from '@site/static/usage/v1/pagination/max-pages/index.md';
 
@@ -37,7 +37,7 @@ import MaxPages from '@site/static/usage/v1/pagination/max-pages/index.md';
 
 ## Round
 
-This example changes the shape of pagination controls to a round variant, which alters the overall visual tone.
+The preview changes the shape of the pagination elements to a round variant, which will affect the overall visual character of the navigation.
 
 import Round from '@site/static/usage/v1/pagination/round/index.md';
 
@@ -45,7 +45,7 @@ import Round from '@site/static/usage/v1/pagination/round/index.md';
 
 ## First, Last Buttons
 
-This example focuses on the button-style pagination pattern where previous and next actions are visually dominant.
+The demonstration focuses on the button form of pagination, where the actions of the previous and next page dominate.
 
 import Buttons from '@site/static/usage/v1/pagination/buttons/index.md';
 
@@ -53,32 +53,52 @@ import Buttons from '@site/static/usage/v1/pagination/buttons/index.md';
 
 ## Show info
 
-This example adds textual pagination state, such as the current page or result range, next to the controls.
+The preview adds textual status information to the pagination, such as the current page or range of results.
 
 import Info from '@site/static/usage/v1/pagination/info/index.md';
 
 <Info />
 
+## Responsive layout
+
+When the component is narrower than 768 px (`md`), it automatically separates
+the page-size selector and item range into a summary row and places page
+navigation below it. A CSS container query makes the component respond to its
+own available width without a responsive attribute or JavaScript.
+
+Spacing and dimensions can be changed with CSS custom properties. Individual
+elements can be targeted with `::part()`, for example
+`wje-pagination::part(page-size-label)` or
+`wje-pagination::part(page-button)`.
+
+import Responsive from '@site/static/usage/v1/pagination/responsive/index.md';
+
+<Responsive />
 
 ## When to use
 
-Use `wje-pagination` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-pagination` for lists and tables whose results are divided into
+multiple pages. It renders navigation, an optional item range, and an optional
+page-size selector; loading the data remains the parent application's
+responsibility.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+The component uses a navigation role, named previous and next actions, and
+`aria-current="page"` for the active page. When multiple paginations appear on
+the same screen, give each one a descriptive `aria-label`.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Limit the number of visible page buttons with `max-pages` for large result sets.
+- Prevent duplicate requests in the parent application while a page is loading.
+- Prefer CSS custom properties and shadow parts when changing the appearance.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -90,11 +110,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

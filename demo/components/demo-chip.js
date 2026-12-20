@@ -70,21 +70,21 @@ template.innerHTML = `
 
     <h2>Slottings</h2>
     <p class="description">
-      Slotovanie obsahu: do chipu môžeš vložiť ľubovoľné komponenty (napr. <span class="tok tag">&lt;wje-avatar&gt;</span>, <span class="tok tag">&lt;wje-label&gt;</span>, <span class="tok tag">&lt;wje-icon&gt;</span>).
+      Slotovanie obsahu: leading prvky vlož do <span class="tok attr">slot="start"</span>, text nechaj v default slote a trailing prvky do <span class="tok attr">slot="end"</span>.
       Druhý príklad používa <span class="tok attr">removable</span> a ukazuje kombináciu ikon + label.
     </p>
     <div class="playground">
       <div class="content">
         <wje-chip>
-          <wje-avatar>
+          <wje-avatar slot="start">
             <wje-img src="/assets/img/avatar.svg"></wje-img>
           </wje-avatar>
           <wje-label>Avatar Chip</wje-label>
-          <wje-icon name="circle-xmark"></wje-icon>
+          <wje-icon slot="end" name="circle-xmark"></wje-icon>
         </wje-chip>
 
         <wje-chip removable>
-          <wje-icon name="location-pin" color="complete"></wje-icon>
+          <wje-icon slot="start" name="location-pin" color="complete"></wje-icon>
           <wje-label>Icon Chip</wje-label>
         </wje-chip>
       </div>

@@ -27,6 +27,7 @@ export default class TabGroup extends WJElement {
         this._instanceId = ++TabGroup._instanceId;
         this._lastNavWidth = null;
         this._initialized = false;
+        this._moreWidth = 0;
     }
 
     /**
@@ -312,21 +313,53 @@ export default class TabGroup extends WJElement {
      * @returns {void} Does not return any value.
      */
     initTabMetrics() {
-        const tabs = Array.from(this.querySelectorAll('wje-tab'));
-
-        // všetko do nav – LEN RAZ
-        tabs.forEach(tab => tab.setAttribute('slot', 'nav'));
-
         requestAnimationFrame(() => {
-            this._tabMetrics = tabs.map(tab => ({
-                el: tab,
-                width: tab.getBoundingClientRect().width
-            }));
-
+            this._tabMetrics = this.measureTabMetrics();
+            this.measureMoreWidth();
             this._initialized = true;
             this.checkOverflow(); // prvý výpočet
             this._lastNavWidth = this.nav.getBoundingClientRect().width;
         });
+    }
+
+    /**
+     * Measures current tab widths while all tabs are temporarily placed into the main nav slot.
+     * @returns {Array<{el: Element, width: number}>}
+     */
+    measureTabMetrics() {
+        const tabs = Array.from(this.querySelectorAll('wje-tab'));
+
+        tabs.forEach(tab => tab.setAttribute('slot', 'nav'));
+
+        return tabs.map(tab => ({
+            el: tab,
+            width: tab.getBoundingClientRect().width
+        }));
+    }
+
+    /**
+     * Stores the measured width of the more dropdown trigger when available.
+     * @returns {void}
+     */
+    measureMoreWidth() {
+        const wasHidden = this.moreDropdown.hidden;
+        const previousVisibility = this.moreDropdown.style.visibility;
+
+        if (wasHidden) {
+            this.moreDropdown.hidden = false;
+            this.moreDropdown.style.visibility = 'hidden';
+        }
+
+        const width = this.moreDropdown.getBoundingClientRect().width || 0;
+
+        if (wasHidden) {
+            this.moreDropdown.hidden = true;
+            this.moreDropdown.style.visibility = previousVisibility;
+        }
+
+        if (width > 0) {
+            this._moreWidth = width;
+        }
     }
 
     /**
@@ -337,22 +370,35 @@ export default class TabGroup extends WJElement {
     checkOverflow() {
         if (!this._initialized) return;
 
+        this._tabMetrics = this.measureTabMetrics();
+        this.measureMoreWidth();
+
         const navWidth = this.nav.getBoundingClientRect().width;
-        const moreWidth = this.moreDropdown.offsetWidth || 48;
+        const moreWidth = this._moreWidth || 48;
+        const totalWidth = this._tabMetrics.reduce((sum, { width }) => sum + width, 0);
+
+        if (totalWidth <= navWidth) {
+            this._tabMetrics.forEach(({ el }) => el.setAttribute('slot', 'nav'));
+            this.toggleMoreVisibility();
+            this.dropdownActive(this.getActiveTab()?.[0]);
+            return;
+        }
 
         let used = 0;
         let overflowStarted = false;
+        const availableWidth = Math.max(navWidth - moreWidth, 0);
 
         for (const { el, width } of this._tabMetrics) {
             used += width;
 
-            const shouldOverflow = used + moreWidth > navWidth;
+            const shouldOverflow = used > availableWidth;
 
             el.setAttribute('slot', shouldOverflow || overflowStarted ? 'more' : 'nav');
             overflowStarted ||= shouldOverflow;
         }
 
         this.toggleMoreVisibility();
+        this.dropdownActive(this.getActiveTab()?.[0]);
     }
 
     /**
@@ -362,6 +408,11 @@ export default class TabGroup extends WJElement {
      * @returns {void} This method does not return any value.
      */
     dropdownActive(el) {
+        if (!el) {
+            this.moreDropdown.classList.remove('dropdown-active');
+            return;
+        }
+
         if(el.classList.contains('active')) {
             if(el.getAttribute('slot') === 'more')
                 this.moreDropdown.classList.add('dropdown-active');

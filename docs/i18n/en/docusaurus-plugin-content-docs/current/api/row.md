@@ -2,18 +2,18 @@
 title: 'Row'
 ---
 
-import Props from '@ionic-internal/component-api/v1/row/props.md';
-import Events from '@ionic-internal/component-api/v1/row/events.md';
-import Methods from '@ionic-internal/component-api/v1/row/methods.md';
-import Parts from '@ionic-internal/component-api/v1/row/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/row/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/row/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/row/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/row/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/row/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/row/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/row/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/row/slots.md';
 
 <head>
   <title>Row | Horizontal container for Grid system</title>
   <meta
     name="description"
-    content="API documentation for wje-row, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Row (Riadok) je základným prvkom responzívneho Grid systému a slúži ako horizontálny kontajner na usporiadanie a zarovnanie stĺpcov (columns)."
   />
 </head>
 
@@ -25,30 +25,29 @@ Row is the basic element of a responsive [Grid](./grid) system and serves as a h
 
 :::note Note
 
-For more information on using **Row**, navigate to the [**Grid**](./grid) system documentation.
+For more information on using **Row**, navigate to the [**Grid**] system documentation(./grid).
 
 :::
 
-
 ## When to use
 
-Use `wje-row` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-row` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -60,11 +59,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

@@ -5,19 +5,19 @@ title: Route
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-import Props from '@ionic-internal/component-api/v1/route/props.md';
-import Events from '@ionic-internal/component-api/v1/route/events.md';
-import Methods from '@ionic-internal/component-api/v1/route/methods.md';
-import Parts from '@ionic-internal/component-api/v1/route/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/route/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/route/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/route/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/route/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/route/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/route/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/route/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/route/slots.md';
 
 {' '}
 
 <title>Route | API Route Component for WebJET Elements</title>
 <meta
     name="description"
-    content="The Route component renders the selected component when the value in its url property matches the URL in the browser."
+    content="Komponenta Route vykreslí zvolený komponent keď sa hodnota v jeho vlastnosti url zhoduje s URL v prehliadači."
   />
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -41,26 +41,25 @@ interface NavigationHookOptions {
 }
 ```
 
-
 ## When to use
 
-Use `wje-route` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-route` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent item terminology across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -72,11 +71,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

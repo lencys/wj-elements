@@ -113,7 +113,7 @@
       <wje-header sticky>
         <wje-img src="./demo/assets/img/logo-light.png" id="logo-light" alt="WJ Elements" class="logo"></wje-img>
         <wje-img src="./demo/assets/img/logo-dark.png" id="logo-dark" alt="WJ Elements" class="logo"></wje-img>
-        <wje-menu-button id="open" content-id="sidebar">
+        <wje-menu-button id="open" content-id="sidebar" aria-label="Open navigation">
           <wje-button variant="link" stop-propagation="false"><wje-icon name="menu"></wje-icon></wje-button>
         </wje-menu-button>
 
@@ -122,9 +122,10 @@
           <wje-icon name="moon" slot="toggle" state="off"></wje-icon>
         </wje-button>
       </wje-header>
+      <button class="demo-menu-backdrop" type="button" aria-label="Close navigation"></button>
       <wje-container>
         <wje-aside id="sidebar" width="240px" top="60px" variant="top-start" fixed>
-          <wje-menu-button id="close" content-id="sidebar">
+          <wje-menu-button id="close" content-id="sidebar" aria-label="Close navigation">
             <wje-button variant="link" stop-propagation="false"><wje-icon name="x"></wje-icon></wje-button>
           </wje-menu-button>
           <wje-menu id="navigation" variant="nav" active>
@@ -195,7 +196,7 @@
         <wje-container indent="240px" vertical>
           <wje-toolbar sticky style="--wje-toolbar-top: 60px;">
             <wje-breadcrumbs slot="start">
-              <wje-breadcrumb href="/home"><wje-icon slot="start" name="home"></wje-icon></wje-breadcrumb>
+              <wje-breadcrumb href="/home" title="Home" aria-label="Home"><wje-icon slot="start" name="home"></wje-icon></wje-breadcrumb>
               <wje-breadcrumb href="/photography">Photography</wje-breadcrumb>
               <wje-breadcrumb href="/cameras">Cameras</wje-breadcrumb>
               <wje-breadcrumb href="/film">Film</wje-breadcrumb>

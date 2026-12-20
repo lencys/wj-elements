@@ -116,6 +116,73 @@ template.innerHTML = `<h1>Orgchart</h1>
       </div>
     </div>
     
+    <!-- VIRTUAL -->
+
+    <h2>Virtual item</h2>
+    <p class="description">
+      Atribút <span class="tok attr">virtual</span> na <span class="tok tag">&lt;wje-orgchart-item&gt;</span>
+      vytvorí technický uzol bez vlastnej karty. Používa sa vtedy, keď má dátová entita podriadené položky,
+      ale sama nemá byť viditeľnou dlaždicou. Vnorený <span class="tok tag">&lt;wje-orgchart&gt;</span> môže mať
+      atribút <span class="tok attr">flat</span>, aby nevytvoril ďalšiu vizuálnu úroveň.
+    </p>
+    <div class="playground">
+      <div class="content" style="width: auto;">
+        <wje-orgchart>
+          <wje-orgchart-item>
+            Parent
+            <wje-orgchart slot="child">
+              <wje-orgchart-item title="Tralala">
+                TL
+                <wje-orgchart slot="child">
+                  <wje-orgchart-group title="Dep.0">
+                    <wje-orgchart-item>A1</wje-orgchart-item>
+                  </wje-orgchart-group>
+                </wje-orgchart>
+              </wje-orgchart-item>
+
+              <wje-orgchart-item virtual>
+                <wje-orgchart slot="child" flat>
+                  <wje-orgchart-group title="Presales">
+                    <wje-orgchart-item>F1</wje-orgchart-item>
+                  </wje-orgchart-group>
+                </wje-orgchart>
+              </wje-orgchart-item>
+
+              <wje-orgchart-item virtual>
+                <wje-orgchart slot="child" flat>
+                  <wje-orgchart-group title="Dep.1">
+                    <wje-orgchart-item>B1</wje-orgchart-item>
+                  </wje-orgchart-group>
+
+                  <wje-orgchart-group title="Dep.2">
+                    <wje-orgchart-item>C1</wje-orgchart-item>
+                  </wje-orgchart-group>
+
+                  <wje-orgchart-item>
+                    D1
+                    <wje-orgchart slot="child">
+                      <wje-orgchart-group title="Dep.0">
+                        <wje-orgchart-item>A1</wje-orgchart-item>
+                      </wje-orgchart-group>
+                    </wje-orgchart>
+                  </wje-orgchart-item>
+                </wje-orgchart>
+              </wje-orgchart-item>
+
+              <wje-orgchart-item virtual>
+                <wje-orgchart slot="child" flat>
+                  <wje-orgchart-group title="Presales">
+                    <wje-orgchart-item>E1</wje-orgchart-item>
+                  </wje-orgchart-group>
+                </wje-orgchart>
+              </wje-orgchart-item>
+
+            </wje-orgchart>
+          </wje-orgchart-item>
+        </wje-orgchart>
+      </div>
+    </div>
+
     <!-- LINE -->
 
     <h2>Line</h2>

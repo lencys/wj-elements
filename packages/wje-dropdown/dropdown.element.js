@@ -8,10 +8,26 @@ import Popup from '../wje-popup/popup.element.js';
  * @status stable
  * @augments {WJElement}
  * @csspart native - The native part of the dropdown.
+ * @csspart popup-native - The exported native popup panel part.
+ * @csspart backdrop - The exported mobile bottom sheet backdrop part.
  * @slot trigger - The slot for the trigger of the dropdown.
  * @slot - The default slot for the dropdown.
+ * @property {boolean} stayOpen - Ponechá panel otvorený pri kliknutí mimo alebo na mobilné pozadie; explicitné zatvorenie zostáva funkčné.
+ * @attribute {boolean} stay-open - Vypína zatváranie kliknutím mimo; predvolene je vypnutý.
+ * @property {string} mobilePresentation - Enables a responsive presentation, currently "bottom-sheet".
+ * @property {string} mobileBreakPoint - Viewport width where the mobile presentation becomes active. Defaults to "768".
+ * @attribute {string} mobile-presentation - Enables a responsive presentation, currently "bottom-sheet".
+ * @attribute {string} mobile-break-point - Viewport width where the mobile presentation becomes active. Defaults to "768".
  * // @fires wje-dropdown:open - Event fired when the dropdown is opened.
  * // @fires wje-dropdown:close - Event fired when the dropdown is closed.
+ * @cssproperty [--wje-popup-backdrop-background=var(--wje-backdrop)] - Backdrop background used by mobile bottom sheet dropdowns.
+ * @cssproperty [--wje-popup-backdrop-opacity=1] - Backdrop opacity used by mobile bottom sheet dropdowns.
+ * @cssproperty [--wje-popup-mobile-background=var(--wje-select-options-background-color)] - Background of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-border-radius=var(--wje-border-radius-large) var(--wje-border-radius-large) 0 0] - Border radius of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-box-shadow=0 -8px 32px rgba(0, 0, 0, 0.16)] - Shadow of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-max-height=90vh] - Maximum height of the mobile bottom sheet panel.
+ * @cssproperty [--wje-popup-mobile-transition-duration=250ms] - Transition duration for the mobile bottom sheet and backdrop.
+ * @cssproperty [--wje-popup-mobile-transition-easing=ease] - Transition easing for the mobile bottom sheet and backdrop.
  * @tag wje-dropdown
  */
 export default class Dropdown extends WJElement {
@@ -81,6 +97,46 @@ export default class Dropdown extends WJElement {
     }
 
     /**
+     * Zapne alebo vypne blokovanie zatvorenia kliknutím mimo panelu.
+     * @param {boolean} value Či má panel zostať otvorený pri kliknutí mimo.
+     */
+    set stayOpen(value) {
+        this.toggleAttribute('stay-open', Boolean(value));
+    }
+
+    /**
+     * Určuje, či panel ignoruje kliknutia mimo vrátane mobilného pozadia.
+     * @returns {boolean} True, ak je blokovanie zapnuté.
+     */
+    get stayOpen() {
+        return this.hasAttribute('stay-open');
+    }
+
+    set mobilePresentation(value) {
+        if (value) {
+            this.setAttribute('mobile-presentation', value);
+        } else {
+            this.removeAttribute('mobile-presentation');
+        }
+    }
+
+    get mobilePresentation() {
+        return this.getAttribute('mobile-presentation');
+    }
+
+    set mobileBreakPoint(value) {
+        if (value) {
+            this.setAttribute('mobile-break-point', value);
+        } else {
+            this.removeAttribute('mobile-break-point');
+        }
+    }
+
+    get mobileBreakPoint() {
+        return this.getAttribute('mobile-break-point') || '768';
+    }
+
+    /**
      * Sets the placement of the dropdown.
      * @type {string}
      */
@@ -91,7 +147,22 @@ export default class Dropdown extends WJElement {
      * @returns {string[]}
      */
     static get observedAttributes() {
-        return ['active'];
+        return ['active', 'mobile-presentation', 'mobile-break-point', 'stay-open'];
+    }
+
+    /**
+     * Prenesie zmenu zatvárania do existujúceho popupu bez prekreslenia otvoreného obsahu.
+     * Ostatné atribúty spracuje štandardný lifecycle komponentu.
+     * @param {string} name Názov zmeneného atribútu.
+     * @param {string|null} oldValue Pôvodná hodnota.
+     * @param {string|null} newValue Nová hodnota.
+     */
+    attributeChangedCallback(name, oldValue, newValue) {
+        if (name === 'stay-open') {
+            this.popup?.toggleAttribute(name, this.stayOpen);
+            return;
+        }
+        super.attributeChangedCallback?.(name, oldValue, newValue);
     }
 
     /**
@@ -145,10 +216,16 @@ export default class Dropdown extends WJElement {
         let popup = document.createElement('wje-popup');
         popup.setAttribute('placement', this.placement);
         popup.setAttribute('offset', this.offset);
+        popup.toggleAttribute('stay-open', this.stayOpen);
         popup.setAttribute('part', 'popup');
+        popup.setAttribute('exportparts', 'native:popup-native, backdrop:backdrop');
 
-        if(this.isPortaled)
-            popup.setAttribute('portal', this.portaled);
+        if (this.mobilePresentation) {
+            popup.setAttribute('mobile-presentation', this.mobilePresentation);
+            popup.setAttribute('mobile-break-point', this.mobileBreakPoint);
+        }
+
+        if (this.isPortaled) popup.setAttribute('portal', this.portaled);
 
         popup.append(anchorSlot, slot);
 
@@ -169,6 +246,9 @@ export default class Dropdown extends WJElement {
      * Adds event listeners for the mouseenter and mouseleave events.
      */
     afterDraw() {
+        this.syncPopupOwner();
+        this.syncOwnedContentOwner();
+
         event.addListener(this, 'wje-popup:hide', null, this.popupHideCallback);
 
         // Close when any actionable wje-menu-item inside the popup is clicked (works across Shadow DOM via composed path)
@@ -183,10 +263,10 @@ export default class Dropdown extends WJElement {
 
         if (this.hasAttribute('collapsible')) {
             event.addListener(
-              Array.from(this.querySelectorAll('wje-menu-item')),
-              'click',
-              'wje-menu-item:click',
-              this.onClose
+                Array.from(this.querySelectorAll('wje-menu-item')),
+                'click',
+                'wje-menu-item:click',
+                this.onClose
             );
         }
 
@@ -209,11 +289,80 @@ export default class Dropdown extends WJElement {
         this.anchorSlot?.removeEventListener('slotchange', this.onSlotChange);
     }
 
+    /**
+     * Handles popup hide events and closes only the dropdown that owns the popup.
+     * This prevents nested dropdowns from collapsing their parent dropdown when the
+     * child popup is hidden.
+     * @param {Event} e The popup hide event.
+     */
     popupHideCallback = (e) => {
-        if (this.classList.contains('active') && e.target.tagName === "WJE-DROPDOWN") {
+        if (this.classList.contains('active') && e.target === this) {
             this.toggleCallback(e);
         }
     };
+
+    /**
+     * Assigns the current dropdown instance as the owner of its popup layers.
+     * Owner metadata is later used to resolve which dropdown should react to
+     * delegated menu-item clicks, including portaled popup content.
+     */
+    syncPopupOwner() {
+        if (!this.popup) return;
+
+        this.popup.ownerDropdown = this;
+
+        if (this.popup.native) {
+            this.popup.native.ownerDropdown = this;
+        }
+
+        if (this.popup.floatingEl) {
+            this.popup.floatingEl.ownerDropdown = this;
+        }
+    }
+
+    /**
+     * Recursively assigns owner metadata to the dropdown content subtree while
+     * leaving nested dropdown roots untouched, so each nested dropdown can keep
+     * its own ownership boundary.
+     * @param {HTMLElement} [root] The subtree root whose children should inherit this dropdown owner. Defaults to the current dropdown.
+     */
+    syncOwnedContentOwner(root = this) {
+        const children = Array.from(root.children || []);
+
+        for (const child of children) {
+            if (child.tagName === 'WJE-DROPDOWN' && child !== this) {
+                continue;
+            }
+
+            child.ownerDropdown = this;
+            this.syncOwnedContentOwner(child);
+        }
+    }
+
+    /**
+     * Resolves the dropdown that owns a clicked menu item. The lookup prefers
+     * explicit owner metadata and falls back to DOM traversal so both regular
+     * and portaled dropdown content can be scoped correctly.
+     * @param {EventTarget[]} path The composed event path.
+     * @param {HTMLElement} item The clicked menu item element.
+     * @returns {HTMLElement|null} The owning dropdown element or null when it cannot be resolved.
+     */
+    getMenuItemOwner(path, item) {
+        if (item?.ownerDropdown) return item.ownerDropdown;
+
+        if (item?.closest) {
+            const closestDropdown = item.closest('wje-dropdown');
+            if (closestDropdown) return closestDropdown;
+        }
+
+        const ownerFromPath = path.find((node) => node?.ownerDropdown)?.ownerDropdown;
+        if (ownerFromPath) return ownerFromPath;
+
+        const dropdownFromPath = path.find((node) => node?.tagName === 'WJE-DROPDOWN');
+        if (dropdownFromPath) return dropdownFromPath;
+
+        return null;
+    }
 
     /**
      * Handles delegated clicks from inside the popup and closes the dropdown when a leaf menu item is selected.
@@ -225,6 +374,9 @@ export default class Dropdown extends WJElement {
         const item = path.find((n) => n && n.tagName === 'WJE-MENU-ITEM');
         if (!item) return;
 
+        const owner = this.getMenuItemOwner(path, item);
+        if (owner && owner !== this) return;
+
         // Ignore disabled items
         if (item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return;
 
@@ -233,7 +385,7 @@ export default class Dropdown extends WJElement {
 
         // Leaf item selected -> close dropdown (which calls popup.hide(true) inside onClose)
         this.onClose();
-    }
+    };
 
     /**
      * @summary Toggles the dropdown element between active and inactive states.
@@ -280,6 +432,7 @@ export default class Dropdown extends WJElement {
                 }
 
                 this.popup.show(true); // Show tooltip
+                this.syncPopupOwner();
 
                 event.addListener(document, 'wje-menu-item:click', null, this.#onMenuItemCustom, false);
 
@@ -329,7 +482,7 @@ export default class Dropdown extends WJElement {
                 this.classList.add('active');
                 this.popup.show(true);
             });
-    }
+    };
 
     /**
      * Syncs ARIA attributes for the trigger element.
@@ -351,8 +504,10 @@ export default class Dropdown extends WJElement {
         const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
         if (!this.popup || !this.popup.floatingEl || !path.includes(this.popup.floatingEl)) return;
 
-        const item = path.find(n => n && n.tagName === 'WJE-MENU-ITEM');
+        const item = path.find((n) => n && n.tagName === 'WJE-MENU-ITEM');
         if (!item) return;
+        const owner = this.getMenuItemOwner(path, item);
+        if (owner && owner !== this) return;
         if (item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true') return;
         if (item.hasAttribute('has-submenu')) return; // parent; nezatváraj
 
@@ -360,5 +515,5 @@ export default class Dropdown extends WJElement {
         // aby fungovali aj tvoje app-level listenery (riadok 480).
         this.classList.remove('active');
         this.popup.hide(true);
-    }
+    };
 }

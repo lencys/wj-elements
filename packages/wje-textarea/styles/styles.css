@@ -214,12 +214,12 @@ slot[name='error'] {
     max-width: 100%;
     min-width: auto;
     border-radius: 50px;
-    background: black;
+    background-color: var(--wje-textarea-error-background-color, var(--wje-tooltip-background));
     padding: 0.25rem 0.5rem;
     top: 0;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: white;
+    color: var(--wje-textarea-error-color, var(--wje-tooltip-color));
     font-size: var(--wje-font-size-small);
     width: max-content;
     line-height: normal;

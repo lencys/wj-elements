@@ -2,18 +2,18 @@
 title: 'MenuLabel'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu-label/props.md';
-import Events from '@ionic-internal/component-api/v1/menu-label/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu-label/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu-label/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu-label/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu-label/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/menu-label/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/menu-label/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/menu-label/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/menu-label/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/menu-label/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/menu-label/slots.md';
 
 <head>
   <title>MenuLabel | Element for displaying descriptive text of navigation items.</title>
   <meta
     name="description"
-    content="API documentation for wje-menu-label, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="MenuLabel je podriadený elementu Menu. a môže predstavovať napríklad aj popisný text pre navigačné položky. Pre príklady použitia MenuLabel prejdite na stránku dokumentácie elementu."
   />
 </head>
 
@@ -21,29 +21,28 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The MenuLabel is a child of the [Menu.](./menu) element and can also represent, for example, descriptive text for navigation items.
+MenuLabel is a child of the [Menu.](./menu) element and can also represent, for example, descriptive text for navigation items.
 For examples of MenuLabel usage, go to the [**Menu**] element documentation page(./menu).
-
 
 ## When to use
 
-Use `wje-menu-label` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-menu-label` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -55,11 +54,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

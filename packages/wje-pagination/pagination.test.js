@@ -94,6 +94,20 @@ describe('Pagination Component', () => {
         expect(button.hasAttribute('disabled')).to.be.false;
     });
 
+    it('sets accessible labels through the button label API', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="100" show-first-button show-last-button></wje-pagination>'
+        );
+        const buttons = ['first', 'previous', 'next', 'last'].map((name) =>
+            el.shadowRoot.querySelector(`[part~="${name}-button"]`)
+        );
+
+        buttons.forEach((button) => {
+            expect(button).to.exist;
+            expect(button.getAttribute('label')).to.equal(button.title);
+        });
+    });
+
     it('sets navigation role on host and aria-current on current page', async () => {
         const el = await fixture('<wje-pagination total-items="100" page="0"></wje-pagination>');
         await el.updateComplete;
@@ -122,6 +136,45 @@ describe('Pagination Component', () => {
         await last.updateComplete;
         const infoAfter = last.shadowRoot.querySelector('.info');
         expect(infoAfter.textContent.replace(/\s+/g, ' ').trim()).to.include('25 - 30');
+    });
+
+    it('groups page-size and info controls and exposes styling parts', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="231" page-size="10" show-info show-page-size-options></wje-pagination>'
+        );
+        await el.updateComplete;
+
+        expect(el.shadowRoot.querySelector('[part="summary"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part="page-size"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part="page-size-label"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part="page-size-select"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part="info"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part="pages"]')).to.exist;
+        expect(el.shadowRoot.querySelector('[part~="page-button"]')).to.exist;
+    });
+
+    it('portals the page-size options outside the pagination container', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="231" page-size="10" show-page-size-options></wje-pagination>'
+        );
+        await el.updateComplete;
+
+        const select = el.shadowRoot.querySelector('[part="page-size-select"]');
+
+        expect(select.hasAttribute('portaled')).to.be.true;
+    });
+
+    it('stacks the pagination below its md container width', async () => {
+        const el = await fixture(
+            '<wje-pagination style="width: 600px" total-items="231" page-size="10" show-info show-page-size-options></wje-pagination>'
+        );
+        await aTimeout(50);
+
+        const native = el.shadowRoot.querySelector('.native-pagination');
+        const label = el.shadowRoot.querySelector('.page-size-label');
+
+        expect(getComputedStyle(native).flexDirection).to.equal('column');
+        expect(getComputedStyle(label).display).to.not.equal('none');
     });
 
     it('should dispatch page-change event when page is changed', async function () {

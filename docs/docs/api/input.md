@@ -52,6 +52,16 @@ import Standard from '@site/static/usage/v1/input/standard/index.md';
 
 <Standard />
 
+## Number
+
+Ukážka zobrazuje `type="number"` s desatinným krokom `step="0.01"` a atribútom
+`inputmode="decimal"`. Porovnáva variant s `clearable` a bez neho; pri `clearable`
+ostávajú natívne šípky zachované a tlačidlo na vymazanie je pred nimi.
+
+import Number from '@site/static/usage/v1/input/number/index.md';
+
+<Number />
+
 ## Standard vo formulári
 
 Ukážka kombinuje štandardný variant inputu s formulárovým kontextom, aby bolo jasné, ako sa správa v bežnom formulárovom layoute.
@@ -74,7 +84,9 @@ import Search from '@site/static/usage/v1/input/search/index.md';
 
 ## Pickers
 
-V kombinácii s elementorm `Button` vytvorí plnohodnotné vyhľadávacie pole.
+Ukážka prepája `wje-input` s komponentmi `wje-icon-picker` a `wje-color-picker` cez
+`wje-dropdown` v slote `start`. Trigger zostáva súčasťou inputu, picker sa otvorí ako overlay
+a po výbere dispatchne `select` event, ktorý okamžite aktualizuje hodnotu nadradeného inputu.
 
 import Pickers from '@site/static/usage/v1/input/pickers/index.md';
 
@@ -87,6 +99,8 @@ V kombinácii s elementorm `Button` vytvorí plnohodnotné vyhľadávacie pole.
 import Clearable from '@site/static/usage/v1/input/clearable/index.md';
 
 <Clearable />
+
+Clearable input rezervuje miesto pre tlačidlo vymazania aj pri dlhých hodnotách. Pri `type="number"` počíta aj s natívnym number ovládaním, takže clear tlačidlo neprekrýva šípky pre zmenu hodnoty.
 
 
 ## Kedy použiť

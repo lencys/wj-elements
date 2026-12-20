@@ -2781,7 +2781,7 @@
           "mutable": true,
           "attr": "label",
           "reflectToAttr": false,
-          "docs": "Specifies the value of the help text in the help.",
+          "docs": "Specifies the accessible label for the button. When the tooltip attribute is present without a custom value, it is also used as fallback tooltip text.",
           "docsTags": [],
           "default": "undefined",
           "values": [
@@ -2803,7 +2803,29 @@
           "mutable": true,
           "attr": "label-success",
           "reflectToAttr": false,
-          "docs": "Specifies the value of the help text in the help after a successful copy.",
+          "docs": "Specifies the tooltip text after a successful copy. Used only when the tooltip attribute is present.",
+          "docsTags": [],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "tooltip",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "tooltip",
+          "reflectToAttr": false,
+          "docs": "Enables the tooltip. When set to a string, the value is used as the default tooltip content.",
           "docsTags": [],
           "default": "undefined",
           "values": [

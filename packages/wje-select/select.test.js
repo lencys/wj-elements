@@ -25,6 +25,7 @@ async function loadWjeModulesOnce() {
 }
 
 let restoreFetch;
+let fetchSearchOptions;
 
 // Minimal fetch stub for tests:
 // - Prevents 404s for SVG icons used by <wje-icon> / <wje-select>
@@ -55,6 +56,10 @@ function installFetchStub() {
 
   window.fetch = async (url, options) => {
     const u = String(url);
+
+    if (u.includes('/api/options-search') && fetchSearchOptions) {
+      return jsonResponse(await fetchSearchOptions(new URL(u), options?.signal));
+    }
 
     if (u.includes('/api/options')) {
       return jsonResponse([]);
@@ -215,6 +220,179 @@ describe('<wje-select>', () => {
       const popup = el.shadowRoot.querySelector('wje-popup');
       expect(popup.hasAttribute('manual')).to.equal(true);
     });
+
+    it('passes the portaled attribute through to the popup portal attribute', async () => {
+      const el = await fixture(html`
+        <wje-select portaled="dialog">
+          ${checkTemplate()}
+          <wje-option value="a">A</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      expect(popup.getAttribute('portal')).to.equal('dialog');
+    });
+  });
+
+  describe('<wje-popup> sizing regression', () => {
+    it('keeps plain size popups locked to the anchor width without content-aware opt-in', async () => {
+      const popup = await fixture(html`
+        <wje-popup size>
+          <button slot="anchor" style="width: 120px;">Open</button>
+          <div style="width: 320px; height: 20px;">Wide content</div>
+        </wje-popup>
+      `);
+      await popup.updateComplete;
+
+      const anchor = popup.querySelector('[slot="anchor"]');
+      popup.show(false);
+      await nextFrame();
+      await nextFrame();
+
+      const native = popup.floatingEl;
+      const anchorWidth = anchor.getBoundingClientRect().width;
+      const nativeWidth = native.getBoundingClientRect().width;
+
+      expect(Math.abs(nativeWidth - anchorWidth)).to.be.lessThan(2);
+
+      popup.hide(false);
+    });
+  });
+
+  describe('portaled popup behavior', () => {
+    it('mounts popup content into a portal on show and restores it on hide', async () => {
+      const el = await fixture(html`
+        <wje-select portaled>
+          ${checkTemplate()}
+          <wje-option value="a">A</wje-option>
+          <wje-option value="b">B</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      expect(popup, 'Expected <wje-popup> in shadowRoot').to.exist;
+      await popup.updateComplete;
+      expect(popup.hasAttribute('portal')).to.equal(true);
+
+      popup.show(false);
+      await nextFrame();
+
+      expect(popup._portaled).to.equal(true);
+      expect(popup._portalContainer).to.exist;
+      expect(popup._portalContainer.isConnected).to.equal(true);
+      expect(popup.floatingEl).to.not.equal(popup.native);
+      expect(popup.hasAttribute('active')).to.equal(true);
+
+      popup.hide(false);
+      await nextFrame();
+
+      expect(popup._portaled).to.equal(false);
+      expect(popup._portalContainer).to.equal(null);
+      expect(popup.floatingEl).to.equal(popup.native);
+      expect(popup.hasAttribute('active')).to.equal(false);
+    });
+
+    it('keeps select menu styles when popup content is portaled', async () => {
+      const el = await fixture(html`
+        <wje-select portaled find max-height="200px">
+          ${checkTemplate()}
+          <wje-option value="a">A</wje-option>
+          <wje-option value="b">B</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const originalOptions = Array.from(el.querySelectorAll('wje-option'));
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      await popup.updateComplete;
+
+      popup.show(false);
+      await nextFrame();
+
+      const container = popup._portalContainer;
+      const optionsWrapper = container.querySelector('.options-wrapper');
+      const list = container.querySelector('.list');
+      const find = container.querySelector('.find');
+      const portaledOptions = Array.from(container.querySelectorAll('[data-wje-select-portaled-option]'));
+
+      expect(container.hasAttribute('data-wje-select-portal')).to.equal(true);
+      expect(container.querySelector('style[data-wje-select-portal-style]')).to.exist;
+      expect(optionsWrapper).to.exist;
+      expect(list).to.exist;
+      expect(find).to.exist;
+      expect(portaledOptions.length).to.equal(2);
+      expect(portaledOptions[0]).to.equal(originalOptions[0]);
+      expect(portaledOptions[1]).to.equal(originalOptions[1]);
+      expect(portaledOptions.map((option) => option.textContent.trim())).to.deep.equal(['A', 'B']);
+      expect(el.querySelectorAll('wje-option').length).to.equal(0);
+
+      expect(getComputedStyle(optionsWrapper).borderStyle).to.equal('solid');
+      expect(getComputedStyle(optionsWrapper).overflow).to.equal('hidden');
+      expect(getComputedStyle(list).position).to.equal('relative');
+
+      portaledOptions[1].dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+      await nextFrame();
+
+      const selected = el.querySelector('wje-option[selected]');
+      expect(selected).to.exist;
+      expect(selected.value).to.equal('b');
+      expect(el.querySelectorAll('wje-option').length).to.equal(2);
+
+      popup.hide(false);
+      await nextFrame();
+    });
+
+    it('moves real options generated by <wje-options> into an already-open portal', async () => {
+      const el = await fixture(html`
+        <wje-select portaled find max-height="200px">
+          ${checkTemplate()}
+          <wje-options url="http://localhost:5174/api/options" item-value="value" item-text="text"></wje-options>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const optionsEl = el.querySelector('wje-options');
+      optionsEl.htmlItem = (data) => {
+        const option = document.createElement('wje-option');
+        option.setAttribute('value', data.value);
+        option.textContent = data.text;
+        return option;
+      };
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      await popup.updateComplete;
+      popup.show(false);
+      await nextFrame();
+
+      optionsEl.addOptions([
+        { value: 'sk', text: 'Slovakia' },
+        { value: 'cz', text: 'Czechia' },
+      ]);
+      optionsEl.dispatchEvent(new CustomEvent('wje-options:load', { bubbles: true, composed: true }));
+      await nextFrame();
+
+      const container = popup._portalContainer;
+      const portaledOptions = Array.from(container.querySelectorAll('[data-wje-select-portaled-option]'));
+
+      expect(portaledOptions.length).to.equal(2);
+      expect(portaledOptions.map((option) => option.textContent.trim())).to.have.members(['Slovakia', 'Czechia']);
+      expect(optionsEl.querySelectorAll('wje-option').length).to.equal(0);
+
+      const czechia = portaledOptions.find((option) => option.value === 'cz');
+      czechia.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+      await nextFrame();
+
+      expect(el.querySelector('wje-option[selected]')?.value).to.equal('cz');
+      expect(optionsEl.querySelectorAll('wje-option').length).to.equal(2);
+
+      popup.hide(false);
+      await nextFrame();
+
+      expect(optionsEl.querySelectorAll('wje-option').length).to.equal(2);
+      expect(optionsEl.querySelector('wje-option[value="cz"]').hasAttribute('selected')).to.equal(true);
+    });
   });
 
   describe('disabled / readonly', () => {
@@ -353,6 +531,30 @@ describe('<wje-select>', () => {
       expect(find.getAttribute('part')).to.equal('find');
     });
 
+    it('focuses find input when the popup opens', async () => {
+      const el = await fixture(html`
+        <wje-select find>
+          ${checkTemplate()}
+          <wje-option value="aa">Alpha</wje-option>
+          <wje-option value="bb">Beta</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const find = el.shadowRoot.querySelector('wje-input.find');
+      expect(find).to.exist;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      await popup.updateComplete;
+      popup.showHide();
+      await nextFrame();
+      await nextFrame();
+
+      expect(find.shadowRoot.activeElement).to.equal(find.input);
+
+      popup.hide(false);
+    });
+
     it('local search hides non-matching options when no lazy wje-options is present', async () => {
       const el = await fixture(html`
         <wje-select find>
@@ -470,6 +672,114 @@ describe('<wje-select>', () => {
       expect(popup).to.exist;
     });
 
+    it('sizes the loading popup to remote select content instead of the narrow anchor', async () => {
+      const el = await fixture(html`
+        <wje-select
+          lazy
+          find
+          style="width: 108px; --wje-select-find-width: 284px; --wje-select-find-margin-inline: 8px; --wje-select-find-margin-block: 8px;"
+        >
+          ${checkTemplate()}
+          <wje-options url="http://localhost:5174/api/options" lazy item-value="value" item-text="text"></wje-options>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      const optionsWrapper = el.shadowRoot.querySelector('[part="options-wrapper"]');
+      const find = el.shadowRoot.querySelector('[part="find"]');
+      const list = el.shadowRoot.querySelector('.list');
+      const empty = el.shadowRoot.querySelector('[part="empty"]');
+
+      expect(popup, 'Expected <wje-popup> in shadowRoot').to.exist;
+      expect(optionsWrapper).to.exist;
+      expect(find).to.exist;
+      expect(list).to.exist;
+
+      popup.show(false);
+      await nextFrame();
+      await nextFrame();
+
+      const native = popup.floatingEl;
+      const loader = popup.shadowRoot.querySelector('[part="loader"]');
+      const anchorWidth = el.getBoundingClientRect().width;
+      const nativeWidth = native.getBoundingClientRect().width;
+      const wrapperWidth = optionsWrapper.getBoundingClientRect().width;
+      const findWidth = find.getBoundingClientRect().width;
+      const listWidth = list.getBoundingClientRect().width;
+      const loaderWidth = loader.getBoundingClientRect().width;
+      const borderWidth = parseFloat(getComputedStyle(optionsWrapper).borderLeftWidth) || 0;
+
+      expect(empty.hidden, 'Empty state must stay hidden while remote options are loading').to.equal(true);
+      expect(nativeWidth, 'Popup should expand beyond the narrow select anchor').to.be.greaterThan(anchorWidth + 150);
+      expect(Math.abs(nativeWidth - wrapperWidth), 'Popup and options wrapper widths should match').to.be.lessThan(2);
+      expect(Math.abs(nativeWidth - listWidth), 'Popup and options list widths should match').to.be.lessThan(2);
+      expect(Math.abs(loaderWidth - (nativeWidth - borderWidth * 2)), 'Loader should cover the popup content without hiding the border').to.be.lessThan(3);
+      expect(findWidth, 'Find input should keep its configured content width').to.be.greaterThan(anchorWidth + 150);
+
+      popup.hide(false);
+    });
+
+    it('keeps empty state hidden during remote loading and removes loader DOM after empty load', async () => {
+      const el = await fixture(html`
+        <wje-select lazy find lang="sk-sk">
+          ${checkTemplate()}
+          <wje-options url="http://localhost:5174/api/options" lazy item-value="value" item-text="text"></wje-options>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      const optionsEl = el.querySelector('wje-options');
+      const empty = el.shadowRoot.querySelector('[part="empty"]');
+
+      popup.show(false);
+      await nextFrame();
+
+      expect(empty.hidden).to.equal(true);
+      expect(popup.shadowRoot.querySelector('[part="loader"]')).to.exist;
+
+      optionsEl.dispatchEvent(new CustomEvent('wje-options:load', { bubbles: true, composed: true }));
+      await el.updateComplete;
+      await nextFrame();
+
+      expect(empty.hidden).to.equal(false);
+      expect(empty.textContent.trim()).to.equal('Žiadne dáta');
+      expect(popup.hasAttribute('loader')).to.equal(false);
+      expect(popup.shadowRoot.querySelector('[part="loader"]')).to.equal(null);
+
+      popup.hide(false);
+    });
+
+    it('removes loader without showing empty state after remote options load with data', async () => {
+      const el = await fixture(html`
+        <wje-select lazy find>
+          ${checkTemplate()}
+          <wje-options url="http://localhost:5174/api/options" lazy item-value="value" item-text="text"></wje-options>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      const optionsEl = el.querySelector('wje-options');
+      const empty = el.shadowRoot.querySelector('[part="empty"]');
+
+      popup.show(false);
+      await nextFrame();
+
+      optionsEl.addOptions([{ value: 'a', text: 'A' }]);
+      optionsEl.dispatchEvent(new CustomEvent('wje-options:load', { bubbles: true, composed: true }));
+      await el.updateComplete;
+      await nextFrame();
+
+      expect(el.querySelector('wje-option[value="a"]')).to.exist;
+      expect(empty.hidden).to.equal(true);
+      expect(popup.hasAttribute('loader')).to.equal(false);
+      expect(popup.shadowRoot.querySelector('[part="loader"]')).to.equal(null);
+
+      popup.hide(false);
+    });
+
     it('on first popup show, marks <wje-options> as lazy+attached', async () => {
       const el = await fixture(html`
         <wje-select lazy>
@@ -492,6 +802,35 @@ describe('<wje-select>', () => {
       expect(optionsEl.hasAttribute('attached')).to.equal(false);
     });
 
+    it('adds dynamic options to the lazy infinite list after attach', async () => {
+      const el = await fixture(html`
+        <wje-select lazy>
+          ${checkTemplate()}
+          <wje-options url="http://localhost:5174/api/options" lazy></wje-options>
+        </wje-select>
+      `);
+      await el.updateComplete;
+
+      const optionsEl = el.querySelector('wje-options');
+      await openPopup(el);
+      await optionsEl.updateComplete;
+      await nextFrame();
+
+      const infiniteScroll = optionsEl.querySelector('wje-infinite-scroll');
+      const list = infiniteScroll?.querySelector('wje-list');
+      expect(list, 'Expected lazy options to render a wje-list inside wje-infinite-scroll').to.exist;
+
+      el.addOptions([{ text: 'aaaa', value: 'aeee' }]);
+      await el.updateComplete;
+      await optionsEl.updateComplete;
+      await nextFrame();
+
+      const option = list.querySelector('wje-option[value="aeee"]');
+      expect(option, 'Expected dynamic option inside lazy wje-list').to.exist;
+      expect(option.parentElement).to.equal(list);
+      expect(optionsEl.querySelector(':scope > wje-option[value="aeee"]')).to.equal(null);
+    });
+
     it('search in find mode passes search value to lazy <wje-options>', async () => {
       const el = await fixture(html`
         <wje-select find>
@@ -510,6 +849,133 @@ describe('<wje-select>', () => {
       await nextFrame();
 
       expect(optionsEl.getAttribute('search')).to.equal('abc');
+    });
+
+    it('renders remote search results while the initial page is still loading', async () => {
+      let requestStarted;
+      let initialRequest = new Promise((resolve) => { requestStarted = resolve; });
+      let initialSignal;
+
+      fetchSearchOptions = (url, signal) => {
+        if (url.searchParams.get('search') === 'gamma') {
+          return { content: [{ value: 'g', text: 'Gamma' }], totalPages: 1 };
+        }
+
+        initialSignal = signal;
+        requestStarted();
+        return new Promise((resolve, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+        });
+      };
+
+      try {
+        const el = await fixture(html`
+          <wje-select lazy find>
+            ${checkTemplate()}
+            <wje-options
+              url="http://localhost:5174/api/options-search"
+              lazy
+              search-to-query-params
+              option-array-path="content">
+            </wje-options>
+          </wje-select>
+        `);
+        const options = el.querySelector('wje-options');
+        const find = el.shadowRoot.querySelector('wje-input.find');
+
+        await openPopup(el);
+        await initialRequest;
+
+        const loaded = oneEvent(options, 'wje-options:load');
+        find.value = 'gamma';
+        find.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, composed: true }));
+        await loaded;
+
+        expect(initialSignal.aborted).to.equal(true);
+        const gamma = options.querySelector('wje-option[value="g"]');
+        expect(gamma?.textContent.trim()).to.equal('Gamma');
+      } finally {
+        fetchSearchOptions = undefined;
+      }
+    });
+
+    it('preserves multiple selections when lazy search replaces the loaded options', async () => {
+      const form = await fixture(html`
+        <form>
+          <wje-select lazy find multiple max-options="3" placeholder="Pick" name="choices">
+            ${checkTemplate()}
+            <wje-options
+              url="http://localhost:5174/api/options"
+              lazy
+              item-value="value"
+              item-text="text">
+            </wje-options>
+          </wje-select>
+        </form>
+      `);
+      const el = form.querySelector('wje-select');
+      await el.updateComplete;
+
+      const optionsEl = el.querySelector('wje-options');
+      const find = el.shadowRoot.querySelector('wje-input.find');
+
+      await openPopup(el);
+      await optionsEl.updateComplete;
+      await nextFrame();
+
+      optionsEl.addOptions([
+        { value: 'a', text: 'Alpha' },
+        { value: 'b', text: 'Beta' },
+      ]);
+      optionsEl.dispatchEvent(new CustomEvent('wje-options:load', { bubbles: true, composed: true }));
+      await nextFrame();
+
+      for (const value of ['a', 'b']) {
+        el.querySelector(`wje-option[value="${value}"]`).dispatchEvent(
+          new CustomEvent('wje-option:change', { bubbles: true, composed: true, cancelable: true }),
+        );
+      }
+
+      expect(el.value).to.have.members(['a', 'b']);
+      expect(el.shadowRoot.querySelectorAll('.chips wje-chip')).to.have.length(2);
+
+      const searchLoad = oneEvent(optionsEl, 'wje-options:load');
+      find.value = 'gamma';
+      find.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, composed: true }));
+      await searchLoad;
+      await nextFrame();
+
+      optionsEl.addOptions([
+        { value: 'a', text: 'Alpha' },
+        { value: 'c', text: 'Gamma' },
+      ]);
+      optionsEl.dispatchEvent(new CustomEvent('wje-options:load', { bubbles: true, composed: true }));
+      await nextFrame();
+
+      expect(el.value).to.have.members(['a', 'b']);
+      expect(el.getAttribute('value').split(' ')).to.have.members(['a', 'b']);
+      expect(new FormData(form).getAll('choices')).to.have.members(['a', 'b']);
+      expect(el.shadowRoot.querySelectorAll('.chips wje-chip')).to.have.length(2);
+      expect(el.querySelector('wje-option[value="a"]').hasAttribute('selected')).to.equal(true);
+
+      const gamma = el.querySelector('wje-option[value="c"]');
+      gamma.dispatchEvent(new CustomEvent('wje-option:change', {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }));
+
+      expect(el.value).to.have.members(['a', 'b', 'c']);
+      expect(new FormData(form).getAll('choices')).to.have.members(['a', 'b', 'c']);
+      expect(el.shadowRoot.querySelectorAll('.chips wje-chip')).to.have.length(3);
+
+      const betaChip = Array.from(el.shadowRoot.querySelectorAll('.chips wje-chip'))
+        .find((chip) => chip.option.value === 'b');
+      betaChip.dispatchEvent(new CustomEvent('wje:chip-remove', { bubbles: true, composed: true }));
+
+      expect(el.value).to.have.members(['a', 'c']);
+      expect(new FormData(form).getAll('choices')).to.have.members(['a', 'c']);
+      expect(el.shadowRoot.querySelectorAll('.chips wje-chip')).to.have.length(2);
     });
 
     it('clears loader after lazy load when select was disabled and re-enabled during loading', async () => {
@@ -614,6 +1080,29 @@ describe('<wje-select>', () => {
       expect(display.value).to.equal('Option 1');
     });
 
+    it('ellipsizes long selected text in the display input', async () => {
+      const longText = 'Ukážka vlastného footeru pomocou slotu footer. Každá položka môže mať dlhý názov';
+      const el = await fixture(html`
+        <wje-select style="width: 240px;" placeholder="Select option" variant="standard" value="long">
+          ${checkTemplate()}
+          <wje-option value="long">${longText}</wje-option>
+        </wje-select>
+      `);
+
+      await el.updateComplete;
+      await nextFrame();
+
+      const display = el.shadowRoot.querySelector('input[part="input"]');
+      const displayText = el.shadowRoot.querySelector('.display-text');
+      const style = getComputedStyle(displayText);
+
+      expect(display.value).to.equal(longText);
+      expect(displayText.textContent).to.equal(longText);
+      expect(style.textOverflow).to.equal('ellipsis');
+      expect(style.whiteSpace).to.equal('nowrap');
+      expect(style.minWidth).to.equal('0px');
+    });
+
     it('updates hidden input for multiple selection (space-separated)', async () => {
       const el = await fixture(html`
         <wje-select placeholder="Select options" variant="standard" multiple max-options="3" value="option-2 option-1">
@@ -638,9 +1127,94 @@ describe('<wje-select>', () => {
 
       expect(hidden.value).to.include('option-3');
     });
+
+    it('keeps multiple chips in the value column before clear and arrow controls', async () => {
+      const longText = 'Bahrain d nskland kjsbabkhkdj sahjbhd sahjbdjga dhjbsabdhjbsa hj';
+      const el = await fixture(html`
+        <wje-select style="width: 210px;" placeholder="Select options" variant="standard" multiple clearable max-options="2" value="long short">
+          ${checkTemplate()}
+          <wje-option value="long" selected>${longText}</wje-option>
+          <wje-option value="short" selected>Serbia</wje-option>
+        </wje-select>
+      `);
+
+      await el.updateComplete;
+      await nextFrame();
+
+      const chips = el.shadowRoot.querySelector('.chips');
+      const clear = el.shadowRoot.querySelector('wje-button[part="clear"]');
+      const arrow = el.shadowRoot.querySelector('wje-icon[slot="arrow"]');
+      const chipItems = Array.from(chips.querySelectorAll('wje-chip'));
+
+      expect(chips, 'Expected chips container').to.exist;
+      expect(clear, 'Expected clear button').to.exist;
+      expect(arrow, 'Expected arrow icon').to.exist;
+      expect(chipItems.length).to.equal(2);
+
+      const chipsStyle = getComputedStyle(chips);
+      expect(chipsStyle.flexWrap).to.equal('nowrap');
+      expect(chipsStyle.overflow).to.equal('hidden');
+      expect(chipsStyle.gridColumnStart).to.equal('2');
+      expect(getComputedStyle(clear).gridColumnStart).to.equal('3');
+      expect(getComputedStyle(arrow).gridColumnStart).to.equal('5');
+
+      const chipsRect = chips.getBoundingClientRect();
+      const clearRect = clear.getBoundingClientRect();
+      const arrowRect = arrow.getBoundingClientRect();
+
+      expect(chipsRect.right).to.be.at.most(clearRect.left + 0.5);
+      expect(clearRect.right).to.be.at.most(arrowRect.left + 0.5);
+
+      const firstChipTop = chipItems[0].getBoundingClientRect().top;
+      chipItems.forEach((chip) => {
+        const chipRect = chip.getBoundingClientRect();
+        const contentRect = chip.shadowRoot.querySelector('.content').getBoundingClientRect();
+        const removeRect = chip.shadowRoot.querySelector('[part="remove"]').getBoundingClientRect();
+
+        expect(Math.abs(chipRect.top - firstChipTop)).to.be.lessThan(0.5);
+        expect(contentRect.right).to.be.at.most(removeRect.left + 0.5);
+        expect(removeRect.right).to.be.at.most(chipRect.right + 0.5);
+      });
+    });
   });
 
   describe('footer slot', () => {
+    it('keeps portaled footer actions visible and restores their original positions on close and disconnect', async () => {
+      const el = await fixture(html`
+        <wje-select portaled max-height="160px">
+          ${checkTemplate()}
+          <wje-button slot="footer">Create</wje-button>
+          <wje-option value="a">A</wje-option>
+          <div slot="footer">More actions</div>
+        </wje-select>
+      `);
+      await el.updateComplete;
+      const popup = el.popup;
+      await popup.updateComplete;
+      const originalChildren = Array.from(el.children);
+      const footers = el.slotFooter.assignedElements();
+      let clicks = 0;
+      footers[0].addEventListener('wje-button:click', () => clicks++);
+
+      popup.showHide();
+      await nextFrame();
+      await footers[0].updateComplete;
+      const wrapper = popup._portalContainer.querySelector('.options-wrapper');
+      expect(Array.from(wrapper.querySelectorAll('[slot="footer"]'))).to.deep.equal(footers);
+      expect(footers[0].getBoundingClientRect().height).to.be.greaterThan(0);
+      footers[1].style.minHeight = '48px';
+      expect(footers[1].getBoundingClientRect().bottom).to.be.at.most(wrapper.getBoundingClientRect().bottom + 1);
+      footers[0].shadowRoot.querySelector('button').click();
+      expect(clicks).to.equal(1);
+
+      popup.hide();
+      expect(Array.from(el.children)).to.deep.equal(originalChildren);
+      popup.showHide();
+      expect(popup._portalContainer.contains(footers[0])).to.be.true;
+      el.remove();
+      expect(Array.from(el.children)).to.deep.equal(originalChildren);
+    });
+
     it('renders footer slot content and keeps it assigned', async () => {
       const el = await fixture(html`
         <wje-select variant="standard" label="Label" placeholder="Select option" value="option-1" max-height="200px">
@@ -663,6 +1237,46 @@ describe('<wje-select>', () => {
       expect(assigned[0].getAttribute('slot')).to.equal('footer');
       expect(assigned[0].textContent).to.include('Create new option');
       expect(assigned[0].querySelector('wje-button')).to.exist;
+    });
+
+    it('keeps long option text from overlapping the end slot', async () => {
+      const longText = 'Ukážka vlastného footeru pomocou slotu footer. Každá možnosť môže mať vlastné kontextové menu cez v slote end.';
+      const el = await fixture(html`
+        <wje-select variant="standard" label="Label" placeholder="Select option" value="option-1" style="width: 280px;">
+          ${checkTemplate()}
+          <wje-option value="option-1" selected>
+            ${longText}
+            <wje-button fill="link" slot="end" only-icon>
+              <wje-icon name="dots-vertical"></wje-icon>
+            </wje-button>
+          </wje-option>
+          <wje-option value="option-2">Option 2</wje-option>
+        </wje-select>
+      `);
+
+      await el.updateComplete;
+      const option = el.querySelector('wje-option[value="option-1"]');
+      await option.updateComplete;
+      const popup = await openPopup(el);
+      await nextFrame();
+
+      const native = option.shadowRoot.querySelector('.native-option');
+      const startSlot = option.shadowRoot.querySelector('slot[name="start"]');
+      const textSlot = option.shadowRoot.querySelector('slot:not([name])');
+      const endSlot = option.shadowRoot.querySelector('.end-slot');
+      const nativeStyle = getComputedStyle(native);
+      const startStyle = getComputedStyle(startSlot);
+      const textStyle = getComputedStyle(textSlot);
+      const endStyle = getComputedStyle(endSlot);
+
+      expect(nativeStyle.display).to.equal('grid');
+      expect(startStyle.display).to.equal('flex');
+      expect(textStyle.minWidth).to.equal('0px');
+      expect(textStyle.overflowWrap).to.equal('break-word');
+      expect(endStyle.position).to.equal('static');
+      expect(endStyle.minWidth).to.equal('32px');
+
+      popup.hide(false);
     });
   });
 

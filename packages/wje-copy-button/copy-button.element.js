@@ -12,6 +12,9 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments WJElement
  * @attribute {string} for - The id of the element to copy content from.
+ * @attribute {string} label - Accessible label for the button. Also used as fallback tooltip text when the `tooltip` attribute is present without a value.
+ * @attribute {string} label-success - Text displayed in the tooltip after a successful copy. Used only when the `tooltip` attribute is present.
+ * @attribute {string} tooltip - Enables the tooltip. When set to a string, the value is used as the default tooltip content.
  * @attribute {string} value - The text to be copied.
  * @slot - This is a default/unnamed slot.
  * @csspart button - Styles the button element.
@@ -79,25 +82,31 @@ export default class CopyButton extends WJElement {
      */
     draw() {
         let fragment = document.createDocumentFragment();
-
-        let tooltip = document.createElement('wje-tooltip');
-        tooltip.setAttribute('offset', '5');
-        tooltip.setAttribute('content', this.label || 'Copy');
+        let content;
+        this._tooltipElement = null;
 
         if (WjElementUtils.hasSlot(this)) {
-            let slot = document.createElement('slot');
-            tooltip.appendChild(slot);
+            content = document.createElement('slot');
         } else {
             let icon = document.createElement('wje-icon');
             icon.setAttribute('name', 'clipboard');
 
-            tooltip.appendChild(icon);
+            content = icon;
             this.icon = icon;
         }
 
-        fragment.appendChild(tooltip);
+        if (this.hasAttribute('tooltip')) {
+            let tooltip = document.createElement('wje-tooltip');
+            tooltip.setAttribute('offset', '5');
+            tooltip.setAttribute('content', this.getAttribute('tooltip') || this.label || 'Copy');
 
-        this.tooltip = tooltip;
+            tooltip.appendChild(content);
+            fragment.appendChild(tooltip);
+
+            this._tooltipElement = tooltip;
+        } else {
+            fragment.appendChild(content);
+        }
 
         return fragment;
     }
@@ -180,21 +189,26 @@ export default class CopyButton extends WJElement {
     /**
      * Handles the copied event.
      * You can override this method to customize the behavior when the text is copied.
-     * @param {Event} e The event object.
      */
-    copied = (e) => {
+    copied = () => {
         if (this.hasOwnProperty('icon')) {
             this.icon.setAttribute('color', 'success');
             this.icon.setAttribute('name', 'check');
         }
-        this.tooltip.setAttribute('content', this.labelSuccess || 'Copied');
+
+        if (this._tooltipElement) {
+            this._tooltipElement.setAttribute('content', this.labelSuccess || 'Copied');
+        }
 
         setTimeout(() => {
             if (this.hasOwnProperty('icon')) {
                 this.icon.removeAttribute('color');
                 this.icon.setAttribute('name', 'clipboard');
             }
-            this.tooltip.setAttribute('content', this.label || 'Copy');
+
+            if (this._tooltipElement) {
+                this._tooltipElement.setAttribute('content', this.getAttribute('tooltip') || this.label || 'Copy');
+            }
         }, this.timeout);
     };
 

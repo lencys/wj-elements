@@ -33,7 +33,10 @@
                     </wje-dropdown>
                 </div>
                 <div slot="description">Lorem ipsum dolor sit amet, consectetur adipiscing.</div>
-                <div slot="content">Click headers to expand/collapse content that is broken into logical sections, much like tabs. Optionally, toggle sections open/closed on mouseover.</div>
+                <div slot="content">
+                    <p>Click the headline to expand or collapse this content.</p>
+                    <button type="button">Content action</button>
+                </div>
             </wje-accordion-item>
         </wje-accordion>
 </template>

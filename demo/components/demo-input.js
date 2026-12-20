@@ -86,6 +86,73 @@ template.innerHTML = `<h1>Input</h1>
         <wje-input type="hidden">Hidden input</wje-input>
       </div>
     </div>
+
+    <!-- NUMBER -->
+
+    <h2>Number</h2>
+    <p class="description">
+      Samostatná ukážka <span class="tok attr">type="number"</span> s desatinným krokom
+      <span class="tok attr">step="0.01"</span>. Atribút <span class="tok attr">inputmode="decimal"</span>
+      zobrazí vhodnú klávesnicu na mobile a komponent pri písaní zachováva aj desatinné hodnoty.
+      Prvý input používa <span class="tok attr">clearable</span>, druhý je bez neho.
+    </p>
+    <div class="playground">
+      <div class="content example-number-content">
+        <div class="example-number-group">
+          <wje-input
+            class="example-number"
+            data-output=".example-number-clearable-output"
+            variant="standard"
+            label="Decimal number (clearable)"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="1000"
+            step="0.01"
+            value="12.50"
+            clearable
+          >
+            <span slot="end">&euro;</span>
+          </wje-input>
+          <wje-input
+            class="example-number"
+            data-output=".example-number-plain-output"
+            variant="standard"
+            label="Decimal number"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="1000"
+            step="0.01"
+            value="99.95"
+          >
+            <span slot="end">&euro;</span>
+          </wje-input>
+        </div>
+        <div class="example-number-preview">
+          Clearable value: <output class="example-number-clearable-output">12.50</output><br>
+          Without clearable: <output class="example-number-plain-output">99.95</output>
+        </div>
+        <style>
+          .example-number-content {
+            display: block;
+            width: min(440px, calc(100% - 2rem));
+          }
+
+          .example-number-group {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: 1fr;
+          }
+
+          .example-number-preview {
+            margin-top: 0.5rem;
+            color: var(--wje-color-medium);
+            font-size: 14px;
+          }
+        </style>
+      </div>
+    </div>
     
     <!-- INPUT -->
 
@@ -269,29 +336,57 @@ template.innerHTML = `<h1>Input</h1>
 
     <h2>Pickers</h2>
     <p class="description">
-      Picker inputy: <span class="tok tag">&lt;wje-icon-picker&gt;</span> a <span class="tok tag">&lt;wje-color-picker&gt;</span> v slote <span class="tok attr">start</span>.
+      Picker inputy používajú <span class="tok tag">&lt;wje-dropdown&gt;</span> v slote <span class="tok attr">start</span>,
+      kde trigger zostáva súčasťou inputu a samotný <span class="tok tag">&lt;wje-icon-picker&gt;</span> /
+      <span class="tok tag">&lt;wje-color-picker&gt;</span> sa otvorí ako overlay.
       Eventy <span class="tok event">wje-icon-picker:select</span> a <span class="tok event">wje-color-picker:select</span>
-      v <span class="tok method">afterDraw()</span> nastavujú hodnotu rodičovského <span class="tok tag">&lt;wje-input&gt;</span>.
+      v <span class="tok method">afterDraw()</span> nastavia hodnotu inputu a aktualizujú trigger okamžite pri výbere.
     </p>
     <div class="playground">
       <div class="content">
-        <wje-input variant="standard" label="Default input" class="example-icon" clearable>
-          <wje-icon-picker slot="start"></wje-icon-picker>
+        <wje-input variant="standard" label="Input with icon picker" class="example-icon" clearable>
+          <wje-dropdown slot="start" class="example-picker-dropdown" placement="bottom-start" offset="5" collapsible portaled>
+            <div slot="trigger" class="picker-trigger picker-trigger-icon">
+              <wje-icon name="globe"></wje-icon>
+            </div>
+            <wje-icon-picker icon="globe"></wje-icon-picker>
+          </wje-dropdown>
         </wje-input>
         
-        <wje-input variant="standard" label="Default input" class="example-color" clearable>
-          <wje-color-picker slot="start"></wje-color-picker>
+        <wje-input variant="standard" label="Input with color picker" class="example-color" clearable>
+          <wje-dropdown slot="start" class="example-picker-dropdown" placement="bottom-start" offset="5" collapsible portaled>
+            <div slot="trigger" class="picker-trigger picker-trigger-color"></div>
+            <wje-color-picker color="#00b4d8"></wje-color-picker>
+          </wje-dropdown>
         </wje-input>
         
         <style>
-          .example-icon wje-icon-picker {
-            --wje-icon-picker-border-width: 0 !important;
-            --wje-icon-picker-padding: .15rem !important;
+          .example-icon,
+          .example-color {
             --wje-input-slot-padding-inline: .25rem !important;
           }
-          
-          .example-color wje-color-picker::part(anchor) {
+
+          .example-picker-dropdown {
+            display: flex;
+            align-items: center;
+          }
+
+          .picker-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.25rem;
+            height: 1.25rem;
+          }
+
+          .picker-trigger-icon {
+            color: var(--wje-color);
+          }
+
+          .picker-trigger-color {
             border-radius: 50%;
+            border: 1px solid var(--wje-border-color);
+            background: #00b4d8;
           }
         </style>
       </div>
@@ -359,14 +454,47 @@ export default class DemoInput extends WJElement {
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
 
-    this.addEventListener('wje-icon-picker:select', (e) => {
-      e.target.closest('wje-input').value = e.detail.name;
-      e.target.onClose();
+    const iconInput = this.context.querySelector('.example-icon');
+    const colorInput = this.context.querySelector('.example-color');
+    const iconPicker = iconInput?.querySelector('wje-icon-picker');
+    const colorPicker = colorInput?.querySelector('wje-color-picker');
+    const numberInputs = this.context.querySelectorAll('.example-number');
+
+    const setIconTrigger = (input, name, filled = false) => {
+      const trigger = input?.querySelector('.picker-trigger-icon');
+      if (!trigger) return;
+
+      trigger.innerHTML = '';
+
+      const icon = document.createElement('wje-icon');
+      icon.setAttribute('name', name);
+      if (filled) icon.setAttribute('filled', '');
+
+      trigger.append(icon);
+    };
+
+    const setColorTrigger = (input, color) => {
+      const trigger = input?.querySelector('.picker-trigger-color');
+      if (!trigger) return;
+
+      trigger.style.backgroundColor = color;
+    };
+
+    iconPicker?.addEventListener('wje-icon-picker:select', (e) => {
+      iconInput.value = e.detail.name;
+      setIconTrigger(iconInput, e.detail.name, iconPicker.getAttribute('type') === 'filled');
     });
 
-    this.addEventListener('wje-color-picker:select', (e) => {
-      e.target.closest('wje-input').value = e.detail.hex8;
-      // e.target.onClose();
+    colorPicker?.addEventListener('wje-color-picker:select', (e) => {
+      colorInput.value = e.detail.value.hex8;
+      setColorTrigger(colorInput, e.detail.value.hex8);
+    });
+
+    numberInputs.forEach((numberInput) => {
+      const numberOutput = this.context.querySelector(numberInput.dataset.output);
+      numberInput.addEventListener('wje-input:input', (e) => {
+        if (numberOutput) numberOutput.textContent = e.detail.value ?? '';
+      });
     });
 
     // FORM 1

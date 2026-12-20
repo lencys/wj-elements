@@ -11,7 +11,7 @@ template.innerHTML = `<h1>Copy Button</h1>
       <p class="description">
         Základné použitie <span class="tok tag">&lt;wje-copy-button&gt;</span> s priamou hodnotou na kopírovanie
         cez atribút <span class="tok attr">value</span>. Po kliknutí sa hodnota skopíruje do clipboardu
-        bez potreby dodatočného JavaScriptu.
+        bez potreby dodatočného JavaScriptu. Tooltip sa v základnom stave nezobrazuje.
       </p>
       <div class="playground">
         <div class="content">
@@ -38,12 +38,13 @@ template.innerHTML = `<h1>Copy Button</h1>
   
       <h2>Custom label</h2>
       <p class="description">
-        Prispôsobenie textov cez atribúty <span class="tok attr">label</span> a
-        <span class="tok attr">label-success</span>, ktoré definujú default a „success“ stav po skopírovaní.
+        Tooltip sa zobrazí iba vtedy, keď je prítomný atribút <span class="tok attr">tooltip</span>.
+        Atribúty <span class="tok attr">label</span> a <span class="tok attr">label-success</span>
+        definujú default a „success“ stav textu tooltipu po skopírovaní.
       </p>
       <div class="playground">
         <div class="content">
-          <wje-copy-button value="I am copy - Value" label="Kopírovať" label-success="Skopírované"></wje-copy-button>
+          <wje-copy-button value="I am copy - Value" tooltip label="Kopírovať" label-success="Skopírované"></wje-copy-button>
         </div>
       </div>
       
@@ -128,7 +129,8 @@ export default class DemoCopyButton extends WJElement {
   }
 }
 
-let __esModule = 'true';
-export { __esModule };
+export const __esModule = 'true';
 
-customElements.get('demo-copy-button') || window.customElements.define('demo-copy-button', DemoCopyButton);
+if (!customElements.get('demo-copy-button')) {
+  window.customElements.define('demo-copy-button', DemoCopyButton);
+}

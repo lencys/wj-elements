@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Portaled</title>
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary } from "/wje-elementy/wje-icon-library.js";
+
+      registerIconLibrary("default", {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content" style="align-items: stretch; justify-content: flex-start; margin-bottom: 35%; min-width: 60%">
+        <div style="display: grid; gap: 1rem; padding: 1rem; border: 1px dashed var(--wje-border-color); border-radius: var(--wje-border-radius-large); overflow: hidden;">
+          <wje-select id="portaled-select" portaled label="Portaled select" placeholder="Select option" variant="standard" max-height="200px" find>
+            <wje-option value="option-1" selected>Option 1</wje-option>
+            <wje-option value="option-2">Option 2</wje-option>
+            <wje-option value="option-3">Option 3</wje-option>
+            <wje-option value="option-4">Option 4</wje-option>
+            <wje-option value="option-5">Option 5</wje-option>
+            <wje-button slot="footer" size="small">Clear selection</wje-button>
+          </wje-select>
+
+          <wje-select portaled label="Portaled options" placeholder="Select option from API" variant="standard" max-height="200px" find clearable>
+            <wje-options url="./options.json" item-value="value" item-text="text" option-array-path="data"></wje-options>
+          </wje-select>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      const select = document.querySelector('#portaled-select');
+      select.querySelector('[slot="footer"]').addEventListener('wje-button:click', () => select.clearSelections());
+    </script>
+  </body>
+</html>

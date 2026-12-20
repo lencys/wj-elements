@@ -2,18 +2,18 @@
 title: 'Tooltip'
 ---
 
-import Props from '@ionic-internal/component-api/v1/tooltip/props.md';
-import Events from '@ionic-internal/component-api/v1/tooltip/events.md';
-import Methods from '@ionic-internal/component-api/v1/tooltip/methods.md';
-import Parts from '@ionic-internal/component-api/v1/tooltip/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/tooltip/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/tooltip/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/tooltip/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/tooltip/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/tooltip/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/tooltip/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/tooltip/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/tooltip/slots.md';
 
 <head>
   <title>Tooltip | Mouseover popup tooltip</title>
   <meta
     name="description"
-    content="API documentation for wje-tooltip, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element Tooltip slúži na zobrazovanie vyskakovacej nápovedy pri nájazde myšou a je ho možné pripojiť k rôznym elementom webovej stránky."
   />
 </head>
 
@@ -25,32 +25,31 @@ The `Tooltip` element is used to display a popup tooltip on mouseover and can be
 
 ## Basic Usage
 
-This example shows the tooltip in its basic usage, as a short piece of supporting context for a target element.
+The sample shows a tooltip in its basic use, i.e. as a short additional context to the target element.
 
 import Basic from '@site/static/usage/v1/tooltip/basic/index.md';
 
 <Basic />
 
-
 ## When to use
 
-Use `wje-tooltip` to communicate status, result of actions, or required next steps immediately.
+Use `wje-tooltip` when you need to instantly communicate a status, the result of an action, or the next step to the user.
 
 ## When not to use
 
-Do not show multiple feedback channels for the same event unless there is a strong reason.
+Don't use multiple competing feedback channels at the same time for one event.
 
 ## Accessibility
 
-Announce status updates with suitable ARIA live regions and manage focus for modal interactions.
+Communicate message status through appropriate ARIA live regions and manage focus (open/close) for modal elements.
 
-## Best Practices
+## Recommended practices
 
-- Match message severity (info/success/warning/error) to actual user impact.
-- Use confirmations only for destructive or hard-to-reverse actions.
-- Keep timeouts consistent so users have enough time to read messages.
+- Select the severity of the messages (info/success/warning/error) according to the real impact on the user.
+- For blocking actions, prefer confirmation only where irreversible change is imminent.
+- Set consistent timeouts so the user has time to read the message.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -62,11 +61,11 @@ Announce status updates with suitable ARIA live regions and manage focus for mod
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

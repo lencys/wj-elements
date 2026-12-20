@@ -46,7 +46,7 @@ template.innerHTML = `
             </wje-menu>
           </wje-dropdown>
           
-          <wje-dropdown label="Start" placement="bottom-start" offset="5" collapsible>
+          <wje-dropdown label="Start" placement="bottom-start" offset="5" mobile-presentation="bottom-sheet" mobile-break-point="768" collapsible>
             <wje-button size="large" slot="trigger" caret>Large</wje-button>
             <wje-menu variant="context">
               <wje-menu-item>
@@ -71,6 +71,30 @@ template.innerHTML = `
       </div>
     </div>
     
+    <h2>Panel otvorený pri kliknutí mimo</h2>
+    <p class="description">
+      Pomocný panel používa <span class="tok attr">stay-open</span> a zostane otvorený pri práci na stránke.
+      Na mobile ignoruje aj kliknutie na pozadie bottom sheetu. Zavri ho tlačidlom X alebo opätovným kliknutím na spúšťač.
+      Tlačidlo X dodáva táto ukážka a jeho obsluha volá <span class="tok method">dropdown.onClose()</span>.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-dropdown id="help-dropdown" stay-open portaled
+          placement="bottom-start" mobile-presentation="bottom-sheet" mobile-break-point="768">
+          <wje-button slot="trigger">Pomoc</wje-button>
+          <div>
+            <wje-button id="close-help" fill="link" label="Zavrieť">
+              <wje-icon name="x" slot="icon-only"></wje-icon>
+            </wje-button>
+            <p>Pomocný panel zostane otvorený pri práci na stránke.</p>
+          </div>
+        </wje-dropdown>
+      </div>
+    </div>
+    <pre><code>const dropdown = document.querySelector('#help-dropdown');
+const close = dropdown.querySelector('#close-help');
+close.addEventListener('wje-button:click', () => dropdown.onClose());</code></pre>
+
     <!-- CHANGE -->
 
     <h2>Change button</h2>
@@ -152,44 +176,47 @@ template.innerHTML = `
 
     <!-- OPEN DIALOG -->
 
-    <h2>Open Dialog</h2>
+    <h2>Nested Dropdown In Dialog</h2>
     <p class="description">
-      Prepojenie dropdownu a dialógu: <span class="tok tag">&lt;wje-menu-item&gt;</span> má atribút <span class="tok attr">dialog="open-modal"</span> a
-      <span class="tok tag">&lt;wje-dialog&gt;</span> reaguje na <span class="tok attr">trigger="open-modal"</span>.
-      Footer dialógu je vložený cez slot <span class="tok attr">footer</span>.
+      Reprodukčný scenár pre vnorený overlay flow: <span class="tok tag">&lt;wje-dropdown&gt;</span> obsahuje tlačidlo,
+      ktoré otvorí <span class="tok tag">&lt;wje-dialog&gt;</span> a v ňom je druhý
+      <span class="tok tag">&lt;wje-dropdown&gt;</span>. Po otvorení inner dropdownu klikni na
+      <span class="tok tag">&lt;wje-menu-item&gt;</span> a sleduj, či sa parent dropdown nezatvorí.
     </p>
     <div class="playground">
-      <div class="content">
-        <wje-dropdown label="Start" placement="bottom-start" offset="5" collapsible>
-          <wje-button size="large" slot="trigger" caret>Large</wje-button>
-          <wje-menu variant="context">
-            <wje-menu-item dialog="open-modal">
-              <wje-icon name="book" slot="start"></wje-icon>
-              <wje-label>Open dialog</wje-label>
-            </wje-menu-item>
-            <wje-menu-item>
-              <wje-icon name="book" slot="start"></wje-icon>
-              <wje-label>Menu item</wje-label>
-            </wje-menu-item>
-            <wje-menu-item>
-              <wje-icon name="music" slot="start"></wje-icon>
-              <wje-label>Menu item</wje-label>
-            </wje-menu-item>
-            <wje-menu-item>
-              <wje-icon name="video" slot="start"></wje-icon>
-              <wje-label>Menu item</wje-label>
-            </wje-menu-item>
-          </wje-menu>
-        </wje-dropdown>
-        
-        <wje-dialog trigger="open-modal" headline="Title">
-          <h4>Lorem ipsum dolor sit amet</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam non vulputate velit, at volutpat nisl.</p>
-          <div slot="footer">
-            <wje-button class="close">Zatvoriť</wje-button>
-            <wje-button id="save" color="primary">Potvrdiť</wje-button>
+      <div class="content" style="align-items: flex-start;">
+        <wje-dropdown id="nested-dialog-dropdown" label="Outer dropdown" placement="bottom-start" offset="5">
+          <wje-button size="large" slot="trigger" caret>Open outer dropdown</wje-button>
+
+          <div style="display: grid; gap: 1rem; min-width: 20rem;">
+            <p style="margin: 0;">1. Open this dropdown.</p>
+            <wje-button dialog="open-nested-dialog" color="primary">2. Open dialog</wje-button>
+
+            <wje-dialog trigger="open-nested-dialog" headline="Nested dropdown in dialog">
+              <div style="display: grid; gap: 1rem;">
+                <p style="margin: 0;">
+                  3. Open inner dropdown. 4. Click menu item and verify the outer dropdown stays open.
+                </p>
+
+                <wje-dropdown id="nested-inner-dropdown" placement="bottom-start" offset="5" collapsible>
+                  <wje-button slot="trigger" caret>Open inner dropdown</wje-button>
+                  <wje-menu variant="context">
+                    <wje-menu-item>
+                      <wje-label>Inner menu item 1</wje-label>
+                    </wje-menu-item>
+                    <wje-menu-item>
+                      <wje-label>Inner menu item 2</wje-label>
+                    </wje-menu-item>
+                  </wje-menu>
+                </wje-dropdown>
+              </div>
+
+              <div slot="footer">
+                <wje-button class="close">Close</wje-button>
+              </div>
+            </wje-dialog>
           </div>
-        </wje-dialog>
+        </wje-dropdown>
       </div>
     </div>
     
@@ -290,7 +317,14 @@ export default class DemoDropdown extends WJElement {
     return template;
   }
 
+  /**
+   * Pripraví snippety a ovládanie ukážok vrátane explicitného zatvorenia pomocného panelu.
+   */
   afterDraw() {
+    const dropdown = this.querySelector('#help-dropdown');
+    const close = dropdown.querySelector('#close-help');
+    close.addEventListener('wje-button:click', () => dropdown.onClose());
+
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
 

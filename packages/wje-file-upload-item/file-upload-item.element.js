@@ -24,6 +24,8 @@ import styles from './styles/styles.css?inline';
  * @tag wje-file-upload
  */
 export default class FileUploadItem extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Creates an instance of FileUploadItem.
      * @class
@@ -226,9 +228,9 @@ export default class FileUploadItem extends WJElement {
             this.setAriaState({ label: nameText });
         }
 
-        if (this.button && !this.button.hasAttribute('aria-label')) {
+        if (this.button && !this.button.hasAttribute('label') && !this.button.hasAttribute('aria-label')) {
             const label = nameText ? `Remove ${nameText}` : 'Remove file';
-            this.button.setAttribute('aria-label', label);
+            this.button.setAttribute('label', label);
         }
     }
 

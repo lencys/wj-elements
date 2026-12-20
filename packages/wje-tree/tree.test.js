@@ -1,4 +1,4 @@
-import { expect, fixture, aTimeout, oneEvent } from '@open-wc/testing';
+import { expect, fixture, aTimeout } from '@open-wc/testing';
 import '../../dist/wje-tree.js';
 import '../../dist/wje-tree-item.js';
 
@@ -79,5 +79,87 @@ describe('Tree Component', () => {
         childItem2.selected = true;
         el.updateParentState(parentItem);
         expect(parentItem.selected).to.be.true;
+    });
+
+    it('should mark start slot content as a drag handle when reorder is enabled', async () => {
+        const el = await fixture(`
+          <wje-tree reorder>
+            <template>
+              <span slot="start">move</span>
+            </template>
+            <wje-tree-item>Item</wje-tree-item>
+          </wje-tree>
+        `);
+
+        await el.updateComplete;
+
+        const handle = el.querySelector('wje-tree-item > [slot="start"]');
+
+        expect(handle.getAttribute('draggable')).to.equal('true');
+        expect(handle.classList.contains('wje-tree-drag-handle')).to.be.true;
+    });
+
+    it('should move items into another item and sync nesting metadata', async () => {
+        const el = await fixture(`
+          <wje-tree reorder>
+            <wje-tree-item id="parent">Parent</wje-tree-item>
+            <wje-tree-item id="child">Child</wje-tree-item>
+          </wje-tree>
+        `);
+
+        await el.updateComplete;
+
+        const parent = el.querySelector('#parent');
+        const child = el.querySelector('#child');
+        const detail = el.moveItem(child, parent, 'inside');
+
+        expect(detail.from).to.equal(1);
+        expect(detail.to).to.equal(0);
+        expect(detail.fromIndex).to.equal(1);
+        expect(detail.toIndex).to.equal(0);
+        expect(detail.position).to.equal('inside');
+        expect(detail.itemId).to.equal('child');
+        expect(detail.targetId).to.equal('parent');
+        expect(detail.fromParentId).to.equal(null);
+        expect(detail.toParentId).to.equal('parent');
+        expect(detail.order).to.deep.equal(['Child']);
+        expect(detail.orderIds).to.deep.equal(['child']);
+        expect(detail.orderElements[0].id).to.equal('child');
+        expect(child.parentElement).to.equal(parent);
+        expect(child.getAttribute('slot')).to.equal('children');
+        expect(child.style.getPropertyValue('--wje-tree-item-depth')).to.equal('1');
+    });
+
+    it('should keep a collapsed item collapsed after it is moved', async () => {
+        const el = await fixture(`
+          <wje-tree reorder>
+            <wje-tree-item id="parent" expanded>
+              Parent
+              <wje-tree-item>Child</wje-tree-item>
+            </wje-tree-item>
+            <wje-tree-item id="target">Target</wje-tree-item>
+          </wje-tree>
+        `);
+
+        await el.updateComplete;
+
+        const parent = el.querySelector('#parent');
+        const target = el.querySelector('#target');
+
+        await parent.updateComplete;
+        await target.updateComplete;
+
+        expect(parent.childrenElement.classList.contains('open')).to.be.true;
+
+        parent.toggleChildren();
+
+        expect(parent.expanded).to.be.false;
+        expect(parent.childrenElement.classList.contains('open')).to.be.false;
+
+        el.moveItem(parent, target, 'after');
+        await aTimeout(50);
+
+        expect(parent.expanded).to.be.false;
+        expect(parent.childrenElement.classList.contains('open')).to.be.false;
     });
 });

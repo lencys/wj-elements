@@ -2,18 +2,18 @@
 title: 'TabGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1/tab-group/props.md';
-import Events from '@ionic-internal/component-api/v1/tab-group/events.md';
-import Methods from '@ionic-internal/component-api/v1/tab-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1/tab-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/tab-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/tab-group/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/tab-group/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/tab-group/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/tab-group/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/tab-group/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/tab-group/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/tab-group/slots.md';
 
 <head>
   <title>TabGroup | Tab-based navigation</title>
   <meta
     name="description"
-    content="TabGroup displays a tab-based navigation that allows users to switch between and view different parts of the application's content without having to navigate to another page."
+    content="TabGroup zobrazuje navigáciu založenú na záložkách, ktorá umožňuje používateľom prepínať sa a zobrazovať rôzne časti obsahu aplikácie bez potreby prechádzať na inú stránku."
   />
 </head>
 
@@ -38,7 +38,7 @@ By adding the `variant` property it is possible to change the location of the ta
 
 ### Start
 
-This example aligns tabs to the start, which is useful for shorter tab sets and conventional desktop layouts.
+The preview aligns the tabs to the top, which is useful with a shorter number of tabs and a classic desktop layout.
 
 import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
@@ -46,7 +46,7 @@ import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
 ### End
 
-This example aligns tabs to the end of the container so you can compare the visual rhythm with the default placement.
+The preview aligns the tabs to the end of the container, so you can see how the rhythm and visual of the entire navigation changes.
 
 import End from '@site/static/usage/v1/tab-group/end/index.md';
 
@@ -54,32 +54,31 @@ import End from '@site/static/usage/v1/tab-group/end/index.md';
 
 ### Bottom
 
-This example moves tab navigation to the bottom edge, which can work well in mobile or app-like patterns.
+The preview moves the tab navigation to the bottom edge, which is useful for mobile or app designs, for example.
 
 import Bottom from '@site/static/usage/v1/tab-group/bottom/index.md';
 
 <Bottom />
 
-
 ## When to use
 
-Use `wje-tab-group` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-tab-group` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -91,11 +90,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

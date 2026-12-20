@@ -1,11 +1,18 @@
 ---
-title: Glossary
+title: Glossary of terms
 ---
 
-## Scoped
+<a id="scoped" />
 
-A component that uses scoped encapsulation keeps its styles bound to itself so they do not leak into the rest of the application. Overriding scoped selectors usually requires [higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) or public CSS variables exposed by the component.
+### Scoped
 
-## Shadow
+Scoped encapsulation means that component styles are bound to a specific component and do not leak out to the rest of the application.
+When overriding such styles, you often need higher [specificity selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) or publicly exposed CSS variables.
 
-[Shadow DOM](https://developers.google.com/web/fundamentals/web-components/shadowdom) is a native browser capability for DOM and style encapsulation. It shields a component’s internal structure from surrounding styles. To style internals of Shadow DOM components from the outside, use [CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables) or [CSS Shadow Parts](https://developer.mozilla.org/en-US/docs/Web/CSS/::part).
+<a id="shadow" />
+
+### Shadow
+
+[Shadow DOM](https://developers.google.com/web/fundamentals/web-components/shadowdom) is a native browser mechanism for encapsulating DOM and component styles.
+It protects the internal structure of the component from surrounding styles.
+To externally customize the internal shadow parts of a shadow component, use [CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables) or [CSS Shadow Parts](https://developer.mozilla.org/en-US/docs/Web/CSS/::part).

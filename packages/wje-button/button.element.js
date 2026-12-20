@@ -10,9 +10,11 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/button
  * @status stable
  * @augments WJElement
+ * @attribute {string} label - Accessible name forwarded to the internal native button or link.
  * @dependency wje-icon
  * @slot - The button main content.
  * @slot icon - The button icon.
+ * @slot icon-only - The icon used when the button has no visible text.
  * @slot caret - The button caret.
  * @slot start - The button start slot.
  * @slot end - The button end slot.
@@ -113,6 +115,26 @@ export default class Button extends WJElement {
      */
     get tooltip() {
         return this.hasAttribute('tooltip');
+    }
+
+    /**
+     * Set the accessible label of the Button element.
+     * @param {string|null} value The accessible label
+     */
+    set label(value) {
+        if (value === null || value === undefined) {
+            this.removeAttribute('label');
+        } else {
+            this.setAttribute('label', value);
+        }
+    }
+
+    /**
+     * Get the accessible label of the Button element.
+     * @returns {string|null} label - The accessible label
+     */
+    get label() {
+        return this.getAttribute('label');
     }
 
     /**
@@ -270,12 +292,12 @@ export default class Button extends WJElement {
      * @returns {Array<string>} observedAttributes - The observed attributes array for the Button element.
      */
     static get observedAttributes() {
-        return ['disabled', 'color', 'value', 'active', 'href'];
+        return ['disabled', 'color', 'value', 'active', 'href', 'toggle', 'label', 'aria-label'];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
         super.attributeChangedCallback?.(name, oldValue, newValue);
-        if (['disabled', 'value', 'active', 'href'].includes(name)) {
+        if (['disabled', 'value', 'active', 'href', 'label', 'aria-label'].includes(name)) {
             this.syncAria?.();
         }
     }
@@ -286,6 +308,7 @@ export default class Button extends WJElement {
      * @type {boolean}
      */
     static formAssociated = true;
+    static delegatesFocus = true;
 
     /**
      * @summary Callback function that is called when the custom element is associated with a form.
@@ -325,12 +348,18 @@ export default class Button extends WJElement {
         let fragment = document.createDocumentFragment();
 
         let native = document.createElement(this.hasAttribute('href') ? 'a' : 'button');
+        this.native = native;
+
         if (this.hasAttribute('href')) {
-            native.setAttribute('href', this.getAttribute('href'));
+            if (!this.disabled) {
+                native.setAttribute('href', this.getAttribute('href'));
+            }
         } else {
             if (this.type === 'submit') {
                 native.setAttribute('type', 'submit');
             }
+
+            native.disabled = this.disabled;
         }
 
         native.classList.add('native-button');
@@ -432,15 +461,7 @@ export default class Button extends WJElement {
         }
 
         // nastavenie toggle podla atributu, ak nie je nastaveny, tak sa zobrazi vzdy prvy element
-        if (this.hasToggle) {
-            if (this.toggle === 'off') {
-                this.slotToggle.assignedNodes()[1].classList.add('show');
-                this.setAttribute('value', 'off');
-            } else {
-                this.slotToggle.assignedNodes()[0].classList.add('show');
-                this.setAttribute('value', 'on');
-            }
-        }
+        if (this.hasToggle) this.syncToggleState();
 
         if (this.hasAttribute('custom-event')) {
             event.addListener(this, 'click', null, this.#populateCustomEvent);
@@ -500,33 +521,66 @@ export default class Button extends WJElement {
      * Toggle states method for the Button element.
      */
     toggleStates = () => {
-        const nodes = this.slotToggle.assignedNodes().filter((node) => node.nodeType === Node.ELEMENT_NODE);
-
-        nodes.forEach((node, index) => {
-            if (node.classList.contains('show')) {
-                node.classList.remove('show');
-            } else {
-                node.classList.add('show');
-                this.setAttribute('value', index === 0 ? 'on' : 'off');
-            }
-        });
-
+        this.setAttribute('value', this.getAttribute('value') === 'on' ? 'off' : 'on');
+        this.syncToggleState();
         this.syncAria();
     }
 
     /**
-     * Syncs ARIA attributes on the host element.
+     * Keeps toggle slot visibility aligned with the current value.
+     */
+    syncToggleState() {
+        const nodes = this.slotToggle?.assignedElements?.({ flatten: true }) || [];
+        const state = this.getAttribute('value') || this.getAttribute('toggle') || 'on';
+        const selectedIndex = state === 'off' ? 1 : 0;
+        const selected = nodes[selectedIndex] || nodes[0];
+
+        nodes.forEach((node) => node.classList.remove('show'));
+        selected?.classList.add('show');
+
+        if (state !== this.getAttribute('value')) {
+            this.setAttribute('value', state);
+        }
+    }
+
+    /**
+     * Syncs accessibility attributes on the internal native control.
      */
     syncAria() {
+        const native = this.native || this.context?.querySelector('.native-button');
+        if (!native) return;
+
         const isLink = this.hasAttribute('href');
         const isToggle = !!this.hasToggle;
         const pressed = isToggle && !isLink ? this.getAttribute('value') === 'on' : undefined;
+        const label = this.label || this.getAttribute('aria-label');
 
-        this.setAriaState({
-            role: isLink ? 'link' : 'button',
-            disabled: this.disabled,
-            pressed,
-        });
+        if (label) {
+            native.setAttribute('aria-label', label);
+        } else {
+            native.removeAttribute('aria-label');
+        }
+
+        if (isLink) {
+            if (this.disabled) {
+                native.removeAttribute('href');
+                native.setAttribute('aria-disabled', 'true');
+                native.setAttribute('tabindex', '-1');
+            } else {
+                native.setAttribute('href', this.getAttribute('href'));
+                native.removeAttribute('aria-disabled');
+                native.removeAttribute('tabindex');
+            }
+        } else {
+            native.disabled = this.disabled;
+            native.removeAttribute('aria-disabled');
+        }
+
+        if (pressed === undefined) {
+            native.removeAttribute('aria-pressed');
+        } else {
+            native.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        }
     }
 
     /**

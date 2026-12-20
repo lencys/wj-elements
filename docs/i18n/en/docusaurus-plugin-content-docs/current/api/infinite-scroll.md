@@ -2,18 +2,18 @@
 title: 'Infinite-scroll'
 ---
 
-import Props from '@ionic-internal/component-api/v1/infinite-scroll/props.md';
-import Events from '@ionic-internal/component-api/v1/infinite-scroll/events.md';
-import Methods from '@ionic-internal/component-api/v1/infinite-scroll/methods.md';
-import Parts from '@ionic-internal/component-api/v1/infinite-scroll/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/infinite-scroll/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/infinite-scroll/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/infinite-scroll/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/infinite-scroll/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/infinite-scroll/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/infinite-scroll/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/infinite-scroll/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/infinite-scroll/slots.md';
 
 <head>
   <title>Infinite Scroll | Infinite Scroll Component</title>
   <meta
     name="description"
-    content="API documentation for wje-infinite-scroll, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Infinite Scroll umožňuje implementovať dynamické načítavanie dát, keď používatelia prechádzajú väčším množstvom obsahu."
   />
 </head>
 
@@ -45,13 +45,31 @@ import Card from '@site/static/usage/v1/infinite-scroll/card/index.md';
 
 ## Custom data
 
-This example connects infinite scroll to a custom data source instead of a prepared list, which makes it closer to real application usage.
+The sample connects the infinite scroll to a custom data source instead of a predefined list, so it's closer to real-world use in an application.
 
 import Custom from '@site/static/usage/v1/infinite-scroll/custom/index.md';
 
 <Custom />
 
-## Attributes and Properties
+## When to use
+
+Use `wje-infinite-scroll` when you want to solve a given UI problem consistently within the WebJET design system.
+
+## When not to use
+
+Do not use a component outside of its responsibility; in an unusual case, prefer to assemble multiple smaller components.
+
+## Accessibility
+
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
+
+## Recommended practices
+
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
+
+## Attributes and properties
 
 <Props />
 
@@ -59,18 +77,18 @@ import Custom from '@site/static/usage/v1/infinite-scroll/custom/index.md';
 
 <Events />
 
-## Methods
+## Metódy
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 
-## Slots
+## Sloty
 
 <Slots />

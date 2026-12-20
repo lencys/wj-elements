@@ -22,6 +22,10 @@ Môže obsahovať rôzne typy uzlov a prepojenia medzi nimi. Tento komponent je 
 
 Pre viac informácií o použití OrgChartItem prejdite na stránku dokumentácie elementu [**OrgChart**](./orgchart).
 
+## Virtuálny uzol
+
+Atribút `virtual` použite vtedy, keď položka slúži iba ako štrukturálny spojovací bod. Item v tomto režime nevykreslí vlastnú kartu ani expander, ale ponechá slot `child`, takže podriadené uzly môžu pokračovať v strome bez viditeľnej medzi-dlaždice.
+Vnorený `wje-orgchart` zvyčajne kombinujte s atribútom `flat`.
 
 ## Kedy použiť
 

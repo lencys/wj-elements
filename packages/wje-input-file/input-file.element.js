@@ -14,6 +14,8 @@ import styles from './styles/styles.css?inline';
  * @tag wje-input-file
  */
 export default class InputFile extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Constructor for the InputFile class.
      */

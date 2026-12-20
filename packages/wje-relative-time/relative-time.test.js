@@ -50,6 +50,20 @@ describe('RelativeTime Component', () => {
         expect(timeText).to.include('pred'); // Napríklad slovenské slovo pre "about"
     });
 
+    it('does not round past relative times away from zero', async () => {
+        const originalDateNow = Date.now;
+        Date.now = () => new Date('2026-06-24T08:17:00Z').getTime();
+
+        try {
+            const el = await fixture(html`<wje-relative-time date="1782196532.181" lang="sk-sk"></wje-relative-time>`);
+            const timeText = el.getRelativeTimeString();
+
+            expect(timeText).to.equal('včera');
+        } finally {
+            Date.now = originalDateNow;
+        }
+    });
+
     it('keeps the component in sync if requested', async () => {
         const el = await fixture(html`<wje-relative-time date="2022-09-01T00:00:00Z" sync></wje-relative-time>`);
         el.date = '2023-01-01T00:00:00Z';

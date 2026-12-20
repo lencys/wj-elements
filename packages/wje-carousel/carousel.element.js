@@ -284,15 +284,15 @@ export default class Carousel extends WJElement {
     getScrollPaddingInlineStart() {
         if (!this.slides) return 0;
 
-        const styles = getComputedStyle(this.slides);
-        return parseFloat(styles.scrollPaddingInlineStart || styles.scrollPaddingLeft || '0') || 0;
+        const slideStyles = getComputedStyle(this.slides);
+        return parseFloat(slideStyles.scrollPaddingInlineStart || slideStyles.scrollPaddingLeft || '0') || 0;
     }
 
     /**
      * Returns the interaction scroll behavior for UI controls.
      * Continuous multi-slide loops use instant snapping to avoid blank edge states
      * while the browser is still animating a previous smooth scroll.
-     * @returns {ScrollBehavior|string}
+     * @returns {string}
      */
     getControlBehavior() {
         return this.continuousLoop && this.slidePerPage > 1 ? 'auto' : 'smooth';
@@ -456,7 +456,7 @@ export default class Carousel extends WJElement {
     /**
      * Scrolls the carousel to a visual slide index.
      * @param {number} vIndex
-     * @param {ScrollBehavior|string} behavior
+     * @param {string} behavior
      */
     scrollToVisualIndex(vIndex, behavior = 'smooth') {
         const withClones = this.getSlidesWithClones();
@@ -648,12 +648,12 @@ export default class Carousel extends WJElement {
         return Array.from(this.querySelectorAll('wje-carousel-item'));
     }
 
-    /** Maps logical index -> visual index (accounts for leading clone when loop=true) */
+    /** Maps logical index to visual index, including leading clones when loop is enabled. */
     getVisualIndexForLogical(index) {
         return this.loop ? index + this.getLoopCloneCount() : index;
     }
 
-    /** Maps visual index -> logical index (handles clones at 0 and last when loop=true) */
+    /** Maps visual index to logical index, including edge clones when loop is enabled. */
     getLogicalIndexForVisual(vIndex) {
         const slides = this.getSlides();
         const maxIndex = this.getMaxVisibleStartIndex(slides.length);

@@ -2,18 +2,18 @@
 title: 'Router Outlet'
 ---
 
-import Props from '@ionic-internal/component-api/v1/router-outlet/props.md';
-import Events from '@ionic-internal/component-api/v1/router-outlet/events.md';
-import Methods from '@ionic-internal/component-api/v1/router-outlet/methods.md';
-import Parts from '@ionic-internal/component-api/v1/router-outlet/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/router-outlet/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/router-outlet/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/router-outlet/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/router-outlet/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/router-outlet/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/router-outlet/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/router-outlet/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/router-outlet/slots.md';
 
 <head>
   <title>Router | Router The navigation component within web applications</title>
   <meta
     name="description"
-    content="The Router Outlet component manages the insertion and removal of various page components based on the current routing state of the application."
+    content="Komponenta Router Outlet riadi vkladanie a odoberanie rôznych komponentov stránky na základe aktuálneho stavu routovania aplikácie."
   />
 </head>
 
@@ -38,26 +38,25 @@ These events tie into Ionic's animation system and can be used to coordinate par
 
 For handling Router Guards, the older `ionViewCanEnter` and `ionViewCanLeave` have been replaced with their framework specific equivalent. For Angular, there are [Router Guards](https://angular.io/guide/router#milestone-5-route-guards).
 
-
 ## When to use
 
-Use `wje-router-outlet` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-router-outlet` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -69,11 +68,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

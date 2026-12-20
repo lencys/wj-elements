@@ -8,6 +8,9 @@ const template = document.createElement('template');
 template.innerHTML = ``;
 
 export default class WJElement extends HTMLElement {
+	/** Controls with an internal focus target can opt in to native focus delegation. */
+	static delegatesFocus = false;
+
 	#drawingStatus;
 	#isAttached;
 	#isRendering;
@@ -203,12 +206,12 @@ export default class WJElement extends HTMLElement {
 		return this.internals || null;
 	}
 
-	/**
-	 * Sets ARIA state via attributes.
-	 * Accepts camelCase keys without the "aria" prefix, plus "role".
-	 * Example: setAriaState({ role: 'tab', selected: true, controls: 'panel-1' })
-	 * @param {object} state
-	 */
+		/**
+		 * Sets ARIA state via attributes.
+		 * Accepts camelCase keys without the "aria" prefix, plus "role".
+		 * Example: setAriaState({ role: 'tab', selected: true, controls: 'panel-1' }).
+		 * @param {object} state
+		 */
 	setAriaState(state = {}) {
 		if (!state || typeof state !== 'object') return;
 
@@ -493,7 +496,7 @@ export default class WJElement extends HTMLElement {
 
 			this.setupAttributes?.();
 			if (this.hasShadowRoot) {
-				if (!this.shadowRoot) this.attachShadow({ mode: this.shadowType || 'open', delegatesFocus: true });
+				if (!this.shadowRoot) this.attachShadow({ mode: this.shadowType || 'open', delegatesFocus: this.constructor.delegatesFocus });
 			}
 			this.setUpAccessors();
 

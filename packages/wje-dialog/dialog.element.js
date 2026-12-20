@@ -33,6 +33,7 @@ export default class Dialog extends WJElement {
     constructor() {
         super();
         this._instanceId = ++Dialog._instanceId;
+        this._opening = false;
     }
 
     /**
@@ -188,6 +189,7 @@ export default class Dialog extends WJElement {
      */
     htmlDialogBody(dialog) {
         const dialogId = this.id || `wje-dialog-${this._instanceId}`;
+        dialog.replaceChildren();
 
         let icon = document.createElement('wje-icon');
         icon.setAttribute('name', 'x');
@@ -197,7 +199,7 @@ export default class Dialog extends WJElement {
         close.setAttribute('fill', 'link');
         close.setAttribute('size', 'small');
         close.setAttribute('part', 'close');
-        close.setAttribute('aria-label', 'Close dialog');
+        close.setAttribute('label', 'Close dialog');
         close.addEventListener('click', (e) => {
             this.close(e);
         });
@@ -315,12 +317,13 @@ export default class Dialog extends WJElement {
      * @param e
      */
     onOpen = (e) => {
-        if (!this.dialog) return;
-        this.dialog.innerHTML = '';
+        if (!this.dialog || this.dialog.open || this._opening) return;
+        this._opening = true;
 
         setTimeout(() => {
-            Promise.resolve(this.beforeOpen(this, e)).then((res) => {
-                if (!this.dialog) return;
+            Promise.resolve().then(() => this.beforeOpen(this, e)).then(() => {
+                if (!this.dialog || this.dialog.open) return;
+                this.dialog.replaceChildren();
                 this.htmlDialogBody(this.dialog);
 
                 this.dialog.showModal(); // Now open the dialog
@@ -330,6 +333,10 @@ export default class Dialog extends WJElement {
                 if (this.dialog.open) {
                     Promise.resolve(this.afterOpen(this, e));
                 }
+            }).catch((err) => {
+                console.error(err);
+            }).finally(() => {
+                this._opening = false;
             });
         }, 0);
     }

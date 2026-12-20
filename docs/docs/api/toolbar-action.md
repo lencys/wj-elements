@@ -16,6 +16,22 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 Stránka pre `wje-toolbar-action` bola automaticky doplnená, aby dokumentácia pokrývala aktuálnu verziu komponentov.
 Detailné návody na použitie a odporúčania doplníme v ďalšej obsahovej fáze.
 
+`wje-toolbar-action` zoskupuje akčné tlačidlá v toolbare a podporuje responzívne zbaľovanie cez atribút `breakpoint`. Po jeho prekročení sa akcie presunú do overflow menu s tromi bodkami. Ak už komponent obsahuje vlastný `wje-dropdown`, overflow položky sa doplnia priamo do jeho menu a oddelia sa cez `wje-divider`. Napojenie na existujúci dropdown prebehne spoľahlivo už po načítaní stránky, bez potreby otvoriť menu alebo meniť šírku okna.
+
+Štandardne sa do overflow správajú všetky priame `wje-button` prvky. Ak potrebujete pridať aj iný typ akcie, označte ho atribútom `data-toolbar-action` a komponent ho zahrnie do rovnakého mechanizmu zbalenia aj presunu do menu.
+Pri ikonkových tlačidlách sa text overflow položky odvodzuje z `aria-label`, `title`, `label`, `data-label` alebo `tooltip`.
+Ikona z `slot="icon-only"` alebo bez slotu sa pri presune do menu automaticky nastaví do `slot="start"`, aby menu ostalo vizuálne zarovnané.
+
+```html
+<wje-toolbar-action breakpoint="md" visible-items="1">
+  <wje-button tooltip="Tiles">
+    <wje-icon name="grid-dots"></wje-icon>
+  </wje-button>
+  <wje-button tooltip="Delete">
+    <wje-icon slot="icon-only" name="trash"></wje-icon>
+  </wje-button>
+</wje-toolbar-action>
+```
 
 ## Kedy použiť
 

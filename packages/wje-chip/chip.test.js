@@ -43,6 +43,21 @@ describe('<wje-chip>', () => {
     expect(removeBtn.getAttribute('color')).to.equal('default');
   });
 
+  it('keeps intrinsic width when stretched by a flex-column parent', async () => {
+    const container = await fixture(html`
+      <div style="display: flex; flex-direction: column; width: 240px;">
+        <wje-chip color="complete">Complete</wje-chip>
+      </div>
+    `);
+    const el = container.querySelector('wje-chip');
+    await el.updateComplete;
+
+    const containerRect = container.getBoundingClientRect();
+    const chipRect = el.getBoundingClientRect();
+
+    expect(chipRect.width).to.be.lessThan(containerRect.width - 40);
+  });
+
   it('uses chip color on native and remove button', async () => {
     const el = await fixture(html`<wje-chip color="primary" removable>Colored</wje-chip>`);
     await el.updateComplete;
@@ -91,6 +106,24 @@ describe('<wje-chip>', () => {
     expect(endSlot.classList.contains('has-content')).to.be.true;
   });
 
+  it('separates leading content into the start slot', async () => {
+    const el = await fixture(html`
+      <wje-chip>
+        <wje-avatar slot="start"></wje-avatar>
+        <wje-label>Avatar Chip</wje-label>
+      </wje-chip>
+    `);
+    await el.updateComplete;
+
+    const startSlot = el.context.querySelector('slot[name="start"]');
+    const contentSlot = el.context.querySelector('[part="content"] slot:not([name])');
+
+    expect(startSlot).to.exist;
+    expect(startSlot.classList.contains('has-content')).to.be.true;
+    expect(startSlot.assignedElements()).to.deep.equal([el.querySelector('wje-avatar')]);
+    expect(contentSlot.assignedElements()).to.deep.equal([el.querySelector('wje-label')]);
+  });
+
   it('dispatches "wje:chip-remove" event when remove button is clicked', async () => {
     const el = await fixture(html`<wje-chip removable>Removable</wje-chip>`);
     await el.updateComplete;
@@ -131,6 +164,6 @@ describe('<wje-chip>', () => {
     expect(el.getAttribute('aria-disabled')).to.equal('true');
 
     const removeBtn = el.context.querySelector('[part="remove"]');
-    expect(removeBtn.getAttribute('aria-label')).to.equal('Remove');
+    expect(removeBtn.getAttribute('label')).to.equal('Remove');
   });
 });

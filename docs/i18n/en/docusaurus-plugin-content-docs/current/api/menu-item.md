@@ -2,18 +2,18 @@
 title: 'MenuItem'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu-item/props.md';
-import Events from '@ionic-internal/component-api/v1/menu-item/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu-item/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/menu-item/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/menu-item/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/menu-item/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/menu-item/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/menu-item/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/menu-item/slots.md';
 
 <head>
   <title>MenuItem | Element to display items in the Menu item</title>
   <meta
     name="description"
-    content="API documentation for wje-menu-item, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="MenuItem je podriadený elementu Menu. a predstavuje navigačnú položku v jeho vnútri. Môže zobrazovať podmenu s ďalšími navigačnými položkami a tiež umožňuje zobrazenie ikon."
   />
 </head>
 
@@ -21,45 +21,44 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-MenuItem is a child of the [Menu.](./menu) element and represents a navigation item within it. It can display a submenu with additional navigation items and also allows icons to be displayed.
-For examples of using MenuItem, go to the [**Menu**](./menu) element documentation page.
+The MenuItem is a child of the [Menu.](./menu) element and represents a navigation item within it. It can display a submenu with additional navigation items and also allows icons to be displayed.
+For examples of using MenuItem, go to the [**Menu**] element documentation page(./menu).
 
-## Basic usage
+## Basic use
 
-This example shows `wje-menu-item` in its most common context: inside an active `wje-menu` with icons, dividers, labels, and nested submenu items.
+This sample shows `wje-menu-item` in its most common context: as part of an active `wje-menu` with icons, separators and nested submenu items.
 
 import Basic from '@site/static/usage/v1/menu-item/basic/index.md';
 
 <Basic />
 
-## Nav variant
+## No variants
 
-In the nav style, pay attention to nested items, checked state, and the combination of `start`, `end`, and `submenu` slots.
+With nav style, it is important to observe how items behave when nested, checked state and the combination of `start`, `end` and `submenu` slots.
 
 import Nav from '@site/static/usage/v1/menu-item/nav/index.md';
 
 <Nav />
 
-
 ## When to use
 
-Use `wje-menu-item` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-menu-item` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -71,11 +70,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

@@ -2,40 +2,39 @@
 title: 'Menu Button'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu-button/props.md';
-import Events from '@ionic-internal/component-api/v1/menu-button/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu-button/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu-button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu-button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu-button/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/menu-button/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/menu-button/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/menu-button/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/menu-button/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/menu-button/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/menu-button/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The `wje-menu-button` page was auto-generated to keep API documentation coverage in sync with the current component set.
-Detailed usage and best-practice guidance will be expanded in the next content phase.
-
+The page for `wje-menu-button` has been auto-completed so that the documentation covers the current version of the components.
+Detailed instructions for use and recommendations will be added in the next content phase.
 
 ## When to use
 
-Use `wje-menu-button` when users need to understand location, move between views, or traverse hierarchy.
+Use the `wje-menu-button` when the user needs to navigate the application or switch between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -47,11 +46,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

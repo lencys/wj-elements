@@ -1,0 +1,210 @@
+[
+  {
+    "body": "<p>WebJET Elements 0.12.0 opravuje pätičku a vyhľadávanie v selecte aj posun stránky po kliknutí mimo menu. Ovládač rozbalenia stromu dostáva verejný CSS part.</p><ul><li><code>wje-select portaled</code> prenesie obsah slotu <code>footer</code> pod zoznam možností. Pôvodné tlačidlá fungujú aj v portáli a po zatvorení sa vrátia späť.</li><li>Pri vzdialenom vyhľadávaní môže nový dotaz nahradiť rozpracované načítavanie prvej stránky možností.</li><li>Klik na prázdnu plochu kontajnera už nepresúva fokus na prvý ovládací prvok mimo výrezu. Vlastné ovládacie prvky odvodené od <code>WJElement</code> si môžu delegovanie zapnúť cez <code>static delegatesFocus = true</code>.</li><li><code>wje-tree-item::part(toggle)</code> sprístupňuje ovládač rozbalenia a zbalenia na štýlovanie. Ukážka v dokumentácii ho presúva na koniec riadka.</li></ul>",
+    "name": "v0.12.0",
+    "published_at": "November 21 2026",
+    "tag_name": "v0.12.0",
+    "type": "minor",
+    "version": "0.12.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.11.0 pridáva voliteľné notifikácie zo serverových odpovedí a opravuje zachovanie viacriadkového textu v textaree.</p><ul><li><code>UniversalService</code> podporuje <code>notify: true</code> v režimoch <code>data</code> a <code>blob</code>. Neprázdnu správu z JSON obálky alebo HTTP chyby odovzdá existujúcej funkcii <code>window.notify</code>; rozlišuje úspech, upozornenie a chybu. Notifikácie sú predvolene vypnuté.</li><li>Už zobrazená chyba obsahuje <code>error.notified: true</code>, aby ju volajúci nemusel zobrazovať druhýkrát. Návratové dáta a spracovanie chýb zostávajú zachované. Binárne exporty, prázdne odpovede, predvolený JSON režim a režim <code>response</code> notifikácie nevyvolajú.</li><li><code>wje-textarea</code> zachová pri prvom vykreslení zalomenia riadkov, prázdne riadky a koncový nový riadok z atribútu aj property <code>value</code>. Uloženie do JSON a opätovné otvorenie zachová odseky aj doslovný text HTML značiek.</li><li>Slovenská aj anglická dokumentácia obsahuje nové API, spracovanie chyby bez duplicitnej notifikácie a interaktívne ukážky notifikácií a uloženia viacriadkového textu. Regresné testy pokrývajú obe zmeny. Existujúce volania nevyžadujú migráciu.</li></ul>",
+    "name": "v0.11.0",
+    "published_at": "October 27 2026",
+    "tag_name": "v0.11.0",
+    "type": "minor",
+    "version": "0.11.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.10.0 pridáva ovládanie zatvárania dropdownov, rozširuje HTTP službu a opravuje zobrazenie notifikácií nad modálnymi dialógmi.</p><ul><li><code>wje-dropdown</code> a <code>wje-popup</code> podporujú nový boolean atribút <code>stay-open</code> a property <code>stayOpen</code>. Panel môže zostať otvorený pri kliknutí mimo aj na mobilné pozadie; explicitné zatvorenie cez X zostáva funkčné. Predvolené správanie sa nemení.</li><li><code>UniversalService</code> pridáva voliteľné hlavičky a režimy odpovede <code>response</code>, <code>data</code> a <code>blob</code>. Podporuje verziovacie hlavičky, prázdne odpovede, validáciu JSON chýb a exporty s názvom súboru. Predvolené spracovanie JSON a existujúce volania <code>this.service</code> zostávajú zachované; API dokumentácia obsahuje ukážky jednotlivých režimov.</li><li><code>wje-toast</code> zobrazuje notifikácie spustené cez <code>start()</code> nad modálnymi dialógmi a umožňuje zavrieť ich krížikom aj pri otvorenom dialógu. Existujúce volania <code>window.notify(...)</code> zostávajú bez zmeny.</li></ul>",
+    "name": "v0.10.0",
+    "published_at": "October 20 2026",
+    "tag_name": "v0.10.0",
+    "type": "minor",
+    "version": "0.10.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.9.0 rozširuje <code>wje-sliding-container</code> na plnohodnotný drawer s voliteľným druhým panelom, jednotným backdropom a spodnou prezentáciou použiteľnou na mobile aj desktope.</p><ul><li>Nový slot <code>expanded</code> spolu s atribútmi <code>expanded-width</code>, <code>expanded-direction</code> a <code>expanded-trigger</code> umožňuje pridať k otvorenému bočnému panelu samostatne animovaný obsah, napríklad náhľad PDF. Verejné metódy <code>canExpand()</code>, <code>expand()</code>, <code>collapse()</code>, <code>toggleExpanded()</code> a <code>resetExpanded()</code> poskytujú kontrolu stavu a bezpečne odmietnu rozšírenie, ktoré sa nezmestí do viewportu.</li><li><code>direction</code> podporuje hodnotu <code>bottom</code> na desktope aj mobile. Spodný drawer používa overlay geometriu, voliteľný container alebo viewport scope a existujúce resize nastavenia <code>sheet-height</code>, <code>sheet-min-height</code>, <code>sheet-max-height</code> a <code>sheet-resizable</code>.</li><li>Nový boolean atribút <code>backdrop</code> zapína rovnaký portaled backdrop pre smery <code>left</code>, <code>right</code> aj <code>bottom</code>. <code>backdrop-dismiss</code> funguje jednotne a vzhľad vrstvy sa dá nastaviť cez tokeny pre background, opacity, filter a z-index.</li><li>Existujúce mobilné použitia zostávajú kompatibilné: <code>mobile-presentation=\"bottom-sheet\"</code>, breakpointy, scope, resize, trieda <code>bottom-sheet</code>, metóda <code>isBottomSheet()</code> aj pôvodný implicitný backdrop s <code>backdrop-dismiss</code> sú zachované.</li><li>Komponent je rozdelený na samostatné presentation, view, transition a backdrop vrstvy. Zatvorené panely sú inertné, neblokujú kliknutia pod sebou, prerušované animácie sa vždy ukončia a container-scoped spodný drawer po zatvorení nepresahuje pod svoj hostiteľský layout.</li><li>Jednotné interaktívne demo umožňuje meniť smery, variant, rozmery, scope, backdrop aj resize nastavenia a dokumentácia v slovenčine aj angličtine popisuje nové API, geometriu, kompatibilitu a CSS tokeny.</li></ul>",
+    "name": "v0.9.0",
+    "published_at": "August 23 2026",
+    "tag_name": "v0.9.0",
+    "type": "minor",
+    "version": "0.9.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.8.1 opravuje výber počtu položiek na stránku v responzívnej paginácii vloženej do data view a ďalších container-query layoutov.</p><ul><li>Interný <code>wje-select</code> pre veľkosť stránky teraz renderuje popup možností cez portál mimo kontajnera paginácie.</li><li>Popup sa pri spodnom okraji viewportu správne preklopí nad select a nezostane umiestnený mimo viditeľnej oblasti.</li><li>Responzívne <code>@container</code> správanie paginácie zostáva zachované a regresný test overuje portálovanie page-size selectu.</li></ul>",
+    "name": "v0.8.1",
+    "published_at": "August 20 2026",
+    "tag_name": "v0.8.1",
+    "type": "patch",
+    "version": "0.8.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.8.0 zlepšuje prístupnosť zbaleného obsahu komponentu <code>wje-accordion-item</code>, pridáva verejný CSS token pre jeho margin a zmenšuje produkčný balík.</p><ul><li>Zbalený obsah komponentu <code>wje-accordion-item</code> je inertný, takže vnorené ovládacie prvky nemožno zamerať ani aktivovať. Po rozbalení komponent obsah automaticky znova sprístupní, a to aj pri programovom použití <code>expand()</code> a <code>collapse()</code>.</li><li>Margin rozbaľovaného obsahu je možné prispôsobiť cez nový CSS token <code>--wje-accordion-content-margin</code>; predvolený spacing zostáva vizuálne nezmenený.</li><li>Produkčný build plne minifikuje všetky JavaScript vstupy cez Terser a CSS vstupy cez esbuild. Sourcemapy zostávajú dostupné na ladenie, zatiaľ čo development a watch build ostávajú čitateľné.</li><li>Build toolchain je aktualizovaný na Vite 7.3.6 a explicitne zachováva pôvodný browser target z Vite 6, aby upgrade neznížil kompatibilitu publikovaného balíka.</li><li>Dokumentácia, demo a automatizované testy pokrývajú inertné správanie, fokus aj vlastný margin obsahu.</li></ul>",
+    "name": "v0.8.0",
+    "published_at": "August 17 2026",
+    "tag_name": "v0.8.0",
+    "type": "minor",
+    "version": "0.8.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.7 zjednocuje prístupné názvy interných tlačidiel a opravuje predvolenú cestu loadera komponentu <code>wje-img</code> pri nasadení knižnice pod vlastným base path.</p><ul><li>Interné ikonové prvky <code>wje-button</code> v komponentoch <code>wje-breadcrumb</code>, <code>wje-chip</code>, <code>wje-dialog</code>, <code>wje-file-upload</code>, <code>wje-file-upload-item</code>, <code>wje-pagination</code>, <code>wje-toast</code> a <code>wje-toolbar-action</code> používajú podporovaný kontrakt <code>label</code> namiesto priameho <code>aria-label</code> na host elemente.</li><li>Prístupné názvy zostávajú prenesené na natívne ovládacie prvky, takže ich význam pre asistenčné technológie ostáva zachovaný. Explicitne nastavený <code>aria-label</code> akcie položky file uploadu už automaticky generovaný názov neprepíše.</li><li><code>wje-img</code> teraz rozlišuje predvolený súbor <code>assets/img/image-loader.gif</code> cez <code>setBasePath()</code>; explicitne nastavené hodnoty <code>loader</code> zostávajú bez zmeny.</li></ul>",
+    "name": "v0.7.7",
+    "published_at": "August 15 2026",
+    "tag_name": "v0.7.7",
+    "type": "patch",
+    "version": "0.7.7"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.6 sprístupňuje ikonové tlačidlá a pridáva responzívne rozloženie paginácie podľa šírky komponentu.</p><ul><li><code>wje-button</code> podporuje atribút <code>label</code>, ktorý prenesie prístupný názov na vnútorný natívny <code>button</code> alebo <code>a</code>; naďalej podporuje aj <code>aria-label</code>.</li><li>Disabled a toggle stav sa aplikuje priamo na natívny ovládací prvok. Disabled link odstráni <code>href</code>, nastaví <code>aria-disabled</code> a vyradí sa z poradia tabulátora.</li><li><code>wje-pagination</code> sa pod šírkou 768 px cez CSS container query rozdelí na súhrnný a navigačný riadok. Výber počtu záznamov dostal lokalizovaný popis v slovenčine aj angličtine.</li><li>Pagination exportuje nové shadow parts a CSS custom properties pre rozostupy a veľkosti. Slovenská aj anglická dokumentácia obsahujú nové ukážky prístupného Button labelu a responzívnej paginácie.</li></ul>",
+    "name": "v0.7.6",
+    "published_at": "August 2 2026",
+    "tag_name": "v0.7.6",
+    "type": "patch",
+    "version": "0.7.6"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.5 opravuje správanie <code>wje-select multiple</code> pri lazy vyhľadávaní a dolaďuje kontrast v základných témach.</p><ul><li><code>wje-select lazy find multiple</code> si po zmene vyhľadávania zachová vybrané položky aj vtedy, keď aktuálne načítané výsledky neobsahujú všetky označené možnosti.</li><li>Hodnota selectu, formulárové dáta a chipy zostávajú zosynchronizované aj pri pridaní ďalšej položky alebo odstránení chipu po vyhľadávaní.</li><li>Skeleton strong token, default outline button border, checkbox indikátor, stepper text a timeline ikona používajú výraznejší <code>--wje-color-contrast-6</code> pre lepšiu čitateľnosť v light aj dark téme.</li><li><code>wje-store</code> už nehlási chybné objektové akcie pri <code>LOAD</code> akciách patriacich inému state entry.</li></ul>",
+    "name": "v0.7.5",
+    "published_at": "July 20 2026",
+    "tag_name": "v0.7.5",
+    "type": "patch",
+    "version": "0.7.5"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.4 pridáva presúvanie položiek v <code>wje-tree</code> a tematizovateľné drop indikátory pre stromové položky.</p><ul><li><code>wje-tree</code> podporuje boolean atribút <code>reorder</code>, ktorý z obsahu v slote <code>start</code> vytvorí drag handle a umožní presúvať položky pred, za alebo dovnútra inej položky.</li><li>Po presune sa dispatchuje <code>wje-tree:move</code> s detailom podobným <code>wje-reorder:change</code>: <code>from</code>, <code>to</code>, <code>order</code>, <code>orderElements</code> a stromové polia <code>itemId</code>, <code>targetId</code>, <code>fromParentId</code>, <code>toParentId</code>, <code>position</code> a <code>orderIds</code>.</li><li>Stav rozbalenia položiek zostáva zachovaný po presune a vnorenie sa po zmene DOMu znova zosynchronizuje.</li><li><code>wje-tree-item</code> používa nové theme tokeny pre border, vodiace čiary a drop indikátory; defaulty sú v <code>light.css</code> a <code>dark.css</code> obsahuje iba farebné override tokeny.</li><li>Demo v sekcii <code>Start, End slots</code> ukazuje <code>reorder</code>, hodnoty položiek a loguje payload eventu do konzoly.</li></ul>",
+    "name": "v0.7.4",
+    "published_at": "July 10 2026",
+    "tag_name": "v0.7.4",
+    "type": "patch",
+    "version": "0.7.4"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.3 pridáva samostatný padding token pre <code>wje-file-upload</code>, aby sa dropzone dala použiť bez vnútornej medzery aj v hustejších formulároch.</p><ul><li><code>wje-file-upload</code> teraz používa CSS premennú <code>--wje-file-upload-padding</code> s predvolenou hodnotou <code>0</code> namiesto priameho <code>--wje-spacing-medium</code> paddingu.</li><li>Light aj dark theme definujú nový token a API dokumentácia ho exportuje ako custom property.</li><li>Demo a usage ukážky nastavujú <code>--wje-file-upload-padding: var(--wje-spacing-medium)</code>, takže ukážkový vizuál ostáva rovnaký, zatiaľ čo produkčný default je bez paddingu.</li></ul>",
+    "name": "v0.7.3",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.3",
+    "type": "patch",
+    "version": "0.7.3"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.2 opravuje regresiu prirodzenej šírky v <code>wje-chip</code> po 0.7.1 overflow úprave.</p><ul><li><code>wje-chip</code> si znovu drží prirodzenú šírku podľa obsahu, keď je vložený do natiahnutých stĺpcových layoutov vrátane mobilných bottom sheetov a detail panelov v sliding-containery.</li><li>Chip zároveň zachováva 0.7.1 skracovanie v obmedzených layoutoch, takže dlhé labely sa stále môžu skrátiť bez toho, aby krátke stavové chipy vypĺňali celý riadok.</li><li>Regresný test teraz pokrýva chip vo flex-column rodičovi, aby kompaktný layout stavového chipu ostal stabilný.</li></ul>",
+    "name": "v0.7.2",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.2",
+    "type": "patch",
+    "version": "0.7.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.1 dolaďuje mobilný overlay release 0.7 a sprísňuje produkčné formulárové layouty pred publikovaním ďalšej package verzie.</p><ul><li><code>wje-sliding-container</code> v mobile bottom sheet režime používa body-level backdrop, takže backdrop stmaví celý viewport a scoped panely môžu byť stále obmedzené cez <code>sheet-scope</code>/<code>sheet-boundary</code>. Komponent už nezamyká scroll dokumentu a pridáva z-index CSS premenné pre host, panel, backdrop a portaled backdrop vrstvy.</li><li><code>wje-chip</code> pridáva explicitné sloty <code>start</code> a <code>end</code> a skracuje dlhý obsah chipu tak, aby avatary, ikony, labely a remove tlačidlo zostali zarovnané aj v úzkych layoutoch.</li><li><code>wje-select multiple</code> drží vybrané chipy v stĺpci hodnoty pred clear a arrow ovládaním, takže dlhé labely už nevytláčajú ovládacie prvky z riadku.</li><li><code>wje-file-upload</code> zobrazuje lokalizované validačné chyby priamo v dropzone, exportuje part <code>error-message</code>, po pridaní platných súborov čistí staré chyby a pri drag-and-drop bráni navigácii prehliadača.</li><li><code>wje-header</code> exportuje <code>--wje-header-z-index</code> a demo navigácia používa rovnakú nižšiu z-index škálu ako upravené mobilné overlaje.</li><li>Anglická aj slovenská dokumentácia teraz popisuje kontrakt chip slotov, validačné správy uploadu, overflow správanie select chipov, backdrop správanie sliding-containeru a z-index token headera.</li></ul>",
+    "name": "v0.7.1",
+    "published_at": "July 9 2026",
+    "tag_name": "v0.7.1",
+    "type": "patch",
+    "version": "0.7.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.7.0 pridáva responzívne mobilné overlay správanie pre dropdowny a sliding containery spolu s dokumentáciou a testami pre nový release povrch.</p><ul><li><code>wje-dropdown</code> sa vie prepnúť do mobilného bottom sheetu cez <code>mobile-presentation=\"bottom-sheet\"</code> a <code>mobile-break-point</code>, vrátane exportovaných popup/backdrop častí a CSS premenných pre backdrop, panel, výšku, radius, tieň a prechod.</li><li><code>wje-popup</code> podporuje zdieľanú mobile bottom sheet prezentáciu, drží portaled obsah a router rebinding v synchronizácii, bezpečne animuje backdrop a podporuje content-aware šírku pri načítavaní select možností.</li><li><code>wje-sliding-container</code> sa vie na mobile zobraziť ako bottom sheet s <code>backdrop-dismiss</code>, voliteľným <code>sheet-resizable</code>, viewport alebo container scope cez <code>sheet-scope</code>/<code>sheet-boundary</code> a nastaviteľné limity výšky sheetu.</li><li><code>wje-select</code> drží empty stav skrytý počas načítavania vzdialených možností, odstráni loader po príchode dát a dovolí popupu narásť podľa širšieho async obsahu.</li><li><code>wje-breadcrumbs</code>, <code>wje-toolbar-action</code> a <code>wje-toolbar</code> dostali menšie opravy pre title ikonkových dátových položiek, synchronizáciu collapsed dropdownu, slotovanie ikon v overflow menu a zarovnané start/end sloty toolbaru; mobilná demo navigácia bola tiež doladená.</li></ul>",
+    "name": "v0.7.0",
+    "published_at": "July 5 2026",
+    "tag_name": "v0.7.0",
+    "type": "minor",
+    "version": "0.7.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.6.1 dolaďuje <code>wje-orgchart</code> po pridaní technických uzlov a dopĺňa bezpečné spracovanie kliknutí na položky.</p><ul><li><code>wje-orgchart-item</code> dispatchuje <code>wje-orgchart-item:click</code> pri kliknutí na kartu; klik na expander zostáva vyhradený na zbalenie alebo rozbalenie podstromu.</li><li>Vnorené flat stromy so samostatnou viditeľnou položkou zachovajú vstupný konektor a okrajové položky aj groupy používajú hranaté spojovacie rohy.</li><li>Demo ukážka a regresné testy pokrývajú samostatné aj viacnásobné virtual vetvy vrátane správania expanderu a konektorov.</li></ul>",
+    "name": "v0.6.1",
+    "published_at": "June 24 2026",
+    "tag_name": "v0.6.1",
+    "type": "patch",
+    "version": "0.6.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.6.0 pridáva podporu technických uzlov v <code>wje-orgchart</code>, aby sa dátové organizačné jednotky bez vlastnej karty dali zobraziť bez prázdnych modrých dlaždíc.</p><ul><li><code>wje-orgchart-item</code> podporuje atribút <code>virtual</code>, ktorý ponechá podriadený strom v štruktúre, ale nevykreslí vlastnú kartu ani expander.</li><li><code>wje-orgchart</code> podporuje atribút <code>flat</code>, ktorý odstráni vstupný zvislý spoj a padding pre vnorené stromy pokračujúce na rovnakej vizuálnej úrovni.</li><li>Virtuálne položky zachovávajú horizontálne prepojenie medzi viditeľnými súrodencami a nekreslia vlastné zvislé spoje ani zaoblenie na technickom moste.</li><li>Dokumentácia, demo ukážka a regresné testy pokrývajú kombináciu <code>virtual</code> + <code>flat</code> vrátane správneho zarovnania a okrajových konektorov.</li></ul>",
+    "name": "v0.6.0",
+    "published_at": "June 24 2026",
+    "tag_name": "v0.6.0",
+    "type": "minor",
+    "version": "0.6.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.2 rozširuje <code>wje-breadcrumbs</code> o kompaktné mobilné collapsed varianty pre úzke hlavičky a file-manager scenáre.</p><ul><li><code>collapsed-variant</code> podporuje nové hodnoty <code>text</code>, <code>back</code>, <code>parent-title</code>, <code>menu-title</code> a <code>sheet</code>; existujúci <code>dropdown</code> aj predvolený button režim ostávajú spätne kompatibilné.</li><li>Mobilné varianty pod <code>breakpoint-collapse=\"menu\"</code> renderujú celý breadcrumb trail kompaktne ako aktuálny názov, návrat na parent položku, parent kontext alebo menu/sheet fallback s plnou cestou.</li><li>Kompaktné ovládacie prvky zachovávajú kliknutia na pôvodné položky, dátové <code>wje-breadcrumbs:item-click</code> udalosti, href navigáciu, keyboard podporu a prístupné labely pre back a menu akcie.</li><li><code>wje-toolbar-action</code> pri ikonkových akciách v overflow menu doplní čitateľný text z <code>aria-label</code>, <code>title</code>, <code>label</code>, <code>data-label</code> alebo <code>tooltip</code>.</li><li>Pribudli mobilné CSS triedy a tokeny pre ellipsis a ladenie textov v toolbare, plus toolbar demo so <code>variant=\"standard\"</code> selectom na prepínanie collapsed variantov.</li></ul>",
+    "name": "v0.5.2",
+    "published_at": "June 20 2026",
+    "tag_name": "v0.5.2",
+    "type": "patch",
+    "version": "0.5.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.1 dolaďuje breadcrumbs v toolbare, responzívne zbalenie trailu a tematizovanie native breadcrumb wrappera.</p><ul><li><code>wje-breadcrumbs</code> podporuje <code>breakpoint-collapse=\"menu\"</code>, takže pod breakpointom vie presunúť celý trail do jedného menu, zatiaľ čo nad breakpointom ostáva aktívne bežné skracovanie cez <code>max-items</code>.</li><li>Predvolený hamburger pre breakpoint menu sa dá zmeniť cez <code>breakpoint-collapse-icon</code> alebo úplne nahradiť slotom <code>breakpoint-collapse-trigger</code>; bez slotu ostáva zachovaný default <code>wje-button</code>.</li><li><code>collapsed-variant=\"dropdown\"</code> registruje potrebné dropdown závislosti, správne prepína indikátor pri zmene breakpointu, odstraňuje osamotený separator a v menu doplní text aj pre ikonkové položky cez <code>aria-label</code> alebo <code>title</code>.</li><li><code>wje-breadcrumb</code> synchronizuje <code>title</code> a <code>aria-label</code> do vnútorného odkazu a pridáva CSS tokeny <code>--wje-breadcrumb-line-height</code>, <code>--wje-breadcrumb-native-line-height</code>, <code>--wje-breadcrumb-native-margin</code> a <code>--wje-breadcrumb-native-padding</code> vrátane kompatibilných aliasov pre pôvodný padding a margin.</li><li>Toolbar demo a dokumentácia boli zosúladené s aktuálnym správaním breadcrumbs, overflow akcií a labelovaním ikonkového Home breadcrumbu.</li></ul>",
+    "name": "v0.5.1",
+    "published_at": "June 16 2026",
+    "tag_name": "v0.5.1",
+    "type": "patch",
+    "version": "0.5.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.5.0 pridáva dátové breadcrumbs, okamžité načítanie obrázkov a dorovnáva layoutové scenáre vo formulároch aj toolbare.</p><ul><li><code>wje-breadcrumbs</code> podporuje dátové položky cez <code>items</code>, inkrementálne aktualizuje DOM podľa <code>id</code> a dispatchuje <code>wje-breadcrumbs:item-click</code> s pôvodnou položkou a indexom.</li><li><code>wje-breadcrumb</code> synchronizuje link atribúty do vnútorného odkazu a disabled položky už nenavigujú.</li><li><code>wje-img</code> podporuje <code>no-lazy</code>/<code>noLazy</code> pre okamžité nastavenie reálneho <code>src</code>.</li><li><code>wje-select</code>, <code>wje-option</code> a <code>wje-input clearable</code> lepšie zvládajú dlhé texty, end slot akcie a clear tlačidlo pri number inpute.</li><li><code>wje-toolbar</code> pridáva CSS premenné <code>--wje-toolbar-margin-inline</code> a <code>--wje-toolbar-margin-block</code>.</li></ul>",
+    "name": "v0.5.0",
+    "published_at": "June 15 2026",
+    "tag_name": "v0.5.0",
+    "type": "minor",
+    "version": "0.5.0"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.8 dorovnáva responzívne správanie toolbaru, breadcrumbs a toolbar akcií tak, aby sa pri zmenách šírky správali predvídateľne aj v reálnych layoutoch.</p><ul><li><code>wje-toolbar-action</code> podporuje responzívne zbalenie cez atribút <code>breakpoint</code>, vie presúvať overflow akcie aj do už existujúceho <code>wje-dropdown</code>, vrátane oddeľovača cez <code>wje-divider</code>, spracuje aj vlastné akcie označené <code>data-toolbar-action</code> a externý dropdown naplní korektne už po prvom načítaní stránky.</li><li><code>wje-breadcrumbs</code> podporuje breakpoint-aware collapse, správne odvodzuje počet trailing položiek z <code>max-items</code> a prestáva blikať pri resize v button aj dropdown variante.</li><li><code>wje-toolbar</code> už neprepisuje self-managed breadcrumbs a akcie, takže explicitné nastavenia cez <code>max-items</code> a <code>breakpoint</code> ostávajú zachované aj v kombinácii s vlastným dropdown menu.</li></ul>",
+    "name": "v0.4.8",
+    "published_at": "May 19 2026",
+    "tag_name": "v0.4.8",
+    "type": "patch",
+    "version": "0.4.8"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.5 dolaďuje horizontálny overflow v <code>wje-tab-group</code> po reálnom nasadení v užších a vnorených layoutoch.</p><ul><li><code>wje-tab-group</code> už nenúti vlastný vonkajší display režim, takže lepšie rešpektuje layout rodičovského komponentu.</li><li>Taby sa pred presunom do menu s tromi bodkami znovu premerajú podľa aktuálneho obsahu a dostupnej šírky.</li><li>Šírka tlačidla s tromi bodkami sa meria aj vtedy, keď je menu práve skryté, takže sa taby nezbalia skôr, než je to potrebné.</li></ul>",
+    "name": "v0.4.5",
+    "published_at": "May 18 2026",
+    "tag_name": "v0.4.5",
+    "type": "patch",
+    "version": "0.4.5"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.4 opravuje horizontálny overflow v <code>wje-tab-group</code>, aby sa taby správali predvídateľne aj v zložitých layoutoch.</p><ul><li>Horizontálny <code>wje-tab-group</code> teraz spoľahlivo využíva plnú dostupnú šírku komponentu namiesto šírky odvodenej od obsahu.</li><li>Dropdown s tromi bodkami sa zobrazí presne v momente, keď sa taby už nezmestia, a nerezervuje si miesto vopred, keď všetky taby ešte fitnú.</li><li>Aktívny tab aj položky presunuté do menu si zachovávajú správne poradie a stav.</li></ul>",
+    "name": "v0.4.4",
+    "published_at": "May 16 2026",
+    "tag_name": "v0.4.4",
+    "type": "patch",
+    "version": "0.4.4"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.3 opravuje správanie číselných vstupov a lazy možností v selecte.</p><ul><li><code>wje-input</code> s <code>type=\"number\"</code> teraz zachováva desatinné hodnoty počas písania a synchronizuje atribúty ako <code>step</code>, <code>min</code>, <code>max</code> a <code>inputmode</code>.</li><li><code>clearable</code> pri číselnom inpute už neprekrýva natívne šípky a dokumentácia aj demo obsahujú samostatnú number ukážku s clearable aj bez neho.</li><li><code>wje-select</code> automaticky focusne find input po otvorení a <code>wje-options lazy</code> pridáva dynamické možnosti priamo do <code>wje-infinite-scroll</code> / <code>wje-list</code>.</li></ul>",
+    "name": "v0.4.3",
+    "published_at": "May 13 2026",
+    "tag_name": "v0.4.3",
+    "type": "patch",
+    "version": "0.4.3"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.2 zlepšuje overlay scenáre pri formulároch aj vnorených menu.</p><ul><li><code>wje-select</code> podporuje atribút <code>portaled</code>, takže zoznam možností môže byť vykreslený mimo lokálneho kontajnera a funguje aj v layoutoch s <code>overflow: hidden</code>, dialógoch alebo ďalších overlayoch.</li><li>Portaled <code>wje-select</code> presúva reálne <code>wje-option</code> prvky namiesto ich klonovania, zachováva výber, checkbox/multiple režim a podporuje aj možnosti načítané cez <code>wje-options</code>.</li><li><code>wje-dropdown</code> už pri kliknutí na položku vo vnorenom dropdowne v dialógu nezatvorí nadradený dropdown.</li></ul>",
+    "name": "v0.4.2",
+    "published_at": "April 23 2026",
+    "tag_name": "v0.4.2",
+    "type": "patch",
+    "version": "0.4.2"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.1 rozširuje toast systém o nový stacked režim a dorovnáva dokumentáciu aj demo ukážky.</p><ul><li><code>wje-toast</code> teraz podporuje vrstvené stackovanie cez <code>stacked</code>, nové pozície cez <code>stack-position</code> a konfiguráciu hĺbky cez <code>stack-depth</code>, vrátane centered a corner layoutov.</li><li>Stacked toast demo a API dokumentácia boli rozšírené o konfigurovateľný playground, rohové pozície a anglickú aj slovenskú ukážku.</li><li>Ukážky pickerov v <code>wje-input</code> boli opravené tak, aby sa hodnota z pickeru zapisovala okamžite a layout sa v deme ani docs nerozbíjal.</li></ul>",
+    "name": "v0.4.1",
+    "published_at": "April 10 2026",
+    "tag_name": "v0.4.1",
+    "type": "patch",
+    "version": "0.4.1"
+  },
+  {
+    "body": "<p>WebJET Elements 0.4.0 prináša väčšiu flexibilitu pri skladaní rozhraní a výrazne rozširuje dokumentáciu knižnice.</p><ul><li>Carousel teraz podporuje gap-aware multi-slide layout cez <code>slide-per-page</code>, full-width custom obsah v režime jedného slide-u a nový opt-in <code>continuous-loop</code> režim pre kontinuálny pás.</li><li>Dokumentácia rozšírila design tokens, skeleton loading scenáre, lokalizačné návody a viditeľný changelog priamo v docs.</li><li>Pribudli nové demo ukážky a vylepšené development aliasy, aby lokálne demo nenačítavalo zastaraný build z <code>/dist</code>.</li></ul>",
+    "name": "v0.4.0",
+    "published_at": "April 1 2026",
+    "tag_name": "v0.4.0",
+    "type": "minor",
+    "version": "0.4.0"
+  }
+]

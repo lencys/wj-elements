@@ -80,6 +80,33 @@ describe('<wje-textarea>', () => {
     expect(el.input.value).to.equal('Initial');
   });
 
+  it('preserves line breaks and blank lines from the initial value attribute', async () => {
+    const value = 'First line\nSecond line\n\nLast paragraph\n';
+    const el = await fixture(html`<wje-textarea value=${value}></wje-textarea>`);
+    await el.updateComplete;
+
+    expect(el.value).to.equal(value);
+    expect(el.input.value).to.equal(value);
+  });
+
+  it('preserves multiline property values after rendering and reopening', async () => {
+    const value = 'First line\n\nSecond paragraph\nLiteral <br> & text';
+    const el = await fixture(html`<wje-textarea .value=${value}></wje-textarea>`);
+    await el.updateComplete;
+    expect(el.value).to.equal(value);
+
+    const edited = `${el.value}\nAnother line`;
+    el.input.value = edited;
+    el.input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    const saved = JSON.parse(JSON.stringify({ description: el.value }));
+    expect(saved.description).to.equal(edited);
+
+    const reopened = await fixture(html`<wje-textarea .value=${saved.description}></wje-textarea>`);
+    await reopened.updateComplete;
+    expect(reopened.value).to.equal(edited);
+    expect(reopened.input.value).to.equal(edited);
+  });
+
   it('syncs rows on attribute change', async () => {
     const el = await fixture(html`<wje-textarea></wje-textarea>`);
     await el.updateComplete;

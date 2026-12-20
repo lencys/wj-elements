@@ -7,18 +7,18 @@ sidebar_label: Installation
   <title>How to get WebJET Elements for your project</title>
   <meta
     name="description"
-    content="Install WebJET Elements with npm or load it from a CDN, including the recommended CSS bundles and base-path setup for static assets."
+    content="Nainštalujte WebJET Elements cez npm alebo ho načítajte cez CDN vrátane odporúčaných CSS súborov a nastavenia base path pre assety."
   />
 </head>
 
 You can use WebJET Elements in two main ways:
 
-- **via npm** – recommended for apps that use a bundler such as Vite, webpack, or Rollup,
-- **via CDN** – useful for prototypes, simple integrations, or static pages.
+- **via npm** - recommended for applications with bundler (Vite, webpack, Rollup),
+- **via CDN** - suitable for prototypes, simple integrations or static sites.
 
 ## Installing with npm
 
-Install the package with npm:
+You install the package into the project using npm:
 
 Make sure you have Node.js installed on your computer before proceeding. To set up the environment for Elements, see [these instructions](environment.md).
 
@@ -26,18 +26,18 @@ Make sure you have Node.js installed on your computer before proceeding. To set 
 $ npm install wj-elements
 ```
 
-Then import the component bundle and styles into your app:
+Then import the component bundles and styles into the application:
 
 ```js
 import 'wj-elements';
 import 'wj-elements/style.css';
 import 'wj-elements/light.css';
 
-// Optional: include the built-in dark theme
+// Optional: if you want to use the built-in dark theme
 import 'wj-elements/dark.css';
 ```
 
-### Minimal usage example
+### Minimum example of use
 
 ```html
 <wje-button>Confirm</wje-button>
@@ -45,7 +45,7 @@ import 'wj-elements/dark.css';
 
 ### Assets and base path
 
-Some parts of the library resolve bundled assets relative to the package base path. If your application copies the `dist/` folder to a custom location, set the base path explicitly:
+Some parts of the library load assets relative to the base path of the library. If you copy the contents of `dist/` to a custom location in your application, set the base path explicitly:
 
 ```js
 import { setBasePath } from 'wj-elements';
@@ -53,33 +53,33 @@ import { setBasePath } from 'wj-elements';
 setBasePath('/vendor/wj-elements/dist');
 ```
 
-This is especially useful when working with icons or components that load files from `dist/assets`.
+This setting is especially useful when working with icons or components that load files from `dist/assets`. This includes the default `wje-img` loader, which is loaded from `/vendor/wj-elements/dist/assets/img/image-loader.gif` with the configuration above. Deploy the `dist/assets` directory together with the modules.
 
 ## Installation with CDN
 
-If you do not want to use a bundler, you can load the prebuilt distribution directly from a CDN.
+If you don't want to use the bundler, you can load the ready build directly from the CDN.
 
-The recommended setup includes:
+It is recommended to load:
 
 - the main module `wje-master.js`,
-- the base stylesheet `styles.css`,
-- the light theme `light.css`,
-- and optionally `dark.css` if you want dark-mode switching.
+- basic styles `styles.css`,
+- light theme `light.css`,
+- or even `dark.css` if you want to toggle the dark mode.
 
 ```html
-<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/"></script>
+<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/"></script>
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/wje-master.js"
+  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/wje-master.js"
 ></script>
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/styles.css"
+  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/styles.css"
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.0/dist/light.css"
+  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/light.css"
 />
 ```
 
-The `data-base-path` attribute helps the library resolve bundled assets correctly in the CDN build.
+The `data-base-path` attribute helps the library to correctly locate internal assets in the CDN build.

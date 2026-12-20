@@ -2,18 +2,18 @@
 title: 'Checkbox'
 ---
 
-import Props from '@ionic-internal/component-api/v1/checkbox/props.md';
-import Events from '@ionic-internal/component-api/v1/checkbox/events.md';
-import Methods from '@ionic-internal/component-api/v1/checkbox/methods.md';
-import Parts from '@ionic-internal/component-api/v1/checkbox/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/checkbox/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/checkbox/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/checkbox/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/checkbox/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/checkbox/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/checkbox/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/checkbox/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/checkbox/slots.md';
 
 <head>
   <title>Checkbox | WebJET Element for selecting multiple options</title>
   <meta
     name="description"
-    content="API documentation for wje-checkbox, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Checkbox, alebo tiež začiarkavacie políčko, je element, ktorý umožňuje používateľom vybrať jednu alebo viac možností z množiny. Kliknutím na checkbox zmeníte jeho stav na true alebo false."
   />
 </head>
 
@@ -25,7 +25,7 @@ A checkbox, or also a check box, is an element that allows users to select one o
 
 ## Basic usage
 
-This example shows the checkbox in its default state with a standard label. It is the best starting point for simple form choices.
+The sample shows the checkbox in its default state with the normal label. This is a good starting point for simple form options.
 
 import Basic from '@site/static/usage/v1/checkbox/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/checkbox/basic/index.md';
 
 ## Placement End
 
-This example moves the related content to the opposite side of the checkbox, which is useful in tighter or denser form layouts.
+The preview moves the content behind the checkbox to the opposite side, which is useful where you need a more compact or dense form layout.
 
 import End from '@site/static/usage/v1/checkbox/end/index.md';
 
@@ -41,7 +41,7 @@ import End from '@site/static/usage/v1/checkbox/end/index.md';
 
 ## Color
 
-This example compares checkbox color variants so you can see how semantic states affect the overall visual tone.
+The demo compares the color variations of the checkbox to show how the visual changes for different meaning states.
 
 import Color from '@site/static/usage/v1/checkbox/color/index.md';
 
@@ -63,34 +63,33 @@ import Variant from '@site/static/usage/v1/checkbox/variant/index.md';
 
 <Variant />
 
-## CSS custom properties
+## CSS custom variables
 
-When you need to adjust the checkbox outline or spacing without changing markup, use the component CSS variables.
+When you need to adjust the outline or spacing of a checkbox without affecting the markup, use its CSS variables.
 
 import CssProperties from '@site/static/usage/v1/checkbox/theming/css-properties/index.md';
 
 <CssProperties />
 
-
 ## When to use
 
-Use `wje-checkbox` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-checkbox` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -102,11 +101,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

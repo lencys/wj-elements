@@ -125,7 +125,7 @@
 
 .wje-button-outline.wje-color-default {
     background-color: var(--wje-color-contrast-1);
-    border-color: var(--wje-color-contrast-5);
+    border-color: var(--wje-color-contrast-6);
     color: var(--wje-color-contrast-11);
 }
 
@@ -329,7 +329,7 @@
 
     .wje-button-outline.wje-color-default:hover {
         background-color: var(--wje-color-contrast-2);
-        border-color: var(--wje-color-contrast-5);
+        border-color: var(--wje-color-contrast-6);
         color: var(--wje-color-contrast-11);
         outline-color: var(--wje-color-contrast-3);
     }

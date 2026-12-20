@@ -17,6 +17,10 @@ body {
   backface-visibility: hidden;
 }
 
+body.demo-menu-open {
+  overflow: hidden;
+}
+
 form {
   width: 100%;
 }
@@ -91,6 +95,10 @@ router-outlet > * {
   display: block;
 }
 
+.demo-menu-backdrop {
+  display: none;
+}
+
 wje-menu-button#close {
   margin: 1rem 0 0 1rem;
 }
@@ -106,14 +114,60 @@ wje-chip {
 wje-header::part(native) {
   height: 100%;
   align-items: center;
+  gap: .5rem;
 }
 
-wje-header wje-button {
+wje-header > wje-button {
   margin-left: auto;
 }
 
 wje-header .logo {
   --wje-img-width: 120px !important;
+}
+
+@media (max-width: 768px) {
+  wje-header {
+    z-index: var(--wje-demo-header-z-index, var(--wje-header-z-index, 100));
+  }
+
+  wje-header .logo {
+    --wje-img-width: 104px !important;
+  }
+
+  .demo-menu-backdrop {
+    position: fixed;
+    inset: var(--wje-header-height, 60px) 0 0;
+    z-index: var(--wje-demo-menu-backdrop-z-index, 90);
+    display: block;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--wje-demo-menu-backdrop-background, rgba(0, 0, 0, .35));
+    transition: opacity .2s ease-in-out;
+  }
+
+  body.demo-menu-open .demo-menu-backdrop {
+    opacity: var(--wje-demo-menu-backdrop-opacity, 1);
+    pointer-events: auto;
+  }
+
+  #sidebar {
+    position: fixed !important;
+    top: var(--wje-header-height, 60px) !important;
+    left: 0 !important;
+    z-index: var(--wje-demo-menu-z-index, 110);
+    display: none !important;
+    width: min(82vw, 20rem) !important;
+    height: calc(100dvh - var(--wje-header-height, 60px)) !important;
+    overflow: auto;
+    background: var(--wje-background) !important;
+    box-shadow: var(--wje-shadow-large, 0 8px 40px rgba(0, 0, 0, .22));
+  }
+
+  #sidebar.open {
+    display: block !important;
+  }
 }
 
 /*Light mode*/

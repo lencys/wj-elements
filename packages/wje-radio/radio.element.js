@@ -16,6 +16,8 @@ import styles from './styles/styles.css?inline';
  */
 
 export default class Radio extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Creates an instance of Radio.
      */

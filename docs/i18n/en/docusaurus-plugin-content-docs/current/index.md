@@ -14,7 +14,7 @@ import DocsCards from '@components/global/DocsCards';
 <title>A modern set of user interface tools based on web components</title>
 <meta
   name="description"
-  content="WebJET Elements is a modern set of web component UI tools designed to simplify web application development."
+  content="WebJET Elementy sú modernou sadou nástrojov používateľského rozhrania založená na web komponentoch, ktorá je určená na zjednodušenie vývoja webových aplikácií."
 />
 
 <link rel="canonical" href="https://elements.webjet.sk/" />
@@ -23,6 +23,7 @@ import DocsCards from '@components/global/DocsCards';
 <meta property="og:url" content="https://elements.webjet.sk/" />
 
 <script type="module" src="/wje-set-base-path.js"></script>
+
 <script type="module" src="/wje-elementy/wje-master.js"></script>
 
 <link rel="stylesheet" href="/wje-elementy/light.css" />
@@ -31,9 +32,9 @@ import DocsCards from '@components/global/DocsCards';
 
 </head>
 
-WebJET Elements is a modern UI component library built on web components. It provides encapsulated, reusable elements that work in plain HTML/JavaScript as well as in applications built with React or Vue.
+WebJET Elements are a modern set of UI components built on web components. They provide encapsulated and reusable elements that you can use in pure HTML/JavaScript and in applications built on React or Vue.
 
-Once the library is loaded, the components are registered as custom elements, so you can use them directly in markup such as `<wje-button>`, `<wje-card>`, or `<wje-dialog>`.
+Once the library is loaded, the components are registered as custom elements, so you can use them directly in the markup, for example as `<wje-button>`, `<wje-card>` or `<wje-dialog>`.
 
 Start creating your application [by installing WebJET elements](intro/install.md).
 
@@ -49,7 +50,7 @@ Start creating your application [by installing WebJET elements](intro/install.md
       <wje-card-title>Installation Guide</wje-card-title>
     </wje-card-header>
     <wje-card-content>
-      <p>Detailed installation walkthrough for WebJET Elements.</p>
+      <p>A detailed guide to installing WebJET elements.</p>
     </wje-card-content>
   </wje-card>
 </a>
@@ -59,10 +60,10 @@ Start creating your application [by installing WebJET elements](intro/install.md
   <wje-card>
     <wje-card-header>
       <wje-icon name="layout-dashboard" size="large"></wje-icon>
-      <wje-card-title>Components</wje-card-title>
+      <wje-card-title href="intro/cli">Elements</wje-card-title>
     </wje-card-header>
     <wje-card-content>
-      <p>Browse the full catalog of available WebJET components.</p>
+      <p>Take a look at the library of available WebJET elements.</p>
     </wje-card-content>
   </wje-card>
 </a>
@@ -75,7 +76,7 @@ Start creating your application [by installing WebJET elements](intro/install.md
       <wje-card-title>Layout</wje-card-title>
     </wje-card-header>
     <wje-card-content>
-      <p>Learn how to build responsive page layout with WebJET Elements.</p>
+      <p>Find out how to create a page layout to suit your needs.</p>
     </wje-card-content>
   </wje-card>
 </a>
@@ -85,10 +86,10 @@ Start creating your application [by installing WebJET elements](intro/install.md
   <wje-card>
     <wje-card-header>
       <wje-icon name="brush" size="large"></wje-icon>
-      <wje-card-title>Styling</wje-card-title>
+      <wje-card-title>Editing styles</wje-card-title>
     </wje-card-header>
     <wje-card-content>
-      <p>Customize component visuals using design tokens and CSS variables.</p>
+      <p>Learn how to easily customize your Elements visual.</p>
     </wje-card-content>
   </wje-card>
 </a>
@@ -97,7 +98,7 @@ Start creating your application [by installing WebJET elements](intro/install.md
 
 ## Overview
 
-WebJET Elements is a component library for modern web applications and micro-frontend solutions. It is built on web platform standards, which means it is not tied to a single framework or rendering runtime.
+WebJET Elements is a library of components for modern web applications and micro-frontend solutions. It is built on web platform standards, so it is not tied to a single framework or runtime model.
 
 Key features of WebJET Elements:
 
@@ -105,25 +106,25 @@ Key features of WebJET Elements:
 
 WebJET Elements includes a wide range of controls and user interface components that are optimized for web interfaces. These components cover a variety of functions and are designed to be easily integrated into any web application.
 
-### Integration with frameworks and framework-free apps
+### Integration with popular frameworks and without framework
 
-The components can be used on their own or integrated into React and Vue applications, which makes adoption easier in both greenfield and existing projects.
+You can use the components on their own or integrate them into projects in React and Vue. This simplifies adoption in both existing applications and hybrid architectures.
 
-### Stable and framework-independent foundation
+### Stable and independent foundation
 
-WebJET Elements relies on standards such as Custom Elements, Shadow DOM, and ES modules. As a result, components have a stable API and can remain useful even outside of one specific framework ecosystem.
+WebJET Elements uses standards such as Custom Elements, Shadow DOM and ES modules. Thanks to this, the components have a stable API and can be used for a long time even outside one particular framework.
 
 ### Using Shadow DOM
 
 WebJET Elements leverages the Shadow DOM and provides encapsulation of the style and behavior of its components, supporting a cleaner and more maintainable codebase.
 
-### Customization and flexibility
+### Customisation and flexibility
 
-Component appearance is customized primarily through CSS variables, bundled light/dark themes, and CSS Shadow Parts where appropriate.
+The appearance of the components is customized mainly through CSS variables, ready light/dark themes and, where appropriate, CSS Shadow Parts.
 
-### Optimized for performance and reuse
+### Optimised for performance and reuse
 
-The components are designed to be reusable, self-contained, and practical even in larger applications.
+The components are designed to be easily reusable, self-contained and work well in larger applications.
 
 **In the WebJET Elements documentation you will find detailed examples to help you create exceptional web applications quickly and efficiently.**
 

@@ -2,18 +2,18 @@
 title: 'Container'
 ---
 
-import Props from '@ionic-internal/component-api/v1/container/props.md';
-import Events from '@ionic-internal/component-api/v1/container/events.md';
-import Methods from '@ionic-internal/component-api/v1/container/methods.md';
-import Parts from '@ionic-internal/component-api/v1/container/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/container/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/container/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/container/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/container/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/container/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/container/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/container/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/container/slots.md';
 
 <head>
   <title>Container | Key element for creating layouts</title>
   <meta
     name="description"
-    content="API documentation for wje-container, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Container je kľúčový prvok Layoutu, ktorý sa používa na obalenie obsahu stránky. Je navrhnutý tak, aby poskytoval konzistentné rozstupy, odsadenia a zarovnania elementov, ktoré sa v ňom."
   />
 </head>
 
@@ -24,29 +24,28 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 Container is a key Layout element that is used to wrap the content of a page. It is designed to provide consistent spacing, offsets and alignment of the elements within it to ensure proper display and also to adapt to different devices and screen sizes.
 
 :::note
-For information on using the **Container** element, navigate to the [**Layout**](./layout) documentation.
+For information on using the **Container** element, navigate to the [**Layout**] documentation(./layout).
 :::
-
 
 ## When to use
 
-Use `wje-container` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-container` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -58,11 +57,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

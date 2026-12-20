@@ -2,18 +2,18 @@
 title: 'OrgChartGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1/orgchart/props.md';
-import Events from '@ionic-internal/component-api/v1/orgchart/events.md';
-import Methods from '@ionic-internal/component-api/v1/orgchart/methods.md';
-import Parts from '@ionic-internal/component-api/v1/orgchart/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/orgchart/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/orgchart/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/orgchart/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/orgchart/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/orgchart/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/orgchart/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/orgchart/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/orgchart/slots.md';
 
 <head>
   <title>OrgChartItem | OrgChartItem</title>
   <meta
     name="description"
-    content="API documentation for wje-orgchart-group, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="API dokumentácia pre wje-orgchart-group vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
   />
 </head>
 
@@ -21,26 +21,25 @@ The `OrgChartGroup` component is used to group [OrgChartItem](./orgchart-item) i
 
 For more information on using OrgChartItem, go to the [**OrgChart**] element documentation page(./orgchart).
 
-
 ## When to use
 
-Use `wje-orgchart-group` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-orgchart-group` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -52,11 +51,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

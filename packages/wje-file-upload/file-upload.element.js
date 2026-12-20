@@ -16,6 +16,7 @@ import styles from './styles/styles.css?inline';
  * @csspart native - The native file upload part.
  * @csspart file-list - The file list part.
  * @csspart upload-button - The label part.
+ * @cssproperty [--wje-file-upload-padding=0] - Controls the padding around the native file upload area.
  * @event change - Fires when the file input changes.
  * @event drop - Fires when a file is dropped into the component.
  * @attribute {string} accepted-types - The accepted file types for upload.
@@ -27,6 +28,8 @@ import styles from './styles/styles.css?inline';
  * @tag wje-file-upload
  */
 export default class FileUpload extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Constructor for FileUpload.
      * Initializes a new instance of the Localizer.
@@ -234,7 +237,7 @@ export default class FileUpload extends WJElement {
         if (name === 'label' && this.button) {
             const nextLabel = this.label || this.localizer.translate('wj.file.upload.button');
             this.button.innerText = nextLabel;
-            this.button.setAttribute('aria-label', nextLabel);
+            this.button.setAttribute('label', nextLabel);
         }
     }
 
@@ -275,6 +278,13 @@ export default class FileUpload extends WJElement {
         let slot = document.createElement('slot');
         label.appendChild(slot);
 
+        let errorMessage = document.createElement('div');
+        errorMessage.setAttribute('part', 'error-message');
+        errorMessage.setAttribute('role', 'alert');
+        errorMessage.setAttribute('aria-live', 'polite');
+        errorMessage.classList.add('file-error');
+        errorMessage.hidden = true;
+
         let fileInput = document.createElement('input');
         fileInput.setAttribute('type', 'file');
         fileInput.setAttribute('multiple', '');
@@ -285,7 +295,7 @@ export default class FileUpload extends WJElement {
             let button = document.createElement('wje-button');
             button.innerText = this.label || this.localizer.translate('wj.file.upload.button');
             button.setAttribute('part', 'upload-button');
-            button.setAttribute('aria-label', button.innerText);
+            button.setAttribute('label', button.innerText);
 
             label.appendChild(button);
 
@@ -294,6 +304,7 @@ export default class FileUpload extends WJElement {
 
         native.appendChild(fileInput);
         native.appendChild(label);
+        native.appendChild(errorMessage);
         native.appendChild(fileList);
 
         fragment.appendChild(native);
@@ -301,6 +312,7 @@ export default class FileUpload extends WJElement {
         this.native = native;
         this.fileList = fileList;
         this.fileInput = fileInput;
+        this.errorMessage = errorMessage;
 
         return fragment;
     }
@@ -318,7 +330,7 @@ export default class FileUpload extends WJElement {
 
         let dragEventCounter = 0;
 
-        this.native.addEventListener('dragenter', (e) => {handleInputChange
+        this.native.addEventListener('dragenter', (e) => {
             e.preventDefault();
 
             if (dragEventCounter === 0) {
@@ -348,7 +360,7 @@ export default class FileUpload extends WJElement {
         });
 
         this.native.addEventListener('drop', (e) => {
-            event.preventDefault();
+            e.preventDefault();
 
             dragEventCounter = 0;
             this.native.classList.remove('highlight');
@@ -387,6 +399,8 @@ export default class FileUpload extends WJElement {
      * @param {Event} e The file drop event object.
      */
     handleDrop = (e) => {
+        e.preventDefault();
+
         const fileList = e.dataTransfer.files;
 
         this.resetFormState();
@@ -431,11 +445,13 @@ export default class FileUpload extends WJElement {
             };
 
             event.dispatchCustomEvent(this, 'wje-file-upload:error', detail);
+            this.showError(detail);
 
             return;
         }
 
         this._queuedFiles = [...(this._queuedFiles || []), ...files];
+        this.clearError();
 
         event.dispatchCustomEvent(this, 'wje-file-upload:files-added', files);
 
@@ -471,6 +487,7 @@ export default class FileUpload extends WJElement {
             }).catch((err) => {
                 this._queuedFiles = this._queuedFiles.filter((file) => file !== err.file);
 
+                this.showError(err);
                 event.dispatchCustomEvent(this,'wje-file-upload:error', err);
             });
     }
@@ -577,5 +594,62 @@ export default class FileUpload extends WJElement {
      */
     resetFormState() {
         this.fileList.textContent = '';
+    }
+
+    /**
+     * Shows a user-facing validation error inside the dropzone.
+     * @param {object|Error} error Error payload to display inside the dropzone.
+     */
+    showError(error) {
+        if (!this.errorMessage) return;
+
+        this.errorMessage.textContent = this.getErrorMessage(error);
+        this.errorMessage.hidden = false;
+    }
+
+    /**
+     * Clears the currently displayed validation error.
+     */
+    clearError() {
+        if (!this.errorMessage) return;
+
+        this.errorMessage.textContent = '';
+        this.errorMessage.hidden = true;
+    }
+
+    /**
+     * Resolves a readable upload error message.
+     * @param {object|Error} error Error payload used to resolve the translated message.
+     * @returns {string}
+     */
+    getErrorMessage(error = {}) {
+        const code = error.code || error.detail?.code;
+
+        const messages = {
+            'INVALID-FILE-TYPE': {
+                key: 'wj.file.upload.error.invalid.type',
+                fallback: `This file type is not supported. Allowed formats: ${error.acceptedTypes || this.acceptedTypes}.`,
+                params: { acceptedTypes: error.acceptedTypes || this.acceptedTypes },
+            },
+            'FILE-TOO-LARGE': {
+                key: 'wj.file.upload.error.file.too.large',
+                fallback: `The file is too large. Maximum size is ${this.localizer.formatNumber(this.maxFileSize / 1024 / 1024)} MB.`,
+                params: { maxFileSize: this.localizer.formatNumber(this.maxFileSize / 1024 / 1024) },
+            },
+            'MAX-FILES-EXCEEDED': {
+                key: 'wj.file.upload.error.max.files',
+                fallback: `You can upload up to ${error.maxFiles || this.maxFiles} files.`,
+                params: { maxFiles: error.maxFiles || this.maxFiles },
+            },
+        };
+
+        const message = messages[code] || {
+            key: 'wj.file.upload.error.generic',
+            fallback: 'The file could not be uploaded.',
+            params: {},
+        };
+        const translated = this.localizer.translateWithParams(message.key, message.params);
+
+        return translated === message.key ? message.fallback : translated;
     }
 }

@@ -25,23 +25,29 @@ Install WebJet Elements using npm:
 $ npm install wj-elements
 ```
 
-If there was a previous installation of the Ionic CLI, it will need to be uninstalled due to a package name change.
-
-```shell
-$ npm uninstall wj-elements
-```
-
 ## Inštalácia s CDN
 
 Use CDN and include compiled CSS and JS files of WebJET Elements in your project.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/lencys/wj-elements@dddb1c19734498c5b2a17f2e6ed605d0cd40d02e/wj-master.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lencys/wj-elements@e5cdd8566b4acaad5c11040bfbb4e09e170074c9/style.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css" />
 ```
+
+The versioned CDN URLs become available after the npm release is published.
 
 ### Basic usage
 
 ```html
-<wj-button>Button</wj-button>
+<wje-button>Button</wje-button>
 ```
+
+## Release preparation
+
+Version **0.12.0** keeps select footers visible in portals, fixes remote search during the initial load,
+prevents scroll jumps caused by focus delegation on layout containers, and adds `::part(toggle)` for tree items.
+See the [select documentation](docs/docs/api/select.md), [tree item documentation](docs/docs/api/tree-item.md),
+and [changelog](https://elements.webjet.sk/reference/changelog).
+
+The [documentation README](docs/README.md) describes the local checks, demo previews and release steps.

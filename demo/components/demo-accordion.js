@@ -23,6 +23,7 @@ template.innerHTML = `
       <code>headline</code>, <code>description</code> a <code>content</code>, ako aj
       kombináciu s inými komponentmi (napr. <code>&lt;wje-status&gt;</code>,
       <code>&lt;wje-dropdown&gt;</code>, <code>&lt;wje-menu&gt;</code>) priamo v headlineri.
+      Tlačidlo v obsahu je pri zbalení inertné a po rozbalení sa automaticky aktivuje.
     </p>
     <div class="playground" style="background-color: rgba(0,0,0,.08);">
       <div class="content" style="flex-direction: column;">
@@ -58,7 +59,10 @@ template.innerHTML = `
               </wje-dropdown>
             </div>
             <div slot="description">Lorem ipsum dolor sit amet, consectetur adipiscing.</div>
-            <div slot="content">Click headers to expand/collapse content that is broken into logical sections, much like tabs. Optionally, toggle sections open/closed on mouseover.</div>
+            <div slot="content">
+              <p>Click the headline to expand or collapse this content.</p>
+              <button type="button">Content action</button>
+            </div>
           </wje-accordion-item>
         </wje-accordion>
       </div>
@@ -149,23 +153,23 @@ template.innerHTML = `
   </div>`;
 
 export default class DemoAccordion extends WJElement {
-   constructor() {
-    super();
-  }
+    constructor() {
+        super();
+    }
 
-  /**
-   * Returns the template for the component.
-   * @static
-   * @returns {HTMLElement} The template element
-   */
-  static get customTemplate() {
-    return template;
-  }
+    /**
+     * Returns the template for the component.
+     * @static
+     * @returns {HTMLElement} The template element
+     */
+    static get customTemplate() {
+        return template;
+    }
 
-  afterDraw() {
-    const codeSnippet = new CodeSnippet();
-    codeSnippet.generateSnippet(this.context);
-  }
+    afterDraw() {
+        const codeSnippet = new CodeSnippet();
+        codeSnippet.generateSnippet(this.context);
+    }
 }
 
 let __esModule = 'true';

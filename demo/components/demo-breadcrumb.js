@@ -23,6 +23,19 @@ Základné použitie breadcrumbs bez ikon a bez špeciálnych atribútov. Ukáž
         </wje-breadcrumbs>
       </div>
     </div>
+
+    <!-- ITEMS API -->
+
+    <h2>Items API</h2>
+    <p class="description">
+Dátovo riadené použitie cez property <code>items</code>. Komponent si z poľa vytvorí <code>&lt;wje-breadcrumb&gt;</code> položky a pri ďalšej zmene upraví iba položky, ktoré sa reálne zmenili.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-breadcrumbs id="breadcrumb-items-api" max-items="4" items-before-collapse="1"></wje-breadcrumbs>
+        <wje-button id="breadcrumb-items-toggle" fill="outline" size="small">Change path</wje-button>
+      </div>
+    </div>
     
     <!-- ICONS -->
 
@@ -165,6 +178,34 @@ export default class DemoBreadcrumb extends WJElement {
   afterDraw() {
     const codeSnippet = new CodeSnippet();
     codeSnippet.generateSnippet(this.context);
+
+    const itemsBreadcrumbs = this.querySelector('#breadcrumb-items-api');
+    const toggleItemsButton = this.querySelector('#breadcrumb-items-toggle');
+    const shortPath = [
+      { id: 'home', label: 'Home', href: '/home', icon: 'home' },
+      { id: 'electronics', label: 'Electronics', href: '/electronics' },
+      { id: 'cameras', label: 'Cameras', href: '/cameras' },
+      { id: 'film', label: 'Film', href: '/film' },
+    ];
+    const longPath = [
+      { id: 'home', label: 'Home', href: '/home', icon: 'home' },
+      { id: 'electronics', label: 'Electronics', href: '/electronics' },
+      { id: 'photography', label: 'Photography', href: '/photography' },
+      { id: 'cameras', label: 'Cameras', href: '/cameras' },
+      { id: 'film', label: 'Film', href: '/film' },
+      { id: '35mm', label: '35 mm', href: '/35mm' },
+    ];
+    let isLongPath = false;
+
+    itemsBreadcrumbs.items = shortPath;
+    toggleItemsButton?.addEventListener('wje-button:click', () => {
+      isLongPath = !isLongPath;
+      itemsBreadcrumbs.items = isLongPath ? longPath : shortPath;
+    });
+
+    itemsBreadcrumbs.addEventListener('wje-breadcrumbs:item-click', (e) => {
+      console.log('You clicked on breadcrumb item:', e.detail.item);
+    });
 
     this.querySelector('#breadcrumb-dropdown').querySelectorAll('wje-breadcrumb').forEach(el => {
       el.addEventListener('click', (e) => {

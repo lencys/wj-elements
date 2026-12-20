@@ -2,18 +2,18 @@
 title: 'Masonry'
 ---
 
-import Props from '@ionic-internal/component-api/v1/masonry/props.md';
-import Events from '@ionic-internal/component-api/v1/masonry/events.md';
-import Methods from '@ionic-internal/component-api/v1/masonry/methods.md';
-import Parts from '@ionic-internal/component-api/v1/masonry/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/masonry/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/masonry/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/masonry/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/masonry/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/masonry/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/masonry/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/masonry/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/masonry/slots.md';
 
 <head>
   <title>Masonry | Creates a responsive 'Masonry' layout of child elements</title>
   <meta
     name="description"
-    content="The Masonry component creates a responsive &quot;Masonry&quot; layout of child elements that are dynamically arranged into columns based on specified attributes."
+    content="Komponent Masonry vytvára responzívne &quot;Masonry&quot; rozvrhnutie podriadených prvkov, ktoré sú dynamicky usporiadané do stĺpcov na základe zadaných atribútov."
   />
 </head>
 
@@ -25,7 +25,7 @@ The Masonry component creates a responsive "Masonry" layout of child elements th
 
 ## Basic usage
 
-This example shows the base masonry layout without additional constraints, so the natural column flow is easy to see.
+The sample shows the basic masonry composition without further constraints to show how the elements naturally fit into the columns.
 
 import Basic from '@site/static/usage/v1/masonry/basic/index.md';
 
@@ -47,26 +47,25 @@ import Gap from '@site/static/usage/v1/masonry/gap/index.md';
 
 <Gap />
 
-
 ## When to use
 
-Use `wje-masonry` to compose stable page structure with clear visual and semantic hierarchy.
+Use `wje-masonry` to compose a stable page layout with a clear content hierarchy.
 
 ## When not to use
 
-Do not use layout components to handle business logic or application orchestration.
+Do not use it to solve business logic or for stateful orchestration of components.
 
 ## Accessibility
 
-Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical tab/focus order.
+Preserve the semantics of the document (`header`, `main`, `aside`, `footer`) and the logical order of focusable elements.
 
-## Best Practices
+## Recommended practices
 
-- Define mobile/desktop breakpoints first, then refine visual details.
-- Prefer spacing tokens over ad-hoc margin/padding overrides.
-- Test keyboard and screen reader behavior for overflow scenarios.
+- Define desktop/mobile breakpoints first and then fine-tune the details.
+- Prefer consistent spacing tokens over ad-hoc margin/padding values.
+- For layouts with overflow, always test keyboard navigation and readers.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -78,11 +77,11 @@ Preserve document semantics (`header`, `main`, `aside`, `footer`) and logical ta
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

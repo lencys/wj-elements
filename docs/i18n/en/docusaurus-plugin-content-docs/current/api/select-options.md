@@ -2,18 +2,18 @@
 title: 'Options'
 ---
 
-import Props from '@ionic-internal/component-api/v1/options/props.md';
-import Events from '@ionic-internal/component-api/v1/options/events.md';
-import Methods from '@ionic-internal/component-api/v1/options/methods.md';
-import Parts from '@ionic-internal/component-api/v1/options/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/options/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/options/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/options/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/options/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/options/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/options/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/options/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/options/slots.md';
 
 <head>
   <title>Options | individual options within the Select component</title>
   <meta
     name="description"
-    content="API documentation for wje-select-options, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element Options je určený na použitie vo vnútri elementu Select a slúži na zobrazovanie dynamicky generovaného zoznamu možností, ktorý sa asynchrónne načíta zo zadanej URL adresy."
   />
 </head>
 
@@ -24,29 +24,28 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 The Options element is intended for use inside the [Select](./select) element and is used to display a dynamically generated list of options that is asynchronously retrieved from the specified URL.
 
 :::note
-For more information on using Options, navigate to the [**Select**](./select) element documentation
+For more information on using Options, navigate to the [**Select**] element documentation(./select)
 :::
-
 
 ## When to use
 
-Use `wje-select-options` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-select-options` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an unusual case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -58,11 +57,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

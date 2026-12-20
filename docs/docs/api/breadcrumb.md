@@ -25,10 +25,34 @@ Breadcrumb zobrazuje jeden segment navigačnej cesty v aplikácii a je potomkom 
 
 :::note Poznámka
 
-Pre viac informácií o použítí Breadcrumbs sa presuňte do dokumentácie elementu [**Breadcrumbs**](./breadcrumbs).
+Pre viac informácií o použítí Breadcrumbs sa presuňte do dokumentácie elementu [**Breadcrumbs**](../breadcrumbs).
 
 :::
 
+## Odkazy a disabled stav
+
+`wje-breadcrumb` vie fungovať ako reálny odkaz. Atribúty `href`, `target`, `rel` a `download` sa prenesú na vnútorný `<a>` element, takže komponent sa správa ako navigačný link.
+
+```html
+<wje-breadcrumb href="/documents" target="_self">Documents</wje-breadcrumb>
+```
+
+Ak pridáte `disabled`, breadcrumb odstráni `href` z vnútorného odkazu, nastaví `aria-disabled="true"` a zabráni navigácii aj ďalšiemu bublaniu klik eventu.
+
+## Úprava rozmerov
+
+`--wje-breadcrumb-line-height` nastavuje line-height na host elemente `wje-breadcrumb`. Vnútorný link `.native-breadcrumb` má samostatné tokeny pre line-height, margin a padding:
+
+```css
+wje-breadcrumb {
+  --wje-breadcrumb-line-height: 24px;
+  --wje-breadcrumb-native-line-height: 20px;
+  --wje-breadcrumb-native-margin: 0;
+  --wje-breadcrumb-native-padding: 4px 12px;
+}
+```
+
+Premenné `--wje-breadcrumb-margin` a `--wje-breadcrumb-padding` ostávajú podporované ako kompatibilné aliasy pre native wrapper.
 
 ## Kedy použiť
 

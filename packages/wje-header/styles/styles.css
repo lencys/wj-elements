@@ -19,5 +19,5 @@
 :host([sticky]) {
     position: sticky;
     top: var(--wje-header-top);
-    z-index: 999;
+    z-index: var(--wje-header-z-index, 100);
 }

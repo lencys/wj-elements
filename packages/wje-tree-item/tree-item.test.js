@@ -1,4 +1,4 @@
-import { expect, fixture, aTimeout, oneEvent } from '@open-wc/testing';
+import { expect, fixture } from '@open-wc/testing';
 import '../../dist/wje-tree.js';
 import '../../dist/wje-tree-item.js';
 
@@ -39,8 +39,7 @@ describe('Tree Item Component', () => {
         await item.updateComplete;
 
         item.selected = true;
-        item.toggleChildren();
-        item.syncAria();
+        item.shadowRoot.querySelector('[part~="toggle"]').click();
 
         expect(item.getAttribute('role')).to.equal('treeitem');
         expect(item.getAttribute('aria-selected')).to.equal('true');
@@ -67,8 +66,31 @@ describe('Tree Item Component', () => {
         const el = await fixture('<wje-tree-item></wje-tree-item>');
         el.toggleChildren();
         expect(el.childrenElement.classList.contains('open')).to.be.true;
+        expect(el.expanded).to.be.true;
         el.toggleChildren();
         expect(el.childrenElement.classList.contains('open')).to.be.false;
+        expect(el.expanded).to.be.false;
+    });
+
+    it('should detect nesting when parent has extra state classes', async () => {
+        const tree = await fixture(`
+          <wje-tree>
+            <wje-tree-item id="parent">
+              Parent
+              <wje-tree-item id="child">Child</wje-tree-item>
+            </wje-tree-item>
+          </wje-tree>
+        `);
+
+        const parent = tree.querySelector('#parent');
+        const child = tree.querySelector('#child');
+        await child.updateComplete;
+
+        parent.classList.add('wje-tree-drop-inside');
+        child.syncNestingState();
+
+        expect(child.getAttribute('slot')).to.equal('children');
+        expect(child.style.getPropertyValue('--wje-tree-item-depth')).to.equal('1');
     });
 
     it('should propagate state to child items', async () => {

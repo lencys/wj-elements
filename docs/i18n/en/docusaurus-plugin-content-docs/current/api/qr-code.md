@@ -2,18 +2,18 @@
 title: 'QR Code'
 ---
 
-import Props from '@ionic-internal/component-api/v1/qr-code/props.md';
-import Events from '@ionic-internal/component-api/v1/qr-code/events.md';
-import Methods from '@ionic-internal/component-api/v1/qr-code/methods.md';
-import Parts from '@ionic-internal/component-api/v1/qr-code/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/qr-code/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/qr-code/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/qr-code/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/qr-code/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/qr-code/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/qr-code/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/qr-code/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/qr-code/slots.md';
 
 <head>
   <title>QR Code | QR Code</title>
   <meta
     name="description"
-    content="API documentation for wje-qr-code, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="API dokumentácia pre wje-qr-code vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
   />
 </head>
 
@@ -21,7 +21,7 @@ A code consisting of an array of black and white squares that is typically used 
 
 ## Basic use
 
-To use the QR component, include it in HTML with the required attributes. In HTML, kebab-case attributes are recommended (`foreground-alpha`, `background-alpha`), but camelCase aliases are also supported (`foregroundAlpha`, `backgroundAlpha`).
+To use the QR component, include it in the HTML with the required attributes. The recommended HTML notation is kebab-case (`foreground-alpha`, `background-alpha`), but the component also accepts aliases in camelCase (`foregroundAlpha`, `backgroundAlpha`).
 
 import Basic from '@site/static/usage/v1/qr-code/basic/index.md';
 
@@ -29,58 +29,68 @@ import Basic from '@site/static/usage/v1/qr-code/basic/index.md';
 
 ## Supported attributes
 
-- `value`: value encoded into the QR code.
-- `size`: output QR size in px.
-- `padding`: inner padding in px.
-- `foreground`: foreground color.
-- `foreground-alpha` (alias `foregroundAlpha`): foreground opacity in range `0-1`.
+- `value`: the value encoded in the QR.
+- `size`: the size of the resulting QR in px.
+- `padding`: internal indentation in px.
+- `foreground`: foreground colour.
+- `foreground-alpha` (alias `foregroundAlpha`): foreground opacity in the range `0-1`.
 - `background`: background color.
-- `background-alpha` (alias `backgroundAlpha`): background opacity in range `0-1`.
+- `background-alpha` (alias `backgroundAlpha`): background opacity in the range `0-1`.
 - `level`: error correction level (`L`, `M`, `Q`, `H`).
 
 Slots:
-- `top`: content rendered above the QR code.
-- `bottom`: content rendered below the QR code.
 
+- `top`: the content displayed above the QR.
+- `bottom`: the content displayed below the QR.
 
 ## When to use
 
-Use `wje-qr-code` to improve readability, scannability, and contextual understanding of content.
+Use `wje-qr-code` to display content that improves the readability, scannability, or context of the information.
 
 ## When not to use
 
-Do not replace structured interactive data with media-only presentation when precision is needed.
+Do not use it as a substitute for structured data where precise interaction is needed.
 
 ## Accessibility
 
-Provide alt text, maintain readable contrast, and include text equivalents for icon-only controls.
+Add alternative text for images, legible contrasts and text equivalents for icons without description.
 
-## Best Practices
+## Recommended practices
 
-- Compress media and use lazy loading in larger collections.
-- Keep information priority consistent across cards/lists.
-- Avoid duplicating the same meaning in icon and text without added value.
+- Compress media and use lazy loading for large lists.
+- Keep information priorities consistent for tabs and lists.
+- Do not repeat the same information in text and icon at the same time with no added value.
 
-## Attributes and Properties
+## Attributes and properties
 
-<Props />
+| Name              | Attribute                                                 | Type                                | Default           | Description                                                                                  |
+| ----------------- | --------------------------------------------------------- | ----------------------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `value`           | `value`                                                   | `string`                            | `empty value`     | The value that is encoded into the QR code (URL or text). |
+| `size`            | `size`                                                    | `number`                            | by QRious Library | Resulting QR code size in pixels.                                            |
+| `padding`         | `padding`                                                 | `number`                            | by QRious Library | Internal indentation around the QR code.                                     |
+| `foreground`      | `foreground`                                              | `string`                            | by QRious Library | Foreground colour of the QR code.                                            |
+| `foregroundAlpha` | `foreground-alpha` (`foregroundAlpha`) | `number` (`0-1`) | by QRious Library | Opacity of the foreground.                                                   |
+| `background`      | `background`                                              | `string`                            | by QRious Library | QR code background colour.                                                   |
+| `backgroundAlpha` | `background-alpha` (`backgroundAlpha`) | `number` (`0-1`) | by QRious Library | Background opacity.                                                          |
+| `level`           | `level`                                                   | `L` \\| `M` \\| `Q` \\| `H`      | by QRious Library | Error correction level.                                                      |
 
 ## Events
 
-<Events />
+The component does not currently issue its own domain events.
 
 ## Methods
 
-<Methods />
+The component does not currently provide public methods.
 
-## CSS Shadow Parts
+## CSS shadow parts
 
-<Parts />
+- `native` - the native `canvas` element in which the QR is rendered.
 
-## CSS Custom Properties
+## CSS custom variables
 
-<CustomProps />
+The component does not currently export custom CSS custom properties.
 
 ## Slots
 
-<Slots />
+- `top` - the content displayed above the QR code.
+- `bottom` - the content displayed under the QR code.

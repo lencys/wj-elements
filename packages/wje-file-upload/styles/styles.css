@@ -4,13 +4,36 @@
 
 :host {
     width: 100%;
+    p {
+        margin: 0;
+    }
 }
 
 .native-file-upload {
     width: 100%;
     position: relative;
-    border: 1px dashed var(--wje-border-color);
+    border: 1px dashed var(--wje-file-upload-border-color, var(--wje-border-color));
     border-radius: var(--wje-border-radius-medium);
+    transition: border-color var(--wje-transition-fast);
+    padding: var(--wje-file-upload-padding, 0);
+}
+
+.native-file-upload.highlight {
+    border-color: var(--wje-file-upload-border-color-highlight, var(--wje-color-success-9));
+}
+
+.file-error {
+    margin: 0 1rem 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--wje-file-upload-error-border-color, var(--wje-color-danger-3));
+    border-radius: var(--wje-border-radius-medium);
+    background: var(--wje-file-upload-error-background, var(--wje-color-danger-1));
+    color: var(--wje-file-upload-error-color, var(--wje-color-danger-9));
+    font-size: var(--wje-font-size-small);
+}
+
+.file-error[hidden] {
+    display: none;
 }
 
 .file-label {
@@ -19,7 +42,6 @@
     justify-content: center;
     display: flex;
     padding: 1rem;
-    margin-bottom: 0.5rem;
     flex-direction: column;
     position: relative;
 }

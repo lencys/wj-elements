@@ -2,18 +2,18 @@
 title: 'Tree'
 ---
 
-import Props from '@ionic-internal/component-api/v1/tree/props.md';
-import Events from '@ionic-internal/component-api/v1/tree/events.md';
-import Methods from '@ionic-internal/component-api/v1/tree/methods.md';
-import Parts from '@ionic-internal/component-api/v1/tree/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/tree/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/tree/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/tree/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/tree/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/tree/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/tree/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/tree/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/tree/slots.md';
 
 <head>
-  <title>Accordion: view content in drop-down sections</title>
+  <title>Tree: Hierarchical item display</title>
   <meta
     name="description"
-    content="API documentation for wje-tree, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element Tree umožňuje hierarchické zobrazovanie dát v stromovej štruktúre. Používa sa na vizualizáciu kategórií, súborových systémov alebo navigačných štruktúr."
   />
 </head>
 
@@ -25,7 +25,7 @@ The `Tree` element allows hierarchical display of data in a tree structure. It i
 
 ## Basic use
 
-This example presents the tree with nested nodes in its baseline form so the default hierarchy and expand/collapse behavior are easy to read.
+The sample represents a basic tree with nested nodes to make the default opening and hierarchy clear.
 
 import Basic from '@site/static/usage/v1/tree/basic/index.md';
 
@@ -33,23 +33,36 @@ import Basic from '@site/static/usage/v1/tree/basic/index.md';
 
 ## Slots
 
-This example uses slots to add icons or supporting content to individual tree nodes.
+The sample uses slots to add icons or secondary content at tree nodes. When the boolean `reorder` attribute is set on
+`wje-tree`, direct content in the `start` slot acts as the drag handle for moving items.
 
 import StartEndSlots from '@site/static/usage/v1/tree/slots/index.md';
 
 <StartEndSlots />
 
+## Reordering Items
+
+Reordering is enabled with the `reorder` attribute on `wje-tree`. An item can be moved before the target, after the
+target, or inside the target item. After a successful move, the component dispatches the `wje-tree:move` event.
+
+The event detail contains the same core fields as `wje-reorder:change` (`from`, `to`, `order`, `orderElements`) and
+adds tree-specific data that can be sent to a backend: `itemId`, `targetId`, `fromParentId`, `toParentId`, `position`,
+and `orderIds`. Item and parent ids are read from the `value` attribute, falling back to `id`.
+
+Drop indicators can be themed with CSS tokens such as `--wje-tree-item-drop-color`,
+`--wje-tree-item-drop-line-width`, `--wje-tree-item-drop-border-width`, and `--wje-tree-item-drop-border-radius`.
+
 ## Multiple
 
-This example allows multiple branches of the tree to stay open at the same time, which is useful when comparing distant branches.
+The preview allows multiple tree branches to be opened at once, which is useful when comparing more distant branches.
 
 import Multiple from '@site/static/usage/v1/tree/multiple/index.md';
 
 <Multiple />
 
-## Nested indentation
+## Indentation indentation
 
-For deeper nesting levels (for example `Deciduous` -> `Maple` -> `Field maple`), indentation is applied continuously to each opened branch. This keeps level 3 and deeper items visually separated from their parent level.
+For multiple nesting levels (e.g. `Deciduous` -> `Maple` -> `Field maple`), indentation is applied continuously to each open branch. This makes the third and subsequent levels legibly separated from the parent.
 
 import Indent from '@site/static/usage/v1/tree/indent/index.md';
 
@@ -57,26 +70,25 @@ import Indent from '@site/static/usage/v1/tree/indent/index.md';
 
 ## TO DO complete tree and tree item docs
 
-
 ## When to use
 
-Use `wje-tree` when users need to understand location, move between views, or traverse hierarchy.
+Use `wje-tree` when the user needs to navigate the application or transition between states/screens.
 
 ## When not to use
 
-Do not combine multiple competing navigation patterns for the same user flow.
+Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Ensure visible active/selected states, predictable tab order, and clear control naming.
+Provide clear active/selected states, predictable tab order, and naming of controls.
 
-## Best Practices
+## Recommended practices
 
-- Keep URL state and UI navigation state synchronized.
-- Use consistent labels across menu, breadcrumbs, and tabs.
-- Add context for deep structures (breadcrumbs, headings, icon cues).
+- Keep the URL and UI state in sync to make the navigation reproducible.
+- Use consistent terminology for items across menus, breadcrumb and tabs.
+- For deep structures, add auxiliary context (breadcrumb, title, icons).
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -88,11 +100,11 @@ Ensure visible active/selected states, predictable tab order, and clear control 
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

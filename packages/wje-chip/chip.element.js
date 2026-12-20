@@ -8,11 +8,15 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/chip
  * @status stable
  * @augments WJElement
+ * @slot start - The chip leading content.
  * @slot - The chip main content.
+ * @slot end - The chip trailing content.
  * @csspart native - The component's native wrapper.
  * //@fires wje-chip:remove - Dispatched when the chip is removed;
  */
 export default class Chip extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Chip constructor method.
      */
@@ -146,7 +150,15 @@ export default class Chip extends WJElement {
         native.setAttribute('part', 'native');
         native.classList.add('native-chip');
 
+        let slotStart = document.createElement('slot');
+        slotStart.setAttribute('name', 'start');
+
+        let content = document.createElement('span');
+        content.setAttribute('part', 'content');
+        content.classList.add('content');
+
         let slot = document.createElement('slot');
+        content.appendChild(slot);
 
         let slotEnd = document.createElement('slot');
         slotEnd.setAttribute('name', 'end');
@@ -155,7 +167,7 @@ export default class Chip extends WJElement {
         remove.setAttribute('part', 'remove');
         remove.setAttribute('fill', 'link');
         remove.setAttribute('color', this.color || 'default');
-        remove.setAttribute('aria-label', 'Remove');
+        remove.setAttribute('label', 'Remove');
         remove.round = !this.round;
 
         if(this.hasAttribute('size')) {
@@ -180,7 +192,8 @@ export default class Chip extends WJElement {
 
         if (this.outline) this.classList.add('wje-outline');
 
-        native.appendChild(slot);
+        native.appendChild(slotStart);
+        native.appendChild(content);
         native.appendChild(slotEnd);
         native.appendChild(active);
 
@@ -189,6 +202,7 @@ export default class Chip extends WJElement {
         fragment.appendChild(native);
 
         this.removeElement = remove;
+        this.slotStart = slotStart;
         this.slotEnd = slotEnd;
 
         return fragment;
@@ -208,6 +222,7 @@ export default class Chip extends WJElement {
      * Getter for the observed attributes.
      */
     afterDraw() {
+        if (WjElementUtils.hasSlotContent(this.context, 'start')) this.slotStart.classList.add('has-content');
         if (WjElementUtils.hasSlotContent(this.context, 'end')) this.slotEnd.classList.add('has-content');
 
         event.addListener(this.removeElement, 'click', 'wje:chip-remove', null, { stopPropagation: true });

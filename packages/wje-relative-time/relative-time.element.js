@@ -134,7 +134,7 @@ export default class RelativeTime extends WJElement {
 
         return this.localizer.relativeTime(
             this.getAttribute('lang'),
-            Math.floor(deltaSeconds / divisor),
+            Math.trunc(deltaSeconds / divisor),
             units[unitIndex],
             { numeric: 'auto' }
         );

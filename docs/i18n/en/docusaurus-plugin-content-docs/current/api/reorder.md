@@ -2,18 +2,18 @@
 title: 'Reorder'
 ---
 
-import Props from '@ionic-internal/component-api/v1/reorder/props.md';
-import Events from '@ionic-internal/component-api/v1/reorder/events.md';
-import Methods from '@ionic-internal/component-api/v1/reorder/methods.md';
-import Parts from '@ionic-internal/component-api/v1/reorder/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/reorder/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/reorder/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/reorder/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/reorder/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/reorder/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/reorder/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/reorder/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/reorder/slots.md';
 
 <head>
   <title>Reorder</title>
   <meta
     name="description"
-    content="API documentation for wje-reorder, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="API dokumentácia pre wje-reorder vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
   />
 </head>
 
@@ -21,7 +21,7 @@ import Slots from '@ionic-internal/component-api/v1/reorder/slots.md';
 
 ## Basic usage
 
-This example presents basic reordering inside a single list without extra limitations or drop zones.
+The sample represents basic moving of items in a single list without additional restrictions or drop zones.
 
 import Basic from '@site/static/usage/v1/reorder/basic/index.md';
 
@@ -37,7 +37,7 @@ import Disabled from '@site/static/usage/v1/reorder/disabled/index.md';
 
 ## Handle for pulling
 
-By adding an item to the `handle` slot of the [**ReorderItem**](./reorder-item) item, you can define a specific area that will serve as a handle for dragging and rearranging items. This allows users to interact more intuitively when changing the order of items.
+By adding an item to the `handle` slot of the [**ReorderItem**](./reorder-item) item, you can define a specific area that will serve as a handle for dragging and rearranging items. This allows users to interact more intuitively when reordering items.
 
 import Handle from '@site/static/usage/v1/reorder/handle/index.md';
 
@@ -59,26 +59,25 @@ import DropZones from '@site/static/usage/v1/reorder/drop-zones/index.md';
 
 <DropZones />
 
-
 ## When to use
 
-Use `wje-reorder` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-reorder` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an atypical case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -90,11 +89,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

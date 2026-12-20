@@ -2,18 +2,18 @@
 title: 'Textarea'
 ---
 
-import Props from '@ionic-internal/component-api/v1/textarea/props.md';
-import Events from '@ionic-internal/component-api/v1/textarea/events.md';
-import Methods from '@ionic-internal/component-api/v1/textarea/methods.md';
-import Parts from '@ionic-internal/component-api/v1/textarea/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/textarea/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/textarea/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/textarea/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/textarea/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/textarea/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/textarea/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/textarea/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/textarea/slots.md';
 
 <head>
   <title>Textarea | Textarea element extended with new functions</title>
   <meta
     name="description"
-    content="API documentation for wje-textarea, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Textarea rozširuje možnosti štandardného HTML textarea elementu. Pridáva štýly pre dosiahnutie vizuálne konzistentného používateľského rozhrania a ponúka funkcie ako napríklad auto-height -."
   />
 </head>
 
@@ -25,11 +25,25 @@ Textarea extends the capabilities of the standard HTML `textarea` element. It ad
 
 ## Basic usage
 
-This example shows the textarea in its default state without a counter, auto-height, or other enhancements.
+The preview shows the textarea in its default state without counter, auto-height or other adjustments.
 
 import BasicPlayground from '@site/static/usage/v1/textarea/basic/index.md';
 
 <BasicPlayground />
+
+## Multiline values
+
+Set text through the `value` property or attribute. Since **0.11.0**, the component preserves line
+breaks, blank lines and a trailing newline during its initial render. When saving and reopening,
+use `textarea.value` directly; do not replace `\n` characters with HTML `<br>` tags.
+
+The example saves text as JSON in memory and creates a new textarea with the saved value. Edit the
+paragraphs or the literal text `<br> & text` to check that they survive. HTML in the value remains
+plain text.
+
+import Multiline from '@site/static/usage/v1/textarea/multiline/index.md';
+
+<Multiline />
 
 ## Standard
 
@@ -71,26 +85,25 @@ import Disabled from '@site/static/usage/v1/textarea/disabled/index.md';
 
 <Disabled />
 
-
 ## When to use
 
-Use `wje-textarea` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-textarea` when the user enters a value, selects options, or performs an action in a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -102,11 +115,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

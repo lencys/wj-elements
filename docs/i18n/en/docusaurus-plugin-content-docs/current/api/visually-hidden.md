@@ -2,40 +2,39 @@
 title: 'Visually Hidden'
 ---
 
-import Props from '@ionic-internal/component-api/v1/visually-hidden/props.md';
-import Events from '@ionic-internal/component-api/v1/visually-hidden/events.md';
-import Methods from '@ionic-internal/component-api/v1/visually-hidden/methods.md';
-import Parts from '@ionic-internal/component-api/v1/visually-hidden/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/visually-hidden/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/visually-hidden/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/visually-hidden/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/visually-hidden/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/visually-hidden/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/visually-hidden/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/visually-hidden/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/visually-hidden/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The `wje-visually-hidden` page was auto-generated to keep API documentation coverage in sync with the current component set.
-Detailed usage and best-practice guidance will be expanded in the next content phase.
-
+The page for `wje-visually-hidden` has been automatically updated so that the documentation covers the current version of the components.
+Detailed instructions for use and recommendations will be added in the next content phase.
 
 ## When to use
 
-Use `wje-visually-hidden` when you need a consistent WebJET-based implementation for this UI concern.
+Use `wje-visually-hidden` when you want to solve a given UI problem consistently within the WebJET design system.
 
 ## When not to use
 
-Do not stretch the component beyond its responsibility; compose smaller primitives for edge cases.
+Do not use a component outside of its responsibility; in an atypical case, prefer to assemble multiple smaller components.
 
 ## Accessibility
 
-Validate keyboard behavior, focus states, contrast, and meaningful labels for interactive elements.
+Check keyboard controls, focus states, contrast and clear naming of interactive elements.
 
-## Best Practices
+## Recommended practices
 
-- Prefer component APIs over direct DOM manipulation.
-- Stick to design tokens and naming conventions.
-- Test components with realistic data before production rollout.
+- Prefer API component over manual DOM interventions.
+- Stick to design tokens and consistent naming conventions.
+- Before deployment, test the component in real data scenarios.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -47,11 +46,11 @@ Validate keyboard behavior, focus states, contrast, and meaningful labels for in
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

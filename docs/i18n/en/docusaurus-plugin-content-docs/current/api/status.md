@@ -2,18 +2,18 @@
 title: 'Status'
 ---
 
-import Props from '@ionic-internal/component-api/v1/status/props.md';
-import Events from '@ionic-internal/component-api/v1/status/events.md';
-import Methods from '@ionic-internal/component-api/v1/status/methods.md';
-import Parts from '@ionic-internal/component-api/v1/status/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/status/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/status/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/status/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/status/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/status/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/status/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/status/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/status/slots.md';
 
 <head>
   <title>Status | Display status or indicator</title>
   <meta
     name="description"
-    content="The Status component is used to display a status or indicator that can be used to visually indicate different states in the application."
+    content="Komponent Status slúži na zobrazenie stavu alebo indikátora, ktorý môže byť použitý na vizuálne označenie rôznych stavov v aplikácii."
   />
 </head>
 
@@ -27,7 +27,7 @@ It can also be customized by setting different sizes or types to suit the needs 
 
 ## Basic use
 
-This example shows the status component in its simplest form, as a short state indicator without additional supporting content.
+The sample shows the status in its simplest form, i.e. as a short status element without additional content.
 
 import Basic from '@site/static/usage/v1/status/basic/index.md';
 
@@ -35,7 +35,7 @@ import Basic from '@site/static/usage/v1/status/basic/index.md';
 
 ## Slots
 
-This example shows how to add extra content to status through slots, such as an icon or supporting text.
+The sample shows how to add additional content to the status, such as an icon or secondary text, via slots.
 
 import Slot from '@site/static/usage/v1/status/slots/index.md';
 
@@ -43,7 +43,7 @@ import Slot from '@site/static/usage/v1/status/slots/index.md';
 
 ## Size
 
-This example shows how changing size affects the layout and visual hierarchy of the `wje-status` component.
+This sample shows how resizing will affect the layout and visual hierarchy of the `wje-status` component.
 
 import Size from '@site/static/usage/v1/status/size/index.md';
 
@@ -51,32 +51,31 @@ import Size from '@site/static/usage/v1/status/size/index.md';
 
 ## Status types
 
-This example shows how to display a status indicator or supporting status content with the `wje-status` component.
+This sample shows how to display a status indicator or additional status content for the `wje-status` component.
 
 import Types from '@site/static/usage/v1/status/types/index.md';
 
 <Types />
 
-
 ## When to use
 
-Use `wje-status` to communicate status, result of actions, or required next steps immediately.
+Use `wje-status` when you need to immediately communicate a status, the result of an action, or the next step to the user.
 
 ## When not to use
 
-Do not show multiple feedback channels for the same event unless there is a strong reason.
+Don't use multiple competing feedback channels at the same time for one event.
 
 ## Accessibility
 
-Announce status updates with suitable ARIA live regions and manage focus for modal interactions.
+Communicate message status through appropriate ARIA live regions and manage focus (open/close) for modal elements.
 
-## Best Practices
+## Recommended practices
 
-- Match message severity (info/success/warning/error) to actual user impact.
-- Use confirmations only for destructive or hard-to-reverse actions.
-- Keep timeouts consistent so users have enough time to read messages.
+- Select the severity of the messages (info/success/warning/error) according to the real impact on the user.
+- For blocking actions, prefer confirmation only where irreversible change is imminent.
+- Set consistent timeouts so the user has time to read the message.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -88,11 +87,11 @@ Announce status updates with suitable ARIA live regions and manage focus for mod
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

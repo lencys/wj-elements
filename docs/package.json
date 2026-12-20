@@ -6,7 +6,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "prebuild": "npm run sync:wje-assets; npm run generate-markdown; npm run audit:components; if [ -n \\\"$CROWDIN_PERSONAL_TOKEN\\\" ]; then npm run crowdin:sync; fi",
+    "prebuild": "npm run sync:wje-assets; npm run generate-markdown; npm run audit:components; if [ -n \"$CROWDIN_PERSONAL_TOKEN\" ]; then npm run crowdin:sync; fi",
     "audit:components": "node scripts/audit-components.mjs",
     "build": "npm run build:${VERCEL_ENV:-preview}",
     "prepare:component-manifest": "npm --prefix .. run analyze",

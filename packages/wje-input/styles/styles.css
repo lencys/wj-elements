@@ -3,6 +3,8 @@
 */
 
 :host {
+    --wje-input-clear-size: 1.625rem;
+    --wje-input-clear-gap: 0.5rem;
     width: 100%;
     margin-bottom: var(--wje-input-margin-bottom);
     display: block;
@@ -169,13 +171,22 @@
 .clear {
     visibility: hidden;
     position: absolute;
-    right: 0;
+    right: var(--wje-input-clear-inline-end, 0);
     top: 3px;
     --wje-padding-top: 0.25rem;
     --wje-padding-start: 0.25rem;
     --wje-padding-end: 0.25rem;
     --wje-padding-bottom: 0.25rem;
     --wje-button-margin-inline: 0 0.25rem;
+}
+
+:host([clearable]) .native-input.focused .clear,
+:host([clearable]) .input-wrapper:hover .clear {
+    visibility: visible;
+}
+
+:host([clearable][type='number']) .clear {
+    right: var(--wje-input-number-control-width, 1.75rem);
 }
 
 :host([required]) .wrapper::after {
@@ -255,18 +266,27 @@ input {
     min-height: 32px;
 }
 
+:host([clearable]) .native-input input {
+    box-sizing: border-box;
+    padding-inline-end: calc(var(--wje-input-clear-inline-end, 0px) + var(--wje-input-clear-size) + var(--wje-input-clear-gap));
+}
+
+:host([clearable][type='number']) .native-input input {
+    padding-inline-end: calc(var(--wje-input-number-control-width, 1.75rem) + var(--wje-input-clear-size) + var(--wje-input-clear-gap));
+}
+
 slot[name='error'] {
     display: none;
     position: absolute;
     max-width: 100%;
     min-width: auto;
     border-radius: 50px;
-    background: black;
+    background-color: var(--wje-input-error-background-color, var(--wje-tooltip-background));
     padding: 0.25rem 0.5rem;
     top: 0;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: white;
+    color: var(--wje-input-error-color, var(--wje-tooltip-color));
     font-size: var(--wje-font-size-small);
     width: max-content;
     line-height: normal;

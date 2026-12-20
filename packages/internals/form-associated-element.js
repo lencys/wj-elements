@@ -2,6 +2,7 @@ import { default as WJElement, event } from "../wje-element/element.js";
 
 export class FormAssociatedElement extends WJElement {
   static formAssociated = true;
+  static delegatesFocus = true;
 
   constructor() {
     super();

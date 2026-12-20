@@ -2,18 +2,18 @@
 title: 'Avatar'
 ---
 
-import Props from '@ionic-internal/component-api/v1/avatar/props.md';
-import Events from '@ionic-internal/component-api/v1/avatar/events.md';
-import Methods from '@ionic-internal/component-api/v1/avatar/methods.md';
-import Parts from '@ionic-internal/component-api/v1/avatar/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/avatar/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/avatar/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/avatar/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/avatar/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/avatar/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/avatar/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/avatar/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/avatar/slots.md';
 
 <head>
-  <title>Avatar: visual identity for a person, team, or object</title>
+  <title>Avatar: a visual representation of a person, team or object</title>
   <meta
     name="description"
-    content="The wje-avatar component displays a profile image, initials, or an icon and supports additional slots for status and secondary content."
+    content="Komponent wje-avatar zobrazuje profilový obrázok, iniciály alebo ikonu a podporuje doplnkové sloty pre status a sekundárny obsah."
   />
 </head>
 
@@ -21,11 +21,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-`wje-avatar` is designed for fast visual identification of a person, team, brand, or other entity. It can render an image or other slotted content, fallback initials derived from `label`, and supporting icon, status, or secondary content.
+The `wje-avatar` is used to quickly visually identify a person, team, brand or other object. It can display an image or other embedded content, fallback initials from `label` and additional slots for icon, status and secondary content.
 
 ## Basic usage
 
-This example places the three most important modes next to each other: an avatar with an image, initials, and an icon. It quickly shows that `wje-avatar` is not limited to profile pictures.
+In this demo, the three most important modes are side by side: avatar with picture, with initials and with icon. It's a quick overview that `wje-avatar` is not just a profile picture, but a general identification wrapper.
 
 import Basic from '@site/static/usage/v1/avatar/basic/index.md';
 
@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/avatar/basic/index.md';
 
 ## Avatar size
 
-This example demonstrates that the `size` attribute changes the dimensions of the outer avatar shell. The same image or slotted content can therefore scale without changing the inner markup.
+The example demonstrates that the `size` attribute changes the dimensions of the wrapper itself. The same image or content is thus adapted without changing the internal markup.
 
 import Size from '@site/static/usage/v1/avatar/size/index.md';
 
@@ -41,7 +41,7 @@ import Size from '@site/static/usage/v1/avatar/size/index.md';
 
 ## Avatar size with initials
 
-The same size variants also work in initials mode. When the boolean `initials` attribute is present, the component prefers generated initials over the default slotted content.
+The same size variations also work in initials mode. If the `initials` boolean attribute is present, the component will prioritize the render initials over the default content.
 
 import SizeInitials from '@site/static/usage/v1/avatar/size-initials/index.md';
 
@@ -49,7 +49,7 @@ import SizeInitials from '@site/static/usage/v1/avatar/size-initials/index.md';
 
 ## Avatar with icon
 
-If you want the avatar to act more like a compact status or action marker than a profile image, place an icon into the `icon` slot.
+If you want to use the avatar as a small status or action marker rather than a profile photo, put the icon in the `icon` slot.
 
 import Icon from '@site/static/usage/v1/avatar/icon/index.md';
 
@@ -57,7 +57,7 @@ import Icon from '@site/static/usage/v1/avatar/icon/index.md';
 
 ## Avatar with initials
 
-This is the most common fallback scenario. The component takes text from `label`, derives initials, and automatically computes contrasting background and text colors.
+This is a typical fallback scenario. The component takes text from `label`, generates initials from it and automatically calculates contrasting background and text colors.
 
 import Initials from '@site/static/usage/v1/avatar/initials/index.md';
 
@@ -65,24 +65,23 @@ import Initials from '@site/static/usage/v1/avatar/initials/index.md';
 
 ## Avatar with status
 
-In this example, `wje-status` is placed into the `status` slot so it appears on one of the four avatar corners according to `status-placement`. This works well for online state, verification, or similar compact indicators.
+For example, `wje-status` is inserted into the `status` slot, which is displayed in one of the four corners according to `status-placement`. This is handy for online status, verification or other small indicators.
 
 import Status from '@site/static/usage/v1/avatar/status/index.md';
 
 <Status />
 
-## Avatar as a dropdown trigger
+## Avatar as dropdown trigger
 
-There is an important composition detail here: `wje-avatar` is placed into the `trigger` slot of `wje-dropdown`. The `placement`, `trigger`, and `offset` attributes therefore belong to the dropdown, not the avatar.
+Here's an important compositional nuance: the `wje-avatar` is inserted into the `trigger` slot of the `wje-dropdown` component. The `placement`, `trigger` and `offset` attributes thus belong to the dropdown, not the avatar.
 
 import Dropdown from '@site/static/usage/v1/avatar/dropdown/index.md';
 
 <Dropdown />
 
-
 ## Avatar with tooltip
 
-This example is also based on composition with another component. The tooltip is not built into the avatar; you get it by using the avatar as the `wje-tooltip` target content.
+This demonstration is also based on a composition with a different component. Tooltip doesn't add an avatar by itself; you get it by using the avatar as the target content of `wje-tooltip`.
 
 import Tooltip from '@site/static/usage/v1/avatar/tooltip/index.md';
 
@@ -90,42 +89,42 @@ import Tooltip from '@site/static/usage/v1/avatar/tooltip/index.md';
 
 ## Group of avatars
 
-This example shows the boundary between what the component does and what surrounding layout CSS does. `wje-avatar` does not provide a built-in group wrapper or group API; overlapping avatars are achieved through an external container and custom CSS.
+This sample shows the boundary between the capabilities of a component and the capabilities of the surrounding layout. The `wje-avatar` has no built-in group wrapper or group API; overlapping multiple avatars is handled via an external container and CSS.
 
 import Group from '@site/static/usage/v1/avatar/group/index.md';
 
 <Group />
 
-## CSS custom properties
+## CSS custom variables
 
-When you need to change dimensions, typography, or colors without rewriting the markup, use the component CSS variables.
+If you need to adjust dimensions, typography, or colors without changing the markup, reach for the component's CSS variables.
 
 import CssProperties from '@site/static/usage/v1/avatar/theming/css-properties/index.md';
 
 <CssProperties />
 
-## Things To Keep In Mind
+## What's worth thinking about
 
-- `label` together with `initials` is the most practical non-image fallback.
-- `status-placement` controls where the `status` slot is rendered on the avatar edge.
-- The default slot holds the main content, while `icon`, `status`, and `secondary` cover supporting use cases.
-- The helper method `isImage()` checks whether the avatar currently contains `wje-img`.
-- Click, hover, or menu-open behavior is usually owned by a parent component such as `wje-dropdown` or `wje-tooltip`.
+- `label` + `initials` is the most practical fallback without an image.
+- The `status-placement` controls the position of the `status` slot in one of the four corners.
+- The default slot holds the main content, the other slots are for `icon`, `status` and `secondary`.
+- The `isImage()` helper can detect if `wje-img` is present in the avatar.
+- Actual clicks, hover or menu opening is usually handled by a parent component, such as `wje-dropdown` or `wje-tooltip`.
 
 ## Accessibility
 
-- If you render an image, provide meaningful alternative text on the slotted `img` or `wje-img`.
-- If you render initials, set `label`; the component also uses it for the host `aria-label`.
-- When the avatar is used as a dropdown or tooltip trigger, accessibility is largely handled by the parent component because the interaction lives there.
+- If using an image, provide meaningful alternative text on the embedded `img` or `wje-img`.
+- If you use initials, set `label`; the component also uses it for `aria-label` on the guest.
+- For an avatar used as a dropdown or tooltip trigger, think about the accessibility of the parent component, since the interaction is handled there.
 
-## Best Practices
+## Recommended practices
 
-- For non-image fallback, use `label` together with `initials`.
-- If the avatar triggers an action or a menu, do not leave users without nearby textual context.
-- For grouped avatars, handle overlap and ring styling through external CSS rather than expecting a built-in group API.
-- Use the `secondary` slot only when its position and meaning are clear in your layout; the component does not provide elaborate layout logic for it.
+- For a fallback without an image, use the combination `label` + `initials`.
+- If the avatar is part of an action or menu trigger, don't leave the user without text context nearby.
+- For groups of avatars, handle overlap and "ring" effect via external CSS, not via expectations of the built-in group API.
+- Use secondary content in the `secondary` slot only when its location and meaning in your layout is clear; the component does not give it complex layout logic.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -137,11 +136,11 @@ import CssProperties from '@site/static/usage/v1/avatar/theming/css-properties/i
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

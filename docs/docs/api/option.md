@@ -16,6 +16,19 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 Stránka pre `wje-option` bola automaticky doplnená, aby dokumentácia pokrývala aktuálnu verziu komponentov.
 Detailné návody na použitie a odporúčania doplníme v ďalšej obsahovej fáze.
 
+## Dlhý text a slot end
+
+`wje-option` rozkladá obsah do gridu, aby sa dlhé texty nezrážali s akciami vloženými do `slot="end"`. Textový slot má `min-width: 0` a zalamuje dlhé hodnoty, zatiaľ čo `end` slot ostáva zarovnaný na konci položky.
+
+```html
+<wje-option value="archive">
+  Veľmi dlhý názov možnosti, ktorý sa môže v zozname zalomiť bez prekrytia akcie.
+  <wje-button slot="end" fill="link" only-icon>
+    <wje-icon name="dots-vertical"></wje-icon>
+  </wje-button>
+</wje-option>
+```
+
 
 ## Kedy použiť
 

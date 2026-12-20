@@ -22,6 +22,8 @@ import styles from './styles/styles.css?inline';
  * @tag wje-tab
  */
 export default class Tab extends WJElement {
+    static delegatesFocus = true;
+
     /**
      * Creates an instance of Tab.
      */
@@ -96,7 +98,6 @@ export default class Tab extends WJElement {
             disabled: this.hasAttribute('disabled'),
         });
     }
-
 
     /**
      * Draws the component for the tab.

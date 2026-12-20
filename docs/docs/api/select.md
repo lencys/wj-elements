@@ -26,7 +26,8 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 Podporuje jednoduchý aj viacnásobný výber možností pomocou atribútu multiple. 
 Ponúka rozšírené funkcie ako vymazateľný obsah pomocou atribútu `clearable`, vyhľadávanie v možnostiach pomocou `find` a lenivé načítavanie pre optimalizáciu výkonu s atribútom `lazy`. 
 Pri viacnásobnom výbere možností sa vybrané položky zobrazujú ako chipy s konfigurovateľným maximálnym počtom zobrazených položiek. 
-Komponent tiež podporuje dynamické načítanie možností z externých zdrojov prostredníctvom elementu [**Options**](./select-options).
+Komponent tiež podporuje dynamické načítanie možností z externých zdrojov prostredníctvom elementu [**Options**](../select-options).
+Ak je select umiestnený v kontajneri s `overflow: hidden`, v dialógu alebo v inom overlayi, použite atribút `portaled`.
 
 ## Základné použitie
 
@@ -65,6 +66,9 @@ import Disabled from '@site/static/usage/v1/select/disabled/index.md';
 Použitím komponentu Options je podporovaný aj dynamicky generovaný zoznam možností, ktorý sa asynchrónne načíta zo zadanej URL adresy.
 Ak sa nevrátia žiadne možnosti, alebo vyhľadávanie nevráti zhodu, dropdown zobrazí prázdny stav s hláškou `Žiadne dáta`.
 Text tejto hlášky sa berie z lokalizačného kľúča `wj.select.empty`. Ak ho chcete zmeniť v knižnici, upravte príslušný jazykový súbor v `packages/translations`, napríklad `packages/translations/sk-sk.js` alebo `packages/translations/en-gb.js`. Použitý preklad sa vyberá podľa hodnoty `lang` na komponente alebo nadradenom elemente.
+Počas vzdialeného načítavania ostáva prázdny stav skrytý a používateľ vidí loader v popupe.
+Keď `wje-options` odošle `wje-options:load`, loader sa odstráni; prázdny stav sa zobrazí iba vtedy, keď sa nenačítala žiadna možnosť.
+Popup sa pri async obsahu vie prispôsobiť šírke obsahu, napríklad širšiemu vyhľadávaciemu poľu, namiesto toho, aby zostal striktne na šírke úzkeho select triggera.
 
 ```js
 export const skSk = {
@@ -77,6 +81,17 @@ import Options from '@site/static/usage/v1/select/options/index.md';
 
 <Options />
 
+## Portaled
+
+Pridaním atribútu `portaled` sa dropdown so zoznamom možností presunie do portálu podobne ako pri `wje-dropdown`.
+Tým sa vyhnete orezaniu zoznamu v rodičoch s `overflow: hidden` alebo v zložitejších overlay scenároch. Select pritom stále pracuje s pôvodnými `wje-option` prvkami a podporuje aj dynamické možnosti z `wje-options`.
+
+Obsah slotu `footer` sa zobrazí pod možnosťami aj v portáli. V prvej ukážke tlačidlo v pätičke zruší výber. Ak pätičku štýlujete, použite selektor na jej prvku. Pri otvorení sa prvok presunie mimo `wje-select`.
+
+import Portaled from '@site/static/usage/v1/select/portaled/index.md';
+
+<Portaled />
+
 ## Standard
 
 Pridaním atribútu `standard` sa zobrazí Select v štýle štandardného HTML selectu.
@@ -84,6 +99,13 @@ Pridaním atribútu `standard` sa zobrazí Select v štýle štandardného HTML 
 import Standard from '@site/static/usage/v1/select/standard/index.md';
 
 <Standard />
+
+## Dlhé texty
+
+Single-select režim zobrazuje vybranú hodnotu v samostatnom textovom wrapperi s ellipsis. Dlhý názov položky preto nerozťahuje input a ostáva v jednej línii so start/end slotmi, clear tlačidlom aj šípkou.
+Vo viacnásobnom režime zostávajú vybrané chipy v stĺpci hodnoty pred clear tlačidlom, end slotom a šípkou. Dlhé chip labely sa skracujú namiesto toho, aby vytláčali ovládacie prvky mimo riadku.
+
+Pri možnostiach s vlastnou akciou v `slot="end"` držte akciu ako samostatný prvok, napríklad `wje-button only-icon`. `wje-option` pri dlhých textoch zalamuje obsah a slot `end` drží oddelene od labelu.
 
 ## Lazy načítavanie
 
@@ -103,7 +125,8 @@ import Find from '@site/static/usage/v1/select/find/index.md';
 
 ## Lazy search
 
-Skombinovaním atribútov `lazy` a `find` sa načítajú možnosti len vtedy, keď používateľ začne písať do vstupného poľa. To môže byť užitočné pri veľkých množstvách možností alebo pri načítavaní z externých zdrojov.
+Pri kombinácii `lazy` a `find` môžete vyhľadávať už počas načítavania prvej stránky. Pri vzdialenom vyhľadávaní nový dotaz nahradí predchádzajúcu požiadavku.
+V režime `multiple` ostávajú vybrané položky zachované aj vtedy, keď výsledky lazy vyhľadávania dočasne nahradia aktuálne vykreslené možnosti. Select si preto drží hodnotu, chipy aj formulárové dáta zosynchronizované počas vyhľadávania.
 
 import Autocomplete from '@site/static/usage/v1/select/lazy-search/index.md';
 

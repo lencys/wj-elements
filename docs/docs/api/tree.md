@@ -10,7 +10,7 @@ import CustomProps from '@ionic-internal/component-api/v1-sk/tree/custom-props.m
 import Slots from '@ionic-internal/component-api/v1-sk/tree/slots.md';
 
 <head>
-  <title>Accordion: Zobrazenie obsahu v rozbaľovacích sekciách</title>
+  <title>Tree: Hierarchické zobrazenie položiek</title>
   <meta
     name="description"
     content="Element Tree umožňuje hierarchické zobrazovanie dát v stromovej štruktúre. Používa sa na vizualizáciu kategórií, súborových systémov alebo navigačných štruktúr."
@@ -33,11 +33,24 @@ import Basic from '@site/static/usage/v1/tree/basic/index.md';
 
 ## Slots
 
-Ukážka používa sloty na doplnenie ikon alebo sekundárneho obsahu pri uzloch stromu.
+Ukážka používa sloty na doplnenie ikon alebo sekundárneho obsahu pri uzloch stromu. Ak je na `wje-tree`
+nastavený boolean atribút `reorder`, priamy obsah v slote `start` slúži ako drag handle pre presúvanie položiek.
 
 import StartEndSlots from '@site/static/usage/v1/tree/slots/index.md';
 
 <StartEndSlots />
+
+## Presúvanie položiek
+
+Presúvanie sa zapína atribútom `reorder` na `wje-tree`. Položku je možné presunúť pred cieľ, za cieľ alebo dovnútra
+cieľovej položky. Po úspešnom presune komponent dispatchuje event `wje-tree:move`.
+
+Detail eventu obsahuje rovnaké základné polia ako `wje-reorder:change` (`from`, `to`, `order`, `orderElements`) a
+dopĺňa stromové údaje vhodné na odoslanie na backend: `itemId`, `targetId`, `fromParentId`, `toParentId`, `position`
+a `orderIds`. `itemId` a rodičovské ID sa čítajú z atribútu `value`, prípadne z `id`.
+
+Drop indikátory sa dajú tematizovať cez CSS tokeny, napr. `--wje-tree-item-drop-color`,
+`--wje-tree-item-drop-line-width`, `--wje-tree-item-drop-border-width` a `--wje-tree-item-drop-border-radius`.
 
 ## Multiple
 

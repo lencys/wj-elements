@@ -2,18 +2,18 @@
 title: 'Slider'
 ---
 
-import Props from '@ionic-internal/component-api/v1/slider/props.md';
-import Events from '@ionic-internal/component-api/v1/slider/events.md';
-import Methods from '@ionic-internal/component-api/v1/slider/methods.md';
-import Parts from '@ionic-internal/component-api/v1/slider/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/slider/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/slider/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/slider/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/slider/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/slider/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/slider/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/slider/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/slider/slots.md';
 
 <head>
   <title>Slider | Element extends the capabilities of the standard HTML select element.</title>
   <meta
     name="description"
-    content="API documentation for wje-slider, including usage guidance, attributes, events, methods, styling options, and slots."
+    content="Element Slider je interaktívny komponent posuvníka, ktorý umožňuje používateľom praktickým spôsobom vybrať hodnotu z rozsahu hodnôt."
   />
 </head>
 
@@ -41,7 +41,7 @@ import Bubble from '@site/static/usage/v1/slider/bubble/index.md';
 
 ## Label
 
-This example adds a label to the slider so the user can better understand the meaning of the current value or range.
+The sample adds a label to the slider to make it clear to the user the meaning of the value or range.
 
 import Label from '@site/static/usage/v1/slider/label/index.md';
 
@@ -49,7 +49,7 @@ import Label from '@site/static/usage/v1/slider/label/index.md';
 
 ## Icons
 
-This example adds icons to the slider so the start and end of the range are easier to interpret visually.
+The preview adds icons to the slider to help visually mark the beginning and end of the range.
 
 import Icons from '@site/static/usage/v1/slider/icons/index.md';
 
@@ -57,32 +57,31 @@ import Icons from '@site/static/usage/v1/slider/icons/index.md';
 
 ## Color
 
-This example compares slider color variants and how they affect readability and visual emphasis.
+The demonstration compares the colour variants of the slider and their legibility in different meaning states.
 
 import Colors from '@site/static/usage/v1/slider/colors/index.md';
 
 <Colors />
 
-
 ## When to use
 
-Use `wje-slider` when users need to enter values, choose options, or trigger form-related actions.
+Use `wje-slider` when the user enters a value, selects options, or performs an action on a form.
 
 ## When not to use
 
-Do not use it as a decorative element without interaction. Prefer presentational components in that case.
+Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.
 
 ## Accessibility
 
-Always provide a label (`label`/`aria-label`), keep keyboard support, and surface clear validation feedback.
+Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
 
-## Best Practices
+## Recommended practices
 
-- Keep validation rules and error behavior consistent across the entire form.
-- Show loading or disabled states during async operations.
-- Split complex forms into smaller sections with immediate feedback.
+- Keep validation rules and error states consistent across the entire form.
+- For asynchronous operations, display the load status or disabled status.
+- For complex forms, prefer smaller sections and immediate feedback.
 
-## Attributes and Properties
+## Attributes and properties
 
 <Props />
 
@@ -94,11 +93,11 @@ Always provide a label (`label`/`aria-label`), keep keyboard support, and surfac
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

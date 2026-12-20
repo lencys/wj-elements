@@ -2,58 +2,69 @@
 title: 'Accordion Item'
 ---
 
-import Props from '@ionic-internal/component-api/v1/accordion-item/props.md';
-import Events from '@ionic-internal/component-api/v1/accordion-item/events.md';
-import Methods from '@ionic-internal/component-api/v1/accordion-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1/accordion-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/accordion-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/accordion-item/slots.md';
+import Props from '@ionic-internal/component-api/v1-sk/accordion-item/props.md';
+import Events from '@ionic-internal/component-api/v1-sk/accordion-item/events.md';
+import Methods from '@ionic-internal/component-api/v1-sk/accordion-item/methods.md';
+import Parts from '@ionic-internal/component-api/v1-sk/accordion-item/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1-sk/accordion-item/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1-sk/accordion-item/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <head>
-  <title>Accordion Item: one expandable section with headline and content</title>
+  <title>Accordion Item: one drop-down item with headline and content</title>
   <meta
     name="description"
-    content="The wje-accordion-item component represents one interactive accordion section with headline, description, toggle, and content slots, plus public expand/collapse methods and custom events."
+    content="Komponent wje-accordion-item predstavuje jednu interaktívnu položku akordeónu so slotmi pre headline, description, toggle a content, s vlastnými eventmi a verejnými metódami expand/collapse."
   />
 </head>
 
 <EncapsulationPill type="shadow" />
 
-`wje-accordion-item` is the actual interactive section inside `wje-accordion`. It handles headline clicks, state switching, ARIA wiring between the headline and content panel, the fallback toggle icon, and the open or close events.
+The `wje-accordion-item` is the actual interactive item inside `wje-accordion`. This is where the header click, state switching, ARIA links between headline and content, fallback toggle icon and open and close events are addressed.
 
-## Basic usage inside a group
+## Basic use in the context of the group
 
-The example below uses a single item inside `wje-accordion` so it is clear where the `headline`, `description`, and `content` slots belong. The headline can contain more than plain text, including supporting or action components.
+The sample below uses a single entry inside `wje-accordion` to make it clear where the `headline`, `description` and `content` slots belong. The headline may contain additional auxiliary or action components in addition to the text.
+
+The button in the `content` slot is inert while collapsed and becomes interactive automatically after expansion.
 
 import Basic from '@site/static/usage/v1/accordion/basic/index.md';
 
 <Basic />
 
-## Things To Keep In Mind
+## What's worth thinking about
 
-- The `headline` slot becomes the clickable header. After rendering, the component assigns `role="button"`, `tabindex="0"`, `aria-controls`, and `aria-expanded`.
-- The `description` slot adds supporting text in the header and `content` holds the expandable panel body.
-- The `toggle` slot is optional. If you do not provide one, the component renders a fallback `wje-icon` chevron.
-- `wje-accordion-item:open` and `wje-accordion-item:close` bubble to the parent `wje-accordion`.
-- Programmatic open and close behavior is exposed through `expand()` and `collapse()`.
-- Color variants are applied through the `color` attribute, while detailed styling is handled through shadow parts and CSS custom properties.
+- The `headline` slot forms a clickable header. After rendering, the component sets it to `role="button"`, `tabindex="0"`, `aria-controls` and `aria-expanded`.
+- The `description` slot is the additional text in the header, and `content` holds the drop-down panel.
+- The `toggle` slot is optional. If you don't fill it in, the component displays a fallback `wje-icon` with a chevron.
+- The events `wje-accordion-item:open` and `wje-accordion-item:close` bubble to the parent `wje-accordion`.
+- Program opening and closing are handled by the public methods `expand()` and `collapse()`.
+- Colour variants are set via the `color` attribute; detailed visuals are tuned via shadow parts and CSS custom properties.
 
 ## Accessibility
 
-- The headline is keyboard-operable with `Enter` and `Space`.
-- The content panel uses `role="region"` and is linked back to the headline through `aria-labelledby`.
-- If you embed multiple interactive controls in the headline, verify that their behavior does not conflict with clicking the whole header.
+- The headline is controlled by the `Enter` and `Space` keys.
+- The panel content has `role="region"` and is linked to the headline via `aria-labelledby`.
+- Collapsed content is inert, so it cannot receive focus or interaction; the component automatically reactivates it when expanded.
+- If you're inserting multiple interactive elements into the headline, test to make sure they don't "fight" with clicking on the entire headline.
 
-## Best Practices
+## Recommended practices
 
-- Keep the `headline` slot focused on a clear section title rather than a long paragraph.
-- Keep `description` concise; longer explanatory content belongs in `content`.
-- If you replace the default toggle via the `toggle` slot, preserve a clear affordance that the item expands and collapses.
-- When opening or closing items programmatically, keep the parent `wje-accordion` state in mind.
+- Use the `headline` slot for a clear section title, not for an overly long paragraph of text.
+- Keep the `description` slot brief; move detailed explanations to `content` rather than `content`.
+- If you need a custom toggle appearance, fill the `toggle` slot, but keep the affordance that it is a dropdown element clear to the user.
+- When programmatically opening and closing, think of consistency with the state of the parent `wje-accordion`.
+- Do not toggle `hidden` or `inert` on the `content` slot from open/close events. The component manages its availability and animation automatically.
+- Set the content's outer spacing with the `--wje-accordion-content-margin` shorthand token. Its default uses the global `--wje-spacing-small` token for the right, bottom, and left sides and preserves a `0.75rem` fallback when that token is unavailable.
 
-## Attributes and Properties
+```css
+wje-accordion-item {
+  --wje-accordion-content-margin: 0 var(--wje-spacing-medium) var(--wje-spacing-medium);
+}
+```
+
+## Attributes and properties
 
 <Props />
 
@@ -65,11 +76,11 @@ import Basic from '@site/static/usage/v1/accordion/basic/index.md';
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS shadow parts
 
 <Parts />
 
-## CSS Custom Properties
+## CSS custom variables
 
 <CustomProps />
 

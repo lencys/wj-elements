@@ -10,15 +10,30 @@ import styles from './styles/styles.css?inline';
  * @augments {HTMLElement}
  * @slot - Default slot for rendering the tree item's content (e.g., text or custom elements).
  * @csspart native - The native container of the tree item.
+ * @csspart toggle - The expand/collapse control in the item row. Leaf items have an empty control.
  * @cssproperty [--wje-tree-item-indent=var(--wje-spacing-large)] - Defines the indentation for nested tree items.
  * @cssproperty [--wje-tree-item-indent-guid-width=0px] - Specifies the width of the guide element shown next to a tree item.
- * @cssproperty [--wje-tree-item-border-radius=var(--wje-border-radius-medium)] - Sets the border radius of the tree item’s container.
+ * @cssproperty [--wje-tree-item-indent-guid-style=solid] - Defines the guide border style for nested tree items.
+ * @cssproperty [--wje-tree-item-indent-guid-color=var(--wje-border-color)] - Defines the guide border color for nested tree items.
+ * @cssproperty [--wje-tree-item-border-radius=var(--wje-border-radius-medium)] - Sets the border radius of the tree item's container.
+ * @cssproperty [--wje-tree-item-border-width=0px] - Sets the border width of the tree item row.
+ * @cssproperty [--wje-tree-item-border-style=solid] - Sets the border style of the tree item row.
+ * @cssproperty [--wje-tree-item-border-color=transparent] - Sets the border color of the tree item row.
+ * @cssproperty [--wje-tree-item-border-color-hover=transparent] - Sets the border color of the hovered tree item row.
+ * @cssproperty [--wje-tree-item-border-color-selected=transparent] - Sets the border color of the selected tree item row.
+ * @cssproperty [--wje-tree-item-drop-color=var(--wje-color-primary)] - Sets the color of reorder drop indicators.
+ * @cssproperty [--wje-tree-item-drop-line-width=2px] - Sets the thickness of before/after reorder drop indicators.
+ * @cssproperty [--wje-tree-item-drop-line-border-radius=var(--wje-border-radius-pill)] - Sets the radius of before/after reorder drop indicators.
+ * @cssproperty [--wje-tree-item-drop-border-width=1px] - Sets the width of the inside reorder drop border.
+ * @cssproperty [--wje-tree-item-drop-border-style=solid] - Sets the style of the inside reorder drop border.
+ * @cssproperty [--wje-tree-item-drop-border-color=var(--wje-tree-item-drop-color)] - Sets the color of the inside reorder drop border.
+ * @cssproperty [--wje-tree-item-drop-border-radius=inherit] - Sets the radius of the inside reorder drop border.
  * @tag wje-tree-item
  */
 
 export default class TreeItem extends WJElement {
     /**
-     * Creates an instance of Toast.
+     * Creates an instance of TreeItem.
      */
     constructor() {
         super();
@@ -143,7 +158,7 @@ export default class TreeItem extends WJElement {
      * @returns {Array<string>}
      */
     static get observedAttributes() {
-        return ['selected', 'indeterminate'];
+        return ['selected', 'indeterminate', 'expanded'];
     }
 
     /**
@@ -155,6 +170,11 @@ export default class TreeItem extends WJElement {
      * @returns {void}
      */
     attributeChangedCallback(name, oldValue, newValue) {
+        if (name === 'expanded') {
+            this.setChildrenExpanded(this.expanded, { syncAttribute: false });
+            return;
+        }
+
         if (!this.checkbox) {
             this.syncAria();
             return;
@@ -185,7 +205,7 @@ export default class TreeItem extends WJElement {
     beforeDraw() {
         this.syncNestingState();
 
-        if(this.closest('wje-tree')?.hasAttribute('slot-hover-visible'))
+        if (this.closest('wje-tree')?.hasAttribute('slot-hover-visible'))
             this.setAttribute('slot-hover-visible', '');
     }
 
@@ -232,6 +252,7 @@ export default class TreeItem extends WJElement {
         indent.classList.add('indent');
 
         let button = document.createElement('div');
+        button.setAttribute('part', 'toggle');
         button.classList.add('toggle');
 
         let checkbox = document.createElement('wje-checkbox');
@@ -312,7 +333,7 @@ export default class TreeItem extends WJElement {
      * @returns {void} Does not return a value.
      */
     afterDraw() {
-        if (this.expanded) this.toggleChildren();
+        this.setChildrenExpanded(this.expanded, { syncAttribute: false });
 
         this.button.addEventListener('click', this.toggleChildren.bind(this));
         this.setAttribute('tabindex', '0');
@@ -349,10 +370,10 @@ export default class TreeItem extends WJElement {
     /**
      * Checks whether the given node is a tree item.
      * @param {object} node The node to check.
-     * @returns {boolean} Returns true if the node is an Element and has a class name of 'TreeItem', otherwise false.
+     * @returns {boolean} Returns true when the node is a tree item element.
      */
     isTreeItem(node) {
-        return node instanceof Element && node.className === 'TreeItem';
+        return node instanceof Element && node.localName === 'wje-tree-item';
     }
 
     /**
@@ -362,8 +383,27 @@ export default class TreeItem extends WJElement {
      * @returns {void} Does not return a value.
      */
     toggleChildren() {
-        this.childrenElement.classList.toggle('open');
-        this.native.classList.toggle('expanded');
+        this.setChildrenExpanded(!this.childrenElement.classList.contains('open'));
+    }
+
+    /**
+     * Sets the rendered children visibility and optionally mirrors it to the expanded attribute.
+     * @param {boolean} expanded Whether child items should be visible.
+     * @param {object} [options] Configuration for attribute syncing.
+     * @param {boolean} [options.syncAttribute] Mirrors the visual state to the host attribute when true.
+     * @returns {void}
+     */
+    setChildrenExpanded(expanded, options = {}) {
+        const syncAttribute = options.syncAttribute ?? true;
+
+        this.childrenElement?.classList.toggle('open', expanded);
+        this.native?.classList.toggle('expanded', expanded);
+
+        if (syncAttribute) {
+            if (expanded) this.setAttribute('expanded', '');
+            else this.removeAttribute('expanded');
+        }
+
         this.syncAria();
     }
 
@@ -396,7 +436,7 @@ export default class TreeItem extends WJElement {
      * @returns {Array} An array of child items that are valid tree items and meet the criteria specified in the options.
      */
     getChildrenItems(options = {}) {
-        const includeDisabled = options.includeDisabled ?? true; // Ak nie je zadané, predvolená hodnota je true
+        const includeDisabled = options.includeDisabled ?? true;
 
         const assigned = this.childrenSlot
             ? this.childrenSlot.assignedElements({ flatten: true })

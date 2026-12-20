@@ -12,13 +12,13 @@ import CodeColor from '@components/page/theming/CodeColor';
   <title>Colors: customize your palette colors or create a new one</title>
   <meta
     name="description"
-    content="WebJET Elements uses semantic colors defined through CSS tokens and tone scales that you can adapt in your own theme."
+    content="WebJET Elements používa sémantické farby definované cez CSS tokeny a tónové škály, ktoré môžete upravovať vo vlastnej téme."
   />
 </head>
 
-WebJET Elements uses semantic colors such as `primary`, `complete`, `success`, `warning`, `danger`, and `info`. Components consume these colors through CSS tokens defined in `light.css` and `dark.css`.
+WebJET Elements uses semantic colors such as `primary`, `complete`, `success`, `warning`, `danger` and `info`. Components use them via CSS tokens defined in `light.css` and `dark.css`.
 
-In most components you can choose a semantic color via the `color` attribute:
+In most components, you can select the color with the `color` attribute:
 
 ```html
 <wje-button>Default</wje-button>
@@ -30,15 +30,15 @@ In most components you can choose a semantic color via the `color` attribute:
 <wje-button color="info">Info</wje-button>
 ```
 
-## How colors are defined
+## How colours are defined
 
-Each semantic color is represented by multiple tones. For example, the primary palette uses tokens `--wje-color-primary-1` through `--wje-color-primary-11`. Components pick different tones from that scale depending on the variant and state.
+Each semantic color has multiple tones. For example, the primary palette uses tokens `--wje-color-primary-1` to `--wje-color-primary-11`. Components choose the appropriate shade from this range according to variant or condition.
 
-Because of that, the most reliable way to customize colors is to adjust the relevant tone scale instead of changing one isolated token.
+That's why it's best to change the entire tonal range when adjusting colors, not just one isolated value.
 
-## Adjusting an existing color
+## Adjustment of existing paint
 
-If you want to change the primary brand color, override the relevant tokens in your theme. For example, buttons commonly use tones `1`, `9`, and `11` across different fill variants.
+To change the primary color, overwrite the relevant tokens in the custom theme. For example, the buttons use the `1`, `9`, and `11` tones in particular for the various fill modes.
 
 ```css
 :root {
@@ -48,22 +48,22 @@ If you want to change the primary brand color, override the relevant tokens in y
 }
 ```
 
-This gives you a more consistent result than overriding a single random value.
+This gives a more consistent result than overwriting a single random variable.
 
 ## When to use the `color` attribute and when to use CSS variables
 
-- Use the `color` attribute when you want to work with the built-in semantic colors.
-- Use CSS variables when you want to align the design with your brand, change contrast, or build a custom theme.
+- Use the `color` attribute when you want to use the built-in semantic colors of a component.
+- Use CSS variables when you want to change your corporate identity, color contrast, or create a custom theme.
 
-## Recommended workflow
+## Recommended procedure
 
-1. Pick the semantic color that should represent your brand.
-2. Override its tone scale in `:root` or in a theme container.
-3. Check contrast in both light and dark mode.
-4. Test key components such as `wje-button`, `wje-badge`, `wje-card`, and form controls.
+1. Choose the semantic color you want to map to your brand.
+2. Override its tonal range in `:root` or in the theme container.
+3. Check the contrast in both light and dark mode.
+4. Test major components such as `wje-button`, `wje-badge`, `wje-card` and form elements.
 
 ## Related topics
 
 - [CSS Variables](css-variables.md)
-- [Themes](themes.md)
-- [Dark mode](dark-mode.md)
+- [Templates](themes.md)
+- [Dark Mode](dark-mode.md)

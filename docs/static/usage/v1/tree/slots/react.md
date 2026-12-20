@@ -6,16 +6,36 @@ function Example() {
   const treeRef = useRef(null);
 
   useEffect(() => {
-    if (treeRef.current) {
-      // Ak je potrebné manipulovať s Web Component
-      treeRef.current.addEventListener('expand', (event) => {
-        console.log('Expanded item:', event.detail);
+    const tree = treeRef.current;
+    if (!tree) return;
+
+    const handleMove = (event) => {
+      const detail = event.detail;
+
+      console.log('Tree moved:', {
+        from: detail.from,
+        to: detail.to,
+        order: detail.order,
+        orderElements: detail.orderElements.map((element) => ({
+          value: element.getAttribute('value'),
+          text: element.innerText.trim(),
+        })),
+        itemId: detail.itemId,
+        targetId: detail.targetId,
+        fromParentId: detail.fromParentId,
+        toParentId: detail.toParentId,
+        position: detail.position,
+        orderIds: detail.orderIds,
       });
-    }
+    };
+
+    tree.addEventListener('wje-tree:move', handleMove);
+
+    return () => tree.removeEventListener('wje-tree:move', handleMove);
   }, []);
 
   return (
-	<wje-tree>
+	<wje-tree ref={treeRef} id="example" reorder>
 		<template>
 			<wje-icon name="grip-vertical" slot="start"></wje-icon>
 
@@ -29,62 +49,62 @@ function Example() {
 			</wje-menu>
 		</wje-dropdown>
 		</template>
-		<wje-tree-item expanded>
+		<wje-tree-item value="deciduous" expanded>
 			<wje-icon name="folder" filled></wje-icon>
 			Deciduous
-			<wje-tree-item>
+			<wje-tree-item value="birch">
 				<wje-icon name="folder" filled></wje-icon>
 				Birch
 			</wje-tree-item>
-			<wje-tree-item expanded>
+			<wje-tree-item value="maple" expanded>
 				<wje-icon name="folder" filled></wje-icon>
 				Maple
-				<wje-tree-item>
+				<wje-tree-item value="field-maple">
 					<wje-icon name="folder" filled></wje-icon>
 					Field maple
 				</wje-tree-item>
-				<wje-tree-item>
+				<wje-tree-item value="red-maple">
 					<wje-icon name="folder" filled></wje-icon>
 					Red maple
 				</wje-tree-item>
-				<wje-tree-item>
+				<wje-tree-item value="sugar-maple">
 					<wje-icon name="folder" filled></wje-icon>
 					Sugar maple
 				</wje-tree-item>
 			</wje-tree-item>
-			<wje-tree-item>
+			<wje-tree-item value="oak">
 				<wje-icon name="folder" filled></wje-icon>
 				Oak
 			</wje-tree-item>
 		</wje-tree-item>
-		<wje-tree-item>
+		<wje-tree-item value="coniferous">
 			<wje-icon name="folder" filled></wje-icon>
 			Coniferous
-			<wje-tree-item>
+			<wje-tree-item value="cedar">
 				<wje-icon name="folder" filled></wje-icon>
 				Cedar
 			</wje-tree-item>
-			<wje-tree-item>
+			<wje-tree-item value="pine">
 				<wje-icon name="folder" filled></wje-icon>
 				Pine
 			</wje-tree-item>
-			<wje-tree-item>
+			<wje-tree-item value="spruce">
 				<wje-icon name="folder" filled></wje-icon>
 				Spruce
 			</wje-tree-item>
 		</wje-tree-item>
-		<wje-tree-item>
+		<wje-tree-item value="non-trees">
 			<wje-icon name="folder" filled></wje-icon>
 			Non-trees
-			<wje-tree-item>
+			<wje-tree-item value="bamboo">
 				<wje-icon name="folder" filled></wje-icon>
 				Bamboo
 			</wje-tree-item>
-			<wje-tree-item>
+			<wje-tree-item value="cactus">
 				<wje-icon name="folder" filled></wje-icon>
 				Cactus
 			</wje-tree-item>
-			<wje-tree-item>
+			<wje-tree-item value="fern">
 				<wje-icon name="folder" filled></wje-icon>
 				Fern
 			</wje-tree-item>
