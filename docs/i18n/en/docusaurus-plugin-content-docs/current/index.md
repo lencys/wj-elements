@@ -20,6 +20,8 @@ import OrgChartExample from '@site/static/usage/v1/orgchart/json/index.md';
 
 Build an admin dashboard with 90+ native Web Components. The same HTML tags work in plain JavaScript, React and Vue.
 
+Start with [Forma, a free admin dashboard template](intro/admin-dashboard.md), or try a single component below.
+
 Try filtering the [org chart](api/orgchart.md) by team. To add a colleague, edit `team.json` in StackBlitz.
 
 <p>

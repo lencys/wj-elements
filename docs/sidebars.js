@@ -4,7 +4,7 @@ module.exports = {
       type: 'category',
       label: 'Začíname',
       collapsed: false,
-      items: ['index', 'intro/environment', 'intro/install'],
+      items: ['index', 'intro/environment', 'intro/install', 'intro/admin-dashboard'],
     },
     {
       type: 'category',

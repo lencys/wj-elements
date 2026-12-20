@@ -20,6 +20,8 @@ import OrgChartExample from '@site/static/usage/v1/orgchart/json/index.md';
 
 Zostavte si administráciu z vyše 90 webových komponentov. Rovnaké HTML značky môžete použiť v čistom JavaScripte, Reacte aj Vue.
 
+Začnite s [bezplatnou šablónou administrácie Forma](intro/admin-dashboard.md) alebo si vyskúšajte jeden komponent nižšie.
+
 Vyskúšajte si filtrovanie [organizačnej štruktúry](api/orgchart.md) podľa tímu. Nového kolegu pridáte úpravou súboru `team.json` v StackBlitzi.
 
 <p>

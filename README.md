@@ -2,9 +2,17 @@
 
 [![WJ Elements. A team directory built with the org chart, avatar and button components.](https://raw.githubusercontent.com/lencys/wj-elements/main/docs/static/img/wj-elements-preview.png)](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html)
 
-[**Try the org chart**](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html) · [**Edit in StackBlitz**](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json) · [Documentation](https://elements.webjet.sk/en/) · [npm](https://www.npmjs.com/package/wj-elements) · [Changelog](https://elements.webjet.sk/en/reference/changelog/)
+[**Admin dashboard**](https://lencys.github.io/wj-elements-admin-dashboard/) · [**Try the org chart**](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html) · [**Edit in StackBlitz**](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json) · [Documentation](https://elements.webjet.sk/en/) · [npm](https://www.npmjs.com/package/wj-elements) · [Changelog](https://elements.webjet.sk/en/reference/changelog/)
 
 WJ Elements is a collection of 90+ native Web Components for business apps. We use them across dozens of WebJET applications. You can start with one searchable field or build a complete admin interface with the same HTML tags in plain JavaScript, React and Vue.
+
+## Start with a complete admin dashboard
+
+[**Forma**](https://github.com/lencys/wj-elements-admin-dashboard) is a free store dashboard built with WJ Elements, JavaScript and Vite. Open a pending order, mark it as paid and watch the revenue chart change. Explore the customer and product directories, switch themes or export the filtered orders as CSV.
+
+[![Forma store dashboard — revenue, sales channels and recent orders](https://raw.githubusercontent.com/lencys/wj-elements/main/docs/static/img/forma-dashboard.png)](https://lencys.github.io/wj-elements-admin-dashboard/)
+
+[Live demo](https://lencys.github.io/wj-elements-admin-dashboard/) · [Use this template](https://github.com/lencys/wj-elements-admin-dashboard/generate) · [Customize the dashboard](https://elements.webjet.sk/en/intro/admin-dashboard/)
 
 ## Try it with your own team
 
