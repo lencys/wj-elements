@@ -120,6 +120,28 @@ describe('<wje-select>', () => {
     await loadWjeModulesOnce();
   });
 
+  it('restores selected options and separate submitted values on form reset', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-select name="country" multiple value="sk cz">
+          ${checkTemplate()}
+          <wje-option value="sk">Slovakia</wje-option>
+          <wje-option value="cz">Czechia</wje-option>
+          <wje-option value="pl">Poland</wje-option>
+        </wje-select>
+      </form>
+    `);
+    const select = form.firstElementChild;
+    await select.updateComplete;
+    const initial = new FormData(form).getAll('country');
+    expect(initial).to.have.members(['sk', 'cz']);
+    select.clearSelections();
+    select.selectOption('pl');
+    form.reset();
+    expect(select.selectedOptions.map(option => option.value)).to.have.members(['sk', 'cz']);
+    expect(new FormData(form).getAll('country')).to.deep.equal(initial);
+  });
+
   it('renders with open shadowRoot and basic structure', async () => {
     const el = await fixture(html`
       <wje-select label="Country" placeholder="Choose">

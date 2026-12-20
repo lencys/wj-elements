@@ -353,7 +353,8 @@
     width: 100%;
     height: 100%;
     z-index: 1;
-    line-height: normal;
+    font-weight: var(--wje-button-font-weight, inherit);
+    line-height: var(--wje-button-line-height, normal);
 }
 
 /*

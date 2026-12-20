@@ -27,6 +27,8 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-button-border-width=1px] - Border width of the component;
  * @cssproperty [--wje-button-border-style=solid] - Border style of the component;
  * @cssproperty [--wje-button-border-color=--wje-color-contrast-1] - Border color of the component;
+ * @cssproperty [--wje-button-font-weight=inherit] - Font weight of the button content.
+ * @cssproperty [--wje-button-line-height=normal] - Line height of the button content.
  * @cssproperty [--wje-button-margin-inline=0] - Margin inline of the component;
  */
 

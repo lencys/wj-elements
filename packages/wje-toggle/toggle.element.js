@@ -30,6 +30,7 @@ import styles from './styles/styles.css?inline';
 
 export default class Toggle extends FormAssociatedElement {
     #internalValue;
+    #defaultChecked;
 
     constructor() {
         super();
@@ -127,7 +128,19 @@ export default class Toggle extends FormAssociatedElement {
         return ['checked', 'disabled', 'required'];
     }
 
+    /**
+     * Restores the initial checked state and its submitted value.
+     */
+    formResetCallback() {
+        this.invalid = false;
+        this.pristine = true;
+        this.checked = this.#defaultChecked;
+        if (this.input) this.validate();
+        this.syncAria();
+    }
+
     setupAttributes() {
+        this.#defaultChecked ??= this.checked;
         this.isShadowRoot = 'open';
         // if some value was set via value setter then dont use default value
         if (this.pristine) {

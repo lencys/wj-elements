@@ -3,6 +3,12 @@
 */
 :host {
     position: relative;
+    label {
+        font-size: var(--wje-radio-group-label-font-size, inherit);
+        font-weight: var(--wje-radio-group-label-font-weight, inherit);
+        line-height: var(--wje-radio-group-label-line-height, inherit);
+    }
+
     .input-hidden {
         position: absolute;
         top: 0;
@@ -14,6 +20,11 @@
         opacity: 0;
         z-index: -1;
     }
+}
+
+:host([required]) label::after {
+    color: var(--wje-input-color-invalid);
+    content: var(--wje-input-required-label-symbol, none);
 }
 
 :host([invalid]) {

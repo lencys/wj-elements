@@ -136,6 +136,8 @@ Ukážka sa sústreďuje na vizuálne ladenie. Vzhľad mení cez CSS premenné a
 
 import Custom from '@site/static/usage/v1/button/theming/css-properties/index.md';
 
+Hrúbku písma a výšku riadka obsahu nastavíte cez `--wje-button-font-weight` a `--wje-button-line-height`. Padding ovláda samostatne priestor okolo textu.
+
 <Custom />
 
 

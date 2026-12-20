@@ -5,6 +5,61 @@ import '../../dist/wje-icon.js';
 import '../../dist/wje-input.js';
 
 describe('<wje-input>', () => {
+  it('themes the standard field independently of its label', async () => {
+    const el = await fixture(html`
+      <wje-input variant="standard" label="Street" required style="
+        --wje-input-value-font-family: monospace;
+        --wje-input-value-font-size: 19px;
+        --wje-input-padding-inline: 15px;
+        --wje-input-line-height: 44px;
+        --wje-input-border-width: 2px;
+        --wje-input-border-style: solid;
+        --wje-input-focus-outline: 3px solid orange;
+        --wje-input-focus-outline-offset: 2px;
+        --wje-input-required-symbol: none;
+        --wje-input-required-label-symbol: ' *';
+      "></wje-input>
+    `);
+    await el.updateComplete;
+    const style = getComputedStyle(el.input);
+    expect(style.fontFamily).to.equal('monospace');
+    expect(style.fontSize).to.equal('19px');
+    expect(style.paddingInlineStart).to.equal('15px');
+    expect(el.input.offsetHeight).to.equal(48);
+    expect(getComputedStyle(el.labelElement, '::after').content).to.equal('" *"');
+    expect(getComputedStyle(el.context.querySelector('.wrapper'), '::after').content).to.equal('none');
+    el.input.focus();
+    expect(style.outlineWidth).to.equal('3px');
+    expect(style.outlineOffset).to.equal('2px');
+    el.input.blur();
+    expect(style.outlineStyle).to.equal('none');
+  });
+
+  it('resets the field value and hides validation feedback without dropping required', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-input name="street" label="Street" required></wje-input>
+        <wje-input name="city" value="Lipa"></wje-input>
+      </form>
+    `);
+    const [street, city] = form.querySelectorAll('wje-input');
+    await Promise.all([street.updateComplete, city.updateComplete]);
+    city.value = 'Brod';
+    expect(street.checkValidity()).to.be.false;
+    expect(street.invalid).to.be.true;
+    form.reset();
+    expect(street.invalid).to.be.false;
+    expect(new FormData(form).get('street')).to.equal('');
+    expect(new FormData(form).get('city')).to.equal('Lipa');
+    expect(city.input.value).to.equal('Lipa');
+    expect(street.checkValidity()).to.be.false;
+    street.input.value = 'Lipová';
+    street.input.dispatchEvent(new Event('input'));
+    expect(street.labelElement.classList.contains('fade')).to.be.true;
+    form.reset();
+    expect(street.labelElement.classList.contains('fade')).to.be.false;
+  });
+
   it('sets role textbox and aria-required when required', async () => {
     const el = await fixture(html`<wje-input required></wje-input>`);
     await el.updateComplete;

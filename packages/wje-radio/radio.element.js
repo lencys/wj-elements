@@ -8,6 +8,8 @@ import styles from './styles/styles.css?inline';
  * @augments WJElement
  * @slot - Default slot for the radio button label content.
  * @csspart native-radio - The native wrapper for the radio button.
+ * @cssproperty [--wje-radio-border-width=1px] - Border width of an unchecked radio button.
+ * @cssproperty [--wje-radio-size=16px] - Diameter of the radio control.
  * @cssproperty [--wje-radio-margin-inline=0] - Specifies the horizontal (left and right) margin for the radio button. Accepts any valid CSS length unit (e.g., `px`, `rem`, `%`) to control spacing on both sides of the component.
  * @cssproperty [--wje-radio-margin-top=0] - Defines the top margin for the radio button. Accepts any valid CSS length value to adjust vertical spacing above the component.
  * @cssproperty [--wje-radio-margin-bottom=0] - Sets the bottom margin for the radio button. Accepts any valid CSS length value to adjust vertical spacing below the component.

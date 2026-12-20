@@ -2,12 +2,12 @@
 title: 'Radio'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/radio/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/radio/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/radio/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/radio/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/radio/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/radio/slots.md';
+import Props from '@ionic-internal/component-api/v1/radio/props.md';
+import Events from '@ionic-internal/component-api/v1/radio/events.md';
+import Methods from '@ionic-internal/component-api/v1/radio/methods.md';
+import Parts from '@ionic-internal/component-api/v1/radio/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/radio/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/radio/slots.md';
 
 <head>
   <title>Radio component | Improved version of standard HTML radio element</title>
@@ -40,6 +40,10 @@ import Inline from '@site/static/usage/v1/radio/inline/index.md';
 <Inline />
 
 ## Editing styles
+
+### Size
+
+Set `--wje-radio-size` (default `16px`) on a radio or on its group to size every option. See the [group label example](./radio-group.md).
 
 ### color
 

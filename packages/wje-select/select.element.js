@@ -13,6 +13,7 @@ import Checkbox from '../wje-checkbox/checkbox.js';
 import styles from './styles/styles.css?inline';
 
 export class Select extends FormAssociatedElement {
+	#defaultValues;
 	static _instanceId = 0;
 	static portalStyles = `
 		[data-wje-select-portal] .options-wrapper {
@@ -556,6 +557,23 @@ export class Select extends FormAssociatedElement {
 				this.value = this.hasAttribute('multiple') ? values : values[0];
 			}
 		}
+		this.#defaultValues ??= [...this.value];
+	}
+
+	/**
+	 * Restores the original options and their individual form values silently.
+	 */
+	formResetCallback() {
+		this.invalid = false;
+		this.pristine = true;
+		if (!this.input) return;
+
+		this.getAllOptions().forEach((option) => {
+			option.selected = this.#defaultValues.includes(option.value);
+		});
+		this.selectedOptions = this.#getSelectedOptions();
+		this.selections(true);
+		this.validate();
 	}
 
 	/**

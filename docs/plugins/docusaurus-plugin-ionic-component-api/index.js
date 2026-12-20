@@ -1046,6 +1046,13 @@ function describePropertySk(meta = {}) {
   const subject = localizeIdentifierSk(humanizeIdentifier(key || meta.name || 'value'));
 
   const specific = {
+    'menu-item.href': 'Cieľ natívneho odkazu. Podmenu a atribút `route` majú prednosť.',
+    'menu-item.target': 'Určuje, v ktorom okne alebo karte sa odkaz otvorí.',
+    'menu-item.rel': 'Určuje vzťah stránky k cieľu odkazu.',
+    'menu-item.manual': 'Podmenu otvorí používateľ aktiváciou položky. Samotné prejdenie myšou ho neotvorí.',
+    'menu-item.disabled': 'Vypne aktiváciu položky a vynechá ju pri navigácii klávesnicou.',
+    'file-upload.auto-process-files': 'Hodnota `"false"` ponechá súbory vo fronte do zavolania `uploadFiles()`.',
+    'file-upload.max-files': 'Obmedzí počet čakajúcich, práve nahrávaných a nahratých súborov spolu.',
     'accordion.multiple': 'Umožňuje mať rozbalených viac položiek accordionu naraz.',
     'accordion.index': 'Nastavuje index aktuálne aktívnej položky accordionu.',
     'accordion-item.color': 'Určuje významový farebný variant obalu accordion položky.',
@@ -1240,6 +1247,14 @@ function describeEventEn(meta = {}) {
 function describeEventSk(meta = {}) {
   const eventName = String(meta.event || '').trim();
   const exact = {
+    'wje-file-upload:files-selected': 'Používateľ vybral súbory. Kontrola počtu nasleduje po tejto udalosti.',
+    'wje-file-upload:files-added': 'Súbory pribudli do frontu. Objekt File z `event.detail` môžete odovzdať metóde `removeFile()`.',
+    'wje-file-upload:file-removed': 'Súbor bol odstránený z frontu alebo zo zoznamu nahratých súborov. V `event.detail` je pôvodný objekt File.',
+    'wje-file-upload:started': 'Začalo sa nahrávanie súboru.',
+    'wje-file-upload:file-uploaded': 'Dokončilo sa nahrávanie jedného súboru.',
+    'wje-file-upload:files-uploaded': 'Dokončilo sa nahrávanie celej dávky súborov.',
+    'wje-file-upload:error': 'Kontrola alebo nahrávanie súboru zlyhali.',
+    'wje-menu-item:click': 'Používateľ aktivoval povolenú položku bez podmenu.',
     'wje-button:click': 'Vyvolá sa pri kliknutí na tlačidlo.',
     'wje-button:toggle': 'Vyvolá sa pri prepnutí aktívneho stavu prepínacieho tlačidla.',
     'wje-button:submit': 'Vyvolá sa pri spustení odoslania formulára tlačidlom.',
@@ -1398,6 +1413,8 @@ function describeMethodSk(meta = {}) {
     isImage: 'Overí, či avatar momentálne obsahuje element `wje-img`.',
     formAssociatedCallback:
       'Synchronizuje komponent so životným cyklom formulára pri zmene kontextu formulára.',
+    formResetCallback: 'Pri obnovení formulára vráti pôvodnú hodnotu alebo výber a skryje chybové hlásenie.',
+    removeFile: 'Odstráni čakajúci súbor a vráti true. Pre ostatné súbory vráti false. Prebiehajúce nahrávanie pokračuje.',
     formDisabledCallback: 'Aktualizuje stav deaktivácie komponentu pri zmene stavu nadradeného formulára.',
     beforeShow: 'Spustí sa pred zobrazením komponentu, aby sa pripravilo počiatočné UI nastavenie.',
     afterShow: 'Spustí sa po zobrazení komponentu, aby sa vykonala následná logika používateľského rozhrania.',
@@ -1553,6 +1570,27 @@ function describeCssPropertySk(meta = {}) {
   const subject = humanizeIdentifier(short || variableName);
 
   const specific = {
+    'button.--wje-button-font-weight': 'Hrúbka písma obsahu tlačidla. Predvolene ju dedí.',
+    'button.--wje-button-line-height': 'Výška riadka obsahu tlačidla. Predvolene normal.',
+    'menu-item.--wje-menu-item-submenu-rotation': 'Uhol otočenia šípky podmenu. Predvolene smeruje doprava.',
+    'menu-item.--wje-menu-item-submenu-rotation-expanded': 'Uhol šípky pri otvorenom podmenu. Predvolene zachová pôvodný smer.',
+    'menu-item.--wje-menu-item-submenu-icon-width': 'Šírka priestoru pre šípku podmenu.',
+    'menu-item.--wje-menu-item-check-icon-width': 'Šírka priestoru pre značku výberu.',
+    'input.--wje-input-font-family': 'Písmo popisu a obalu poľa.',
+    'input.--wje-input-value-font-family': 'Písmo zadanej hodnoty. Predvolene ho určuje prehliadač.',
+    'input.--wje-input-value-font-size': 'Veľkosť písma zadanej hodnoty. Predvolene 14 px.',
+    'input.--wje-input-padding-inline': 'Vodorovné vnútorné odsadenie hodnoty. Predvolene 0.5rem.',
+    'input.--wje-input-focus-outline': 'Obrys poľa pri zaostrení. Predvolene sa nezobrazuje.',
+    'input.--wje-input-focus-outline-offset': 'Vzdialenosť obrysu od okraja zaostreného poľa.',
+    'input.--wje-input-required-symbol': 'Znak povinného poľa pri pravom okraji. Hodnota none ho skryje.',
+    'input.--wje-input-required-label-symbol': 'Voliteľný znak za popisom povinného poľa.',
+    'textarea.--wje-input-required-label-symbol': 'Voliteľný znak za popisom povinného poľa.',
+    'radio.--wje-radio-size': 'Priemer prepínača vrátane okraja. Predvolene 16 px.',
+    'radio.--wje-radio-border-width': 'Hrúbka okraja nevybraného prepínača. Predvolene 1 px.',
+    'radio-group.--wje-radio-group-label-font-size': 'Veľkosť písma popisu skupiny bez zmeny textu možností.',
+    'radio-group.--wje-radio-group-label-font-weight': 'Hrúbka písma popisu skupiny.',
+    'radio-group.--wje-radio-group-label-line-height': 'Výška riadka popisu skupiny.',
+    'radio-group.--wje-input-required-label-symbol': 'Voliteľný znak za popisom povinnej skupiny.',
     'accordion-item.--wje-accordion-background': 'Vlastná CSS premenná, ktorá riadi farbu pozadia zbalenej accordion položky.',
     'accordion-item.--wje-accordion-border': 'Vlastná CSS premenná, ktorá riadi farbu okraja zbalenej accordion položky.',
     'accordion-item.--wje-accordion-border-radius': 'Vlastná CSS premenná, ktorá riadi zaoblenie rohov accordion položky.',

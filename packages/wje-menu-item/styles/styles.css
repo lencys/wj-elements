@@ -11,6 +11,10 @@
     --wje-menu-item-safe-triangle-submenu-end-y: 0;
 
     display: block;
+    a.native-menu-item {
+        text-decoration: none;
+    }
+
     .native-menu-item {
         font-size: var(--wje-menu-item-font-size);
         background: var(--wje-menu-item-background);
@@ -115,8 +119,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
+    width: var(--wje-menu-item-submenu-icon-width, 1.5rem);
     visibility: var(--wje-menu-item-icon-visibility);
+    rotate: var(--wje-menu-item-submenu-rotation, none);
+}
+
+:host([aria-expanded='true']) .submenu-icon {
+    rotate: var(--wje-menu-item-submenu-rotation-expanded, var(--wje-menu-item-submenu-rotation, none));
 }
 
 .has-submenu {

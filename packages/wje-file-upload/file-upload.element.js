@@ -12,19 +12,35 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/file-upload
  * @status stable
  * @augments WJElement
- * @slot - This is a default/unnamed slot.
- * @csspart native - The native file upload part.
- * @csspart file-list - The file list part.
- * @csspart upload-button - The label part.
+ * @slot - Instructions or an icon above the file picker button.
+ * @slot item - File previews shown below the picker.
+ * @csspart native - Drop zone around the picker and previews.
+ * @csspart file-label - Wrapper for the instructions and picker button.
+ * @csspart items - Slot containing file previews.
+ * @csspart upload-button - Button that opens the file picker.
+ * @csspart error-message - Validation message below the picker.
  * @cssproperty [--wje-file-upload-padding=0] - Controls the padding around the native file upload area.
- * @event change - Fires when the file input changes.
- * @event drop - Fires when a file is dropped into the component.
- * @attribute {string} accepted-types - The accepted file types for upload.
- * @attribute {number} chunk-size - The chunk size for file upload.
- * @attribute {number} max-file-size - The maximum file size for upload.
- * @attribute {string} upload-url - The URL to set as the upload URL.
- * @attribute {boolean} auto-process-files - The auto process files attribute.
- * @attribute {boolean} no-upload-button - The no upload button attribute.
+ * @cssproperty --wje-file-upload-border-color - Drop zone border color.
+ * @cssproperty --wje-file-upload-border-color-highlight - Border color while dragging files over the drop zone.
+ * @cssproperty --wje-file-upload-error-background - Validation message background.
+ * @cssproperty --wje-file-upload-error-border-color - Validation message border color.
+ * @cssproperty --wje-file-upload-error-color - Validation message text color.
+ * // @fires wje-file-upload:files-selected - Files selected in the picker before checking max-files.
+ * // @fires wje-file-upload:files-added - Files added to the queue by selection or drop.
+ * // @fires wje-file-upload:file-removed - The File removed from the queue or uploaded list.
+ * // @fires wje-file-upload:started - The File about to be sent.
+ * // @fires wje-file-upload:file-uploaded - Upload result for a single file.
+ * // @fires wje-file-upload:files-uploaded - Uploaded files after a successful batch.
+ * // @fires wje-file-upload:error - Validation or upload error.
+ * @attribute {string} label - Text of the file picker button.
+ * @attribute {string} accepted-types - Comma-separated MIME types or extensions, default image/*.
+ * @attribute {number} max-files - Combined limit for queued, uploading and uploaded files, default 10.
+ * @attribute {number} max-file-size - Maximum size per file in MB, default 1.
+ * @attribute {boolean} to-chunk - Send the file in chunks.
+ * @attribute {number} chunk-size - Number of bytes per chunk, default 1048576.
+ * @attribute {string} upload-url - Upload endpoint, default /upload.
+ * @attribute {boolean} auto-process-files - Set to "false" to wait for uploadFiles().
+ * @attribute {boolean} no-upload-button - Hide the file picker button and keep drag and drop.
  * @tag wje-file-upload
  */
 export default class FileUpload extends WJElement {
@@ -39,6 +55,7 @@ export default class FileUpload extends WJElement {
         this.localizer = new Localizer(this);
         this._uploadedFiles = [];
         this._queuedFiles = [];
+        this._uploadingCount = 0;
     }
 
     /**
@@ -207,7 +224,7 @@ export default class FileUpload extends WJElement {
 
     /**
      * Retrieves the maximum number of files allowed from the `max-files` attribute.
-     * If the attribute is not set or is invalid, defaults to 0.
+     * If the attribute is not set or is invalid, defaults to 10.
      * @returns {number} The maximum number of files allowed.
      */
     get maxFiles() {
@@ -427,11 +444,11 @@ export default class FileUpload extends WJElement {
     };
 
     /**
-     * Method to add files to the queue.
-     * @param files
+     * Adds files to the queue and starts the upload when automatic processing is enabled.
+     * @param {FileList|File[]} files Files selected in the picker or dropped onto the component.
      */
     addFilesToQueue(files) {
-        const currentCount = (Array.isArray(this.uploadedFiles) ? this.uploadedFiles.length : 0) + (Array.isArray(this._queuedFiles) ? this._queuedFiles.length : 0);
+        const currentCount = (this.uploadedFiles?.length || 0) + this._uploadingCount + this._queuedFiles.length;
         const newTotal = currentCount + files.length;
 
         if (this.maxFiles && newTotal > this.maxFiles) {
@@ -446,6 +463,7 @@ export default class FileUpload extends WJElement {
 
             event.dispatchCustomEvent(this, 'wje-file-upload:error', detail);
             this.showError(detail);
+            this.fileInput.value = '';
 
             return;
         }
@@ -465,30 +483,44 @@ export default class FileUpload extends WJElement {
     }
 
     /**
-     * Method to upload files.
+     * Removes one pending file without cancelling an upload or deleting an uploaded file.
+     * @param {File} file Original File from wje-file-upload:files-added.
+     * @returns {boolean} True if the file was removed from the queue.
+     */
+    removeFile(file) {
+        const index = this._queuedFiles.indexOf(file);
+        if (index === -1) {
+            return false;
+        }
+
+        this._queuedFiles.splice(index, 1);
+        this.clearError();
+        event.dispatchCustomEvent(this, 'wje-file-upload:file-removed', file);
+        return true;
+    }
+
+    /**
+     * Starts the current batch, leaving later selections in their own queue.
      */
     uploadFiles() {
         if (this._queuedFiles.length === 0) {
             return;
         }
 
-        const uploadPromises = this._queuedFiles.map((file) => this.createUploadPromise(file));
-        uploadPromises
-            .reduce((prev, curr) => {
-                return prev.then(() => {
-                    return curr;
-                });
-            }, Promise.resolve())
+        const files = this._queuedFiles.splice(0);
+        this._uploadingCount += files.length;
+        const uploadPromises = files.map((file) => this.createUploadPromise(file).finally(() => {
+            this._uploadingCount--;
+        }));
+
+        Promise.all(uploadPromises)
             .then(() => {
                 event.dispatchCustomEvent(this, 'wje-file-upload:files-uploaded', this.uploadedFiles);
 
                 this.onAllFilesUploaded?.();
-                this._queuedFiles = [];
             }).catch((err) => {
-                this._queuedFiles = this._queuedFiles.filter((file) => file !== err.file);
-
                 this.showError(err);
-                event.dispatchCustomEvent(this,'wje-file-upload:error', err);
+                event.dispatchCustomEvent(this, 'wje-file-upload:error', err);
             });
     }
 
@@ -503,6 +535,7 @@ export default class FileUpload extends WJElement {
             let preview;
 
             let reader = new FileReader();
+            reader.onerror = () => reject(reader.error);
             reader.onload = () => {
                 event.dispatchCustomEvent(this, 'wje-file-upload:started', file);
 
@@ -521,7 +554,7 @@ export default class FileUpload extends WJElement {
                     this.uploadedFiles.push(res);
 
                     resolve(res);
-                });
+                }).catch(reject);
             };
 
             reader.readAsDataURL(file);

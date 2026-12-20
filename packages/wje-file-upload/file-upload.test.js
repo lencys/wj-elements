@@ -118,6 +118,91 @@ describe('<wje-file-upload>', () => {
     expect(el._queuedFiles[1].name).to.equal('b.txt');
   });
 
+  it('removeFile odstráni len pôvodný File a pri odoslaní zachová súbor s rovnakým názvom aj dátumom', async () => {
+    const el = await fixture(html`<wje-file-upload auto-process-files="false"></wje-file-upload>`);
+    const options = { type: 'image/png', lastModified: 1 };
+    const first = new File(['a'], 'photo.png', options);
+    const second = new File(['b'], 'photo.png', options);
+    const removed = sinon.spy();
+    el.addEventListener('wje-file-upload:file-removed', removed);
+    el.uploadFunction = sinon.stub().resolves({ file: second });
+
+    el.addFilesToQueue([first, second]);
+    expect(el.removeFile(first)).to.be.true;
+    expect(el.removeFile(first)).to.be.false;
+    expect(removed.calledOnce).to.be.true;
+    const [ev] = removed.firstCall.args;
+    expect(ev.detail).to.equal(first);
+    expect(ev.bubbles).to.be.true;
+    expect(ev.composed).to.be.true;
+
+    const uploaded = oneEventWithTimeout(el, 'wje-file-upload:files-uploaded');
+    el.uploadFiles();
+    await uploaded;
+    expect(el.uploadFunction.calledOnce).to.be.true;
+    expect(el.uploadFunction.firstCall.args[0]).to.equal(second);
+    expect(el.removeFile(second)).to.be.false;
+    expect(el.uploadedFiles[0].file).to.equal(second);
+    expect(removed.calledOnce).to.be.true;
+  });
+
+  it('po prekročení max-files možno prílohu odobrať a vybrať rovnaký súbor znova', async () => {
+    const el = await fixture(html`<wje-file-upload auto-process-files="false" max-files="1"></wje-file-upload>`);
+    const file = new File(['a'], 'photo.png', { type: 'image/png' });
+    const added = [];
+    el.addEventListener('wje-file-upload:files-added', (event) => added.push(event.detail[0]));
+
+    el.addFilesToQueue([file]);
+    const rejected = new DataTransfer();
+    rejected.items.add(file);
+    el.fileInput.files = rejected.files;
+    el.fileInput.dispatchEvent(new Event('change'));
+    expect(el.errorMessage.hidden).to.be.false;
+    expect(el.fileInput.value).to.equal('');
+    expect(el.removeFile(added[0])).to.be.true;
+    expect(el.errorMessage.hidden).to.be.true;
+
+    const selected = new DataTransfer();
+    selected.items.add(file);
+    el.fileInput.files = selected.files;
+    el.fileInput.dispatchEvent(new Event('change'));
+    expect(added).to.have.length(2);
+    expect(el.fileInput.value).to.equal('');
+    expect(el.removeFile(added[1])).to.be.true;
+  });
+
+  it('prebiehajúci upload sa započíta do limitu a po dokončení nevymaže ďalšiu prílohu', async () => {
+    const el = await fixture(html`<wje-file-upload auto-process-files="false" max-files="2"></wje-file-upload>`);
+    const first = new File(['a'], 'first.png', { type: 'image/png' });
+    const second = new File(['b'], 'second.png', { type: 'image/png' });
+    el.uploadFunction = sinon.stub().resolves({ file: first });
+    const uploaded = oneEventWithTimeout(el, 'wje-file-upload:files-uploaded');
+
+    el.addFilesToQueue([first]);
+    el.uploadFiles();
+    expect(el.removeFile(first)).to.be.false;
+    el.addFilesToQueue([second]);
+    el.addFilesToQueue([second]);
+    expect(el.errorMessage.hidden).to.be.false;
+    await uploaded;
+    expect(el.removeFile(second)).to.be.true;
+    expect(el.removeFile(second)).to.be.false;
+    expect(el.uploadFunction.calledOnce).to.be.true;
+  });
+
+  it('po zlyhaní uploadu uvoľní miesto pre ďalšiu prílohu', async () => {
+    const el = await fixture(html`<wje-file-upload max-files="1"></wje-file-upload>`);
+    const file = new File(['a'], 'photo.png', { type: 'image/png' });
+    el.uploadFunction = sinon.stub().rejects(new Error('Upload failed'));
+    const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+    el.addFilesToQueue([file]);
+    await failed;
+
+    el.autoProcessFiles = false;
+    el.addFilesToQueue([file]);
+    expect(el.removeFile(file)).to.be.true;
+  });
+
   it('pri nepovolenom type vyhodí wje-file-upload:error (INVALID-FILE-TYPE) a nezavolá uploadFunction', async function () {
     this.timeout(6000);
 

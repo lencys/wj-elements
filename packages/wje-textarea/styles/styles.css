@@ -54,6 +54,11 @@
     }
 }
 
+:host([required]) label::after {
+    color: var(--wje-input-color-invalid);
+    content: var(--wje-input-required-label-symbol, none);
+}
+
 :host([required]) .wrapper::after {
     color: var(--wje-input-color-invalid);
     content: var(--wje-input-required-symbol);

@@ -310,6 +310,9 @@ template.innerHTML = `<style>
         <wje-button id="custom" fill="link">Custom</wje-button>
         <style>
           #custom {
+            --wje-button-font-weight: 700;
+            --wje-button-line-height: 24px;
+
             &::part(native) {
               background-color: #000000;
               border-color: #0af4fc;

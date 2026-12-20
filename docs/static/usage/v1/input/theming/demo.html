@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input theme</title>
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary, getIconLibrary } from "/wje-elementy/wje-icon-library.js";
+
+      registerIconLibrary("default", {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content" style="min-width: 60%; margin: auto; display: block">
+        <wje-input id="street" variant="standard" label="Street" value="Lipová 6" required></wje-input>
+        <style>
+          #street {
+            --wje-input-value-font-family: var(--wje-font-family);
+            --wje-input-value-font-size: 19px;
+            --wje-input-padding-inline: 15px;
+            --wje-input-border-width: 2px;
+            --wje-input-line-height: 44px;
+            --wje-input-focus-outline: 3px solid #d96e00;
+            --wje-input-focus-outline-offset: 2px;
+            --wje-input-required-symbol: none;
+            --wje-input-required-label-symbol: " *";
+          }
+        </style>
+      </div>
+    </div>
+  </body>
+</html>

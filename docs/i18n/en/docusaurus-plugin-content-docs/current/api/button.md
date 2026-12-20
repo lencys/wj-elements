@@ -2,12 +2,12 @@
 title: 'Button'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/button/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/button/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/button/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/button/slots.md';
+import Props from '@ionic-internal/component-api/v1/button/props.md';
+import Events from '@ionic-internal/component-api/v1/button/events.md';
+import Methods from '@ionic-internal/component-api/v1/button/methods.md';
+import Parts from '@ionic-internal/component-api/v1/button/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/button/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/button/slots.md';
 
 <head>
   <title>Button | Button</title>
@@ -136,6 +136,8 @@ import Outline from '@site/static/usage/v1/button/outline/index.md';
 The demonstration focuses on visual tuning. The appearance changes via CSS variables or custom styles without the need to change the HTML structure.
 
 import Custom from '@site/static/usage/v1/button/theming/css-properties/index.md';
+
+Use `--wje-button-font-weight` and `--wje-button-line-height` to style the text. Padding controls the space around it independently.
 
 <Custom />
 

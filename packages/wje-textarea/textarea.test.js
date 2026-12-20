@@ -3,6 +3,45 @@ import { expect, fixture, html } from '@open-wc/testing';
 import '../../dist/wje-textarea.js';
 
 describe('<wje-textarea>', () => {
+  it('restores text, empty fields, counters and validation on form reset', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-textarea name="note" counter value="Initial"></wje-textarea>
+        <wje-textarea name="message">Hello</wje-textarea>
+        <wje-textarea name="blank" required></wje-textarea>
+      </form>
+    `);
+    const [note, message, blank] = form.children;
+    for (const field of form.children) {
+      await field.updateComplete;
+      field.input.value = 'Draft';
+      field.input.dispatchEvent(new Event('input'));
+    }
+    form.reset();
+    expect(note.input.value).to.equal('Initial');
+    expect(note.counterElement.innerText).to.equal('7/1000');
+    expect(message.input.value).to.equal('Hello');
+    expect(blank.input.value).to.equal('');
+    expect(blank.validity.valueMissing).to.be.true;
+    expect(blank.invalid).to.be.false;
+    expect(blank.checkValidity()).to.be.false;
+    expect(blank.invalid).to.be.true;
+    form.reset();
+    expect(blank.invalid).to.be.false;
+    expect(blank.validity.valueMissing).to.be.true;
+    expect(Object.fromEntries(new FormData(form))).to.deep.equal({ note: 'Initial', message: 'Hello', blank: '' });
+  });
+
+  it('can move the required marker to the label', async () => {
+    const field = await fixture(html`<wje-textarea label="Note" required></wje-textarea>`);
+    await field.updateComplete;
+    expect(getComputedStyle(field.labelElement, '::after').content).to.equal('none');
+    field.style.setProperty('--wje-input-required-label-symbol', '"*"');
+    field.style.setProperty('--wje-input-required-symbol', 'none');
+    expect(getComputedStyle(field.labelElement, '::after').content).to.equal('"*"');
+    expect(getComputedStyle(field.context.querySelector('.wrapper'), '::after').content).to.equal('none');
+  });
+
   it('sets role textbox and aria-required when required', async () => {
     const el = await fixture(html`<wje-textarea required></wje-textarea>`);
     await el.updateComplete;

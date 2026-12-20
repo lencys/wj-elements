@@ -133,6 +133,10 @@ import Autocomplete from '@site/static/usage/v1/select/lazy-search/index.md';
 <Autocomplete />
 
 
+## Obnovenie formulára
+
+Volanie `form.reset()` obnoví pôvodný výber. Pri `multiple` získate každú hodnotu samostatne pomocou `new FormData(form).getAll(name)`.
+
 ## Kedy použiť
 
 Použite `wje-select`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.

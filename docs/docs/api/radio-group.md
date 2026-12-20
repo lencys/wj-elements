@@ -25,6 +25,16 @@ RadioGroup slúži ako kontajner pre skupinu [radio](./radio.md) tlačidiel.
 Umožňuje používateľom vybrať jednu možnosť zo súboru možností, pričom sa zabezpečí, že v danom okamihu bude vybrané iba jedno rádiové tlačidlo v rámci skupiny. Komponent podporuje atribút `inline`, ktorý po nastavení usporiada rádiové tlačidlá v horizontálnom rozložení. Okrem toho programovo spravuje atribút `value`, ktorý reflektuje hodnotu práve vybraného rádiového tlačidla.
 
 
+## Popis skupiny a obnovenie výberu
+
+Premenné `--wje-radio-group-label-font-size`, `--wje-radio-group-label-font-weight` a `--wje-radio-group-label-line-height` upravujú iba popis skupiny. Predvolene dedí typografiu rodiča.
+
+Vyberte inú možnosť, upravte poznámku a stlačte **Reset**. Pri `form.reset()` sa obnoví pôvodná hodnota `value` skupiny. Bez nej zostane skupina bez výberu a jej názov sa vo `FormData` neobjaví.
+
+import FormReset from '@site/static/usage/v1/radio/form/index.md';
+
+<FormReset />
+
 ## Kedy použiť
 
 Použite `wje-radio-group`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.

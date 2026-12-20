@@ -4,6 +4,57 @@ import '../../dist/wje-radio.js';
 import '../../dist/wje-radio-group.js';
 
 describe('<wje-radio-group>', () => {
+  it('styles only the group label', async () => {
+    const group = await fixture(html`
+      <wje-radio-group label="Reply by" required style="--wje-input-required-label-symbol: ' *'; --wje-radio-group-label-font-size: 20px; --wje-radio-group-label-font-weight: 700; --wje-radio-group-label-line-height: 28px;">
+        <wje-radio value="a">Email</wje-radio>
+      </wje-radio-group>
+    `);
+    await group.updateComplete;
+    const label = getComputedStyle(group.context.querySelector('label'));
+    expect(getComputedStyle(group.context.querySelector('label'), '::after').content).to.equal('" *"');
+    expect(label.fontSize).to.equal('20px');
+    expect(label.fontWeight).to.equal('700');
+    expect(label.lineHeight).to.equal('28px');
+    expect(getComputedStyle(group.firstElementChild).fontSize).to.equal(getComputedStyle(group).fontSize);
+  });
+
+  it('silently resets selected and empty groups, including the native controls and FormData', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-radio-group name="reply" value="a">
+          <wje-radio value="a">Email</wje-radio>
+          <wje-radio value="b">Post</wje-radio>
+        </wje-radio-group>
+        <wje-radio-group name="extra" required>
+          <wje-radio value="c">Other</wje-radio>
+        </wje-radio-group>
+      </form>
+    `);
+    const [reply, extra] = form.children;
+    await Promise.all([reply.updateComplete, extra.updateComplete]);
+    reply.checkRadio(reply.children[1]);
+    extra.checkRadio(extra.children[0]);
+    let changes = 0;
+    form.addEventListener('wje-radio-group:change', () => changes++);
+    form.reset();
+
+    expect(changes).to.equal(0);
+    expect(reply.value).to.equal('a');
+    expect(reply.children[0].input.checked).to.be.true;
+    expect(reply.children[1].input.checked).to.be.false;
+    expect(extra.children[0].input.checked).to.be.false;
+    expect(extra.input.value).to.equal('');
+    expect(extra.validity.valueMissing).to.be.true;
+    expect(extra.invalid).to.be.false;
+    expect(extra.checkValidity()).to.be.false;
+    expect(extra.invalid).to.be.true;
+    form.reset();
+    expect(extra.invalid).to.be.false;
+    expect(extra.validity.valueMissing).to.be.true;
+    expect([...new FormData(form)]).to.deep.equal([['reply', 'a']]);
+  });
+
   it('sets role radiogroup and required aria', async () => {
     const el = await fixture(html`
       <wje-radio-group required>

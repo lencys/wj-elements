@@ -13,7 +13,14 @@ import styles from './styles/styles.css?inline';
  * @csspart clear - The clear part.
  * @slot start - Slot for content at the start of the input.
  * @slot end - Slot for content at the end of the input.
- * @cssproperty [--wje-input-font-family=var(--wje-font-family)] - Defines the font family for the input text.
+ * @cssproperty [--wje-input-font-family=var(--wje-font-family)] - Defines the font family for the input wrapper and label.
+ * @cssproperty [--wje-input-value-font-family=revert] - Font family of the entered text. Defaults to the browser's input font.
+ * @cssproperty [--wje-input-value-font-size=14px] - Font size of the entered text.
+ * @cssproperty [--wje-input-padding-inline=0.5rem] - Horizontal padding around the input value.
+ * @cssproperty [--wje-input-focus-outline=0] - Outline around the focused field.
+ * @cssproperty [--wje-input-focus-outline-offset=0] - Distance between the focus outline and the border.
+ * @cssproperty [--wje-input-required-symbol] - Required marker in the field. Set to none to hide it.
+ * @cssproperty [--wje-input-required-label-symbol=none] - Optional required marker after the label.
  * @cssproperty [--wje-input-background-color=var(--wje-background)] - Specifies the background color of the input field.
  * @cssproperty [--wje-input-color=var(--wje-color)] - Sets the text color within the input field.
  * @cssproperty [--wje-input-color-invalid=var(--wje-color-danger)] - Changes the text color when the input value is invalid.
@@ -265,6 +272,14 @@ export default class Input extends FormAssociatedElement {
             this.pristine = false;
         }
         this.syncAria();
+    }
+
+    /**
+     * Restores the floating label when a form returns to its initial value.
+     */
+    formResetCallback() {
+        super.formResetCallback();
+        this.labelElement?.classList.toggle('fade', !!this.value || this.input.matches(':focus'));
     }
 
     attributeChangedCallback(name, oldValue, newValue) {

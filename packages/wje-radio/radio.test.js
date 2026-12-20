@@ -3,6 +3,19 @@ import { expect, fixture, html, oneEvent } from '@open-wc/testing';
 import '../../dist/wje-radio.js';
 
 describe('<wje-radio>', () => {
+  it('sizes the visible control and input together without changing the default', async () => {
+    const el = await fixture(html`<wje-radio value="a" style="--wje-color-contrast-4: black; --wje-radio-border-width: 2px">A</wje-radio>`);
+    await el.updateComplete;
+    const label = el.context.querySelector('label');
+    expect(getComputedStyle(label, '::before').width).to.equal('16px');
+    el.style.setProperty('--wje-radio-size', '40px');
+    expect(getComputedStyle(label, '::before').borderLeftWidth).to.equal('2px');
+    expect(getComputedStyle(label, '::before').width).to.equal('40px');
+    expect(getComputedStyle(label, '::before').height).to.equal('40px');
+    expect(el.input.offsetWidth).to.equal(40);
+    expect(parseFloat(getComputedStyle(label).paddingLeft)).to.be.greaterThan(40);
+  });
+
   it('renders native input and syncs checked', async () => {
     const el = await fixture(html`<wje-radio value="a"></wje-radio>`);
     await el.updateComplete;

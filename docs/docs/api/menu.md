@@ -39,13 +39,20 @@ import Inset from '@site/static/usage/v1/menu/inset/index.md';
 
 <Inset />
 
-## Variant: Megamenu
+## Vodorovná navigácia
 
-Ukážka prepína menu do megamenu variantu, ktorý je vhodný pre širšie navigačné štruktúry a viac obsahu naraz.
+Atribút `variant="megamenu"` usporiada položky do riadka. Odkazy s `href` otvoria dokumentáciu na novej karte.
+Položka **Forms** má `manual`, preto otvorí podmenu až po kliknutí alebo stlačení klávesu. Všimnite si, ako sa pri otvorení otočí šípka.
 
 import Megamenu from '@site/static/usage/v1/menu/megamenu/index.md';
 
 <Megamenu />
+
+### Ovládanie klávesnicou
+
+- Medzi položkami sa pohybujte šípkami v smere menu. Klávesy `Home` a `End` presunú fokus na prvú a poslednú dostupnú položku.
+- `Enter` alebo medzerník aktivuje položku. Vo vodorovnom menu otvorí šípka nadol podmenu na prvej položke, šípka nahor na poslednej.
+- Vo zvislom menu otvorí šípka doprava ďalšiu úroveň. Šípka doľava alebo `Escape` zatvorí podmenu a vráti fokus na jeho spúšťač.
 
 ## Variant: Nav
 

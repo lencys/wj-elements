@@ -77,6 +77,31 @@ template.innerHTML = `
       </div>
     </div>
     
+    <h2>Odkazy a podmenu</h2>
+    <p class="description">
+      Šípkami do strán prejdite na Forms. Šípkou nadol otvorte podmenu, klávesom Escape sa vráťte.
+      Odkazy s atribútom <span class="tok attr">href</span> otvoria dokumentáciu na novej karte.
+      Dve CSS premenné na položke Forms otáčajú šípku pri otvorení a zatvorení.
+    </p>
+    <div class="playground">
+      <div class="content" style="display: block;">
+        <wje-menu active variant="megamenu" aria-label="Documentation">
+          <wje-menu-item href="https://elements.webjet.sk/" target="_blank" rel="noopener">
+            <wje-icon slot="start" name="home"></wje-icon>
+            Home
+          </wje-menu-item>
+          <wje-menu-item manual style="--wje-menu-item-submenu-rotation: 90deg; --wje-menu-item-submenu-rotation-expanded: -90deg;">
+            Forms
+            <wje-menu slot="submenu" placement="bottom-start" aria-label="Forms">
+              <wje-menu-item href="https://elements.webjet.sk/api/input/" target="_blank" rel="noopener">Input</wje-menu-item>
+              <wje-menu-item href="https://elements.webjet.sk/api/button/" target="_blank" rel="noopener">Button</wje-menu-item>
+            </wje-menu>
+          </wje-menu-item>
+          <wje-menu-item href="https://elements.webjet.sk/api/menu-item/" target="_blank" rel="noopener">MenuItem</wje-menu-item>
+        </wje-menu>
+      </div>
+    </div>
+
     <!-- ACTIVE CLASS -->
 
     <h2>Active Class</h2>

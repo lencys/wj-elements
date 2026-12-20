@@ -50,6 +50,10 @@ import Custom from '@site/static/usage/v1/toggle/custom/index.md';
 <Custom />
 
 
+## Obnovenie formulára
+
+Volanie `form.reset()` obnoví pôvodný stav `checked`. Vypnutý prepínač sa vo `FormData` neobjaví.
+
 ## Kedy použiť
 
 Použite `wje-toggle`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.

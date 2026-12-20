@@ -4,6 +4,21 @@ import sinon from 'sinon';
 import '../../dist/wje-button.js';
 
 describe('my-first-test', () => {
+    it('sets the content typography on buttons and links', async () => {
+        const container = await fixture(html`
+            <div style="--wje-button-font-weight: 700; --wje-button-line-height: 24px;">
+                <wje-button>Save</wje-button>
+                <wje-button href="#list">View list</wje-button>
+            </div>
+        `);
+        for (const button of container.children) {
+            await button.updateComplete;
+            const style = getComputedStyle(button.context.querySelector('.button-inner'));
+            expect(style.fontWeight).to.equal('700');
+            expect(style.lineHeight).to.equal('24px');
+        }
+    });
+
     // Testy pre overenie, že element bol správne vytvorený
     it('works', async () => {
         const el = await fixture(html`

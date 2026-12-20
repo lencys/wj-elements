@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FileUpload</title>
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary, getIconLibrary } from "/wje-elementy/wje-icon-library.js";
+
+      registerIconLibrary("default", {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <div>
+          <wje-file-upload id="attachment" label="Choose a file" max-files="1" auto-process-files="false">
+            <p>Drop one attachment here</p>
+          </wje-file-upload>
+          <span id="selection" hidden>
+            <span></span>
+            <wje-button type="button" fill="link">Remove</wje-button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      const upload = document.querySelector('#attachment');
+      const selection = document.querySelector('#selection');
+      const remove = selection.querySelector('wje-button');
+
+      upload.addEventListener('wje-file-upload:files-added', (event) => {
+        const file = event.detail[0];
+        if (!file) return;
+        selection.querySelector('span').textContent = file.name;
+        selection.hidden = false;
+        remove.onclick = () => upload.removeFile(file);
+      });
+
+      upload.addEventListener('wje-file-upload:file-removed', () => {
+        selection.hidden = true;
+        selection.querySelector('span').textContent = '';
+        remove.onclick = null;
+        upload.focus();
+      });
+    </script>
+  </body>
+</html>

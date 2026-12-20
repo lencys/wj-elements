@@ -2,18 +2,18 @@
 title: 'Menu'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/menu/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/menu/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/menu/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/menu/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/menu/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/menu/slots.md';
+import Props from '@ionic-internal/component-api/v1/menu/props.md';
+import Events from '@ionic-internal/component-api/v1/menu/events.md';
+import Methods from '@ionic-internal/component-api/v1/menu/methods.md';
+import Parts from '@ionic-internal/component-api/v1/menu/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/menu/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/menu/slots.md';
 
 <head>
   <title>Menu | Element to display the menu</title>
   <meta
     name="description"
-    content="Menu element slúži na zobrazenie navigácie. V predvolenom stave je schovaný a zobrazí sa pridaním atribútu active napríklad po kliknutí na tlačidlo."
+    content="Build horizontal or vertical navigation with links, submenus and keyboard controls."
   />
 </head>
 
@@ -39,13 +39,20 @@ import Inset from '@site/static/usage/v1/menu/inset/index.md';
 
 <Inset />
 
-## Variant: Megamenu
+## Horizontal navigation
 
-The demo switches the menu to the megamenu variant, which is suitable for wider navigation structures and more content at once.
+The `megamenu` variant lays out items in a row. The links use `href` and `target="_blank"` to open the documentation in a new tab.
+The **Forms** trigger uses `manual` to open its submenu on click or keyboard input. Notice how the chevron rotates when the submenu opens.
 
 import Megamenu from '@site/static/usage/v1/menu/megamenu/index.md';
 
 <Megamenu />
+
+### Keyboard navigation
+
+- Use the arrow keys along the menu axis to move between items. `Home` and `End` focus the first and last available items.
+- `Enter` or `Space` activates an item. In a horizontal menu, Down opens a submenu at its first item and Up opens it at its last item.
+- In a vertical menu, Right opens the next level. Left or `Escape` closes the submenu and returns focus to its trigger.
 
 ## Variant: Nav
 
@@ -89,7 +96,7 @@ Provide clear active/selected states, predictable tab order, and naming of contr
 
 <Events />
 
-## Metódy
+## Methods
 
 <Methods />
 
@@ -101,6 +108,6 @@ Provide clear active/selected states, predictable tab order, and naming of contr
 
 <CustomProps />
 
-## Sloty
+## Slots
 
 <Slots />

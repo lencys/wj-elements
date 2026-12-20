@@ -72,6 +72,10 @@ import CssProperties from '@site/static/usage/v1/checkbox/theming/css-properties
 <CssProperties />
 
 
+## Obnovenie formulára
+
+Volanie `form.reset()` obnoví pôvodné stavy `checked` a `indeterminate`. Nezačiarknuté pole má vo `FormData` hodnotu `off`.
+
 ## Kedy použiť
 
 Použite `wje-checkbox`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.

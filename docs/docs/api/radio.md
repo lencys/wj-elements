@@ -41,6 +41,10 @@ import Inline from '@site/static/usage/v1/radio/inline/index.md';
 
 ## Úprava štýlov
 
+### Veľkosť
+
+Priemer ovládacieho prvku nastavíte cez `--wje-radio-size` (predvolene `16px`). Na skupine sa hodnota uplatní na všetky možnosti. Pozrite si [ukážku s popisom skupiny](./radio-group.md).
+
 ### color
 
 Pomocou vlastnosti `color` je možné zmeniť farbu radio elementu.

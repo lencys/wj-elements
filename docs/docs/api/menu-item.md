@@ -21,8 +21,15 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-MenuItem je podriadený elementu [Menu.](./menu.md) a predstavuje navigačnú položku v jeho vnútri. Môže zobrazovať podmenu s ďalšími navigačnými položkami a tiež umožňuje zobrazenie ikon.
-Pre príklady použitia MenuItem prejdite na stránku dokumentácie elementu [**Menu**](./menu.md).
+`wje-menu-item` predstavuje akciu, odkaz alebo spúšťač podmenu v [Menu](./menu.md).
+
+## Odkazy a podmenu
+
+Položka s `href` vykreslí natívny odkaz. Atribúty `target`, `rel` a `aria-current` sa prenesú na odkaz. Ak má položka `route`, navigáciu riadi router.
+Pri použití slotu `submenu` položka otvára podmenu. Atribút `disabled` vypne aktiváciu a položku preskočí ovládanie klávesnicou.
+
+V [ukážke menu](./menu.md) nastavujú smer šípky dve CSS premenné. Bez nich ostáva pôvodný smer.
+Pri otvorení sa použije `--wje-menu-item-submenu-rotation-expanded`, ak je nastavená. Inak zostáva uhol z `--wje-menu-item-submenu-rotation`.
 
 ## Základné použitie
 

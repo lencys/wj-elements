@@ -9,12 +9,23 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/menu-item
  * @status stable
  * @augments {WJElement}
+ * @attribute {string} href - Native link destination for an item without a route or submenu.
+ * @attribute {string} target - Browsing context of the link.
+ * @attribute {string} rel - Relationship between the current page and the linked document.
+ * @attribute {boolean} disabled - Prevents activation and keyboard navigation to this item.
+ * @attribute {boolean} manual - Open the submenu on activation instead of hover.
+ * // @fires wje-menu-item:click - Emitted when an enabled leaf item is activated.
+ * @csspart submenu-icon - The submenu chevron container.
  * @csspart native - The native part of the menu item.
  * @csspart submenu - The submenu part of the menu item.
  * @slot - The default slot for the menu item.
  * @slot start - The slot for the start of the menu item.
  * @slot end - The slot for the end of the menu item.
  * @slot submenu - The slot for the submenu of the menu item.
+ * @cssproperty [--wje-menu-item-submenu-rotation=none] - Rotation of the submenu chevron.
+ * @cssproperty [--wje-menu-item-submenu-rotation-expanded=var(--wje-menu-item-submenu-rotation)] - Rotation of the open submenu chevron.
+ * @cssproperty [--wje-menu-item-submenu-icon-width=1.5rem] - Space reserved for the submenu chevron.
+ * @cssproperty [--wje-menu-item-check-icon-width=1.5rem] - Space reserved for the check mark.
  * @cssproperty [--wje-menu-item-color=var(--wje-color)] - Sets the text color of a menu item. Accepts any valid CSS color value.
  * @cssproperty [--wje-menu-item-background=transparent] - Defines the background color of a menu item. Default is `transparent`. Accepts any valid CSS color value.
  * @cssproperty [--wje-menu-item-color-hover=var(--wje-color-contrast-8)] - Specifies the text color of a menu item when hovered. Accepts any valid CSS color value.
@@ -143,11 +154,47 @@ export default class MenuItem extends WJElement {
     }
 
     /**
-     * Getter for observedAttributes.
-     * @returns {Array} An empty array as no attributes are being observed.
+     * Attributes that affect the native link or item state.
+     * @returns {string[]}
      */
     static get observedAttributes() {
-        return [];
+        return ['href', 'target', 'rel', 'aria-current', 'aria-label', 'disabled', 'route'];
+    }
+
+    /**
+     * Update link metadata without replacing a focused anchor.
+     * @param {string} name
+     * @param {string|null} oldValue
+     * @param {string|null} value
+     */
+    attributeChangedCallback(name, oldValue, value) {
+        if (['target', 'rel', 'aria-current', 'aria-label'].includes(name)) {
+            if (this.native instanceof HTMLAnchorElement) {
+                if (value === null) this.native.removeAttribute(name);
+                else this.native.setAttribute(name, value);
+            }
+            return;
+        }
+
+        super.attributeChangedCallback?.(name, oldValue, value);
+    }
+
+    /**
+     * Delegate focus to the native link, keeping just one tab stop per item.
+     * @param {object} [options] Options passed to the native focus method.
+     */
+    focus(options) {
+        if (this.native instanceof HTMLAnchorElement) this.native.focus(options);
+        else super.focus(options);
+    }
+
+    /**
+     * Activate the native link when the host is clicked programmatically.
+     */
+    click() {
+        if (this.hasAttribute('disabled')) return;
+        if (this.native instanceof HTMLAnchorElement) this.native.click();
+        else super.click();
     }
 
     /**
@@ -175,7 +222,9 @@ export default class MenuItem extends WJElement {
 
         let fragment = document.createDocumentFragment();
 
-        this.setAttribute('tabindex', '0');
+        const isLink = this.hasAttribute('href') && !this.hasAttribute('route') && !this.hasSubmenu && !this.hasAttribute('disabled');
+        if (isLink) this.removeAttribute('tabindex');
+        else this.tabIndex = this.hasAttribute('disabled') ? -1 : 0;
 
         this.classList.forEach((className) => {
             // Ak trieda začína na "wje-menu-variant-", odstráňte ju
@@ -193,7 +242,13 @@ export default class MenuItem extends WJElement {
             this.classList.add('collapse');
         }
 
-        let native = document.createElement('div');
+        let native = document.createElement(isLink ? 'a' : 'div');
+        if (isLink) {
+            native.setAttribute('role', 'menuitem');
+            for (const name of ['href', 'target', 'rel', 'aria-current', 'aria-label']) {
+                if (this.hasAttribute(name)) native.setAttribute(name, this.getAttribute(name));
+            }
+        }
         native.setAttribute('part', 'native');
         native.setAttribute('id', 'anchor');
         native.classList.add('native-menu-item');
@@ -283,11 +338,10 @@ export default class MenuItem extends WJElement {
      */
     afterDraw() {
 
-        if (this.parentElement) {
+        if (this.parentElement && !(this.native instanceof HTMLAnchorElement)) {
             this.unbindRouterLinks = bindRouterLinks(this.parentElement, { selector: '[route]' });
+            document.addEventListener('wje-router:rebind', this.rebindRouterLinks);
         }
-
-        document.addEventListener('wje-router:rebind', this.rebindRouterLinks);
 
         this.addEventListener('mousemove', this.dispatchMove);
         this.addEventListener('wje-popup:reposition', this.dispatchReposition);
@@ -313,8 +367,16 @@ export default class MenuItem extends WJElement {
      * Syncs ARIA attributes based on menu item state.
      */
     syncAria() {
+        if (this.native instanceof HTMLAnchorElement) {
+            this.setAriaState({ role: 'none' });
+            this.removeAttribute('aria-disabled');
+            return;
+        }
+
         const hasSubmenu = !!this.hasSubmenu;
-        const expanded = this.classList.contains('expanded-submenu') || this.native?.classList?.contains('expanded-submenu');
+        const expanded = this.variant === 'NAV'
+            ? this.querySelector('wje-menu')?.hasAttribute('active')
+            : this.classList.contains('expanded-submenu');
         const disabled = this.hasAttribute('disabled');
 
         this.setAriaState({
@@ -326,7 +388,8 @@ export default class MenuItem extends WJElement {
     }
 
     mouseenterHandler = (e) => {
-        if (this.collapse || (this.variant === 'CONTEXT' && this.hasSubmenu)) {
+        if (!this.hasSubmenu || this.hasAttribute('disabled')) return;
+        if (this.collapse || this.variant === 'CONTEXT') {
             if (this.hasAttribute('manual') || (this.variant === 'NAV' && this.collapse)) return;
 
             this.activateSubmenu(e);
@@ -346,7 +409,11 @@ export default class MenuItem extends WJElement {
      * @param {object} e
      */
     clickHandler = (e) => {
-        if (this.hasAttribute('disabled')) return;
+        if (this.hasAttribute('disabled')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+        }
         switch (this.variant) {
             case 'NAV':
                 if (!this.collapse && this.hasSubmenu) {
@@ -381,7 +448,7 @@ export default class MenuItem extends WJElement {
      * @param {Event} e The event object.
      */
     shouldHideSubmenu = (e) => {
-        if (this.collapse || (this.variant === 'CONTEXT' && this.hasSubmenu)) {
+        if (this.hasSubmenu && (this.collapse || this.variant === 'CONTEXT')) {
             if ((e.relatedTarget && this.contains(e.relatedTarget)) || (this.variant === 'NAV' && !this.collapse)) {
                 return;
             }
@@ -445,8 +512,8 @@ export default class MenuItem extends WJElement {
      * Shows the submenu of the MenuItem.
      */
     showSubmenu() {
-        this.tabIndex = -1;
         if (this.hasSubmenu) {
+            this.tabIndex = -1;
             this.popup?.show();
             this.classList.add('expanded-submenu');
             this.native.classList.add('expanded-submenu');
@@ -458,8 +525,8 @@ export default class MenuItem extends WJElement {
      * Hides the submenu of the MenuItem.
      */
     hideSubmenu() {
-        this.tabIndex = 0;
         if (this.hasSubmenu) {
+            this.tabIndex = this.hasAttribute('disabled') ? -1 : 0;
             this.popup?.hide();
             this.classList.remove('expanded-submenu');
             this.native.classList.remove('expanded-submenu');
@@ -513,7 +580,7 @@ export default class MenuItem extends WJElement {
     }
 
     /**
-     * Gets the text from the element and returns it.
+     * Detaches menu item handlers and router bindings.
      */
     beforeDisconnect() {
         document.removeEventListener('wje-router:rebind', this.rebindRouterLinks);
@@ -525,6 +592,8 @@ export default class MenuItem extends WJElement {
         event.removeListener(this, 'mouseleave', null, this.shouldHideSubmenu);
         event.removeListener(this, 'focusout', null, this.shouldHideSubmenu);
         event.removeListener(this, 'click', null, this.clickHandler);
+        event.removeListener(this, 'click', null, this.#populateCustomEvent);
+        this.removeEventListener('click', this.handleActiveClick);
 
         this.unbindRouterLinks?.();
         this.unbindPortalRouterLinks?.();

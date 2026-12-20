@@ -19,6 +19,8 @@ import styles from './styles/styles.css?inline';
  */
 export default class Checkbox extends FormAssociatedElement {
 	#internalValue;
+	#defaultChecked;
+	#defaultIndeterminate;
 	/**
 	 * Checkbox constructor method.
 	 */
@@ -207,9 +209,23 @@ export default class Checkbox extends FormAssociatedElement {
 	}
 
 	/**
+	 * Restores the initial checked state and its submitted value.
+	 */
+	formResetCallback() {
+		this.invalid = false;
+		this.pristine = true;
+		this.checked = this.#defaultChecked;
+		this.indeterminate = this.#defaultIndeterminate;
+		if (this.input) this.validate();
+		this.syncAria();
+	}
+
+	/**
 	 * Sets up the attributes for the checkbox.
 	 */
 	setupAttributes() {
+		this.#defaultChecked ??= this.checked;
+		this.#defaultIndeterminate ??= this.indeterminate;
 		this.isShadowRoot = 'open';
 		// if some value was set via value setter then dont use default value
 		if (this.pristine) {

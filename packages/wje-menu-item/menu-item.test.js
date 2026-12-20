@@ -175,4 +175,73 @@ describe('<wje-menu-item>', () => {
     expect(startSlot).to.exist;
     expect(endSlot).to.exist;
   });
+
+  it('renders a native link with a single tab stop and reflects link metadata', async () => {
+    const item = await fixture(html`
+      <wje-menu-item href="#docs" target="_blank" rel="noopener">Documentation</wje-menu-item>
+    `);
+    await item.updateComplete;
+    const link = item.shadowRoot.querySelector('a');
+    expect(link.getAttribute('href')).to.equal('#docs');
+    expect(link.target).to.equal('_blank');
+    expect(link.rel).to.equal('noopener');
+    expect(link.getAttribute('role')).to.equal('menuitem');
+    expect(item.getAttribute('role')).to.equal('none');
+    expect(item.hasAttribute('aria-disabled')).to.equal(false);
+    item.setAttribute('aria-label', 'Open documentation');
+    expect(link.getAttribute('aria-label')).to.equal('Open documentation');
+    expect(item.hasAttribute('tabindex')).to.equal(false);
+    item.focus();
+    item.setAttribute('aria-current', 'page');
+    expect(link.getAttribute('aria-current')).to.equal('page');
+    expect(item.shadowRoot.activeElement).to.equal(link);
+    item.removeAttribute('aria-current');
+    expect(link.hasAttribute('aria-current')).to.equal(false);
+  });
+
+  it('keeps disabled items, routes and submenu triggers out of native links', async () => {
+    const group = await fixture(html`
+      <div>
+        <wje-menu-item disabled href="#blocked">Disabled</wje-menu-item>
+        <wje-menu-item route href="#ignored">Route</wje-menu-item>
+        <wje-menu-item href="#ignored">Trigger<wje-menu slot="submenu"></wje-menu></wje-menu-item>
+      </div>
+    `);
+    for (const item of group.children) {
+      await item.updateComplete;
+      expect(item.shadowRoot.querySelector('a')).to.equal(null);
+    }
+    expect(group.firstElementChild.tabIndex).to.equal(-1);
+  });
+
+  it('rotates the submenu chevron only when configured', async () => {
+    const item = await fixture(html`
+      <wje-menu-item manual>Services<wje-menu slot="submenu"></wje-menu></wje-menu-item>
+    `);
+    await item.updateComplete;
+    const icon = item.shadowRoot.querySelector('[part="submenu-icon"]');
+    expect(getComputedStyle(icon).rotate).to.equal('none');
+    item.style.setProperty('--wje-menu-item-submenu-rotation', '90deg');
+    item.style.setProperty('--wje-menu-item-submenu-rotation-expanded', '-90deg');
+    expect(getComputedStyle(icon).rotate).to.equal('90deg');
+    item.click();
+    expect(getComputedStyle(icon).rotate).to.equal('-90deg');
+    item.click();
+    expect(getComputedStyle(icon).rotate).to.equal('90deg');
+  });
+
+  it('prevents disabled clicks from activating custom events or delegated routes', async () => {
+    const group = await fixture(html`
+      <div>
+        <wje-menu-item route disabled custom-event="open-tool">Tool</wje-menu-item>
+      </div>
+    `);
+    const item = group.firstElementChild;
+    await item.updateComplete;
+    let fired = false;
+    group.addEventListener('open-tool', () => { fired = true; });
+    group.addEventListener('click', () => { fired = true; });
+    item.native.click();
+    expect(fired).to.equal(false);
+  });
 });

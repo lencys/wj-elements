@@ -10,11 +10,15 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments {FormAssociatedElement}
  * @slot - The default slot for the radio group.
+ * @cssproperty [--wje-input-required-label-symbol=none] - Optional required marker after the group label.
+ * @cssproperty [--wje-radio-group-label-font-size=inherit] - Text size of the question above the options.
+ * @cssproperty [--wje-radio-group-label-font-weight=inherit] - Emphasis of the question above the options.
+ * @cssproperty [--wje-radio-group-label-line-height=inherit] - Vertical spacing for multiline questions.
  * @tag wje-radio-group
  */
 
 export default class RadioGroup extends FormAssociatedElement {
-    #internalValue = '';
+    #defaultValue;
 
     /**
      * Creates an instance of RadioGroup.
@@ -32,10 +36,10 @@ export default class RadioGroup extends FormAssociatedElement {
      * @param {string} value The value to set.
      */
     set value(value) {
-        this.#internalValue = value;
         this.pristine = false;
         this.internals.setFormValue(value);
-        this.setAttribute('value', value);
+        if (value === null || value === undefined) this.removeAttribute('value');
+        else this.setAttribute('value', value);
     }
 
     /**
@@ -100,24 +104,51 @@ export default class RadioGroup extends FormAssociatedElement {
         return ['required', 'value', 'disabled', 'invalid', 'label'];
     }
 
+    /**
+     * Updates the selected radio without redrawing the whole group.
+     * @param {string} name Determines whether to update the selected option or redraw the group.
+     * @param {string|null} oldValue Attribute contents before the change.
+     * @param {string|null} newValue Updated attribute contents or null after removal.
+     */
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.(name, oldValue, newValue);
         if (oldValue === newValue) return;
-        if (['required', 'disabled', 'invalid', 'label'].includes(name)) this.syncAria();
-        if (name === 'value' && this.pristine) {
-            const radio = this.getRadioByValue(this.value);
-            if (radio) this.checkRadio(radio);
+        if (name === 'value' && this.input) {
+            this.#syncSelection();
+            return;
         }
+        super.attributeChangedCallback?.(name, oldValue, newValue);
+        this.syncAria();
     }
 
     /**
-     * Sets up the attributes for the component.
+     * Captures the initial selection before the value attribute changes.
      */
     setupAttributes() {
         this.isShadowRoot = 'open';
-        if (this.pristine) {
-            this.pristine = false;
-        }
+        if (this.#defaultValue === undefined) this.#defaultValue = this.value;
+        this.syncAria();
+    }
+
+    /**
+     * Restores the initial selection without emitting a change event.
+     */
+    formResetCallback() {
+        this.value = this.#defaultValue;
+        this.invalid = false;
+        this.pristine = true;
+        this.syncAria();
+    }
+
+    /**
+     * Synchronizes the checked radio, validation input and submitted value.
+     */
+    #syncSelection() {
+        const radio = this.value ? this.getRadioByValue(this.value) : null;
+        this.removeCheck();
+        if (radio) radio.checked = true;
+        this.input.value = this.value ?? '';
+        this.internals.setFormValue(this.value);
+        this.validate();
         this.syncAria();
     }
 
@@ -173,14 +204,8 @@ export default class RadioGroup extends FormAssociatedElement {
      * Adds event listeners after the component is drawn. Handles the selection of radio buttons.
      */
     afterDraw() {
-        if(this.value)
-            this.checkRadio(this.getRadioByValue(this.value));
-
-        // this.addEventListener('wje-radio:input', (e) => {
-        //     this.value = e.detail.context.value;
-        // });
-
-        this.validate();
+        if (this.value) this.#syncSelection();
+        else this.validate();
 
         if (this.invalid) {
             this.showInvalidMessage();
@@ -257,22 +282,14 @@ export default class RadioGroup extends FormAssociatedElement {
 
     /**
      * Sets the given radio button to checked.
+     * @param {Radio} radio The selected radio.
+     * @returns {boolean} Whether a radio was selected.
      */
     checkRadio(radio) {
-        this.removeCheck();
-
-        if (radio) {
-            // debugger
-            radio.checked = true;
-            this.value = radio.value;
-            this.input.value = radio.value;
-            this.input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-            this.syncAria();
-            return true;
-        }
-
-        console.error(`Radio with value ${radio.value} not found`);
-        return false;
+        if (!radio) return false;
+        this.value = radio.value;
+        this.input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        return true;
     }
 
     /**

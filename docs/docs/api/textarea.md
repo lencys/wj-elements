@@ -85,6 +85,16 @@ import Disabled from '@site/static/usage/v1/textarea/disabled/index.md';
 <Disabled />
 
 
+## Obnovenie formulára
+
+Upravte poznámku a stlačte **Reset**. Volanie `form.reset()` obnoví pôvodný atribút `value` alebo text medzi značkami a prepočíta počet znakov. Pole bez pôvodného obsahu sa vyprázdni.
+
+Na presunutie hviezdičky k popisu povinného poľa nastavte `--wje-input-required-symbol: none` a `--wje-input-required-label-symbol: " *"`.
+
+import FormReset from '@site/static/usage/v1/radio/form/index.md';
+
+<FormReset />
+
 ## Kedy použiť
 
 Použite `wje-textarea`, keď používateľ zadáva hodnotu, vyberá možnosti alebo vykonáva akciu vo formulári.

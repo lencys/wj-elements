@@ -15,9 +15,9 @@
         display: flex;
         cursor: pointer;
         position: relative;
-        padding-left: 1.5rem;
-        min-width: 16px;
-        min-height: 16px;
+        padding-left: calc(var(--wje-radio-size, 1rem) + 0.5rem);
+        min-width: var(--wje-radio-size, 16px);
+        min-height: var(--wje-radio-size, 16px);
         margin-bottom: 0;
         -webkit-touch-callout: none; /* iOS Safari */
         -webkit-user-select: none; /* Safari */
@@ -28,12 +28,12 @@
         &:before {
             content: '';
             position: absolute;
-            width: 16px;
-            height: 16px;
+            width: var(--wje-radio-size, 16px);
+            height: var(--wje-radio-size, 16px);
             left: 0;
             box-sizing: border-box;
             background-color: var(--wje-color-contrast-1);
-            border: 1px solid var(--wje-color-contrast-4);
+            border: var(--wje-radio-border-width, 1px) solid var(--wje-color-contrast-4);
         }
     }
 }
@@ -49,7 +49,7 @@
         & + label {
             &:before {
                 border-color: var(--wje-color-contrast-6);
-                border-width: 5px;
+                border-width: calc(var(--wje-radio-size, 16px) * 0.3125);
             }
         }
     }
@@ -67,8 +67,8 @@
         opacity: 0;
         position: absolute;
         top: 3px;
-        width: 16px;
-        height: 16px;
+        width: var(--wje-radio-size, 16px);
+        height: var(--wje-radio-size, 16px);
     }
 
     input[type='radio'][disabled] {
@@ -86,7 +86,7 @@
 :host([placement='end']) {
     label {
         padding-left: 0;
-        padding-right: 26px;
+        padding-right: calc(var(--wje-radio-size, 16px) + 10px);
 
         &:before {
             right: 0;

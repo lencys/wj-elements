@@ -2,12 +2,12 @@
 title: 'Textarea'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/textarea/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/textarea/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/textarea/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/textarea/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/textarea/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/textarea/slots.md';
+import Props from '@ionic-internal/component-api/v1/textarea/props.md';
+import Events from '@ionic-internal/component-api/v1/textarea/events.md';
+import Methods from '@ionic-internal/component-api/v1/textarea/methods.md';
+import Parts from '@ionic-internal/component-api/v1/textarea/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/textarea/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/textarea/slots.md';
 
 <head>
   <title>Textarea | Textarea element extended with new functions</title>
@@ -84,6 +84,16 @@ When the `disabled` attribute is inserted into the textarea element, it will not
 import Disabled from '@site/static/usage/v1/textarea/disabled/index.md';
 
 <Disabled />
+
+## Form reset
+
+Edit the note and press **Reset**. Calling `form.reset()` restores the initial `value` or the text between the tags and updates the character count. An initially empty textarea becomes blank again.
+
+To place the required marker after the label, set `--wje-input-required-symbol: none` and `--wje-input-required-label-symbol: " *"`.
+
+import FormReset from '@site/static/usage/v1/radio/form/index.md';
+
+<FormReset />
 
 ## When to use
 

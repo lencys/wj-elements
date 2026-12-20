@@ -207,13 +207,16 @@ export class FormAssociatedElement extends WJElement {
 
   /**
    * Callback to handle the reset action for a form.
-   * Resets the value of the form control to its default value, updates the form value, and clears any validity states.
+   * Restores the default value, hides validation feedback and rechecks the native constraints.
    * @returns {void} Does not return a value.
    */
   formResetCallback() {
+    this.invalid = false;
     this.value = this.defaultValue;
     this.internals.setFormValue(this.defaultValue);
-    this.internals.setValidity({});
+    this.pristine = true;
+    if (this.input) this.validate();
+    else this.internals.setValidity({});
   }
 
   /**

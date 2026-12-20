@@ -44,6 +44,8 @@ import Form from '@site/static/usage/v1/input/form/index.md';
 
 <Form />
 
+Pri `form.reset()` sa obnoví pôvodná hodnota z atribútu `value` a skryje sa chybové hlásenie. Prázdne povinné pole pri ďalšom odoslaní opäť neprejde kontrolou.
+
 ## Variant: standard
 
 Input podporuje aj vizuál štandardného HTML inputu pridaním vlastnosti `variant` s hodnotou `standard`.
@@ -51,6 +53,16 @@ Input podporuje aj vizuál štandardného HTML inputu pridaním vlastnosti `vari
 import Standard from '@site/static/usage/v1/input/standard/index.md';
 
 <Standard />
+
+### Vzhľad poľa
+
+Veľkosť písma hodnoty nastavíte nezávisle od popisu. Kliknutím do poľa zobrazíte obrys fokusu.
+Ak chcete hviezdičku iba pri popise, nastavte `--wje-input-required-symbol` na `none` a
+`--wje-input-required-label-symbol` na `" *"`. Atribút `required` naďalej zabezpečuje validáciu.
+
+import Theming from '@site/static/usage/v1/input/theming/index.md';
+
+<Theming />
 
 ## Number
 

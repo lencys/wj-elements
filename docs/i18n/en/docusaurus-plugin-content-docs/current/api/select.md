@@ -2,12 +2,12 @@
 title: 'Select'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/select/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/select/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/select/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/select/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/select/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/select/slots.md';
+import Props from '@ionic-internal/component-api/v1/select/props.md';
+import Events from '@ionic-internal/component-api/v1/select/events.md';
+import Methods from '@ionic-internal/component-api/v1/select/methods.md';
+import Parts from '@ionic-internal/component-api/v1/select/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/select/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/select/slots.md';
 import { Icon } from '@iconify/react';
 
 <head>
@@ -131,6 +131,10 @@ In `multiple` mode, selected items remain preserved even when lazy search result
 import Autocomplete from '@site/static/usage/v1/select/lazy-search/index.md';
 
 <Autocomplete />
+
+## Form reset
+
+Calling `form.reset()` restores the initial selection. With `multiple`, use `new FormData(form).getAll(name)` to read each selected value separately.
 
 ## When to use
 

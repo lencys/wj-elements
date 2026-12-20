@@ -25,11 +25,13 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-textarea-margin-bottom=.5rem] - Sets the bottom margin of the textarea. Ensures spacing between the textarea and other elements.
  * @cssproperty [--wje-textarea-line-height=20px] - Specifies the line height of the text within the textarea. Helps control the vertical spacing of the text.
  * @cssproperty [--wje-textarea-padding=0.5rem] - Defines the padding inside the textarea. Controls the spacing between the content and the border.
+ * @cssproperty [--wje-input-required-label-symbol=none] - Required marker displayed after the label.
  * @tag wje-textarea
  */
 
 export default class Textarea extends FormAssociatedElement {
     static _instanceId = 0;
+    #defaultValue;
     /**
      * Creates an instance of Textarea.
      * @class
@@ -143,13 +145,25 @@ export default class Textarea extends FormAssociatedElement {
     setupAttributes() {
         this.isShadowRoot = 'open';
 
-        // if some value was set via value setter then don't use default value
-        if (this.pristine) {
-            const attrValue = this.getAttribute('value');
-            this.value = attrValue !== null ? attrValue : this.innerHTML;
-            this.pristine = false;
-        }
+        this.#defaultValue ??= this.getAttribute('value') ?? this.innerHTML;
+        if (this.pristine) this.value = this.#defaultValue;
         this.syncAria();
+    }
+
+    /**
+     * Restores the original text, counter and height without dispatching input.
+     */
+    formResetCallback() {
+        this.invalid = false;
+        this.value = this.#defaultValue;
+        this.pristine = true;
+        if (!this.input) return;
+
+        this.labelElement.classList.toggle('fade', !!this.value);
+        this.native.classList.remove('has-error');
+        if (this.counterElement) this.counterFn();
+        this.setTextareaHeight();
+        this.validate();
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -388,9 +402,8 @@ export default class Textarea extends FormAssociatedElement {
 
     /**
      * Updates the counter for the textarea.
-     * @param {Event} e The event object.
      */
-    counterFn = (e) => {
-        this.counterElement.innerText = e.target.value.length + '/' + this.input.maxLength;
+    counterFn = () => {
+        this.counterElement.innerText = this.input.value.length + '/' + this.input.maxLength;
     }
 }

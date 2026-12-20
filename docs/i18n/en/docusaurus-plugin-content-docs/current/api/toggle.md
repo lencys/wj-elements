@@ -2,12 +2,12 @@
 title: 'Toggle'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/toggle/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/toggle/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/toggle/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/toggle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/toggle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/toggle/slots.md';
+import Props from '@ionic-internal/component-api/v1/toggle/props.md';
+import Events from '@ionic-internal/component-api/v1/toggle/events.md';
+import Methods from '@ionic-internal/component-api/v1/toggle/methods.md';
+import Parts from '@ionic-internal/component-api/v1/toggle/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/toggle/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/toggle/slots.md';
 
 <head>
   <title>Toggle | Element allowing to switch between two states</title>
@@ -48,6 +48,10 @@ Using CSS variables you can adjust the dimensions, radius and colors of the trac
 import Custom from '@site/static/usage/v1/toggle/custom/index.md';
 
 <Custom />
+
+## Form reset
+
+Calling `form.reset()` restores the initial `checked` state. An unchecked toggle is omitted from `FormData`.
 
 ## When to use
 

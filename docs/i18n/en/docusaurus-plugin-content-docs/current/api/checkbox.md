@@ -2,12 +2,12 @@
 title: 'Checkbox'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/checkbox/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/checkbox/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/checkbox/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/checkbox/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/checkbox/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/checkbox/slots.md';
+import Props from '@ionic-internal/component-api/v1/checkbox/props.md';
+import Events from '@ionic-internal/component-api/v1/checkbox/events.md';
+import Methods from '@ionic-internal/component-api/v1/checkbox/methods.md';
+import Parts from '@ionic-internal/component-api/v1/checkbox/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/checkbox/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/checkbox/slots.md';
 
 <head>
   <title>Checkbox | WebJET Element for selecting multiple options</title>
@@ -70,6 +70,10 @@ When you need to adjust the outline or spacing of a checkbox without affecting t
 import CssProperties from '@site/static/usage/v1/checkbox/theming/css-properties/index.md';
 
 <CssProperties />
+
+## Form reset
+
+Calling `form.reset()` restores the initial `checked` and `indeterminate` states. An unchecked checkbox contributes `off` to `FormData`.
 
 ## When to use
 

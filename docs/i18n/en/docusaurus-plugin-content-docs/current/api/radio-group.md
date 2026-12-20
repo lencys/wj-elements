@@ -2,12 +2,12 @@
 title: 'RadioGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/radio-group/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/radio-group/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/radio-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/radio-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/radio-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/radio-group/slots.md';
+import Props from '@ionic-internal/component-api/v1/radio-group/props.md';
+import Events from '@ionic-internal/component-api/v1/radio-group/events.md';
+import Methods from '@ionic-internal/component-api/v1/radio-group/methods.md';
+import Parts from '@ionic-internal/component-api/v1/radio-group/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/radio-group/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/radio-group/slots.md';
 
 <head>
   <title>RadioGroup | Container for radio buttons</title>
@@ -23,6 +23,16 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 The RadioGroup serves as a container for a group of [radio](./radio.md) buttons.
 Allows users to select one option from a set of options, ensuring that only one radio button within a group is selected at any given time. The component supports the `inline` attribute, which, when set, arranges the radio buttons in a horizontal layout. In addition, it programmatically manages the `value` attribute, which reflects the value of the currently selected radio button.
+
+## Group label and form reset
+
+Use `--wje-radio-group-label-font-size`, `--wje-radio-group-label-font-weight` and `--wje-radio-group-label-line-height` to style only the group label. It inherits the parent typography by default.
+
+Choose another option, edit the note and press **Reset**. Calling `form.reset()` restores the original group `value`. Without an initial value, the group returns to an unselected state and is omitted from `FormData`.
+
+import FormReset from '@site/static/usage/v1/radio/form/index.md';
+
+<FormReset />
 
 ## When to use
 

@@ -2,12 +2,12 @@
 title: 'Input'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/input/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/input/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/input/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/input/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/input/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/input/slots.md';
+import Props from '@ionic-internal/component-api/v1/input/props.md';
+import Events from '@ionic-internal/component-api/v1/input/events.md';
+import Methods from '@ionic-internal/component-api/v1/input/methods.md';
+import Parts from '@ionic-internal/component-api/v1/input/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/input/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/input/slots.md';
 
 <head>
   <title>Input: extension of the standard Input element</title>
@@ -43,6 +43,8 @@ import Form from '@site/static/usage/v1/input/form/index.md';
 
 <Form />
 
+Calling `form.reset()` restores the initial `value` attribute and hides the error message. An empty required field still fails validation on the next submission.
+
 ## Variant: standard
 
 Input also supports the visual of standard HTML input by adding the `variant` property with the value `standard`.
@@ -50,6 +52,16 @@ Input also supports the visual of standard HTML input by adding the `variant` pr
 import Standard from '@site/static/usage/v1/input/standard/index.md';
 
 <Standard />
+
+### Field appearance
+
+Set the value font size separately from the label. Focus the field to see its outline.
+To show the asterisk only after the label, set `--wje-input-required-symbol` to `none` and
+`--wje-input-required-label-symbol` to `" *"`. The `required` attribute still enforces validation.
+
+import Theming from '@site/static/usage/v1/input/theming/index.md';
+
+<Theming />
 
 ## Number
 

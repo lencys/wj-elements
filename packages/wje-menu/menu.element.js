@@ -8,6 +8,8 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/menu
  * @status stable
  * @augments {WJElement}
+ * @attribute {boolean} active - Shows the menu without recreating focused items.
+ * @attribute {string} variant - Menu layout. Use megamenu for horizontal navigation.
  * @csspart native - The native part of the menu.
  * @slot - The default slot for the menu.
  * @cssproperty [--wje-menu-background=var(--wje-background)] - Defines the background color of the menu. Accepts any valid CSS color value, such as `#ffffff`, `rgb(255, 255, 255)`, or CSS variables.
@@ -50,7 +52,7 @@ export default class Menu extends WJElement {
      * @returns {Array<string>}
      */
     static get observedAttributes() {
-        return ['active', 'collapse'];
+        return ['collapse'];
     }
 
     /**
@@ -60,6 +62,7 @@ export default class Menu extends WJElement {
         this.isShadowRoot = 'open';
         this.setAriaState({
             role: 'menu',
+            orientation: this.getAttribute('variant') === 'megamenu' ? 'horizontal' : 'vertical',
         });
     }
 
@@ -90,15 +93,79 @@ export default class Menu extends WJElement {
      * Refreshes the component after drawing.
      */
     afterDraw() {
+        this.addEventListener('keydown', this.handleKeyDown);
         Array.from(this.children).forEach((child) => {
-            if (child.tagName.includes('-')) child.refresh();
+            if (child.tagName.includes('-')) child.refresh?.();
         });
     }
+
+    /**
+     * Returns enabled, visible items at this level only.
+     * @returns {HTMLElement[]}
+     */
+    get menuItems() {
+        return Array.from(this.children).filter(item =>
+            item.matches('wje-menu-item, a[role="menuitem"]') && !item.matches('[disabled], [aria-disabled="true"], [hidden]') &&
+            item.getClientRects().length > 0
+        );
+    }
+
+    /**
+     * Navigate one menu level and return focus to the trigger on dismissal.
+     * @param {KeyboardEvent} e
+     */
+    handleKeyDown = (e) => {
+        const item = e.target;
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || item.parentElement !== this) return;
+        if (!['Enter', ' ', 'Home', 'End', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+
+        const items = this.menuItems;
+        const index = items.indexOf(item);
+        if (index === -1) return;
+
+        const horizontal = this.getAttribute('aria-orientation') === 'horizontal';
+        const previous = horizontal ? 'ArrowLeft' : 'ArrowUp';
+        const next = horizontal ? 'ArrowRight' : 'ArrowDown';
+        const activate = e.key === 'Enter' || e.key === ' ';
+        const submenu = item.querySelector(':scope > wje-menu[slot="submenu"]');
+        const trigger = this.slot === 'submenu' ? this.parentElement?.closest('wje-menu-item') : null;
+        let target;
+
+        if (e.key === 'Home') {
+            target = items[0];
+        } else if (e.key === 'End') {
+            target = items[items.length - 1];
+        } else if (e.key === previous || e.key === next) {
+            target = items[(index + (e.key === next ? 1 : -1) + items.length) % items.length];
+        } else if (submenu && (activate || (horizontal ? ['ArrowDown', 'ArrowUp'].includes(e.key) : e.key === 'ArrowRight'))) {
+            if (!submenu.hasAttribute('active')) {
+                item.activateSubmenu();
+                if (item.variant === 'CONTEXT') item.showSubmenu();
+            }
+            const children = submenu.menuItems;
+            target = e.key === 'ArrowUp' ? children[children.length - 1] : children[0];
+        } else if (e.key === 'Escape' || (!horizontal && e.key === 'ArrowLeft')) {
+            target = submenu?.hasAttribute('active') ? item : trigger;
+            if (!target) return;
+            target.deactivateSubmenu();
+            target.hideSubmenu();
+        } else if (activate) {
+            if (e.key === 'Enter' && e.composedPath()[0] instanceof HTMLAnchorElement) return;
+            item.click();
+        } else {
+            return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+        target?.focus();
+    };
 
     /**
      * Cleans up the component before disconnecting.
      */
     beforeDisconnect() {
+        this.removeEventListener('keydown', this.handleKeyDown);
         this.context.innerHTML = '';
     }
 }

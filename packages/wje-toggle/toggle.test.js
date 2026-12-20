@@ -4,6 +4,31 @@ import sinon from 'sinon';
 import '../../dist/wje-toggle.js';
 
 describe('<wje-toggle>', () => {
+  it('restores checked and unchecked states and payloads on form reset', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-toggle name="yes" checked value="confirmed"></wje-toggle>
+        <wje-toggle name="no" required></wje-toggle>
+      </form>
+    `);
+    const [yes, no] = form.children;
+    await Promise.all([yes.updateComplete, no.updateComplete]);
+    yes.checked = false;
+    no.checked = true;
+    form.reset();
+    expect(yes.input.checked).to.be.true;
+    expect(no.input.checked).to.be.false;
+    expect(no.validity.valueMissing).to.be.true;
+    expect(no.invalid).to.be.false;
+    expect(no.checkValidity()).to.be.false;
+    expect(no.invalid).to.be.true;
+    form.reset();
+    expect(no.invalid).to.be.false;
+    expect(no.validity.valueMissing).to.be.true;
+    expect(new FormData(form).get('yes')).to.equal('confirmed');
+    expect(new FormData(form).get('no')).to.equal(null);
+  });
+
   it('renders základnú štruktúru', async () => {
     const el = await fixture(html`<wje-toggle>Label</wje-toggle>`);
     await el.updateComplete;
