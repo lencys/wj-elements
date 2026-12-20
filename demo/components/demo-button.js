@@ -55,11 +55,13 @@ template.innerHTML = `<style>
 
     <h2>Events</h2>
     <p class="description">
-      Ukážka správania ako link (<code>href</code>), interný link cez <code>&lt;wje-router-link&gt;</code> a formulárový submit (<code>type="submit"</code>). V <code>afterDraw()</code> sú pridané listenery na <code>click</code> a vlastný event <code>wje-button:submit</code>.
+      Dokumentácia sa otvorí na novej karte cez <code>href</code> a <code>target="_blank"</code>.
+      Komponent pridá k <code>rel="noreferrer"</code> aj <code>noopener</code>.
+      Ďalšie tlačidlá ukazujú interný odkaz cez <code>&lt;wje-router-link&gt;</code> a odoslanie formulára cez <code>type="submit"</code>. V <code>afterDraw()</code> sú pridané listenery na <code>click</code> a vlastný event <code>wje-button:submit</code>.
     </p>
     <div class="playground">
       <div class="content">
-        <wje-button href="https://sme.sk">External link</wje-button>
+        <wje-button href="https://help.webjet.net" target="_blank" rel="noreferrer">Documentation ↗</wje-button>
         <wje-button><wje-router-link route="animation">Internal link</wje-router-link></wje-button>
         <wje-button type="submit" id="text-submit">Submit</wje-button>
       </div>

@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.13.0 rozširuje odkazy vytvorené cez <code>wje-button href</code>. Atribúty <code>target</code> a <code>rel</code> sa prenášajú na vnútorný odkaz aj pri zmene cez JavaScript. Pri <code>target=&quot;_blank&quot;</code> komponent pridá chýbajúce <code>noopener</code> a zachová ostatné hodnoty <code>rel</code>.</p>",
+    "name": "v0.13.0",
+    "published_at": "December 20 2026",
+    "tag_name": "v0.13.0",
+    "type": "minor",
+    "version": "0.13.0"
+  },
+  {
     "body": "<p>WebJET Elements 0.12.0 opravuje pätičku a vyhľadávanie v selecte aj posun stránky po kliknutí mimo menu. Ovládač rozbalenia stromu dostáva verejný CSS part.</p><ul><li><code>wje-select portaled</code> prenesie obsah slotu <code>footer</code> pod zoznam možností. Pôvodné tlačidlá fungujú aj v portáli a po zatvorení sa vrátia späť.</li><li>Pri vzdialenom vyhľadávaní môže nový dotaz nahradiť rozpracované načítavanie prvej stránky možností.</li><li>Klik na prázdnu plochu kontajnera už nepresúva fokus na prvý ovládací prvok mimo výrezu. Vlastné ovládacie prvky odvodené od <code>WJElement</code> si môžu delegovanie zapnúť cez <code>static delegatesFocus = true</code>.</li><li><code>wje-tree-item::part(toggle)</code> sprístupňuje ovládač rozbalenia a zbalenia na štýlovanie. Ukážka v dokumentácii ho presúva na koniec riadka.</li></ul>",
     "name": "v0.12.0",
     "published_at": "November 21 2026",

@@ -80,6 +80,18 @@ import Fill from '@site/static/usage/v1/button/fill/index.md';
 
 <Fill />
 
+## Opening a link in a new tab
+
+With `href`, the component renders a link. In this example, `target="_blank"` opens the documentation in a new tab and `rel="noreferrer"` prevents the browser from sending the referring URL. The component adds `noopener` to the internal link if missing.
+
+```html
+<wje-button href="https://help.webjet.net" target="_blank" rel="noreferrer" fill="link">
+  Documentation ↗
+</wje-button>
+```
+
+You can also change `target` and `rel` through the matching JavaScript properties. Assigning `null` removes the corresponding attribute. Both attributes have no effect without `href`.
+
 ## Button size
 
 The `size` property specifies the size of the button. Setting this property will change the internal offset of the button.
