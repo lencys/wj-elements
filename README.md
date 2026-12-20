@@ -1,53 +1,99 @@
 # WJ Elements
 
-WebJET Elements is a modern set of user interface tools harnessing the power of web components designed to simplify web
-application development. It provides a collection of encapsulated and reusable elements that can greatly increase the
-efficiency and maintainability of web development projects. They offer easy integration with React and Vue.
+[![WJ Elements. A team directory built with the org chart, avatar and button components.](https://raw.githubusercontent.com/lencys/wj-elements/main/docs/static/img/wj-elements-preview.png)](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html)
 
-Include WebJET Elements in your project using [CDN](#inštalácia-s-cdn) or install it using [npm](#inštalácia-s-npm).
+[**Try the org chart**](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html) · [**Edit in StackBlitz**](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json) · [Documentation](https://elements.webjet.sk/en/) · [npm](https://www.npmjs.com/package/wj-elements) · [Changelog](https://elements.webjet.sk/en/reference/changelog/)
 
-Documentation: [elements.webjet](https://elements.webjet.sk/)
+WJ Elements is a collection of 90+ native Web Components for business apps. We use them across dozens of WebJET applications. You can start with one searchable field or build a complete admin interface with the same HTML tags in plain JavaScript, React and Vue.
 
-Source: [https://github.com/lencys/wj-elements](https://github.com/lencys/wj-elements)
+## Try it with your own team
 
-Discord: [WJElements](https://discord.com/invite/b5DqKM997s)
+Open the [org chart example](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json) and change a name in `team.json`. Move a person from Design to Engineering by moving their entry to the other team's `reports` array. Use the filters to check the new reporting structure.
 
-## Inštalácia s npm
+The example uses plain JavaScript and local sample data. To run it from a clone of this repository, use Node.js 24 and run the following commands.
 
-Using the npm package manager, you can insert Elements source files into almost any project.
-
-Make sure you have Node.js installed on your computer before proceeding. To set up the environment for Elements, see
-these instructions.
-
-Install WebJet Elements using npm:
-
-```shell
-$ npm install wj-elements
+```sh
+cd examples/orgchart
+npm ci
+npm run dev
 ```
 
-## Inštalácia s CDN
+[View the source](https://github.com/lencys/wj-elements/tree/main/examples/orgchart) · [See the JavaScript, React and Vue examples](https://elements.webjet.sk/en/api/orgchart/#creating-an-org-structure-using-json-data)
 
-Use CDN and include compiled CSS and JS files of WebJET Elements in your project.
+## Add an org chart to your app
+
+Install the package in an existing project with a bundler such as Vite.
+
+```sh
+npm install wj-elements
+```
+
+Import the components you need and the shared styles. The org chart uses a card for each person.
+
+```js
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+import 'wj-elements/wje-card.js';
+import 'wj-elements/wje-orgchart.js';
+import 'wj-elements/wje-orgchart-item.js';
+```
+
+Paste this into your HTML. The nested chart goes into the manager's `child` slot. Use the minus sign on Nina's card to collapse her team.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css" />
+<wje-orgchart aria-label="Design team">
+  <wje-orgchart-item>
+    Nina Park
+    <wje-orgchart slot="child">
+      <wje-orgchart-item>Leo King</wje-orgchart-item>
+      <wje-orgchart-item>Eva Rossi</wje-orgchart-item>
+    </wje-orgchart>
+  </wje-orgchart-item>
+</wje-orgchart>
 ```
 
-The versioned CDN URLs become available after the npm release is published.
+For the full bundle, including translations and icons, follow the [installation guide](https://elements.webjet.sk/en/intro/install/).
 
-### Basic usage
+## Use a CDN
+
+Save this example as `index.html` and open it in your browser. Keep the same version in all three URLs. Version 0.12.0 needs a translation map before the full bundle loads.
 
 ```html
-<wje-button>Button</wje-button>
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My first WJ Elements page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css">
+    <script>window.translations ??= new Map();</script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+  </head>
+  <body>
+    <wje-button color="primary" dialog="team">Show team</wje-button>
+    <wje-dialog trigger="team" headline="Design team">
+      <p>Nina Park leads the team. Leo King and Eva Rossi report to Nina.</p>
+    </wje-dialog>
+  </body>
+</html>
 ```
 
-## Release preparation
+## Explore common tasks
 
-Version **0.12.0** keeps select footers visible in portals, fixes remote search during the initial load,
-prevents scroll jumps caused by focus delegation on layout containers, and adds `::part(toggle)` for tree items.
-See the [select documentation](docs/docs/api/select.md), [tree item documentation](docs/docs/api/tree-item.md),
-and [changelog](https://elements.webjet.sk/reference/changelog).
+| Task | Components and examples |
+| --- | --- |
+| Search remote data inside a dialog | [Select with a portal and footer actions](https://elements.webjet.sk/en/api/select/) |
+| Show a document beside an edit form | [Sliding container with an expanded panel](https://elements.webjet.sk/en/api/sliding-container/) |
+| Organize nested folders | [Tree](https://elements.webjet.sk/en/api/tree/) and [tree items](https://elements.webjet.sk/en/api/tree-item/) |
+| Match your app's colors and typography | [CSS variables](https://elements.webjet.sk/en/theming/css-variables/) and [themes](https://elements.webjet.sk/en/theming/themes/) |
 
-The [documentation README](docs/README.md) describes the local checks, demo previews and release steps.
+## Development and feedback
+
+Use the Node.js version in `.nvmrc`. From the repository root, run `npm ci`, then `npm run build` and `npm run dev`. The [documentation guide](https://github.com/lencys/wj-elements/blob/main/docs/README.md) covers both language builds and local previews.
+
+[Report a bug or suggest a feature](https://github.com/lencys/wj-elements/issues). A small reproduction, browser version and the version of `wj-elements` help us test your case. You can also [join the discussion on Discord](https://discord.com/invite/b5DqKM997s).
+
+## License
+
+The library uses the [MIT license](https://github.com/lencys/wj-elements/blob/main/LICENSE). The documentation has a [separate license](https://github.com/lencys/wj-elements/blob/main/docs/LICENSE).

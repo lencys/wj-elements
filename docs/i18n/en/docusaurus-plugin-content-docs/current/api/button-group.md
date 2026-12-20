@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="scoped" />
 
-ButtonGroup is used to group [Button](./button) and [Dropdown](./dropdown) elements into more functional units that will be automatically styled and arranged when inserted inside the element.
+ButtonGroup is used to group [Button](./button.md) and [Dropdown](./dropdown.md) elements into more functional units that will be automatically styled and arranged when inserted inside the element.
 
 ## Basic usage
 

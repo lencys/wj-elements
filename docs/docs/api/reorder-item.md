@@ -21,7 +21,7 @@ import Slots from '@ionic-internal/component-api/v1-sk/reorder-item/slots.md';
 
 :::note
 
-Pre viac informácií o používaní `Reorder Item`, prejdite na dokumentáciu elementu [**Reorder**](./reorder).
+Pre viac informácií o používaní `Reorder Item`, prejdite na dokumentáciu elementu [**Reorder**](./reorder.md).
 
 :::
 

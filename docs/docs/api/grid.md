@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Systém Grid je flexibilný spôsob vytvárania responzívnych rozvrhnutí rozdelením obrazovky na mriežku riadkov [Rows](./row) a stĺpcov [Cols](./col). Grid je založený na flexboxe, používa 12 stĺpcov a podporuje 6 breakpointov: `xs`, `sm`, `md`, `lg`, `xl` a `xxl`.
+Systém Grid je flexibilný spôsob vytvárania responzívnych rozvrhnutí rozdelením obrazovky na mriežku riadkov [Rows](./row.md) a stĺpcov [Cols](./col.md). Grid je založený na flexboxe, používa 12 stĺpcov a podporuje 6 breakpointov: `xs`, `sm`, `md`, `lg`, `xl` a `xxl`.
 
 ## Prehľad funkcií
 

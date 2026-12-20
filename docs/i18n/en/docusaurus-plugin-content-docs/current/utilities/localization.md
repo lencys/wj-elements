@@ -1,13 +1,13 @@
 ---
-title: Located at
-sidebar_label: Located at
+title: Localization
+sidebar_label: Localization
 ---
 
 <head>
   <title>Localization | WebJET Elements</title>
   <meta
     name="description"
-    content="Jednoduchý quick start pre localization vo WebJET Elements a prehľad všetkých Localizer funkcií."
+    content="Register translations and format numbers, dates and relative time with the WJ Elements Localizer."
   />
 </head>
 

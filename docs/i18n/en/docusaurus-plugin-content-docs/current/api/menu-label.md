@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-MenuLabel is a child of the [Menu.](./menu) element and can also represent, for example, descriptive text for navigation items.
+MenuLabel is a child of the [Menu.](./menu.md) element and can also represent, for example, descriptive text for navigation items.
 For examples of MenuLabel usage, go to the [**Menu**] element documentation page(./menu).
 
 ## When to use

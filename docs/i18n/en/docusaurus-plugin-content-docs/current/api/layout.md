@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-**WebJET Elements** makes it easy to compose page layouts using five basic building blocks: [Container](./container), [Header](./header), [Main](./main), [Aside](./aside), and [Footer](./footer). For more complex pages, you can also combine them with [Grid](./grid).
+**WebJET Elements** makes it easy to compose page layouts using five basic building blocks: [Container](./container.md), [Header](./header.md), [Main](./main.md), [Aside](./aside.md), and [Footer](./footer.md). For more complex pages, you can also combine them with [Grid](./grid.md).
 
 ## Examples of use
 

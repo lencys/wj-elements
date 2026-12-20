@@ -51,6 +51,14 @@ Check `/api/select`, `/api/tree-item`, `/reference/changelog` and their `/en/` c
 The repository demo (`npm run dev` from the root, then `/select` or `/tree`) also contains these examples
 and uses source modules during development.
 
+## Org chart example
+
+The docs and the StackBlitz project share `examples/orgchart`. Edit the example there.
+The `sync:wje-assets` step builds it with the local library and generates the playground at
+`/usage/v1/orgchart/json/demo.html`. Its JavaScript, React and Vue tabs show the smaller
+recursive example without the team filters. To check the published package separately,
+run `npm ci` and `npm run dev` from `examples/orgchart`.
+
 ## Publication
 
 Build and publication are manual steps. Confirm the release date in both release-note files, review

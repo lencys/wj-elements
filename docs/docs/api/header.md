@@ -33,7 +33,7 @@ import Basic from '@site/static/usage/v1/header/basic/index.md';
 <Basic />
 
 :::note
-Pre informácie o použití **Header** elementu sa presuňte do dokumentácie [**Layoutu**](./layout).
+Pre informácie o použití **Header** elementu sa presuňte do dokumentácie [**Layoutu**](./layout.md).
 :::
 
 

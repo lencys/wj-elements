@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The Grid system is a flexible way to create responsive layouts by dividing the screen into a grid of rows [Rows](./row) and columns [Cols](./col). Grid is flexbox based, uses 12 columns and supports 6 breakpoints: `xs`, `sm`, `md`, `lg`, `xl` and `xxl`.
+The Grid system is a flexible way to create responsive layouts by dividing the screen into a grid of rows [Rows](./row.md) and columns [Cols](./col.md). Grid is flexbox based, uses 12 columns and supports 6 breakpoints: `xs`, `sm`, `md`, `lg`, `xl` and `xxl`.
 
 ## Overview of functions
 

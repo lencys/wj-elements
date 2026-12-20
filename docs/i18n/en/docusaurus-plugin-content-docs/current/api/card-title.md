@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The Card Title element is a component designed for use within the [Card Header](./card-header) element and displays the title of the card, allowing the user to quickly identify its subject or contents.
+The Card Title element is a component designed for use within the [Card Header](./card-header.md) element and displays the title of the card, allowing the user to quickly identify its subject or contents.
 
 :::note Note
 For more information on using Card Title, navigate to the [**Card**] element documentation(./card).

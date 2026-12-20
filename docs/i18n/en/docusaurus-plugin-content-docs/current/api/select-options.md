@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The Options element is intended for use inside the [Select](./select) element and is used to display a dynamically generated list of options that is asynchronously retrieved from the specified URL.
+The Options element is intended for use inside the [Select](./select.md) element and is used to display a dynamically generated list of options that is asynchronously retrieved from the specified URL.
 
 :::note
 For more information on using Options, navigate to the [**Select**] element documentation(./select)

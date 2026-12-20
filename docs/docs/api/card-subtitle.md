@@ -21,10 +21,10 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Element Card subtitle je komponent navrhnutý na použitie v rámci elementu [Card Header](./card-header) na zobrazenie doplnkového alebo sekundárneho textu, čím používateľovi poskytuje dodatočný kontext alebo informácie súvisiace s hlavným obsahom karty.
+Element Card subtitle je komponent navrhnutý na použitie v rámci elementu [Card Header](./card-header.md) na zobrazenie doplnkového alebo sekundárneho textu, čím používateľovi poskytuje dodatočný kontext alebo informácie súvisiace s hlavným obsahom karty.
 
 :::note Poznámka
-Pre viac informácií o použití Card Subtitle sa presuňte do dokumentácie elementu [**Card**](./card).
+Pre viac informácií o použití Card Subtitle sa presuňte do dokumentácie elementu [**Card**](./card.md).
 :::
 
 

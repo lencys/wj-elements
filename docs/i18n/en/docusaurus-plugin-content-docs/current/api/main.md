@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Main is a layout element and is displayed next to the [Aside](./aside) element. It is mostly used to display the main content.
+Main is a layout element and is displayed next to the [Aside](./aside.md) element. It is mostly used to display the main content.
 
 ## Examples of use
 

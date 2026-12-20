@@ -24,7 +24,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 The router link component serves as a customizable link designed for use in navigation across the application.
 
 :::note
-For more information on using Router Link, go to [**Router**](./router) in the documentation.
+For more information on using Router Link, go to [**Router**](./router.md) in the documentation.
 :::
 
 ## When to use

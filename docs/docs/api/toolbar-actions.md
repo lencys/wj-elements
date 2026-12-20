@@ -30,7 +30,7 @@ Predvolene sa do overflow započítajú priame `wje-button` prvky. Vlastné akci
 Ak sa do overflow menu presunie ikonkové tlačidlo bez viditeľného textu, položka v menu použije čitateľný label z atribútu `aria-label`, `title`, `label`, `data-label` alebo `tooltip`. Pre ikonkové akcie preto vždy nastavte aspoň `aria-label`, aby bol text v menu aj prístupnosť jednoznačné.
 
 :::note
-Pre viac informácií o použití ToolbarActions prejdite do dokumentácie elementu [**Toolbar**](./toolbar).
+Pre viac informácií o použití ToolbarActions prejdite do dokumentácie elementu [**Toolbar**](./toolbar.md).
 :::
 
 

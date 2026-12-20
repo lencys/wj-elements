@@ -21,10 +21,10 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Tento element slúži na použitie v [Card Header.](./card-header) pre zobrazenie tlačidiel na vykonanie rôznych akcií súvisiacich s kartou.
+Tento element slúži na použitie v [Card Header.](./card-header.md) pre zobrazenie tlačidiel na vykonanie rôznych akcií súvisiacich s kartou.
 
 :::note Poznámka
-Pre viac informácií o použití Card Controls sa presuňte do dokumentácie elementu [**Card Header**](./card-header).
+Pre viac informácií o použití Card Controls sa presuňte do dokumentácie elementu [**Card Header**](./card-header.md).
 :::
 
 

@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-This element is for use in [Card Header.](./card-header) to display buttons to perform various card-related actions.
+This element is for use in [Card Header.](./card-header.md) to display buttons to perform various card-related actions.
 
 :::note Note
 For more information on using Card Controls, navigate to the [**Card Header**] element documentation(./card-header).

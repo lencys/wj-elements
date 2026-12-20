@@ -1,0 +1,80 @@
+main {
+    max-width: 68rem;
+    margin: auto;
+    padding: clamp(0.5rem, 3vw, 2.5rem);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--wje-spacing-medium);
+    padding: var(--wje-spacing-small) 0 var(--wje-spacing-large);
+}
+
+header strong {
+    color: var(--wje-color-primary-10);
+}
+
+h1 {
+    display: block;
+    margin: 0;
+    font-weight: var(--wje-font-weight-semibold);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--wje-color-contrast-10);
+}
+
+section {
+    overflow: auto;
+    border: 1px solid var(--wje-border-color);
+    border-radius: var(--wje-border-radius-2x-large);
+    background: radial-gradient(var(--wje-color-contrast-3) 1px, transparent 1px) center / 18px 18px
+        var(--wje-color-contrast-1);
+}
+
+#chart {
+    display: block;
+    min-width: max-content;
+    padding: clamp(2rem, 5vw, 4rem) 0;
+    --wje-orgchart-height-line: 0px;
+    --wje-orgchart-item-width: clamp(9.25rem, 23vw, 13.5rem);
+    --wje-orgchart-item-height-line: 1.5rem;
+    --wje-orgchart-item-expander-size: 1.25rem;
+    --wje-border-color: var(--wje-color-contrast-5);
+    --wje-card-border-color: var(--wje-color-contrast-3);
+    --wje-card-shadow: var(--wje-shadow-small);
+    --wje-orgchart-item-hover-background: var(--wje-color-primary-1);
+    --wje-orgchart-item-hover-border: 1px solid var(--wje-color-primary-5);
+}
+
+wje-orgchart[slot='child'] {
+    --wje-orgchart-height-line: 2rem;
+}
+
+wje-orgchart-item::part(expander) {
+    font-size: var(--wje-font-size);
+}
+
+.person {
+    display: flex;
+    gap: var(--wje-spacing-small);
+    align-items: center;
+    text-align: left;
+    padding: var(--wje-spacing-medium);
+    overflow-wrap: anywhere;
+}
+
+small {
+    display: block;
+    color: var(--wje-color-contrast-7);
+}
+
+@media (max-width: 992px) {
+    .person {
+        flex-direction: column;
+        gap: var(--wje-spacing-2x-small);
+        padding: var(--wje-spacing-small) var(--wje-spacing-3x-small);
+        text-align: center;
+    }
+}

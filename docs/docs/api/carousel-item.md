@@ -21,10 +21,10 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Element Carousel Item je komponent navrhnutý na použitie v rámci elementu [Carousel](./card-header).
+Element Carousel Item je komponent navrhnutý na použitie v rámci elementu [Carousel](./carousel.md).
 
 :::note Poznámka
-Pre viac informácií o použití Card Title sa presuňte do dokumentácie elementu [**Carousel**](./carousel)
+Pre viac informácií o použití Card Title sa presuňte do dokumentácie elementu [**Carousel**](./carousel.md)
 :::
 
 

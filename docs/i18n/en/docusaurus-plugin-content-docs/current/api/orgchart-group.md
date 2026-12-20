@@ -17,7 +17,7 @@ import Slots from '@ionic-internal/component-api/v1-sk/orgchart/slots.md';
   />
 </head>
 
-The `OrgChartGroup` component is used to group [OrgChartItem](./orgchart-item) items in the [OrgChart](./orgchart) organizational structure.
+The `OrgChartGroup` component is used to group [OrgChartItem](./orgchart-item.md) items in the [OrgChart](./orgchart.md) organizational structure.
 
 For more information on using OrgChartItem, go to the [**OrgChart**] element documentation page(./orgchart).
 

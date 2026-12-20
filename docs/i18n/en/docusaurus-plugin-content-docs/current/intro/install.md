@@ -1,51 +1,70 @@
 ---
-title: Installing WebJET Elements
+title: Installation with npm or a CDN
+description: Install wj-elements with npm or load it from a CDN. Copy a working HTML example and configure the asset path for icons and images.
 sidebar_label: Installation
 ---
 
-<head>
-  <title>How to get WebJET Elements for your project</title>
-  <meta
-    name="description"
-    content="Nainštalujte WebJET Elements cez npm alebo ho načítajte cez CDN vrátane odporúčaných CSS súborov a nastavenia base path pre assety."
-  />
-</head>
+If you already use Vite, webpack or Rollup, install the package with npm. To try it in a standalone HTML file, use the [CDN example](#cdn).
 
-You can use WebJET Elements in two main ways:
+## Install with npm
 
-- **via npm** - recommended for applications with bundler (Vite, webpack, Rollup),
-- **via CDN** - suitable for prototypes, simple integrations or static sites.
-
-## Installing with npm
-
-You install the package into the project using npm:
-
-Make sure you have Node.js installed on your computer before proceeding. To set up the environment for Elements, see [these instructions](environment.md).
+With [Node.js and npm](environment.md) installed, run this command in your project directory.
 
 ```shell
-$ npm install wj-elements
+npm install wj-elements
 ```
 
-Then import the component bundles and styles into the application:
+In version 0.12.0 the full bundle registers its translations as soon as it loads. Add the following script to the page head **before** your module script. It preserves any existing translation map. Set the page language to `en-gb` or `sk-sk` to use the bundled translations.
+
+```html
+<script>window.translations ??= new Map();</script>
+```
+
+Import the components, light theme and shared styles in your application entry file.
 
 ```js
 import 'wj-elements';
-import 'wj-elements/style.css';
 import 'wj-elements/light.css';
-
-// Optional: if you want to use the built-in dark theme
-import 'wj-elements/dark.css';
+import 'wj-elements/style.css';
 ```
 
-### Minimum example of use
+Add a button to your HTML. Importing the library registers the `wje-button` tag in the browser.
 
 ```html
-<wje-button>Confirm</wje-button>
+<wje-button color="primary">Confirm</wje-button>
 ```
 
-### Assets and base path
+To include the [dark theme](../theming/basics.md), add `import 'wj-elements/dark.css';`.
 
-Some parts of the library load assets relative to the base path of the library. If you copy the contents of `dist/` to a custom location in your application, set the base path explicitly:
+## Load from a CDN {#cdn}
+
+Save this example as `index.html` and open it in a browser with an internet connection. You should see the same button as in the npm example.
+
+```html
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WJ Elements</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css" />
+    <script>window.translations ??= new Map();</script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+  </head>
+  <body>
+    <wje-button color="primary">Confirm</wje-button>
+  </body>
+</html>
+```
+
+When upgrading, change the version in all three URLs. The CDN file `styles.css` corresponds to the npm import `wj-elements/style.css`.
+
+## Icons and other assets
+
+When you load the library from a CDN, it finds its assets relative to the module URL. To override that path, add the `data-base-path` attribute to the `script` tag.
+
+If you host the assets yourself, copy the package’s `dist/assets` directory to your web server. For example, if you serve it at `/vendor/wj-elements/dist/assets/`, set the base path to its parent directory in your application entry file.
 
 ```js
 import { setBasePath } from 'wj-elements';
@@ -53,33 +72,4 @@ import { setBasePath } from 'wj-elements';
 setBasePath('/vendor/wj-elements/dist');
 ```
 
-This setting is especially useful when working with icons or components that load files from `dist/assets`. This includes the default `wje-img` loader, which is loaded from `/vendor/wj-elements/dist/assets/img/image-loader.gif` with the configuration above. Deploy the `dist/assets` directory together with the modules.
-
-## Installation with CDN
-
-If you don't want to use the bundler, you can load the ready build directly from the CDN.
-
-It is recommended to load:
-
-- the main module `wje-master.js`,
-- basic styles `styles.css`,
-- light theme `light.css`,
-- or even `dark.css` if you want to toggle the dark mode.
-
-```html
-<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/"></script>
-<script
-  type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/wje-master.js"
-></script>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/styles.css"
-/>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/light.css"
-/>
-```
-
-The `data-base-path` attribute helps the library to correctly locate internal assets in the CDN build.
+The library uses this path for icons and for the default loading animation of `wje-img`, which in this example is served at `/vendor/wj-elements/dist/assets/img/image-loader.gif`.

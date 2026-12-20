@@ -21,6 +21,6 @@ After installation, proceed as follows:
 
 ## Recommended beginnings
 
-- Basic package setup and integration: [Installing WebJET Elements](./install)
-- Preparing the environment and toolchain: [Configuring the environment](./environment)
+- Basic package setup and integration: [Installing WebJET Elements](./install.md)
+- Preparing the environment and toolchain: [Configuring the environment](./environment.md)
 - Migration Planning Component Catalog: [Components](/components)

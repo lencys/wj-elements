@@ -17,9 +17,9 @@ import Slots from '@ionic-internal/component-api/v1-sk/orgchart/slots.md';
   />
 </head>
 
-Komponent `OrgChartGroup` slúži na zoskupovanie položiek [OrgChartItem](./orgchart-item) v organizačnej štruktúre [OrgChart](./orgchart).
+Komponent `OrgChartGroup` slúži na zoskupovanie položiek [OrgChartItem](./orgchart-item.md) v organizačnej štruktúre [OrgChart](./orgchart.md).
 
-Pre viac informácií o použití OrgChartItem prejdite na stránku dokumentácie elementu [**OrgChart**](./orgchart).
+Pre viac informácií o použití OrgChartItem prejdite na stránku dokumentácie elementu [**OrgChart**](./orgchart.md).
 
 
 ## Kedy použiť

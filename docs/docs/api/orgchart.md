@@ -1,44 +1,34 @@
 ---
-title: 'OrgChart'
+title: OrgChart
+description: Vytvorte organizačnú štruktúru z HTML alebo dát vo formáte JSON. Zoskupte zamestnancov do tímov a zobrazte oddelenie aj bez vedúceho.
 ---
 
 import Props from '@ionic-internal/component-api/v1-sk/orgchart/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/orgchart/events.md';
 import Methods from '@ionic-internal/component-api/v1-sk/orgchart/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/orgchart/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/orgchart/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/orgchart/slots.md';
 
-<head>
-  <title>OrgChart | OrgChart</title>
-  <meta
-    name="description"
-    content="API dokumentácia pre wje-orgchart vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
-  />
-</head>
-
-Komponent `OrgChart` spolu s [OrgChartItem](./orgchart-item) a [OrgChartGroup](./orgchart-group) slúžia na zobrazenie organizačnej štruktúry.
-OrgChart komponent môže byť použitý na zobrazenie hierarchických vzťahov medzi rôznymi entitami v organizácii.
+`wje-orgchart` rozmiestni karty v strome a prepojí ich spojnicami. Kartu človeka alebo oddelenia vytvoríte pomocou [OrgChartItem](./orgchart-item.md). Viacero kariet môžete spojiť do tímu pomocou [OrgChartGroup](./orgchart-group.md).
 
 ## Základné použitie
 
-Ukážka predstavuje organizačný strom v jeho základnej podobe, aby bolo jasné, ako sa skladajú uzly a skupiny.
+Do položky `wje-orgchart-item` vložte ďalší `wje-orgchart` so `slot="child"`. Jeho položky sa zobrazia pod rodičom. Kliknutím na mínus pod kartou **A** zbalíte vetvu s položkami **A1** a **A2**.
 
 import Basic from '@site/static/usage/v1/orgchart/basic/index.md';
 
 <Basic />
 
-## Vytvorenie org. štruktúry pomocou dát v JSON formáte
+## Organizačná štruktúra z JSON dát {#vytvorenie-org-štruktúry-pomocou-dát-v-json-formáte}
 
-Pomocou JSON formátu môžete definovať uzly, ich vlastnosti a prepojenia medzi nimi. Tento prístup umožňuje dynamické generovanie organizačnej štruktúry na základe údajov z databázy alebo iných zdrojov.
+V ukážke vytvára JavaScript pre každú osobu kartu s menom (`name`) a pozíciou (`role`). Z poľa `reports` zostaví vetvu priamych podriadených. Tlačidlami **Design** a **Engineering** vyberiete tím podľa poľa `team`. Možnosť **All teams** zobrazí celý strom.
 
-import JSON from '@site/static/usage/v1/orgchart/json/index.md';
+[Otvoriť ukážku](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html) · [Upraviť súbor team.json v StackBlitzi](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json)
 
-<JSON />
+import JsonExample from '@site/static/usage/v1/orgchart/json/index.md';
+
+<JsonExample />
 
 ## Skupiny
 
-Použitím elementu [OrgChartGroup](./orgchart-group) je možné zoskupiť viacero uzlov do jedného celku. Môžete ich použiť na zobrazenie tímov alebo oddelení v rámci organizačnej štruktúry.
+Vložte členov tímu do `wje-orgchart-group`. V ukážke zdieľajú **B1** a **B2** jednu skupinu, kým **B3** má vlastnú vetvu. Atribútom `title` môžete skupine pridať nadpis.
 
 import Group from '@site/static/usage/v1/orgchart/group/index.md';
 
@@ -46,9 +36,7 @@ import Group from '@site/static/usage/v1/orgchart/group/index.md';
 
 ## Virtuálne uzly
 
-Ak dátový model obsahuje entitu, ktorá má podriadené položky, ale nemá sa zobraziť ako samostatná karta, použite `wje-orgchart-item virtual`.
-Vnorený `wje-orgchart` môže mať atribút `flat`, aby nepridal ďalší vstupný spacing a deti ostali vizuálne na rovnakej úrovni.
-Tento vzor je vhodný napríklad pre oddelenia bez vedúceho, kde chcete zobraziť iba skupinu používateľov alebo pododdelenia.
+Ak oddelenie nemá vedúceho, označte jeho položku atribútom `virtual`. Zachováte vetvu bez prázdnej karty a ovládania na zbalenie. Atribút `flat` na vnorenom strome odstráni hornú spojnicu aj medzeru, ktorú by zaberala.
 
 ```html
 <wje-orgchart-item virtual>
@@ -60,40 +48,37 @@ Tento vzor je vhodný napríklad pre oddelenia bez vedúceho, kde chcete zobrazi
 </wje-orgchart-item>
 ```
 
-## Line
+## Spojnice {#line}
 
-Ukážka sa sústreďuje na spojnice medzi uzlami, takže je lepšie vidieť, ako strom komunikuje nadradenosť a vzťahy.
+V ukážke vedie od karty **A** jedna spojnica ku skupine **Team**. Samostatnú vetvu pre každého člena vytvoríte vložením jeho položky priamo do vnoreného stromu.
 
 import Line from '@site/static/usage/v1/orgchart/line/index.md';
 
 <Line />
 
-## Controls
+## Ovládanie stromu {#controls}
 
-Ukážka pridáva ovládacie prvky na prácu so stromom, napríklad pri väčšom množstve uzlov alebo širšej štruktúre.
+Do vyhľadávania zadajte ID `b2` a kliknite na lupu. Skript ukážky nájde a vycentruje príslušnú kartu. Posúvanie, zmenu mierky a vyhľadávanie zabezpečuje JavaScript v ukážke.
 
 import Controls from '@site/static/usage/v1/orgchart/controls/index.md';
 
 <Controls />
 
-
 ## Kedy použiť
 
-Použite `wje-orgchart`, keď používateľ potrebuje orientáciu v aplikácii alebo prechod medzi stavmi/obrazovkami.
+Organizačný strom použite, keď chcete ukázať, kto vedie tím a komu sa jednotliví členovia zodpovedajú.
 
 ## Kedy nepoužiť
 
-Nepoužívajte viac paralelných navigačných vzorov, ktoré si navzájom konkurujú.
+Ak používatelia potrebujú najmä vyhľadať kontakt podľa mena, vhodnejší je adresár s vyhľadávaním.
 
 ## Prístupnosť
 
-Zabezpečte jasné active/selected stavy, predvídateľné poradie tabulátora a pomenovanie ovládacích prvkov.
+Pomenujte strom pomocou `aria-label`. Na kartách uveďte meno a pozíciu aj ako text. Ak pridáte filtre, overte, že sa dajú ovládať klávesnicou.
 
 ## Odporúčané postupy
 
-- Držte URL a UI stav v synchronizácii, aby bola navigácia reprodukovateľná.
-- Používajte konzistentné názvoslovie položiek naprieč menu, breadcrumbom a tabmi.
-- Pri hlbokých štruktúrach pridajte pomocný kontext (breadcrumb, nadpis, ikony).
+Pri veľkom počte tímov umožnite používateľom zobraziť len vybrané oddelenie. Na úzkej obrazovke nechajte priestor na vodorovné posúvanie stromu.
 
 ## Atribúty a vlastnosti
 
@@ -101,7 +86,7 @@ Zabezpečte jasné active/selected stavy, predvídateľné poradie tabulátora a
 
 ## Udalosti
 
-<Events />
+Samotný strom nevysiela vlastné udalosti. Kliknutie na kartu spracujte cez `wje-orgchart-item:click` a kliknutie na skupinu cez `wje-orgchart-group:click`.
 
 ## Metódy
 
@@ -109,12 +94,12 @@ Zabezpečte jasné active/selected stavy, predvídateľné poradie tabulátora a
 
 ## CSS tieňové časti
 
-<Parts />
+Selektor `wje-orgchart::part(native)` sprístupňuje vnútorný kontajner, ktorý rozmiestňuje položky v riadku.
 
 ## CSS vlastné premenné
 
-<CustomProps />
+Premenná `--wje-orgchart-height-line` určuje výšku hornej spojnice. Šírku kariet nastavíte pomocou `--wje-orgchart-item-width`.
 
 ## Sloty
 
-<Slots />
+Do predvoleného slotu stromu vložte položky alebo skupiny. Pomenovaný slot `child` patrí položke `wje-orgchart-item` a slúži na vnorenie ďalšej úrovne.

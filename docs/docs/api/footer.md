@@ -32,7 +32,7 @@ import Basic from '@site/static/usage/v1/footer/basic/index.md';
 <Basic />
 
 :::note
-Pre informácie o použití **Footer** elementu sa presuňte do dokumentácie [**Layoutu**](./layout).
+Pre informácie o použití **Footer** elementu sa presuňte do dokumentácie [**Layoutu**](./layout.md).
 :::
 
 

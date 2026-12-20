@@ -5,6 +5,16 @@ docs-cards {
   grid-gap: 1.35rem;
 }
 
+docs-cards.getting-started {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  docs-cards.getting-started {
+    grid-template-columns: 1fr;
+  }
+}
+
 docs-cards > docs-card {
   font-size: inherit;
   max-width: none;

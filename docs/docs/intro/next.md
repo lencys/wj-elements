@@ -21,6 +21,6 @@ Po inštalácii pokračujte týmto postupom:
 
 ## Odporúčané začiatky
 
-- Základné nastavenie a integrácia balíka: [Inštalácia WebJET Elements](./install)
-- Príprava prostredia a toolchain: [Konfigurácia prostredia](./environment)
+- Základné nastavenie a integrácia balíka: [Inštalácia WebJET Elements](./install.md)
+- Príprava prostredia a toolchain: [Konfigurácia prostredia](./environment.md)
 - Katalóg komponentov pre plánovanie migrácie: [Komponenty](/components)

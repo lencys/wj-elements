@@ -1,44 +1,34 @@
 ---
-title: 'OrgChart'
+title: OrgChart
+description: Build an organization chart with Web Components using HTML or JSON data. Group employees into teams, filter departments and show teams without a manager.
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/orgchart/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/orgchart/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/orgchart/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/orgchart/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/orgchart/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/orgchart/slots.md';
+import Props from '@ionic-internal/component-api/v1/orgchart/props.md';
+import Methods from '@ionic-internal/component-api/v1/orgchart/methods.md';
 
-<head>
-  <title>OrgChart | OrgChart</title>
-  <meta
-    name="description"
-    content="API dokumentácia pre wje-orgchart vrátane odporúčaného použitia, atribútov, udalostí, metód, možností štýlovania a slotov."
-  />
-</head>
-
-The `OrgChart` component along with [OrgChartItem](./orgchart-item) and [OrgChartGroup](./orgchart-group) are used to display the organizational structure.
-OrgChart komponent môže byť použitý na zobrazenie hierarchických vzťahov medzi rôznymi entitami v organizácii.
+`wje-orgchart` arranges cards in a tree and draws the lines between them. Use [OrgChartItem](./orgchart-item.md) for a person or department and [OrgChartGroup](./orgchart-group.md) to group cards into a team.
 
 ## Basic use
 
-The sample presents the organization tree in its basic form to make it clear how nodes and groups are composed.
+Place a nested `wje-orgchart` with `slot="child"` inside a `wje-orgchart-item`. Its items appear below the parent. Click the minus sign below **A** to collapse the branch containing **A1** and **A2**.
 
 import Basic from '@site/static/usage/v1/orgchart/basic/index.md';
 
 <Basic />
 
-## Creating an org. structure using JSON data
+## Build an org chart from JSON {#creating-an-org-structure-using-json-data}
 
-Using JSON format, you can define nodes, their properties, and the links between them. This approach allows dynamic generation of the organizational structure based on data from the database or other sources.
+The example uses JavaScript to create a card for each person’s `name` and `role`. It builds a branch for their direct reports from the `reports` array. Select **Design** or **Engineering** to filter by the `team` field. Select **All teams** to restore the full chart.
 
-import JSON from '@site/static/usage/v1/orgchart/json/index.md';
+[View live demo](https://elements.webjet.sk/usage/v1/orgchart/json/demo.html) · [Edit team.json in StackBlitz](https://stackblitz.com/github/lencys/wj-elements/tree/main/examples/orgchart?file=team.json)
 
-<JSON />
+import JsonExample from '@site/static/usage/v1/orgchart/json/index.md';
+
+<JsonExample />
 
 ## Groups
 
-Using the [OrgChartGroup](./orgchart-group) element, it is possible to group multiple nodes into a single entity. You can use them to show teams or departments within an organizational structure.
+Place team members inside a `wje-orgchart-group`. In the example, **B1** and **B2** share a group while **B3** has its own branch. Add the `title` attribute to give the group a heading.
 
 import Group from '@site/static/usage/v1/orgchart/group/index.md';
 
@@ -46,9 +36,7 @@ import Group from '@site/static/usage/v1/orgchart/group/index.md';
 
 ## Virtual nodes
 
-When the data model contains an entity that has children but should not render as its own card, use `wje-orgchart-item virtual`.
-The nested `wje-orgchart` can use the `flat` attribute so it does not add another incoming connector spacing and its children stay visually on the same level.
-This pattern is useful for departments without a manager, where only the user group or child departments should be visible.
+For a department without a manager, use `virtual` on its item to keep the branch without displaying an empty card or an expand control. Add `flat` to the nested chart to remove the incoming line and the space it would occupy.
 
 ```html
 <wje-orgchart-item virtual>
@@ -60,9 +48,9 @@ This pattern is useful for departments without a manager, where only the user gr
 </wje-orgchart-item>
 ```
 
-## Line
+## Connector lines {#line}
 
-The demonstration focuses on the links between nodes, so it is better to see how the tree communicates superiority and relationships.
+A single line connects **A** to the **Team** group. To give each member a separate branch, place their item directly inside the nested chart.
 
 import Line from '@site/static/usage/v1/orgchart/line/index.md';
 
@@ -70,7 +58,7 @@ import Line from '@site/static/usage/v1/orgchart/line/index.md';
 
 ## Controls
 
-The demo adds controls for working with the tree, for example, with a larger number of nodes or a wider structure.
+Enter the ID `b2` in the search field and click the magnifying glass to center the matching card. The example uses its own JavaScript to handle search, panning and zooming.
 
 import Controls from '@site/static/usage/v1/orgchart/controls/index.md';
 
@@ -78,21 +66,19 @@ import Controls from '@site/static/usage/v1/orgchart/controls/index.md';
 
 ## When to use
 
-Use `wje-orgchart` when the user needs to navigate the application or transition between states/screens.
+Use an org chart to show who leads each team and who reports to whom.
 
 ## When not to use
 
-Do not use multiple parallel navigation patterns that compete with each other.
+If people mainly need to look up contact details by name, a searchable directory is a better fit.
 
 ## Accessibility
 
-Provide clear active/selected states, predictable tab order, and naming of controls.
+Give the chart an accessible name with `aria-label`. Show each person’s name and role as text. If you add filters, check that people can use them with a keyboard.
 
 ## Recommended practices
 
-- Keep the URL and UI state in sync to make the navigation reproducible.
-- Use consistent item terminology across menus, breadcrumb and tabs.
-- For deep structures, add auxiliary context (breadcrumb, title, icons).
+For large organizations, let users focus on one department at a time. Allow horizontal scrolling on narrow screens.
 
 ## Attributes and properties
 
@@ -100,20 +86,20 @@ Provide clear active/selected states, predictable tab order, and naming of contr
 
 ## Events
 
-<Events />
+The chart itself emits no custom events. Listen for `wje-orgchart-item:click` on individual cards and `wje-orgchart-group:click` on groups.
 
-## Metódy
+## Methods {#metódy}
 
 <Methods />
 
 ## CSS shadow parts
 
-<Parts />
+Use `wje-orgchart::part(native)` to style the inner container that arranges items in a row.
 
-## CSS custom variables
+## CSS custom properties {#css-custom-variables}
 
-<CustomProps />
+Use `--wje-orgchart-height-line` to set the height of the incoming line and `--wje-orgchart-item-width` to set the card width.
 
-## Sloty
+## Slots {#sloty}
 
-<Slots />
+Place items or groups in the chart’s default slot. The `child` slot belongs to `wje-orgchart-item` and accepts a nested chart for the next level.

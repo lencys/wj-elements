@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The **Column** (column) component is a basic building block of [Grid](./grid) and allows you to arrange content horizontally and adjust its layout based on screen size. It is used by adding it to the inside of the [Row](./row) element.
+The **Column** (column) component is a basic building block of [Grid](./grid.md) and allows you to arrange content horizontally and adjust its layout based on screen size. It is used by adding it to the inside of the [Row](./row.md) element.
 
 :::note Note
 

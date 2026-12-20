@@ -18,7 +18,7 @@ import Slots from '@ionic-internal/component-api/v1-sk/orgchart-item/slots.md';
 </head>
 
 The OrgChartItem component is used to display a single item in the organizational structure.
-It can contain different types of nodes and links between them. This component is part of the [OrgChart](./orgchart) component, which is used to display the entire organizational structure.
+It can contain different types of nodes and links between them. This component is part of the [OrgChart](./orgchart.md) component, which is used to display the entire organizational structure.
 
 For more information on using OrgChartItem, go to the [**OrgChart**] element documentation page(./orgchart).
 

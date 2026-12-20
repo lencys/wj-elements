@@ -5,7 +5,7 @@ const VERSIONS_JSON = [];
 const BASE_URL = '';
 
 module.exports = {
-  title: 'Dokumentácia WJ Elements',
+  title: 'WJ Elements',
   tagline:
     'WebJET Elementy sú modernou sadou nástrojov používateľského rozhrania využívajúca silu web komponentov, ktorá je určená na zjednodušenie vývoja webových aplikácií.',
   url: 'https://elements.webjet.sk',
@@ -66,15 +66,15 @@ module.exports = {
   ],
   /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
   themeConfig: {
+    image: 'https://elements.webjet.sk/img/wj-elements-preview.png',
     metadata: [
-      { name: 'og:image', content: 'https://elements.webjet.sk/img/webjet-elements.svg' },
       {
-        name: 'og:type',
+        property: 'og:type',
         content: 'website',
       },
       {
-        name: 'og:site_name',
-        content: 'WebJET Elements Docs',
+        property: 'og:site_name',
+        content: 'WJ Elements',
       },
     ],
     colorMode: {

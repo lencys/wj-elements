@@ -37,7 +37,7 @@ import Disabled from '@site/static/usage/v1/reorder/disabled/index.md';
 
 ## Rukoväť pre ťahanie
 
-Pridaním elementu do slotu `handle` položky [**ReorderItem**](./reorder-item), môžete definovať špecifickú oblasť, ktorá bude slúžiť ako rukoväť pre ťahanie a preusporiadanie položiek. Toto umožňuje používateľom intuitívnejšie interakcie pri zmene poradia položiek.
+Pridaním elementu do slotu `handle` položky [**ReorderItem**](./reorder-item.md), môžete definovať špecifickú oblasť, ktorá bude slúžiť ako rukoväť pre ťahanie a preusporiadanie položiek. Toto umožňuje používateľom intuitívnejšie interakcie pri zmene poradia položiek.
 
 import Handle from '@site/static/usage/v1/reorder/handle/index.md';
 

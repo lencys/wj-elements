@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The Carousel Item element is a component designed to be used within the [Carousel](./card-header) element.
+The Carousel Item element is a component designed to be used within the [Carousel](./carousel.md) element.
 
 :::note Note
 For more information on using Card Title, navigate to the [**Carousel**] element documentation(./carousel)

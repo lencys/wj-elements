@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The MenuItem is a child of the [Menu.](./menu) element and represents a navigation item within it. It can display a submenu with additional navigation items and also allows icons to be displayed.
+The MenuItem is a child of the [Menu.](./menu.md) element and represents a navigation item within it. It can display a submenu with additional navigation items and also allows icons to be displayed.
 For examples of using MenuItem, go to the [**Menu**] element documentation page(./menu).
 
 ## Basic use

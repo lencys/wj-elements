@@ -1,51 +1,70 @@
 ---
-title: Inštalácia WebJET Elements
+title: Inštalácia cez npm alebo CDN
+description: Nainštalujte wj-elements cez npm alebo načítajte knižnicu z CDN. Skopírujte si funkčný príklad s tlačidlom a nastavte cestu k ikonám.
 sidebar_label: Inštalácia
 ---
 
-<head>
-  <title>Ako získať WebJET Elements pre svoj projekt</title>
-  <meta
-    name="description"
-    content="Nainštalujte WebJET Elements cez npm alebo ho načítajte cez CDN vrátane odporúčaných CSS súborov a nastavenia base path pre assety."
-  />
-</head>
+Ak už používate Vite, webpack alebo Rollup, nainštalujte si balík cez npm. Na vyskúšanie v samostatnom HTML súbore stačí [ukážka s CDN](#cdn).
 
-WebJET Elements môžete používať dvoma hlavnými spôsobmi:
+## Inštalácia cez npm
 
-- **cez npm** – odporúčané pre aplikácie s bundlerom (Vite, webpack, Rollup),
-- **cez CDN** – vhodné pre prototypy, jednoduché integrácie alebo statické stránky.
-
-## Inštalácia s npm
-
-Balík nainštalujete do projektu pomocou npm:
-
-Pred pokračovaním sa uistite, že máte v počítači nainštalovaný Node.js. Ak chcete nastaviť prostredie pre Elements, pozrite si [tieto pokyny](environment.md).
+Po [nastavení Node.js a npm](environment.md) spustite v priečinku projektu inštalačný príkaz.
 
 ```shell
-$ npm install wj-elements
+npm install wj-elements
 ```
 
-Potom do aplikácie naimportujte bundle komponentov a štýly:
+Pri načítaní celej knižnice vo verzii 0.12.0 sa hneď registrujú preklady. Nasledujúci skript vložte do hlavičky stránky **pred** načítaním modulu. Ak mapa prekladov už existuje, skript ju zachová. Pre vstavané preklady nastavte jazyk stránky na `sk-sk` alebo `en-gb`.
+
+```html
+<script>window.translations ??= new Map();</script>
+```
+
+Vo vstupnom súbore aplikácie načítajte komponenty, svetlú tému a spoločné štýly.
 
 ```js
 import 'wj-elements';
-import 'wj-elements/style.css';
 import 'wj-elements/light.css';
-
-// Voliteľné: ak chcete používať zabudovaný tmavý motív
-import 'wj-elements/dark.css';
+import 'wj-elements/style.css';
 ```
 
-### Minimálny príklad použitia
+Do HTML pridajte tlačidlo. Import knižnice zaregistruje značku `wje-button` v prehliadači.
 
 ```html
-<wje-button>Potvrdiť</wje-button>
+<wje-button color="primary">Potvrdiť</wje-button>
 ```
 
-### Assety a base path
+Ak chcete použiť aj [tmavú tému](../theming/basics.md), pridajte `import 'wj-elements/dark.css';`.
 
-Niektoré časti knižnice načítavajú assety relatívne voči base path knižnice. Ak vo vašej aplikácii kopírujete obsah `dist/` na vlastné miesto, nastavte base path explicitne:
+## Načítanie z CDN {#cdn}
+
+Uložte nasledujúci príklad ako `index.html` a otvorte ho v prehliadači s pripojením na internet. Zobrazí sa rovnaké tlačidlo ako v príklade s npm.
+
+```html
+<!doctype html>
+<html lang="sk-sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WJ Elements</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css" />
+    <script>window.translations ??= new Map();</script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+  </head>
+  <body>
+    <wje-button color="primary">Potvrdiť</wje-button>
+  </body>
+</html>
+```
+
+Pri aktualizácii zmeňte verziu vo všetkých troch adresách. Súbor `styles.css` na CDN zodpovedá importu `wj-elements/style.css` cez npm.
+
+## Ikony a ďalšie súbory
+
+Pri načítaní z CDN knižnica odvodí cestu k súborom z adresy modulu. Ak chcete nastaviť inú cestu, pridajte na značku `script` atribút `data-base-path`.
+
+Ak súbory hostujete sami, skopírujte priečinok `dist/assets` z balíka na webový server. Ak je dostupný na adrese `/vendor/wj-elements/dist/assets/`, vo vstupnom súbore aplikácie nastavte cestu k nadradenému priečinku.
 
 ```js
 import { setBasePath } from 'wj-elements';
@@ -53,33 +72,4 @@ import { setBasePath } from 'wj-elements';
 setBasePath('/vendor/wj-elements/dist');
 ```
 
-Takéto nastavenie je užitočné najmä pri práci s ikonami alebo komponentmi, ktoré načítavajú súbory z `dist/assets`. Patrí sem aj predvolený loader komponentu `wje-img`, ktorý sa pri uvedenom nastavení načíta z `/vendor/wj-elements/dist/assets/img/image-loader.gif`. Spolu s modulmi preto nasaďte aj adresár `dist/assets`.
-
-## Inštalácia s CDN
-
-Ak nechcete používať bundler, môžete načítať pripravený build priamo z CDN.
-
-Odporúčané je načítať:
-
-- hlavný modul `wje-master.js`,
-- základné štýly `styles.css`,
-- svetlú tému `light.css`,
-- prípadne aj `dark.css`, ak chcete prepínať tmavý režim.
-
-```html
-<script data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/"></script>
-<script
-  type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/wje-master.js"
-></script>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/styles.css"
-/>
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/wj-elements@0.4.1/dist/light.css"
-/>
-```
-
-Atribút `data-base-path` pomáha knižnici správne nájsť interné assety v CDN builde.
+Z tejto cesty sa načítavajú napríklad ikony a animácia načítavania obrázka `/vendor/wj-elements/dist/assets/img/image-loader.gif` pre `wje-img`.

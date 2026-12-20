@@ -37,7 +37,7 @@ import Disabled from '@site/static/usage/v1/reorder/disabled/index.md';
 
 ## Handle for pulling
 
-By adding an item to the `handle` slot of the [**ReorderItem**](./reorder-item) item, you can define a specific area that will serve as a handle for dragging and rearranging items. This allows users to interact more intuitively when reordering items.
+By adding an item to the `handle` slot of the [**ReorderItem**](./reorder-item.md) item, you can define a specific area that will serve as a handle for dragging and rearranging items. This allows users to interact more intuitively when reordering items.
 
 import Handle from '@site/static/usage/v1/reorder/handle/index.md';
 

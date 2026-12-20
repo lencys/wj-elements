@@ -23,7 +23,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 The Option element represents the various options within the [Select] component(./select). It is similar to the standard HTML select element and allows users to make one or more selections based on the configuration of the `select` component. These elements can be dynamically populated and are designed to work seamlessly with the wje-select component's custom logic, including features such as multiple selection and custom styling.
 
-For information on using Option, navigate to the [Select.](./select) element documentation.
+For information on using Option, navigate to the [Select.](./select.md) element documentation.
 
 ## When to use
 

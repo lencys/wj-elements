@@ -21,10 +21,10 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Element Card Title je komponent navrhnutý na použitie v rámci elementu [Card Header](./card-header) a zobrazuje názov karty, čím používateľovi umožňuje rýchlo identifikovať jej predmet alebo obsah.
+Element Card Title je komponent navrhnutý na použitie v rámci elementu [Card Header](./card-header.md) a zobrazuje názov karty, čím používateľovi umožňuje rýchlo identifikovať jej predmet alebo obsah.
 
 :::note Poznámka
-Pre viac informácií o použití Card Title sa presuňte do dokumentácie elementu [**Card**](./card).
+Pre viac informácií o použití Card Title sa presuňte do dokumentácie elementu [**Card**](./card.md).
 :::
 
 

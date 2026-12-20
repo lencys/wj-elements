@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The menu element is used to display the navigation. It is hidden by default and is displayed by adding the `active` attribute, for example, when a button is clicked. The [MenuItem](./menu-item) and [MenuLabel](./menu-label) elements are designed specifically for use in Menus.
+The menu element is used to display the navigation. It is hidden by default and is displayed by adding the `active` attribute, for example, when a button is clicked. The [MenuItem](./menu-item.md) and [MenuLabel](./menu-label.md) elements are designed specifically for use in Menus.
 
 ## Basic usage
 

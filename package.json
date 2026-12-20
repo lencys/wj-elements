@@ -1,17 +1,21 @@
 {
   "name": "wj-elements",
-  "description": "WebJET Elements is a modern set of user interface tools harnessing the power of web components designed to simplify web application development.",
+  "description": "90+ native Web Components for business apps and admin dashboards. Build forms, org charts and Kanban boards with plain JavaScript, React or Vue.",
   "version": "0.12.0",
-  "homepage": "https://github.com/lencys/wj-elements",
+  "homepage": "https://elements.webjet.sk/en/",
   "author": "Lukáš Ondrejček <lukas.ondrejcek@gmail.com>",
   "license": "MIT",
   "customElements": "dist/custom-elements.json",
   "keywords": [
-    "Web Components",
-    "Custom Elements",
-    "UI Components",
-    "Components",
-    "Elements"
+    "web-components",
+    "custom-elements",
+    "ui-components",
+    "design-system",
+    "component-library",
+    "shadow-dom",
+    "org-chart",
+    "kanban",
+    "microfrontends"
   ],
   "repository": {
     "type": "git",

@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-**WebJET Elements** umožňuje jednoducho skladať rozvrhnutie stránky pomocou piatich základných stavebných blokov: [Container](./container), [Header](./header), [Main](./main), [Aside](./aside) a [Footer](./footer). Pri komplexnejších stránkach ich môžete kombinovať aj so systémom [Grid](./grid).
+**WebJET Elements** umožňuje jednoducho skladať rozvrhnutie stránky pomocou piatich základných stavebných blokov: [Container](./container.md), [Header](./header.md), [Main](./main.md), [Aside](./aside.md) a [Footer](./footer.md). Pri komplexnejších stránkach ich môžete kombinovať aj so systémom [Grid](./grid.md).
 
 ## Príklady použitia
 

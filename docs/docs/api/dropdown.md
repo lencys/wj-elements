@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Dropdown element slúži na zobrazenie kontextového menu po kliknutí na tlačidlo. Umožňuje používateľovi zvoliť jednu z preddefinovaných možností. Obsahuje element [Button](./button), ktorý funguje ako aktivátor a element [Menu](./menu) s obsahom v podobe jednotlivých položiek [MenuItem.](./menu-item).
+Dropdown element slúži na zobrazenie kontextového menu po kliknutí na tlačidlo. Umožňuje používateľovi zvoliť jednu z preddefinovaných možností. Obsahuje element [Button](./button.md), ktorý funguje ako aktivátor a element [Menu](./menu.md) s obsahom v podobe jednotlivých položiek [MenuItem.](./menu-item.md).
 
 ## Základné použitie
 

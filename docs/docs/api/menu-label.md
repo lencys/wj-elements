@@ -21,8 +21,8 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-MenuLabel je podriadený elementu [Menu.](./menu) a môže predstavovať napríklad aj popisný text pre navigačné položky.
-Pre príklady použitia MenuLabel prejdite na stránku dokumentácie elementu [**Menu**](./menu).
+MenuLabel je podriadený elementu [Menu.](./menu.md) a môže predstavovať napríklad aj popisný text pre navigačné položky.
+Pre príklady použitia MenuLabel prejdite na stránku dokumentácie elementu [**Menu**](./menu.md).
 
 
 ## Kedy použiť

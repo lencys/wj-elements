@@ -18,9 +18,9 @@ import Slots from '@ionic-internal/component-api/v1-sk/orgchart-item/slots.md';
 </head>
 
 Komponent OrgChartItem slúži na zobrazenie jednej položky v organizačnej štruktúre.
-Môže obsahovať rôzne typy uzlov a prepojenia medzi nimi. Tento komponent je súčasťou [OrgChart](./orgchart) komponentu, ktorý slúži na zobrazenie celej organizačnej štruktúry.
+Môže obsahovať rôzne typy uzlov a prepojenia medzi nimi. Tento komponent je súčasťou [OrgChart](./orgchart.md) komponentu, ktorý slúži na zobrazenie celej organizačnej štruktúry.
 
-Pre viac informácií o použití OrgChartItem prejdite na stránku dokumentácie elementu [**OrgChart**](./orgchart).
+Pre viac informácií o použití OrgChartItem prejdite na stránku dokumentácie elementu [**OrgChart**](./orgchart.md).
 
 ## Virtuálny uzol
 

@@ -1,0 +1,24 @@
+{
+    "name": "Maya Chen",
+    "role": "Founder",
+    "reports": [
+        {
+            "team": "design",
+            "name": "Nina Park",
+            "role": "Design lead",
+            "reports": [
+                { "name": "Leo King", "role": "Designer" },
+                { "name": "Eva Rossi", "role": "Researcher" }
+            ]
+        },
+        {
+            "team": "engineering",
+            "name": "Sam Rivera",
+            "role": "Engineering lead",
+            "reports": [
+                { "name": "Alex Wu", "role": "Developer" },
+                { "name": "Iris Patel", "role": "QA engineer" }
+            ]
+        }
+    ]
+}
