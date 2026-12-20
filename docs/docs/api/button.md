@@ -80,6 +80,18 @@ import Fill from '@site/static/usage/v1/button/fill/index.md';
 
 <Fill />
 
+## Otvorenie odkazu na novej karte
+
+S atribútom `href` vykreslí komponent odkaz. V tejto ukážke otvorí `target="_blank"` dokumentáciu na novej karte a `rel="noreferrer"` zabráni odoslaniu adresy pôvodnej stránky. Komponent pridá na vnútorný odkaz aj `noopener`, ak chýba.
+
+```html
+<wje-button href="https://help.webjet.net" target="_blank" rel="noreferrer" fill="link">
+  Dokumentácia ↗
+</wje-button>
+```
+
+Atribúty `target` a `rel` môžete meniť aj cez rovnomenné vlastnosti v JavaScripte. Hodnota `null` príslušný atribút odstráni. Bez `href` nemajú na tlačidlo vplyv.
+
 ## Veľkosť tlačidla
 
 Vlastnosť `size` určuje veľkosť tlačidla. Nastavením tejto vlastnosti sa zmení vnútorné odsadenie tlačidla.

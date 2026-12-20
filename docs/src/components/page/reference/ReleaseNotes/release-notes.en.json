@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.13.0 adds <code>target</code> and <code>rel</code> to links rendered by <code>wje-button href</code>. Changes made through JavaScript are reflected on the native link. With <code>target=&quot;_blank&quot;</code>, the component adds <code>noopener</code> if missing and preserves the other <code>rel</code> values.</p>",
+    "name": "v0.13.0",
+    "published_at": "December 20 2026",
+    "tag_name": "v0.13.0",
+    "type": "minor",
+    "version": "0.13.0"
+  },
+  {
     "body": "<p>WebJET Elements 0.12.0 fixes select footers, remote search, and scroll jumps after a click outside a menu. It also exposes a new CSS part for the tree toggle.</p><ul><li><code>wje-select portaled</code> moves the contents of the <code>footer</code> slot below the list of options. The original buttons work in the portal and return to their original position when the dropdown closes.</li><li>In remote search, a new query can supersede the initial request while the first page is loading.</li><li>Clicking a blank area of a layout container no longer moves focus to its first off-screen control. Custom controls derived from <code>WJElement</code> can opt in with <code>static delegatesFocus = true</code>.</li><li><code>wje-tree-item::part(toggle)</code> exposes the expand and collapse control for styling. The documentation example shows how to move it to the end of the row.</li></ul>",
     "name": "v0.12.0",
     "published_at": "November 21 2026",

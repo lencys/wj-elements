@@ -11,6 +11,9 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments WJElement
  * @attribute {string} label - Accessible name forwarded to the internal native button or link.
+ * @attribute {string} href - Render a native link to this URL instead of a button.
+ * @attribute {string} target - Browsing context for the link, such as _blank. Requires href.
+ * @attribute {string} rel - Space-separated link relationships. The native link includes noopener for _blank.
  * @dependency wje-icon
  * @slot - The button main content.
  * @slot icon - The button icon.
@@ -135,6 +138,34 @@ export default class Button extends WJElement {
      */
     get label() {
         return this.getAttribute('label');
+    }
+
+    /** @param {string|null} value Link target, or null to remove the attribute. */
+    set target(value) {
+        if (value === null || value === undefined) {
+            this.removeAttribute('target');
+        } else {
+            this.setAttribute('target', value);
+        }
+    }
+
+    /** @returns {string|null} The requested browsing context for the link. */
+    get target() {
+        return this.getAttribute('target');
+    }
+
+    /** @param {string|null} value Link relationships, or null to remove the attribute. */
+    set rel(value) {
+        if (value === null || value === undefined) {
+            this.removeAttribute('rel');
+        } else {
+            this.setAttribute('rel', value);
+        }
+    }
+
+    /** @returns {string|null} The link relationships specified on the host. */
+    get rel() {
+        return this.getAttribute('rel');
     }
 
     /**
@@ -292,10 +323,21 @@ export default class Button extends WJElement {
      * @returns {Array<string>} observedAttributes - The observed attributes array for the Button element.
      */
     static get observedAttributes() {
-        return ['disabled', 'color', 'value', 'active', 'href', 'toggle', 'label', 'aria-label'];
+        return ['disabled', 'color', 'value', 'active', 'href', 'target', 'rel', 'toggle', 'label', 'aria-label'];
     }
 
+    /**
+     * Update link metadata in place and pass other changes to the render lifecycle.
+     * @param {string} name Host attribute that triggered the update.
+     * @param {string|null} oldValue Previous value.
+     * @param {string|null} newValue Current value.
+     */
     attributeChangedCallback(name, oldValue, newValue) {
+        if (name === 'target' || name === 'rel') {
+            if (this.native?.localName === 'a') this.#syncLinkAttributes();
+            return;
+        }
+
         super.attributeChangedCallback?.(name, oldValue, newValue);
         if (['disabled', 'value', 'active', 'href', 'label', 'aria-label'].includes(name)) {
             this.syncAria?.();
@@ -351,6 +393,7 @@ export default class Button extends WJElement {
         this.native = native;
 
         if (this.hasAttribute('href')) {
+            this.#syncLinkAttributes();
             if (!this.disabled) {
                 native.setAttribute('href', this.getAttribute('href'));
             }
@@ -540,6 +583,29 @@ export default class Button extends WJElement {
 
         if (state !== this.getAttribute('value')) {
             this.setAttribute('value', state);
+        }
+    }
+
+    /**
+     * Forward link attributes, keeping the implicit noopener token off the host.
+     */
+    #syncLinkAttributes() {
+        const { native, target, rel } = this;
+
+        if (target === null) {
+            native.removeAttribute('target');
+        } else {
+            native.target = target;
+        }
+
+        if (rel === null) {
+            native.removeAttribute('rel');
+        } else {
+            native.rel = rel;
+        }
+
+        if (target?.toLowerCase() === '_blank' && ![...native.relList].some(token => token.toLowerCase() === 'noopener')) {
+            native.relList.add('noopener');
         }
     }
 

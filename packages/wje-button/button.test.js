@@ -41,6 +41,62 @@ describe('my-first-test', () => {
         expect(el.shadowRoot.querySelector('button')).not.to.exist;
     });
 
+    it('keeps link attributes off a regular button', async () => {
+        const el = await fixture(html`<wje-button target="_blank" rel="noreferrer">Save</wje-button>`);
+        const button = el.shadowRoot.querySelector('button');
+        expect(button.hasAttribute('target')).to.be.false;
+        expect(button.hasAttribute('rel')).to.be.false;
+    });
+
+    it('forwards the target and explicit relationships without duplicating noopener', async () => {
+        const el = await fixture(html`
+            <wje-button href="/help" target="_blank" rel="noopener noreferrer">Help</wje-button>
+        `);
+        const link = el.shadowRoot.querySelector('a');
+        expect(link.target).to.equal('_blank');
+        expect(link.rel).to.equal('noopener noreferrer');
+    });
+
+    it('adds noopener only on the native link and restores the requested rel when the target changes', async () => {
+        const el = await fixture(html`<wje-button href="/help" target="_blank">Help</wje-button>`);
+        const link = el.shadowRoot.querySelector('a');
+        expect(link.rel).to.equal('noopener');
+        expect(el.rel).to.be.null;
+
+        el.setAttribute('rel', 'nofollow');
+        expect(link.relList.contains('nofollow')).to.be.true;
+        expect(link.relList.contains('noopener')).to.be.true;
+        el.setAttribute('target', 'preview');
+        expect(el.target).to.equal('preview');
+        expect(link.target).to.equal('preview');
+        expect(link.rel).to.equal('nofollow');
+
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+        expect(link.hasAttribute('target')).to.be.false;
+        expect(link.hasAttribute('rel')).to.be.false;
+    });
+
+    it('reflects link properties and handles mixed-case keywords', async () => {
+        const el = await fixture(html`<wje-button href="/help">Help</wje-button>`);
+        const link = el.shadowRoot.querySelector('a');
+        expect(link.hasAttribute('target')).to.be.false;
+        expect(link.hasAttribute('rel')).to.be.false;
+
+        el.target = '_BLANK';
+        expect(el.getAttribute('target')).to.equal('_BLANK');
+        expect(link.rel).to.equal('noopener');
+        el.rel = 'NOOPENER noreferrer';
+        expect(el.getAttribute('rel')).to.equal('NOOPENER noreferrer');
+        expect(link.rel).to.equal('NOOPENER noreferrer');
+
+        el.rel = null;
+        expect(link.rel).to.equal('noopener');
+        el.target = null;
+        expect(link.hasAttribute('target')).to.be.false;
+        expect(link.hasAttribute('rel')).to.be.false;
+    });
+
     // Test pre overenie, že element vykresli v light DOM caret
     it('should have a caret present', async () => {
         const el = await fixture(html`
@@ -190,7 +246,7 @@ describe('my-first-test', () => {
     });
 
     it('disables the native link without exposing link navigation', async () => {
-        const el = await fixture(html`<wje-button href="some/path" disabled>Button Label</wje-button>`);
+        const el = await fixture(html`<wje-button href="some/path" target="_blank" disabled>Button Label</wje-button>`);
         await el.updateComplete;
 
         const native = el.shadowRoot.querySelector('a.native-button');
