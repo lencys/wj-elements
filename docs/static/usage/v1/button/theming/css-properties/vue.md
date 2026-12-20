@@ -3,15 +3,6 @@
   <wje-button id="custom">Custom</wje-button>
 </template>
 
-<script lang="ts">
-  import { Button } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button },
-  });
-</script>
-
 <style scoped>
   wje-button#custom {
     --wje-color-base: #000000;
