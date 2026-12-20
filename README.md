@@ -8,7 +8,9 @@ WJ Elements is a collection of 90+ native Web Components for business apps. We u
 
 ## Start with a complete admin dashboard
 
-[**Forma**](https://github.com/lencys/wj-elements-admin-dashboard) is a free store dashboard built with WJ Elements, JavaScript and Vite. Open a pending order, mark it as paid and watch the revenue chart change. Explore the customer and product directories, switch themes or export the filtered orders as CSV.
+[**Forma**](https://github.com/lencys/wj-elements-admin-dashboard) is a free store dashboard built with WJ Elements and plain JavaScript. [Download the ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip), extract it and open `index.html` in Chrome. The page loads WJ Elements 0.12.0 from a CDN, so all you need is an internet connection. No build step or local server required.
+
+Open the [Cove lounge chair](https://lencys.github.io/wj-elements-admin-dashboard/#/products/cove-lounge-chair) and select **Create promotion**. Set a 20% discount to see the price drop from $269 to $215.20. Then mark the chair's existing order **ORD-10427** as paid and watch revenue rise by the original $269.
 
 [![Forma store dashboard — revenue, sales channels and recent orders](https://raw.githubusercontent.com/lencys/wj-elements/main/docs/static/img/forma-dashboard.png)](https://lencys.github.io/wj-elements-admin-dashboard/)
 

@@ -1,43 +1,47 @@
 ---
 title: Forma – store admin dashboard template
-description: Start a free Web Components admin dashboard with WJ Elements. Explore revenue charts, orders, customers, products and CSV export.
+description: Download a free WJ Elements dashboard and open index.html in your browser. Try a product discount and see how a payment changes revenue.
 sidebar_label: Admin Dashboard
 image: /img/forma-dashboard.png
 ---
 
-Forma is a free starter built with plain JavaScript and Vite. It runs in your browser with sample data from a fictional homeware store.
+Forma is a free dashboard template for a fictional homeware store. It uses plain JavaScript and runs without a package install, build step or local server.
 
-[**Open the live demo**](https://lencys.github.io/wj-elements-admin-dashboard/) · [Use this template](https://github.com/lencys/wj-elements-admin-dashboard/generate) · [Edit in StackBlitz](https://stackblitz.com/github/lencys/wj-elements-admin-dashboard?file=src%2Fmain.js)
+[**Open the live demo**](https://lencys.github.io/wj-elements-admin-dashboard/) · [Use this template](https://github.com/lencys/wj-elements-admin-dashboard/generate)
 
 [![Forma dashboard with a revenue chart, sales channels and recent orders](/img/forma-dashboard.png)](https://lencys.github.io/wj-elements-admin-dashboard/)
 
-## See how a payment changes revenue
+## Run it from disk
 
-1. On **Overview**, note the total revenue for the last 30 days.
-2. Select **Pending** in the sidebar and click the row for **ORD-10427**.
-3. In the side panel, change the status to **Paid** and select **Save changes**.
+1. [Download the ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip) and extract the entire archive.
+2. Open `index.html` in Chrome from the extracted folder. You need an internet connection to load WJ Elements 0.12.0 from the CDN.
+3. In `index.html`, change the store name **Forma** next to the logo. Save the file and refresh the page.
+
+To publish the dashboard, copy the folder contents to any static host. Keep the directory structure intact.
+
+To start with one component, open the [discount slider](https://lencys.github.io/wj-elements-admin-dashboard/examples/discount.html). The entire example fits in [examples/discount.html](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/discount.html).
+
+## Put a chair on sale
+
+1. Under **Products**, open the [Cove lounge chair](https://lencys.github.io/wj-elements-admin-dashboard/#/products/cove-lounge-chair). Each product has its own URL thanks to [`wje-router`](../api/router.md).
+2. Select **Create promotion**. In the [dialog](../api/dialog.md), move the [slider](../api/slider.md) to 20%. The preview price drops from $269 to $215.20.
+3. Pick a [badge color](../api/color-picker.md). You can also [choose a photo](../api/file-upload.md). The image stays in your browser.
+4. Select **Save promotion**. A [`wje-toast`](../api/toast.md) confirms that the promotion is saved. The promotion stays in this tab and leaves existing orders unchanged.
+
+Under **Frequently asked questions**, click **What does a promotion change?** The [`wje-accordion`](../api/accordion.md) expands the answer right on the product page.
+
+## Check revenue after a payment
+
+1. On **Overview**, note total revenue for the last 30 days.
+2. Select **Pending** in the sidebar and click the row for **ORD-10427**. The customer ordered the chair at its original price.
+3. In the [side panel](../api/sliding-container.md), set the [payment status](../api/select.md) to **Paid** and select **Save changes**.
 4. Return to **Overview**. Revenue has increased by $269. Use **Reset demo** in the footer to restore the original data.
-
-The dashboard compares two periods of equal length. Only paid orders contribute to revenue. CSV exports respect your filters and sort order across all pages.
-
-## Run locally
-
-Use Node.js 24. If you created your own repository with **Use this template**, substitute its URL in the first command.
-
-```sh
-git clone https://github.com/lencys/wj-elements-admin-dashboard.git
-cd wj-elements-admin-dashboard
-npm ci
-npm run dev
-```
-
-Open the URL Vite prints. Run `npm test` to verify the calculations and exports. Run `npm run build` to prepare the `dist` directory for static hosting.
 
 ## Make it yours
 
-- [src/main.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/main.js) handles navigation and events. A row opens a [sliding panel](../api/sliding-container.md). A [select](../api/select.md) changes the payment status.
-- [src/views.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/views.js) combines HTML tables with [cards](../api/card.md) and [pagination](../api/pagination.md). The charts in `src/charts.js` use SVG.
-- [src/data.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/data.js) generates 180 days of orders. Amounts are in US cents. Replace both the data source and the local status storage when you connect your own API.
-- Change colors, layout and dark mode in [src/style.css](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/style.css) using [CSS variables](../theming/css-variables.md).
+- Edit the [product card](../api/card.md) and FAQ in [src/product.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/product.js).
+- [src/offer.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/offer.js) contains the promotion form and calculates the preview price.
+- [src/data.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/data.js) generates 180 days of orders. Amounts are in US cents.
+- Change colors and dark mode in [src/style.css](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/style.css) using [CSS variables](../theming/css-variables.md).
 
 [Source code and MIT license](https://github.com/lencys/wj-elements-admin-dashboard)
