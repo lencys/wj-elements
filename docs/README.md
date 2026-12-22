@@ -11,9 +11,9 @@ package keeps its own version. Add matching Slovak and English entries to
 The changelog renders those JSON files; `sync:release-notes` writes a different, legacy file and is not
 part of this workflow.
 
-Version **0.13.1** includes the menu links and keyboard navigation, form reset fixes,
-pending file removal and theme properties missing from the 0.13.0 npm package.
-It also preserves support for `target` and `rel` on button links from 0.13.0.
+Version **0.14.0** adds a select font size token and status icon, a disabled file picker
+with a customizable button, a tab overflow label and configurable pagination icons and ranges.
+The new options are opt-in.
 
 ## Build and verification
 
@@ -40,8 +40,11 @@ cd docs
 npx docusaurus serve --no-open
 ```
 
-Check `/api/menu-item`, `/api/file-upload`, `/api/radio-group`, `/api/input`, `/api/button`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
+Check `/api/select`, `/api/file-upload`, `/api/tab-group`, `/api/pagination`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
 
+- `/usage/v1/select/status-icon/demo.html` changes the field font size and shows a calendar next to the arrow.
+- `/usage/v1/tab-group/more-trigger/demo.html` uses a label and an icon for the overflow menu.
+- `/usage/v1/pagination/sibling-count/demo.html` reduces the visible range on narrow screens.
 - `/usage/v1/menu/megamenu/demo.html` combines links and a keyboard-operated submenu.
 - `/usage/v1/radio/form/demo.html` restores the selection and text with a form reset.
 - `/usage/v1/file-upload/queue/demo.html` lets you remove a pending file and select it again.
@@ -65,9 +68,9 @@ run `npm ci` and `npm run dev` from `examples/orgchart`.
 Confirm the release date in both release-note files and check that the working tree contains the
 intended source revision. Build, run the tests and review the package dry run. Commit the release
 changes and use `npm pack` to prepare a tarball from the verified checkout. Publish that exact file
-with `npm publish ./wj-elements-0.13.1.tgz`. Compare its integrity with `npm view wj-elements@0.13.1 dist.integrity`.
+with `npm publish ./wj-elements-0.14.0.tgz`. Compare its integrity with `npm view wj-elements@0.14.0 dist.integrity`.
 
-Tag the release as `v0.13.1` and publish the corresponding GitHub release notes. Deploy the
+Tag the release as `v0.14.0` and publish the corresponding GitHub release notes. Deploy the
 documentation through the existing hosting workflow after the package is available, so versioned
 CDN examples resolve correctly. Check the [IDSK theme](https://lencys.github.io/wj-elements-idsk/#podnet)
 with the pinned release before updating the live template.

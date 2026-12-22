@@ -14,7 +14,7 @@ With [Node.js and npm](environment.md) installed, run this command in your proje
 npm install wj-elements
 ```
 
-In version 0.13.1 the full bundle registers its translations as soon as it loads. Add the following script to the page head **before** your module script. It preserves any existing translation map. Set the page language to `en-gb` or `sk-sk` to use the bundled translations.
+In version 0.14.0 the full bundle registers its translations as soon as it loads. Add the following script to the page head **before** your module script. It preserves any existing translation map. Set the page language to `en-gb` or `sk-sk` to use the bundled translations.
 
 ```html
 <script>window.translations ??= new Map();</script>
@@ -47,10 +47,10 @@ Save this example as `index.html` and open it in a browser with an internet conn
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WJ Elements</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/light.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/light.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css" />
     <script>window.translations ??= new Map();</script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/wje-master.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js"></script>
   </head>
   <body>
     <wje-button color="primary">Confirm</wje-button>

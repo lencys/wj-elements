@@ -14,7 +14,7 @@ Po [nastavení Node.js a npm](environment.md) spustite v priečinku projektu in�
 npm install wj-elements
 ```
 
-Pri načítaní celej knižnice vo verzii 0.13.1 sa hneď registrujú preklady. Nasledujúci skript vložte do hlavičky stránky **pred** načítaním modulu. Ak mapa prekladov už existuje, skript ju zachová. Pre vstavané preklady nastavte jazyk stránky na `sk-sk` alebo `en-gb`.
+Pri načítaní celej knižnice vo verzii 0.14.0 sa hneď registrujú preklady. Nasledujúci skript vložte do hlavičky stránky **pred** načítaním modulu. Ak mapa prekladov už existuje, skript ju zachová. Pre vstavané preklady nastavte jazyk stránky na `sk-sk` alebo `en-gb`.
 
 ```html
 <script>window.translations ??= new Map();</script>
@@ -47,10 +47,10 @@ Uložte nasledujúci príklad ako `index.html` a otvorte ho v prehliadači s pri
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WJ Elements</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/light.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/light.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css" />
     <script>window.translations ??= new Map();</script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/wje-master.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js"></script>
   </head>
   <body>
     <wje-button color="primary">Potvrdiť</wje-button>

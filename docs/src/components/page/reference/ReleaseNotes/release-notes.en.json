@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.14.0 adds optional controls for four components. Existing markup keeps its default appearance.</p><ul><li><code>wje-select</code> uses <code>--wje-select-font-size</code> for the value and placeholder. The <code>status-icon</code> slot puts a field icon before the arrow. The expanded state now follows the popup.</li><li><code>wje-file-upload</code> supports <code>disabled</code> for selection and drop without clearing the queue. Use the <code>button</code> slot for text or an icon and <code>::part(upload-button-native)</code> for keyboard focus.</li><li><code>wje-tab-group</code> accepts a label and icon in <code>more-trigger</code>. The menu adapts to their width and keeps the selected panel.</li><li><code>wje-pagination</code> adds <code>previous-icon</code>, <code>next-icon</code> and <code>sibling-count</code>. The last page remains reachable for even <code>max-pages</code> values.</li></ul>",
+    "name": "v0.14.0",
+    "published_at": "December 22 2026",
+    "tag_name": "v0.14.0",
+    "type": "minor",
+    "version": "0.14.0"
+  },
+  {
     "body": "<p>WebJET Elements 0.13.1 restores the changes missing from the 0.13.0 npm package and retains support for <code>target</code> and <code>rel</code> on button links.</p><ul><li><code>wje-menu-item href</code> creates a native link. Arrow keys, Home and End move focus. Enter and Space activate an item. Escape closes the submenu. Set separate chevron angles for collapsed and expanded states.</li><li>Style the input value, padding, focus outline, required label marker, radio diameter, group heading and button typography with CSS custom properties. Defaults stay the same.</li><li>With <code>auto-process-files=&quot;false&quot;</code>, call <code>removeFile(file)</code> to remove a pending attachment and select it again. In-flight uploads continue.</li><li><code>form.reset()</code> restores initial values, selections and the character counter. It clears visible errors and keeps required fields subject to validation on the next submission.</li></ul>",
     "name": "v0.13.1",
     "published_at": "December 20 2026",
