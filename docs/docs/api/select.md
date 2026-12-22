@@ -53,6 +53,16 @@ import Clearable from '@site/static/usage/v1/select/clearable/index.md';
 
 <Clearable />
 
+## Ikona a veľkosť písma poľa
+
+Vložte `wje-icon` do slotu `status-icon` priamo vo `wje-select`. Vyberte deň a potom výber vymažte cez `clearable`. Kalendár zostane pred šípkou. Ak má ikona patriť iba ku konkrétnej možnosti, použite slot `end` vo `wje-option`.
+
+Premenná `--wje-select-font-size` nastavuje veľkosť vybranej hodnoty aj zástupného textu. Ukážka zvyšuje predvolených 14 px na 19 px.
+
+import StatusIcon from '@site/static/usage/v1/select/status-icon/index.md';
+
+<StatusIcon />
+
 ## Disabled
 
 Pridaním atribútu `disabled` zabránite používateľovi interagovať so Selectom.

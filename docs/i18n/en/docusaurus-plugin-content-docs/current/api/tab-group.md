@@ -2,18 +2,18 @@
 title: 'TabGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/tab-group/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/tab-group/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/tab-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/tab-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/tab-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/tab-group/slots.md';
+import Props from '@ionic-internal/component-api/v1/tab-group/props.md';
+import Events from '@ionic-internal/component-api/v1/tab-group/events.md';
+import Methods from '@ionic-internal/component-api/v1/tab-group/methods.md';
+import Parts from '@ionic-internal/component-api/v1/tab-group/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/tab-group/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/tab-group/slots.md';
 
 <head>
   <title>TabGroup | Tab-based navigation</title>
   <meta
     name="description"
-    content="TabGroup zobrazuje navigáciu založenú na záložkách, ktorá umožňuje používateľom prepínať sa a zobrazovať rôzne časti obsahu aplikácie bez potreby prechádzať na inú stránku."
+    content="Connect tabs to panels, position the tab bar and customize the menu button for tabs that do not fit."
   />
 </head>
 
@@ -21,24 +21,33 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-TabGroup displays a tab-based navigation that allows users to switch between and view different parts of the application's content without having to navigate to another page. It consists of individual tabs [Tab](tab.md) and [Panels](tab-panel.md), which when clicked display the contents of the tab.
-The TabGroup element supports multiple appearance variants using the `variant` attribute.
+`wje-tab-group` displays one panel at a time. Put each [tab](tab.md) in `slot="nav"`. Match its `panel` attribute to the `name` of its [panel](tab-panel.md).
 
 ## Basic usage
 
-The `Card` element has been used only for the purpose of this demonstration.
+The `active` attribute selects **Custom** initially. The `disabled` attribute prevents users from selecting **Disabled**.
 
 import Basic from '@site/static/usage/v1/tab-group/basic/index.md';
 
 <Basic />
 
-## Variants of tab placement
+## Overflow menu button
 
-By adding the `variant` property it is possible to change the location of the tabs. Supported values are `start`, `end` and `bottom`.
+With `top` or `bottom` placement, tabs that do not fit move into a menu. The menu button shows a dots icon by default. Use `slot="more-trigger"` to supply a text label and an optional icon. The group creates the button, so keep nested buttons and links out of the slot.
+
+Open **More** and choose **Team members**. When the tab bar or button label changes width, the group recalculates how many tabs fit and keeps the selected panel open.
+
+import MoreTrigger from '@site/static/usage/v1/tab-group/more-trigger/index.md';
+
+<MoreTrigger />
+
+## Tab placement
+
+The `variant` attribute positions the tab bar relative to the panel. Tabs appear above the panel by default (`top`).
 
 ### Start
 
-The preview aligns the tabs to the top, which is useful with a shorter number of tabs and a classic desktop layout.
+With `variant="start"`, tabs form a column to the left of the panel.
 
 import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
@@ -46,7 +55,7 @@ import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
 ### End
 
-The preview aligns the tabs to the end of the container, so you can see how the rhythm and visual of the entire navigation changes.
+With `variant="end"`, tabs form a column to the right of the panel.
 
 import End from '@site/static/usage/v1/tab-group/end/index.md';
 
@@ -54,35 +63,23 @@ import End from '@site/static/usage/v1/tab-group/end/index.md';
 
 ### Bottom
 
-The preview moves the tab navigation to the bottom edge, which is useful for mobile or app designs, for example.
+With `variant="bottom"`, tabs appear in a row below the panel.
 
 import Bottom from '@site/static/usage/v1/tab-group/bottom/index.md';
 
 <Bottom />
 
-## When to use
-
-Use `wje-tab-group` when the user needs to navigate the application or transition between states/screens.
-
-## When not to use
-
-Do not use multiple parallel navigation patterns that compete with each other.
-
 ## Accessibility
 
-Provide clear active/selected states, predictable tab order, and naming of controls.
-
-## Recommended practices
-
-- Keep the URL and UI state in sync to make the navigation reproducible.
-- Use consistent terminology for items across menus, breadcrumb and tabs.
-- For deep structures, add auxiliary context (breadcrumb, title, icons).
+Give the group a descriptive `aria-label`. If an icon only decorates the button label, add `aria-hidden="true"` to the icon.
 
 ## Attributes and properties
 
 <Props />
 
 ## Events
+
+The [tab](tab.md) emits `wje-tab:change` when clicked.
 
 <Events />
 

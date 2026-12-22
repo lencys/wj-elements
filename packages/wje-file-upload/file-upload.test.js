@@ -1,4 +1,5 @@
-import { expect, fixture, html, oneEvent } from '@open-wc/testing';
+import { expect, fixture, html, nextFrame, oneEvent } from '@open-wc/testing';
+import { sendKeys } from '@web/test-runner-commands';
 import sinon from 'sinon';
 import '../../dist/wje-file-upload.js';
 
@@ -55,6 +56,148 @@ describe('<wje-file-upload>', () => {
     const native = el.shadowRoot.querySelector('.native-file-upload');
     const button = native.querySelector('wje-button');
     expect(button.getAttribute('label')).to.equal('Upload files');
+  });
+
+  it('keeps the picker button, its accessible name and its slot when the label changes', async () => {
+    const el = await fixture(html`<wje-file-upload label="Choose a file"></wje-file-upload>`);
+    const button = el.button;
+    const slot = button.querySelector('slot[name="button"]');
+    await button.updateComplete;
+    expect(button.getAttribute('exportparts')).to.equal('native:upload-button-native');
+    expect(button.native.getAttribute('aria-label')).to.equal('Choose a file');
+    expect(slot.textContent).to.equal('Choose a file');
+
+    const content = document.createElement('span');
+    content.slot = 'button';
+    content.textContent = 'Attach a photo';
+    el.append(content);
+    el.removeAttribute('label');
+    await nextFrame();
+    expect(slot.assignedElements()).to.deep.equal([content]);
+    expect(button.native.hasAttribute('aria-label')).to.be.false;
+
+    el.label = 'Choose a photo';
+    expect(el.button).to.equal(button);
+    expect(slot.assignedElements()).to.deep.equal([content]);
+    expect(button.native.getAttribute('aria-label')).to.equal('Choose a photo');
+    content.remove();
+    el.removeAttribute('label');
+    await nextFrame();
+    const fallback = el.localizer.translate('wj.file.upload.button');
+    expect(slot.textContent).to.equal(fallback);
+    expect(button.native.getAttribute('aria-label')).to.equal(fallback);
+  });
+
+  it('uses the icon slot content inside one keyboard-operated picker and disables its native controls', async () => {
+    const el = await fixture(html`
+      <wje-file-upload disabled label="Add a photo">
+        <span slot="button" aria-hidden="true">+</span>
+      </wje-file-upload>
+    `);
+    const button = el.button;
+    await button.updateComplete;
+    const click = sinon.stub(el.fileInput, 'click');
+    expect(el.disabled).to.be.true;
+    expect(el.getAttribute('aria-disabled')).to.equal('true');
+    expect(el.fileInput.disabled).to.be.true;
+    expect(button.disabled).to.be.true;
+    expect(button.native.disabled).to.be.true;
+    expect(button.native.getAttribute('aria-label')).to.equal('Add a photo');
+    button.click();
+    el.focus();
+    expect(button.native.matches(':focus')).to.be.false;
+    expect(click.called).to.be.false;
+
+    el.disabled = false;
+    await nextFrame();
+    expect(el.hasAttribute('disabled')).to.be.false;
+    expect(el.getAttribute('aria-disabled')).to.equal('false');
+    expect(el.fileInput.disabled).to.be.false;
+    expect(button.native.disabled).to.be.false;
+    el.focus();
+    expect(button.native.matches(':focus')).to.be.true;
+    await sendKeys({ press: 'Enter' });
+    expect(click.calledOnce).to.be.true;
+    el.setAttribute('disabled', '');
+    expect(button.native.disabled).to.be.true;
+    expect(button.native.matches(':focus')).to.be.false;
+    button.click();
+    expect(click.calledOnce).to.be.true;
+  });
+
+  it('rejects drops, late input events and direct additions without duplicating handlers on re-enable', async () => {
+    const el = await fixture(html`<wje-file-upload auto-process-files="false" max-files="1"></wje-file-upload>`);
+    const input = el.fileInput;
+    const native = el.native;
+    const selected = sinon.spy();
+    const added = sinon.spy();
+    const error = sinon.spy();
+    el.addEventListener('wje-file-upload:files-selected', selected);
+    el.addEventListener('wje-file-upload:files-added', added);
+    el.addEventListener('wje-file-upload:error', error);
+    const file = new File(['a'], 'photo.png', { type: 'image/png' });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+
+    native.dispatchEvent(new Event('dragenter'));
+    native.dispatchEvent(new Event('dragenter'));
+    expect(native.classList.contains('highlight')).to.be.true;
+    el.disabled = true;
+    expect(el.hasAttribute('disabled')).to.be.true;
+    expect(native.classList.contains('highlight')).to.be.false;
+    native.dispatchEvent(new Event('dragenter'));
+    native.dispatchEvent(new Event('dragover'));
+    expect(native.classList.contains('highlight')).to.be.false;
+    const drop = new DragEvent('drop', { cancelable: true, dataTransfer: transfer });
+    native.dispatchEvent(drop);
+    expect(drop.defaultPrevented).to.be.true;
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change'));
+    expect(input.value).to.equal('');
+    el.addFilesToQueue([file]);
+    expect(el._queuedFiles).to.be.empty;
+    expect(selected.called || added.called || error.called).to.be.false;
+
+    el.removeAttribute('disabled');
+    el.disabled = true;
+    el.disabled = false;
+    await nextFrame();
+    expect(el.fileInput).to.equal(input);
+    native.dispatchEvent(new Event('dragenter'));
+    native.dispatchEvent(new Event('dragleave'));
+    expect(native.classList.contains('highlight')).to.be.false;
+    // Clearing the previous selection also clears the input's live FileList.
+    const reselected = new DataTransfer();
+    reselected.items.add(file);
+    input.files = reselected.files;
+    input.dispatchEvent(new Event('change'));
+    expect(selected.calledOnce).to.be.true;
+    expect(added.calledOnce).to.be.true;
+    expect(error.called).to.be.false;
+    expect(el._queuedFiles).to.deep.equal([file]);
+  });
+
+  it('supports a disabled drop-only picker while keeping queued files removable and uploadable', async () => {
+    const el = await fixture(html`
+      <wje-file-upload no-upload-button auto-process-files="false"></wje-file-upload>
+    `);
+    const first = new File(['a'], 'first.png', { type: 'image/png' });
+    const second = new File(['b'], 'second.png', { type: 'image/png' });
+    const removed = sinon.spy();
+    el.addEventListener('wje-file-upload:file-removed', removed);
+    el.uploadFunction = sinon.stub().resolves({ file: second });
+    el.addFilesToQueue([first, second]);
+
+    el.disabled = true;
+    el.native.dispatchEvent(new Event('drop', { cancelable: true }));
+    expect(el.fileInput.disabled).to.be.true;
+    expect(el.removeFile(first)).to.be.true;
+    expect(removed.calledOnce).to.be.true;
+    const uploaded = oneEventWithTimeout(el, 'wje-file-upload:files-uploaded');
+    el.uploadFiles();
+    await uploaded;
+    expect(el.uploadFunction.calledOnce).to.be.true;
+    expect(el.uploadedFiles[0].file).to.equal(second);
   });
 
   it('klik na tlačidlo vyvolá click na input[type=file]', async () => {

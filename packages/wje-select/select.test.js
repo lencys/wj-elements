@@ -1,4 +1,4 @@
-import { fixture, expect, assert, html, oneEvent } from '@open-wc/testing';
+import { fixture, expect, assert, html, oneEvent, waitUntil } from '@open-wc/testing';
 import '../translations/en-gb.js';
 import '../translations/sk-sk.js';
 
@@ -165,6 +165,66 @@ describe('<wje-select>', () => {
     expect(display.getAttribute('placeholder')).to.equal('Choose');
   });
 
+  it('applies the field font size to the placeholder and selected text', async () => {
+    const el = await fixture(html`
+      <wje-select placeholder="Choose" find>
+        ${checkTemplate()}
+        <wje-option value="sk">Slovakia</wje-option>
+      </wje-select>
+    `);
+    await el.updateComplete;
+    const text = el.shadowRoot.querySelector('[part~="selected-text"]');
+    const input = el.shadowRoot.querySelector('input[part="input"]');
+    expect(getComputedStyle(text, '::before').fontSize).to.equal('14px');
+
+    el.style.setProperty('--wje-select-font-size', '19px');
+    expect(text.hasAttribute('data-placeholder-visible')).to.equal(true);
+    expect(text.dataset.placeholder).to.equal('Choose');
+    expect(getComputedStyle(text, '::before').fontSize).to.equal('19px');
+    expect(getComputedStyle(input).fontSize).to.equal('19px');
+
+    el.selectOption('sk');
+    expect(text.textContent).to.equal('Slovakia');
+    expect(getComputedStyle(text).fontSize).to.equal('19px');
+
+    el.style.setProperty('--wje-select-font-size', '1.25em');
+    const wrapper = el.shadowRoot.querySelector('[part="input-wrapper"]');
+    expect(getComputedStyle(text).fontSize).to.equal(getComputedStyle(wrapper).fontSize);
+    expect(getComputedStyle(input).fontSize).to.equal(getComputedStyle(wrapper).fontSize);
+  });
+
+  it('keeps the field icon between the option end and arrow, even when clearing the value', async () => {
+    const el = await fixture(html`
+      <wje-select style="width: 240px" clearable value="sk">
+        ${checkTemplate()}
+        <wje-icon slot="status-icon" name="check" aria-hidden="true"></wje-icon>
+        <wje-option value="sk">Slovakia<wje-icon slot="end" name="flag"></wje-icon></wje-option>
+      </wje-select>
+    `);
+    await el.updateComplete;
+    const root = el.shadowRoot;
+    const icon = el.querySelector('[slot="status-icon"]');
+    const slot = root.querySelector('slot[name="status-icon"]');
+    expect(slot.assignedElements()).to.deep.equal([icon]);
+    expect(el.getAllOptions()).to.have.length(1);
+    await waitUntil(() => root.querySelector('.slot-end [slot="end"]'));
+    const clear = root.querySelector('[part="clear"]').getBoundingClientRect();
+    const end = root.querySelector('.slot-end').getBoundingClientRect();
+    const status = icon.getBoundingClientRect();
+    const arrow = root.querySelector('[slot="arrow"]').getBoundingClientRect();
+    expect(status.width).to.be.greaterThan(0);
+    expect(clear.right).to.be.at.most(end.left + 0.5);
+    expect(end.right).to.be.at.most(status.left + 0.5);
+    expect(status.right).to.be.at.most(arrow.left + 0.5);
+    expect(status.top + status.height / 2).to.be.closeTo(arrow.top + arrow.height / 2, 0.5);
+
+    el.clearSelections();
+    expect(root.querySelector('.slot-end').children).to.have.length(0);
+    expect(slot.assignedElements()).to.deep.equal([icon]);
+    icon.remove();
+    expect(slot.parentElement.getBoundingClientRect().width).to.equal(0);
+  });
+
   it('passes accessibility tests with color-contrast rule ignored', async () => {
     const el = await fixture(html`
       <wje-select label="Country" placeholder="Choose">
@@ -181,6 +241,25 @@ describe('<wje-select>', () => {
   });
 
   describe('aria', () => {
+    it('synchronizes aria-expanded with the select popup and ignores nested popup events', async () => {
+      const el = await fixture(html`
+        <wje-select label="Country">
+          ${checkTemplate()}
+          <wje-option value="sk">Slovakia</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+      const popup = el.shadowRoot.querySelector('wje-popup');
+      await popup.updateComplete;
+      expect(el.getAttribute('aria-expanded')).to.equal('false');
+      popup.show();
+      expect(el.getAttribute('aria-expanded')).to.equal('true');
+      el.querySelector('wje-option').dispatchEvent(new CustomEvent('wje-popup:hide', { bubbles: true, composed: true }));
+      expect(el.getAttribute('aria-expanded')).to.equal('true');
+      popup.hide();
+      expect(el.getAttribute('aria-expanded')).to.equal('false');
+    });
+
     it('sets combobox role on host and listbox role on list', async () => {
       const el = await fixture(html`
         <wje-select id="country" label="Country">
@@ -1197,6 +1276,16 @@ describe('<wje-select>', () => {
         expect(contentRect.right).to.be.at.most(removeRect.left + 0.5);
         expect(removeRect.right).to.be.at.most(chipRect.right + 0.5);
       });
+
+      const icon = document.createElement('wje-icon');
+      icon.slot = 'status-icon';
+      icon.setAttribute('name', 'check');
+      el.append(icon);
+      await icon.updateComplete;
+      const status = icon.getBoundingClientRect();
+      expect(clear.getBoundingClientRect().right).to.be.at.most(status.left + 0.5);
+      expect(status.right).to.be.at.most(arrowRect.left + 0.5);
+      expect(status.top + status.height / 2).to.be.closeTo(arrowRect.top + arrowRect.height / 2, 0.5);
     });
   });
 

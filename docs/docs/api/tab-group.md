@@ -21,24 +21,33 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-TabGroup zobrazuje navigáciu založenú na záložkách, ktorá umožňuje používateľom prepínať sa a zobrazovať rôzne časti obsahu aplikácie bez potreby prechádzať na inú stránku. Skladá sa z jednotlivých záložiek [Tab](tab.md) a [Panelov](tab-panel.md), ktoré po kliknutí na záložku zobrazia jej obsah.
-TabGroup element podporuje viacero variantov vzhľadu pomocou atribútu `variant`.
+`wje-tab-group` zobrazuje obsah jednej záložky naraz. Každú [záložku](tab.md) vložte do `slot="nav"`. Jej atribút `panel` musí zodpovedať atribútu `name` príslušného [panela](tab-panel.md).
 
 ## Základné použitie
 
-Element `Card` bol použitý len za účelom tejto ukážky.
+Záložka s atribútom `active` sa zobrazí ako prvá. V ukážke je to **Custom**. Záložku **Disabled** s atribútom `disabled` nemožno vybrať.
 
 import Basic from '@site/static/usage/v1/tab-group/basic/index.md';
 
 <Basic />
 
-## Varianty umiestnenia tabov
+## Tlačidlo pre ďalšie záložky
 
-Pridaním vlastnosti `variant` je možné zmeniť umiestnenie tabov. Podporované sú hodnoty `start`, `end` a `bottom`.
+Pri umiestnení `top` alebo `bottom` sa záložky, ktoré sa nezmestia do riadka, presunú do ponuky. Tlačidlo ponuky má predvolene ikonu troch bodiek. Do `slot="more-trigger"` môžete vložiť text a voliteľnú ikonu. Tlačidlo už vytvára komponent, preto do slotu nevkladajte ďalšie tlačidlo ani odkaz.
+
+Otvorte **More** a vyberte **Team members**. Pri zmene šírky navigácie alebo názvu tlačidla komponent prepočíta počet viditeľných záložiek a zachová vybraný panel.
+
+import MoreTrigger from '@site/static/usage/v1/tab-group/more-trigger/index.md';
+
+<MoreTrigger />
+
+## Umiestnenie záložiek
+
+Atribút `variant` určuje polohu záložiek vzhľadom na panel. Predvolene sú nad panelom (`top`).
 
 ### Start
 
-Ukážka zarovnáva taby na začiatok, čo je vhodné pri kratšom počte záložiek a klasickom desktopovom layoute.
+Pri `variant="start"` sú záložky v stĺpci vľavo od panela.
 
 import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
@@ -46,7 +55,7 @@ import Start from '@site/static/usage/v1/tab-group/start/index.md';
 
 ### End
 
-Ukážka zarovnáva taby na koniec kontajnera, takže je vidieť, ako sa mení rytmus a vizuál celej navigácie.
+Pri `variant="end"` sú záložky v stĺpci vpravo od panela.
 
 import End from '@site/static/usage/v1/tab-group/end/index.md';
 
@@ -54,36 +63,23 @@ import End from '@site/static/usage/v1/tab-group/end/index.md';
 
 ### Bottom
 
-Ukážka presúva tab navigation na spodnú hranu, čo sa hodí napríklad pre mobilné alebo aplikáciové vzory.
+Pri `variant="bottom"` je riadok záložiek pod panelom.
 
 import Bottom from '@site/static/usage/v1/tab-group/bottom/index.md';
 
 <Bottom />
 
-
-## Kedy použiť
-
-Použite `wje-tab-group`, keď používateľ potrebuje orientáciu v aplikácii alebo prechod medzi stavmi/obrazovkami.
-
-## Kedy nepoužiť
-
-Nepoužívajte viac paralelných navigačných vzorov, ktoré si navzájom konkurujú.
-
 ## Prístupnosť
 
-Zabezpečte jasné active/selected stavy, predvídateľné poradie tabulátora a pomenovanie ovládacích prvkov.
-
-## Odporúčané postupy
-
-- Držte URL a UI stav v synchronizácii, aby bola navigácia reprodukovateľná.
-- Používajte konzistentné názvoslovie položiek naprieč menu, breadcrumbom a tabmi.
-- Pri hlbokých štruktúrach pridajte pomocný kontext (breadcrumb, nadpis, ikony).
+Skupine dajte výstižný názov cez `aria-label`. Ak ikona iba dopĺňa text tlačidla, pridajte jej `aria-hidden="true"`.
 
 ## Atribúty a vlastnosti
 
 <Props />
 
 ## Udalosti
+
+Udalosť `wje-tab:change` pri kliknutí vysiela [záložka](tab.md).
 
 <Events />
 

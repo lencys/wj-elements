@@ -31,11 +31,13 @@ import Basic from '@site/static/usage/v1/file-upload/basic/index.md';
 
 <Basic />
 
+Slot `button` nahradí obsah existujúceho tlačidla. Vložte doň text alebo ikonu. Pri samotnej ikone nastavte prístupný názov cez `label`. Bez slotu sa zobrazí `label` alebo lokalizovaný text. Fokus tlačidla môžete upraviť cez `::part(upload-button-native):focus-visible`.
+
 ## Odstránenie pred odoslaním
 
-Vyskúšajte vybrať prílohu, odobrať ju a vybrať ju znova. Ukážka nič neodosiela. Pri `auto-process-files="false"` čaká komponent na volanie `uploadFiles()`.
+Po výbere jednej prílohy ukážka nastaví `upload.disabled = true`. Atribút `disabled` zablokuje výber, pretiahnutie aj pridávanie cez `addFilesToQueue()`. Existujúce prílohy zostanú v poradí. Pri `auto-process-files="false"` ich môžete odoslať cez `uploadFiles()`. Ukážka nič neodosiela.
 
-Tlačidlo **Remove** patrí ukážke. Metóde `removeFile(file)` odovzdá pôvodný objekt `File` z `event.detail[0]` udalosti `wje-file-upload:files-added`. Pri úspechu metóda vráti `true`, uvoľní miesto v limite `max-files` a vyšle `wje-file-upload:file-removed`. Ak súbor už nečaká v poradí, vráti `false`. Prebiehajúce ani dokončené nahrávanie tým neovplyvníte.
+Tlačidlo **Remove** patrí ukážke. Volá `removeFile(file)` s pôvodným objektom `File` z `event.detail[0]` udalosti `wje-file-upload:files-added`. Ak súbor ešte čaká, metóda vráti `true`, uvoľní miesto v limite `max-files` a vyšle `wje-file-upload:file-removed`. Ukážka potom nastaví `upload.disabled = false` a môžete vybrať rovnaký súbor znova. Pri už odosielanom alebo odoslanom súbore metóda vráti `false`.
 
 import Queue from '@site/static/usage/v1/file-upload/queue/index.md';
 

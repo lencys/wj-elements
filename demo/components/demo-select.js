@@ -39,6 +39,23 @@ template.innerHTML = `
       </div>
     </div>
     
+    <h2>Ikona a veľkosť písma poľa</h2>
+    <p class="description">
+      Vyberte deň a potom výber vymažte. Kalendár v slote <code>status-icon</code> zostane pred šípkou.
+      Premenná <code>--wje-select-font-size</code> nastavuje veľkosť zástupného textu aj vybraného dňa.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-select variant="standard" label="Termín návštevy" placeholder="Vyberte deň" clearable
+                    style="--wje-select-font-size: 19px; --wje-select-height: 48px;">
+          <wje-icon slot="status-icon" name="calendar" aria-hidden="true"></wje-icon>
+          <wje-option value="mon">Pondelok</wje-option>
+          <wje-option value="wed">Streda</wje-option>
+          <wje-option value="fri">Piatok</wje-option>
+        </wje-select>
+      </div>
+    </div>
+
     <!-- FOOTER -->
 
     <h2>Footer</h2>

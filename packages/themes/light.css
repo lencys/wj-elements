@@ -603,6 +603,7 @@
     --wje-select-options-border-radius: var(--wje-border-radius-medium);
     --wje-select-error-background-color: var(--wje-tooltip-background);
     --wje-select-error-color: var(--wje-tooltip-color);
+    --wje-select-font-size: 14px;
     --wje-select-line-height: 20px;
     --wje-select-color: var(--wje-color);
     --wje-select-margin-bottom: var(--wje-spacing-x-small);

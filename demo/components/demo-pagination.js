@@ -42,6 +42,22 @@ template.innerHTML = `<style>
       </div>
     </div>
     
+    <h2>Počet strán okolo aktuálnej stránky</h2>
+    <p class="description">
+      Na šiestej stránke vidíte aj piatu a siedmu. Atribút <span class="tok attr">sibling-count</span>
+      určuje, koľko čísel sa zobrazí na každej strane. Sloty
+      <span class="tok attr">previous-icon</span> a <span class="tok attr">next-icon</span>
+      menia ikony navigačných tlačidiel.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-pagination class="responsive-pagination" total-items="120" page-size="10" page="5" sibling-count="1">
+          <wje-icon slot="previous-icon" name="arrow-left"></wje-icon>
+          <wje-icon slot="next-icon" name="arrow-right"></wje-icon>
+        </wje-pagination>
+      </div>
+    </div>
+
     <!-- ROUND -->
 
     <h2>Round</h2>

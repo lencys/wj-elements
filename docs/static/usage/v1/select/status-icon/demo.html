@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-gb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select with a field icon</title>
+    <script src="../../common.js"></script>
+    <script type="module">
+      import { registerIconLibrary } from "/wje-elementy/wje-icon-library.js";
+
+      registerIconLibrary("default", {
+        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
+      });
+    </script>
+    <script type="module" src="/wje-elementy/wje-master.js"></script>
+    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/wje-elementy/light.css" />
+    <link rel="stylesheet" href="/wje-elementy/dark.css" />
+    <link rel="stylesheet" href="/wje-elementy/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content" style="min-width: 60%; margin-bottom: 20%">
+        <wje-select variant="standard" label="Appointment" placeholder="Choose a day" clearable
+                    style="--wje-select-font-size: 19px; --wje-select-height: 48px;">
+          <wje-icon slot="status-icon" name="calendar" aria-hidden="true"></wje-icon>
+          <wje-option value="mon">Monday</wje-option>
+          <wje-option value="wed">Wednesday</wje-option>
+          <wje-option value="fri">Friday</wje-option>
+        </wje-select>
+      </div>
+    </div>
+  </body>
+</html>

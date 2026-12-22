@@ -1053,6 +1053,8 @@ function describePropertySk(meta = {}) {
     'menu-item.disabled': 'Vypne aktiváciu položky a vynechá ju pri navigácii klávesnicou.',
     'file-upload.auto-process-files': 'Hodnota `"false"` ponechá súbory vo fronte do zavolania `uploadFiles()`.',
     'file-upload.max-files': 'Obmedzí počet čakajúcich, práve nahrávaných a nahratých súborov spolu.',
+    'file-upload.disabled': 'Zakáže pridávanie súborov cez tlačidlo, klávesnicu aj pretiahnutím. Zachová súbory vo fronte.',
+    'pagination.sibling-count': 'Počet čísel pred aktuálnou stránkou a za ňou. Má prednosť pred `max-pages`.',
     'accordion.multiple': 'Umožňuje mať rozbalených viac položiek accordionu naraz.',
     'accordion.index': 'Nastavuje index aktuálne aktívnej položky accordionu.',
     'accordion-item.color': 'Určuje významový farebný variant obalu accordion položky.',
@@ -1490,6 +1492,7 @@ function describePartEn(meta = {}) {
 
 function describePartSk(meta = {}) {
   const part = String(meta.name || 'časť');
+  if (part === 'upload-button-native') return 'Natívne tlačidlo výberu súborov vrátane stavu `:focus-visible`.';
   if (part === 'native') return 'Štýluje koreňovú shadow časť komponentu.';
   if (part === 'wrapper') return 'Štýluje obalovú shadow časť.';
   if (part === 'container') return 'Štýluje kontajnerovú shadow časť.';
@@ -1571,6 +1574,7 @@ function describeCssPropertySk(meta = {}) {
 
   const specific = {
     'button.--wje-button-font-weight': 'Hrúbka písma obsahu tlačidla. Predvolene ju dedí.',
+    'select.--wje-select-font-size': 'Veľkosť písma vybranej hodnoty a zástupného textu. Predvolená hodnota je 14 px.',
     'button.--wje-button-line-height': 'Výška riadka obsahu tlačidla. Predvolene normal.',
     'menu-item.--wje-menu-item-submenu-rotation': 'Uhol otočenia šípky podmenu. Predvolene smeruje doprava.',
     'menu-item.--wje-menu-item-submenu-rotation-expanded': 'Uhol šípky pri otvorenom podmenu. Predvolene zachová pôvodný smer.',
@@ -1680,7 +1684,12 @@ function describeSlotEn(meta = {}) {
 
 function describeSlotSk(meta = {}) {
   const key = String(meta.name || 'default').toLowerCase();
+  if (meta.componentTag === 'file-upload' && key === 'button') return 'Text alebo ikona vo vnútri tlačidla na výber súborov.';
   const map = {
+    'status-icon': 'Stavová ikona poľa pred šípkou rozbaľovacieho zoznamu.',
+    'more-trigger': 'Text a ikona tlačidla ponuky ďalších záložiek. Predvolene sa zobrazia tri bodky.',
+    'previous-icon': 'Ikona tlačidla na prechod na predchádzajúcu stránku.',
+    'next-icon': 'Ikona tlačidla na prechod na nasledujúcu stránku.',
     default: 'Predvolený slot pre hlavný obsah komponentu.',
     headline: 'Slot pre hlavný klikateľný obsah hlavičky.',
     description: 'Slot pre doplnkový popisný text.',

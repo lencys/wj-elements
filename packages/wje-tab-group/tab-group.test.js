@@ -1,22 +1,10 @@
-// javascript
 import sinon from 'sinon';
-import { expect, fixture, html } from '@open-wc/testing';
-
-// 1\) Stub ResizeObserver BEFORE importing the components
-let resizeCallback;
-
-class TestResizeObserver {
-    constructor(cb) {
-        resizeCallback = cb;
-    }
-    observe() {}
-    disconnect() {}
-}
-
-window.ResizeObserver = TestResizeObserver;
-
-// 2\) Now import bundles (they will see the stubbed ResizeObserver)
+import { expect, fixture, html, waitUntil } from '@open-wc/testing';
 import '../../dist/wje-element.js';
+import '../../dist/wje-button.js';
+import '../../dist/wje-dropdown.js';
+import '../../dist/wje-menu.js';
+import '../../dist/wje-popup.js';
 import '../../dist/wje-tab-group.js';
 import '../../dist/wje-tab.js';
 import '../../dist/wje-tab-panel.js';
@@ -24,7 +12,7 @@ import '../../dist/wje-tab-panel.js';
 const TabGroup = customElements.get('wje-tab-group');
 
 describe('Tab group', () => {
-    // 3\) Keep these stubs for the whole suite
+    // Measure overflow deterministically in this suite. The trigger tests use the real layout.
     before(() => {
         sinon.stub(TabGroup.prototype, 'afterDraw').callsFake(() => {});
         sinon.stub(TabGroup.prototype, 'setActiveTab').callsFake(() => {});
@@ -71,11 +59,6 @@ describe('Tab group', () => {
 
         el.initTabMetrics();
 
-        // explícitne simuluj "resize", ak sa logika naň spolieha
-        if (typeof resizeCallback === 'function') {
-            resizeCallback();
-        }
-
         await new Promise(resolve => requestAnimationFrame(resolve));
 
         return el;
@@ -102,6 +85,7 @@ describe('Tab group', () => {
 
         expect(el.getAttribute('role')).to.equal('tablist');
         expect(el.getAttribute('aria-orientation')).to.equal('vertical');
+        expect(el.shadowRoot.querySelector('slot[name="more-trigger"]')).to.equal(null);
     });
 
     it('moves overflowing tabs into more slot', async () => {
@@ -376,5 +360,59 @@ describe('Tab group', () => {
         const el = await fixture(html`<wje-tab panel="a" aria-label="Custom">Alpha</wje-tab>`);
         await el.updateComplete;
         expect(el.getAttribute('aria-label')).to.equal('Custom');
+    });
+});
+
+describe('Tab group overflow trigger', () => {
+    it('projects the custom label and icon into the existing button and restores dots when removed', async () => {
+        const group = await fixture(html`
+            <wje-tab-group variant="bottom" style="display:block; width:160px">
+                <span slot="more-trigger">More <wje-icon name="settings" aria-hidden="true"></wje-icon></span>
+                <wje-tab slot="nav" panel="home" style="flex:none; width:110px">Home</wje-tab>
+                <wje-tab slot="nav" panel="settings" style="flex:none; width:110px">Settings</wje-tab>
+                <wje-tab-panel name="home">Home panel</wje-tab-panel>
+                <wje-tab-panel name="settings">Settings panel</wje-tab-panel>
+            </wje-tab-group>
+        `);
+        await waitUntil(() => group.querySelector('wje-tab[slot="more"]'));
+        const label = group.querySelector('[slot="more-trigger"]');
+        const button = group.moreDropdown.querySelector('wje-button[slot="trigger"]');
+        const slot = button.querySelector('slot[name="more-trigger"]');
+        expect(slot.assignedElements()).to.deep.equal([label]);
+        label.click();
+        await waitUntil(() => button.getAttribute('aria-expanded') === 'true');
+        group.setActiveTab('settings');
+        expect(group.querySelector('wje-tab-panel[name="settings"]').classList.contains('active')).to.equal(true);
+        expect(label.querySelector('wje-icon').classList.contains('active')).to.equal(false);
+        group.setActiveTab('home');
+        expect(group.querySelectorAll('wje-tab.active')).to.have.length(1);
+        label.remove();
+        expect(slot.assignedElements({ flatten: true })[0].getAttribute('name')).to.equal('dots');
+    });
+
+    it('measures a resized trigger and the available width without losing the selected tab', async () => {
+        const group = await fixture(html`
+            <wje-tab-group variant="top" style="display:block; width:390px">
+                <span slot="more-trigger" style="display:inline-block; width:40px">More</span>
+                <wje-tab slot="nav" panel="a" style="flex:none; width:100px">A</wje-tab>
+                <wje-tab slot="nav" panel="b" style="flex:none; width:100px">B</wje-tab>
+                <wje-tab slot="nav" panel="c" style="flex:none; width:100px">C</wje-tab>
+                <wje-tab slot="nav" panel="d" style="flex:none; width:100px">D</wje-tab>
+                <wje-tab-panel name="c">Panel C</wje-tab-panel>
+            </wje-tab-group>
+        `);
+        await waitUntil(() => group.querySelectorAll('wje-tab[slot="more"]').length === 1);
+        group.setActiveTab('c');
+        const tab = group.querySelector('wje-tab[panel="c"]');
+        const trigger = group.querySelector('[slot="more-trigger"]');
+        trigger.style.width = '130px';
+        await waitUntil(() => tab.slot === 'more');
+        expect(group.moreDropdown.classList.contains('dropdown-active')).to.equal(true);
+        expect(tab.getAttribute('aria-selected')).to.equal('true');
+        group.style.width = '400px';
+        await waitUntil(() => group.moreDropdown.hidden);
+        expect(tab.slot).to.equal('nav');
+        expect(tab.getAttribute('aria-selected')).to.equal('true');
+        expect(group.querySelector('wje-tab-panel').classList.contains('active')).to.equal(true);
     });
 });

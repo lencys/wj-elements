@@ -35,6 +35,21 @@ import MaxPages from '@site/static/usage/v1/pagination/max-pages/index.md';
 
 <MaxPages />
 
+## Počet strán okolo aktuálnej stránky
+
+`sibling-count` určuje, koľko čísel sa zobrazí pred aktuálnou stránkou a za ňou.
+Prvá a posledná stránka zostávajú dostupné. Na začiatku a na konci sa rad čísel posunie.
+Hodnota `0` skryje susedné čísla v strede radu. Nastavením `siblingCount` na `null`
+obnovíte správanie podľa `max-pages`.
+
+Ukážka začína na šiestej stránke (`page="5"`). Pri zúžení okna zníži počet čísel
+na každej strane z dvoch na jedno. Sloty `previous-icon` a `next-icon` menia
+ikony tlačidiel a zachovávajú ich prístupné názvy.
+
+import SiblingCount from '@site/static/usage/v1/pagination/sibling-count/index.md';
+
+<SiblingCount />
+
 ## Round
 
 Ukážka mení tvar prvkov paginácie na okrúhly variant, čo ovplyvní celkový vizuálny charakter navigácie.

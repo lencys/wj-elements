@@ -1,8 +1,90 @@
-import { expect, fixture, aTimeout, oneEvent } from '@open-wc/testing';
+import { expect, fixture, aTimeout, oneEvent, waitUntil } from '@open-wc/testing';
 import '../../dist/wje-pagination.js';
 import { paginate } from './service/service.js';
 
 describe('Pagination Component', () => {
+    /**
+     * Reads the rendered page numbers and ellipses in navigation order.
+     * @param el Pagination element.
+     * @returns Visible range with gaps.
+     */
+    function visiblePages(el) {
+        const items = el.shadowRoot.querySelectorAll('[part~="page-number"], [part="dots"]');
+        return Array.from(items, item => item.textContent || '…').join(' ');
+    }
+
+    it('can change the number of siblings without changing the current page or emitting a page change', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="120" page-size="10" page="5" sibling-count="2"></wje-pagination>'
+        );
+        let changes = 0;
+        el.addEventListener('wje-pagination:page-change', () => changes++);
+        expect(el.siblingCount).to.equal(2);
+        expect(visiblePages(el)).to.equal('1 … 4 5 6 7 8 … 12');
+
+        el.siblingCount = 1;
+        await waitUntil(() => visiblePages(el) === '1 … 5 6 7 … 12');
+        expect(el.getAttribute('sibling-count')).to.equal('1');
+        expect(el.shadowRoot.querySelector('[aria-current="page"]').textContent).to.equal('6');
+        el.setAttribute('sibling-count', '0');
+        await waitUntil(() => visiblePages(el) === '1 … 6 … 12');
+        el.siblingCount = null;
+        await waitUntil(() => visiblePages(el) === '1 2 3 4 5 6 7 8 9 10 11 12');
+        expect(el.hasAttribute('sibling-count')).to.be.false;
+        expect(el.page).to.equal(5);
+        expect(changes).to.equal(0);
+    });
+
+    it('shifts the range at the edges and skips ellipses when all pages fit', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="120" page-size="10" sibling-count="1"></wje-pagination>'
+        );
+        expect(visiblePages(el)).to.equal('1 2 3 4 … 12');
+        el.page = 11;
+        await waitUntil(() => visiblePages(el) === '1 … 9 10 11 12');
+        expect(el.shadowRoot.querySelector('[aria-current="page"]').textContent).to.equal('12');
+        el.page = 0;
+        el.totalItems = 50;
+        await waitUntil(() => visiblePages(el) === '1 2 3 4 5');
+    });
+
+    it('uses max-pages for invalid sibling counts and keeps the last page for even max-pages', async () => {
+        const el = await fixture(
+            '<wje-pagination total-items="120" page-size="10" max-pages="4" page="4"></wje-pagination>'
+        );
+        expect(visiblePages(el)).to.equal('1 … 4 5 6 … 12');
+        el.page = 5;
+        await waitUntil(() => visiblePages(el) === '1 … 5 6 7 … 12');
+        for (const invalid of ['', '-1', '1.5', 'text']) {
+            el.setAttribute('sibling-count', invalid);
+            expect(el.siblingCount).to.equal(null);
+        }
+        expect(paginate(120, 6, 10, 1).pages).to.deep.equal([6]);
+    });
+
+    it('projects custom navigation icons and retains button labels, navigation and fallback icons', async () => {
+        const el = await fixture(`
+            <wje-pagination total-items="120" page-size="10" page="5" sibling-count="1">
+                <wje-icon slot="previous-icon" name="arrow-left"></wje-icon>
+                <wje-icon slot="next-icon" name="arrow-right"></wje-icon>
+            </wje-pagination>
+        `);
+        for (const [direction, fallback, page] of [['previous', 'chevron-left', 4], ['next', 'chevron-right', 5]]) {
+            const button = el.shadowRoot.querySelector(`[part~="${direction}-button"]`);
+            const slot = button.querySelector('slot');
+            const icon = el.querySelector(`[slot="${direction}-icon"]`);
+            expect(slot.assignedElements()).to.deep.equal([icon]);
+            expect(button.getAttribute('label')).to.equal(button.title);
+            const change = oneEvent(el, 'wje-pagination:page-change');
+            icon.click();
+            expect((await change).detail.page).to.equal(page);
+            await waitUntil(() => !button.isConnected);
+            icon.remove();
+            const currentSlot = el.shadowRoot.querySelector(`slot[name="${direction}-icon"]`);
+            expect(currentSlot.assignedElements({ flatten: true })[0].getAttribute('name')).to.equal(fallback);
+        }
+    });
+
     it('should set and get the page attribute correctly', async () => {
         const el = await fixture('<wje-pagination total-items="100" page="2"></wje-pagination>');
 

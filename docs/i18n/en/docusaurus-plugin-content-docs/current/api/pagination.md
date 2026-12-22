@@ -2,12 +2,12 @@
 title: 'Pagination'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/pagination/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/pagination/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/pagination/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/pagination/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/pagination/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/pagination/slots.md';
+import Props from '@ionic-internal/component-api/v1/pagination/props.md';
+import Events from '@ionic-internal/component-api/v1/pagination/events.md';
+import Methods from '@ionic-internal/component-api/v1/pagination/methods.md';
+import Parts from '@ionic-internal/component-api/v1/pagination/parts.md';
+import CustomProps from '@ionic-internal/component-api/v1/pagination/custom-props.md';
+import Slots from '@ionic-internal/component-api/v1/pagination/slots.md';
 
 <head>
   <title>Pagination | Pagination component in applications</title>
@@ -34,6 +34,21 @@ The preview limits the number of pages displayed at a time, so you can clearly s
 import MaxPages from '@site/static/usage/v1/pagination/max-pages/index.md';
 
 <MaxPages />
+
+## Pages around the current page
+
+`sibling-count` sets how many page numbers appear on each side of the current page.
+The first and last pages stay available. The range shifts near either end.
+Use `0` to hide adjacent numbers in the middle of the range. Set `siblingCount`
+to `null` to restore the `max-pages` behavior.
+
+This example starts on page six (`page="5"`). It reduces the count on each side
+from two to one in a narrow viewport. The `previous-icon` and `next-icon` slots
+change the icons while preserving the accessible button names.
+
+import SiblingCount from '@site/static/usage/v1/pagination/sibling-count/index.md';
+
+<SiblingCount />
 
 ## Round
 

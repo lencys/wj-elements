@@ -12,6 +12,14 @@ import Options from '../wje-options/options.js';
 import Checkbox from '../wje-checkbox/checkbox.js';
 import styles from './styles/styles.css?inline';
 
+/**
+ * @summary Selects one or more options from a list.
+ * @slot - Options or a remote options source.
+ * @slot status-icon - Optional field icon before the arrow, independent of the selected option.
+ * @slot footer - Content below the list of options.
+ * @slot error - Custom validation message.
+ * @cssproperty [--wje-select-font-size=14px] - Font size of the selected text and placeholder.
+ */
 export class Select extends FormAssociatedElement {
 	#defaultValues;
 	static _instanceId = 0;
@@ -651,6 +659,12 @@ export class Select extends FormAssociatedElement {
 		let slotEnd = document.createElement('div');
 		slotEnd.classList.add('slot-end');
 
+		const statusIcon = document.createElement('slot');
+		statusIcon.name = 'status-icon';
+		const trailing = document.createElement('div');
+		trailing.classList.add('trailing');
+		trailing.append(slotEnd, statusIcon);
+
 		let arrow = document.createElement('wje-icon');
 		arrow.setAttribute('name', 'chevron-down');
 		arrow.setAttribute('slot', 'arrow');
@@ -749,8 +763,7 @@ export class Select extends FormAssociatedElement {
 
 		if (this.hasAttribute('clearable')) inputWrapper.append(clear);
 
-		inputWrapper.appendChild(slotEnd);
-		inputWrapper.appendChild(arrow);
+		inputWrapper.append(trailing, arrow);
 
 		list.append(slot, emptyState);
 
@@ -893,8 +906,8 @@ export class Select extends FormAssociatedElement {
 		});
 
 		this.addEventListener('wje-option:change', this.optionChange);
-		event.addListener(this.popup, 'wje-popup:show', null, () => this.syncAria());
-		event.addListener(this.popup, 'wje-popup:hide', null, () => this.syncAria());
+		event.addListener(this.popup, 'wje-popup:show', null, this.#syncPopupState);
+		event.addListener(this.popup, 'wje-popup:hide', null, this.#syncPopupState);
 
 		this.addEventListener('invalid', (e) => {
 			this.invalid = true;
@@ -1458,6 +1471,15 @@ export class Select extends FormAssociatedElement {
 		this.#restorePortaledContent();
 		document.removeEventListener('mousedown', this.#onMenuItemClickCapture, true);
 	}
+
+	/**
+	 * The popup emits show and hide before updating its active attribute.
+	 * @param {CustomEvent} e The popup visibility event.
+	 */
+	#syncPopupState = (e) => {
+		if (e.target !== this.popup) return;
+		this.setAriaState({ expanded: e.type === 'wje-popup:show' });
+	};
 
 	/**
 	 * Syncs ARIA attributes on the host element.

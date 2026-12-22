@@ -25,15 +25,16 @@ template.innerHTML = `
     <h2>Remove before upload</h2>
     <p class="description">
       Pri <span class="tok attr">auto-process-files="false"</span> zostane príloha v prehliadači.
-      Tlačidlo Remove zavolá <code>upload.removeFile(file)</code> s objektom z
-      <code>event.detail[0]</code> udalosti <code>wje-file-upload:files-added</code>.
-      Po odobratí môžete znova vybrať rovnaký súbor.
+      Slot <code>button</code> dopĺňa názov tlačidla ikonou spinky.
+      Po výbere ukážka nastaví <code>upload.disabled = true</code>, čím zablokuje aj pretiahnutie ďalšieho súboru.
+      Tlačidlo Remove zavolá <code>upload.removeFile(file)</code> a po odobratí prílohy sa výber opäť povolí.
     </p>
     <div class="playground" style="padding-inline: 1rem;">
       <div class="content">
         <div>
           <wje-file-upload id="attachment" label="Choose a file" max-files="1" auto-process-files="false">
             <p>Drop one attachment here</p>
+            <span slot="button"><wje-icon name="paperclip" aria-hidden="true"></wje-icon> Choose a file</span>
           </wje-file-upload>
           <span id="selection" hidden>
             <span></span>
@@ -76,7 +77,7 @@ export default class DemoFileUpload extends WJElement {
   }
 
   /**
-   * Displays the selected attachment and lets the user remove it before upload.
+   * Disables further selections until the user removes the queued attachment.
    */
   afterDraw() {
     const upload = this.context.querySelector('#attachment');
@@ -86,6 +87,7 @@ export default class DemoFileUpload extends WJElement {
     upload.addEventListener('wje-file-upload:files-added', (event) => {
       const file = event.detail[0];
       if (!file) return;
+      upload.disabled = true;
       selection.querySelector('span').textContent = file.name;
       selection.hidden = false;
       remove.onclick = () => upload.removeFile(file);
@@ -95,6 +97,7 @@ export default class DemoFileUpload extends WJElement {
       selection.hidden = true;
       selection.querySelector('span').textContent = '';
       remove.onclick = null;
+      upload.disabled = false;
       upload.focus();
     });
 

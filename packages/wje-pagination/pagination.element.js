@@ -11,6 +11,9 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments WJElement
  * @dependency wje-icon, wje-button
+ * @attribute {number} sibling-count - Number of page numbers on either side of the current page. Overrides max-pages when set.
+ * @slot previous-icon - Icon for the previous page button. Defaults to chevron-left.
+ * @slot next-icon - Icon for the next page button. Defaults to chevron-right.
  * @csspart native - The wrapper element for the pagination component.
  * @csspart summary - The wrapper for the page-size selector and item range.
  * @csspart page-size - The wrapper for the page-size label and selector.
@@ -73,11 +76,33 @@ export default class Pagination extends WJElement {
     /**
      * Gets the maximum number of pages.
      * This getter retrieves the value of the "max-pages" attribute from the element.
-     * If the attribute is not set or is invalid, it defaults to 3.
+     * If the attribute is not set or is invalid, it defaults to 10.
      * @returns {number} The maximum number of pages as a numeric value.
      */
     get maxPages() {
         return +this.getAttribute('max-pages') || 10;
+    }
+
+    /**
+     * Sets the number of page numbers on each side of the current page.
+     * @param {number|null} value A non-negative integer, or null to restore max-pages.
+     */
+    set siblingCount(value) {
+        if (value === null || value === undefined) {
+            this.removeAttribute('sibling-count');
+        } else {
+            this.setAttribute('sibling-count', value);
+        }
+    }
+
+    /**
+     * Reads the optional number of adjacent pages.
+     * @returns {number|null} The number on each side, or null for the default range.
+     */
+    get siblingCount() {
+        const value = this.getAttribute('sibling-count');
+        const count = Number(value);
+        return value?.trim() && Number.isSafeInteger(count) && count >= 0 ? count : null;
     }
 
     /**
@@ -276,7 +301,7 @@ export default class Pagination extends WJElement {
      * @returns {Array} The attributes to observe for changes.
      */
     static get observedAttributes() {
-        return ['page', 'total-items', 'page-size'];
+        return ['page', 'total-items', 'page-size', 'sibling-count'];
     }
 
     /**
@@ -289,7 +314,7 @@ export default class Pagination extends WJElement {
         });
     }
 
-    async beforeDraw() {
+    beforeDraw() {
         this.classList.remove('empty');
         this.removeAttribute("hidden");
 
@@ -301,7 +326,7 @@ export default class Pagination extends WJElement {
             return;
         }
 
-        this.paginateObj = await paginate(this.totalItems, this.page + 1, this.pageSize, this.maxPages) || {};
+        this.paginateObj = paginate(this.totalItems, this.page + 1, this.pageSize, this.maxPages, this.siblingCount);
     }
 
     /**
@@ -393,7 +418,7 @@ export default class Pagination extends WJElement {
         prevButton.setAttribute('part', 'page-button previous-button');
         prevButton.title = this.localizer.translate('wj.pagination.prev');
         prevButton.setAttribute('label', prevButton.title);
-        prevButton.innerHTML = `<wje-icon name="chevron-left" slot="icon-only"></wje-icon>`;
+        prevButton.innerHTML = `<slot name="previous-icon" slot="icon-only"><wje-icon name="chevron-left"></wje-icon></slot>`;
         if (this.page === 0) prevButton.disabled = true;
         prevButton.addEventListener('click', (e) => this.pageClickAction(e, this.page - 1));
 
@@ -402,7 +427,7 @@ export default class Pagination extends WJElement {
         nextButton.setAttribute('part', 'page-button next-button');
         nextButton.title = this.localizer.translate('wj.pagination.next');
         nextButton.setAttribute('label', nextButton.title);
-        nextButton.innerHTML = `<wje-icon name="chevron-right" slot="icon-only"></wje-icon>`;
+        nextButton.innerHTML = `<slot name="next-icon" slot="icon-only"><wje-icon name="chevron-right"></wje-icon></slot>`;
         if (this.page + 1 >= this.paginateObj?.totalPages) nextButton.disabled = true;
         nextButton.addEventListener('click', (e) => this.pageClickAction(e, this.page + 1));
 
@@ -440,7 +465,8 @@ export default class Pagination extends WJElement {
      * Creates and returns a DocumentFragment containing a series of buttons for pagination purposes,
      * based on the provided pagination object.
      * @param {object} paginateObj An object containing pagination details.
-     * @param {number} paginateObj.currentPage The current active page index (1-based).
+     * @param {number} paginateObj.startPage The first page in the visible range.
+     * @param {number} paginateObj.endPage The last page in the visible range.
      * @param {Array<number>} paginateObj.pages An array of page numbers to display in the pagination.
      * @param {number} paginateObj.totalPages Total number of pages available for pagination.
      * @returns {DocumentFragment} A DocumentFragment containing the buttons and additional pagination elements.
@@ -466,9 +492,9 @@ export default class Pagination extends WJElement {
         last.textContent = paginateObj?.totalPages;
         last.addEventListener('click', (e) => this.pageClickAction(e, paginateObj?.totalPages - 1));
 
-        if (paginateObj?.currentPage >= this.maxPages + 1 && paginateObj?.boundary < paginateObj?.totalPages) {
+        if (paginateObj?.startPage > 1) {
             fragment.appendChild(first);
-            fragment.appendChild(dots);
+            if (paginateObj.startPage > 2) fragment.appendChild(dots);
         }
 
         paginateObj?.pages.forEach((page) => {
@@ -486,11 +512,8 @@ export default class Pagination extends WJElement {
             fragment.appendChild(newButton);
         });
 
-        if (
-            (paginateObj?.pages.length === this.maxPages || paginateObj?.currentPage < this.maxPages + 1) &&
-            paginateObj.boundary < paginateObj?.totalPages
-        ) {
-            fragment.appendChild(dots.cloneNode(true));
+        if (paginateObj?.endPage < paginateObj?.totalPages) {
+            if (paginateObj.endPage < paginateObj.totalPages - 1) fragment.appendChild(dots.cloneNode(true));
             fragment.appendChild(last);
         }
 

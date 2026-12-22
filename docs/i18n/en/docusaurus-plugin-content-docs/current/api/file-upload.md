@@ -31,11 +31,13 @@ import Basic from '@site/static/usage/v1/file-upload/basic/index.md';
 
 <Basic />
 
+The `button` slot replaces the content of the existing picker button. Use text or an icon. For an icon alone, set the accessible name with `label`. Without the slot, the button displays `label` or the translated default. Style keyboard focus with `::part(upload-button-native):focus-visible`.
+
 ## Remove a file before uploading
 
-Choose an attachment, remove it and select it again. This example sends no data. With `auto-process-files="false"`, the component waits for a call to `uploadFiles()`.
+After one selection, the example sets `upload.disabled = true`. The `disabled` attribute blocks the picker, drops and additions through `addFilesToQueue()`. Queued files remain available. With `auto-process-files="false"`, you can send them using `uploadFiles()`. This example sends no data.
 
-The example provides the **Remove** button. It calls `removeFile(file)` with the original `File` from `event.detail[0]` of `wje-file-upload:files-added`. On success the method returns `true`, frees a slot under `max-files` and emits `wje-file-upload:file-removed`. If the file is no longer queued, it returns `false`. Active and completed uploads are unaffected.
+The example provides the **Remove** button. It calls `removeFile(file)` with the original `File` from `event.detail[0]` of `wje-file-upload:files-added`. If the file is still queued, the method returns `true`, frees a slot under `max-files` and emits `wje-file-upload:file-removed`. The example then sets `upload.disabled = false` so you can select the same file again. For active or completed uploads, the method returns `false`.
 
 import Queue from '@site/static/usage/v1/file-upload/queue/index.md';
 

@@ -99,7 +99,7 @@
     line-height: var(--wje-select-line-height);
     appearance: none;
     padding: 2px 0.5rem;
-    font-size: 14px !important;
+    font-size: var(--wje-select-font-size, 14px);
     font-weight: normal;
     vertical-align: middle;
     input[readonly] {
@@ -111,7 +111,7 @@
 input {
     color: var(--wje-select-color);
     line-height: var(--wje-select-line-height);
-    font-size: 14px !important;
+    font-size: inherit;
     font-weight: 400;
     letter-spacing: 0.01em;
     border: medium;
@@ -126,7 +126,6 @@ input {
     text-overflow: ellipsis;
     white-space: nowrap;
     outline: 0;
-    font-size: 14px !important;
 }
 
 .display-wrapper {
@@ -152,7 +151,6 @@ input {
     white-space: nowrap;
     color: var(--wje-select-color);
     line-height: var(--wje-select-line-height);
-    font-size: 14px !important;
     font-weight: 400;
     letter-spacing: 0.01em;
 }
@@ -282,7 +280,16 @@ wje-chip {
     grid-row: 1;
 }
 
-:host([multiple]) .slot-end {
+.trailing {
+    display: flex;
+    align-items: center;
+}
+
+slot[name='status-icon']::slotted(*) {
+    margin-inline-end: var(--wje-spacing-3x-small, 0.25rem);
+}
+
+:host([multiple]) .trailing {
     grid-column: 4;
     grid-row: 1;
 }

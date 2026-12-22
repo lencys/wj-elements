@@ -53,6 +53,16 @@ import Clearable from '@site/static/usage/v1/select/clearable/index.md';
 
 <Clearable />
 
+## Field icon and font size
+
+Place a `wje-icon` in the `status-icon` slot directly inside `wje-select`. Pick a day, then use the `clearable` button to clear it. The calendar stays next to the arrow. For an icon that belongs to a specific option, use the `end` slot on `wje-option`.
+
+`--wje-select-font-size` sets the font size of the selected value and the placeholder. This example increases the default of 14 px to 19 px.
+
+import StatusIcon from '@site/static/usage/v1/select/status-icon/index.md';
+
+<StatusIcon />
+
 ## Disabled
 
 Adding the `disabled` attribute prevents the user from interacting with Select.

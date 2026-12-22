@@ -4,9 +4,10 @@
  * @param {number} [currentPage] The current page number (default is 1).
  * @param {number} [pageSize] The number of items per page (default is 10).
  * @param {number} [maxPages] The maximum number of pages to display in the pagination control (default is 5).
+ * @param {number|null} [siblingCount] Optional number of adjacent pages on each side, excluding the first and last page.
  * @returns {object} An object containing pagination details including total items, current page, page size, total pages, start/end page, start/end index, and the pages array.
  */
-export function paginate(totalItems, currentPage = 1, pageSize = 10, maxPages = 5) {
+export function paginate(totalItems, currentPage = 1, pageSize = 10, maxPages = 5, siblingCount = null) {
     // Calculate total pages
     const totalPages = Math.ceil(totalItems / pageSize);
 
@@ -20,28 +21,34 @@ export function paginate(totalItems, currentPage = 1, pageSize = 10, maxPages = 
     let startPage;
     let endPage;
 
-    const pagesNearEnd = maxPages + 1; // Define how close to the end we switch back to 5 pages 4
+    const pagesNearEnd = maxPages + 1;
+    const boundary = siblingCount === null ? pagesNearEnd + 3 : 2 * siblingCount + 3;
 
-    const boundary = pagesNearEnd + 3;
-
-    if (totalPages > boundary) {
+    if (totalPages <= boundary) {
+        startPage = 1;
+        endPage = totalPages;
+    } else if (siblingCount !== null) {
+        // Keep the same number of buttons near either end by shifting the range inwards.
+        const center = Math.max(siblingCount + 2, Math.min(currentPage, totalPages - siblingCount - 1));
+        startPage = center - siblingCount;
+        endPage = center + siblingCount;
+        if (startPage === 2) startPage = 1;
+        if (endPage === totalPages - 1) endPage = totalPages;
+    } else {
         if (currentPage < pagesNearEnd) {
-            // If in the first 4 pages, show up to 5 pages
             startPage = 1;
-            endPage = Math.min(pagesNearEnd + 1, totalPages); //5
+            endPage = Math.min(pagesNearEnd + 1, totalPages);
         } else if (currentPage >= totalPages - pagesNearEnd) {
-            // If within 4 pages from the end, show last 5 pages
-            startPage = Math.max(totalPages - pagesNearEnd, 1); //4
+            startPage = Math.max(totalPages - pagesNearEnd, 1);
             endPage = totalPages;
+        } else if (maxPages === 1) {
+            startPage = currentPage;
+            endPage = currentPage;
         } else {
             const halfPages = Math.floor(maxPages / 2);
-            // Otherwise, only show 3 pages (current, previous, next)
             startPage = currentPage - halfPages + 1;
             endPage = maxPages % 2 === 1 ? currentPage + halfPages + 1 : currentPage + halfPages - 1;
         }
-    } else {
-        startPage = 1;
-        endPage = totalPages;
     }
 
     // Calculate start and end item indexes

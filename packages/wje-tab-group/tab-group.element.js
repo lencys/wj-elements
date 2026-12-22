@@ -7,10 +7,17 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/tab-group
  * @status stable
  * @augments WJElement
- * @param {string} type The type of the tab group. Can be either 'panel' or 'route'.
- * @slot - The default slot for the tab group.
- * @slot nav - Slot for the navigation of the tab group.
- * @cssproperty [--wje-tab-group-padding=1rem] - Specifies the padding inside the tab group. This property defines the space between the content of the tab group and its outer boundary. Accepts any valid CSS length unit (e.g., `px`, `rem`, `em`, `%`).
+ * @attribute {string} variant - Tab bar placement. The horizontal top (default) and bottom variants move overflowing tabs into a menu. The start and end variants stack tabs vertically.
+ * @attribute {string} type - Match tabs to local panels (panel, the default) or use route links (route).
+ * @slot - Panel elements whose name matches a tab's panel attribute.
+ * @slot nav - Tabs in display order. The group moves overflowing tabs to the more slot automatically.
+ * @slot more - Internal destination for tabs that do not fit in the horizontal tab bar.
+ * @slot more-trigger - Optional text and icon inside the overflow menu button. Defaults to the dots icon.
+ * @csspart native - Wrapper around the tab bar and panels.
+ * @csspart tabs - Header containing the tab navigation.
+ * @csspart nav - Navigation row or column containing the tabs and optional overflow menu.
+ * @csspart panels - Container for the slotted panels.
+ * @cssproperty [--wje-tab-group-nav-border=1px solid var(--wje-border-color)] - Border between the tab bar and panels.
  * @tag wje-tab-group
  */
 
@@ -26,6 +33,7 @@ export default class TabGroup extends WJElement {
 
         this._instanceId = ++TabGroup._instanceId;
         this._lastNavWidth = null;
+        this._layoutFrame = null;
         this._initialized = false;
         this._moreWidth = 0;
     }
@@ -144,6 +152,10 @@ export default class TabGroup extends WJElement {
         let icon = document.createElement('wje-icon');
         icon.setAttribute('name', 'dots');
 
+        let moreTrigger = document.createElement('slot');
+        moreTrigger.setAttribute('name', 'more-trigger');
+        moreTrigger.append(icon);
+
         let button = document.createElement('wje-button');
         button.setAttribute('slot', 'trigger');
         button.setAttribute('fill', 'link');
@@ -160,7 +172,7 @@ export default class TabGroup extends WJElement {
         moreDropdown.classList.add('more-tabs');
 
         // APPEND
-        button.append(icon);
+        button.append(moreTrigger);
 
         menu.append(slotMore);
 
@@ -190,7 +202,7 @@ export default class TabGroup extends WJElement {
 
     /**
      * Executes necessary initializations and attaches event listeners after a drawing operation.
-     * Handles active tab selection, 'wje-tab:change' event binding, and window resize event for overflow checking.
+     * Handles active tab selection and tracks the widths of the horizontal tab bar and its overflow trigger.
      * @returns {void} Does not return a value.
      */
     afterDraw() {
@@ -208,15 +220,14 @@ export default class TabGroup extends WJElement {
             this.initTabMetrics();
 
             this._resizeObserver = new ResizeObserver(entries => {
-                const width = entries[0].contentRect.width;
-
-                if (width !== this._lastNavWidth) {
-                    this._lastNavWidth = width;
-                    this.checkOverflow();
-                }
+                const changed = entries.some(({ target, contentRect: { width } }) =>
+                    target === this.nav ? width !== this._lastNavWidth : width > 0 && width !== this._moreWidth
+                );
+                if (changed) this.initTabMetrics();
             });
 
-            this._resizeObserver.observe(this);
+            this._resizeObserver.observe(this.nav);
+            this._resizeObserver.observe(this.moreDropdown);
         }
     }
 
@@ -229,7 +240,7 @@ export default class TabGroup extends WJElement {
             el.classList.remove('active');
         });
 
-        this.getTabAll().forEach((el) => {
+        this.getAllTabs().forEach((el) => {
             el.classList.remove('active');
         });
     }
@@ -245,7 +256,7 @@ export default class TabGroup extends WJElement {
         el?.classList.add('active');
 
         if(this.type === 'panel')
-            this.querySelector(`[name="${tab}"]`)?.classList.add('active');
+            this.querySelector(`wje-tab-panel[name="${tab}"]`)?.classList.add('active');
 
         if(el)
             this.dropdownActive(el);
@@ -308,17 +319,16 @@ export default class TabGroup extends WJElement {
     }
 
     /**
-     * Initializes metrics for tabs within the component. Assigns each tab to the navigation slot
-     * and calculates their dimensions for further operations.
+     * Schedule one layout pass per frame. Moving tabs and hiding the trigger can change
+     * the observed sizes, so perform those writes outside the ResizeObserver callback.
      * @returns {void} Does not return any value.
      */
     initTabMetrics() {
-        requestAnimationFrame(() => {
-            this._tabMetrics = this.measureTabMetrics();
-            this.measureMoreWidth();
+        if (this._layoutFrame !== null) return;
+        this._layoutFrame = requestAnimationFrame(() => {
+            this._layoutFrame = null;
             this._initialized = true;
-            this.checkOverflow(); // prvý výpočet
-            this._lastNavWidth = this.nav.getBoundingClientRect().width;
+            this.checkOverflow();
         });
     }
 
@@ -374,6 +384,7 @@ export default class TabGroup extends WJElement {
         this.measureMoreWidth();
 
         const navWidth = this.nav.getBoundingClientRect().width;
+        this._lastNavWidth = navWidth;
         const moreWidth = this._moreWidth || 48;
         const totalWidth = this._tabMetrics.reduce((sum, { width }) => sum + width, 0);
 
@@ -470,5 +481,7 @@ export default class TabGroup extends WJElement {
     disconnectedCallback() {
         super.disconnectedCallback?.();
         this._resizeObserver?.disconnect();
+        cancelAnimationFrame(this._layoutFrame);
+        this._layoutFrame = null;
     }
 }

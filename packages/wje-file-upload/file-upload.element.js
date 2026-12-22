@@ -13,11 +13,13 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments WJElement
  * @slot - Instructions or an icon above the file picker button.
+ * @slot button - Non-interactive content inside the picker button. Use label for an icon-only button.
  * @slot item - File previews shown below the picker.
  * @csspart native - Drop zone around the picker and previews.
  * @csspart file-label - Wrapper for the instructions and picker button.
  * @csspart items - Slot containing file previews.
  * @csspart upload-button - Button that opens the file picker.
+ * @csspart upload-button-native - Native picker button, including its :focus-visible state.
  * @csspart error-message - Validation message below the picker.
  * @cssproperty [--wje-file-upload-padding=0] - Controls the padding around the native file upload area.
  * @cssproperty --wje-file-upload-border-color - Drop zone border color.
@@ -32,7 +34,8 @@ import styles from './styles/styles.css?inline';
  * // @fires wje-file-upload:file-uploaded - Upload result for a single file.
  * // @fires wje-file-upload:files-uploaded - Uploaded files after a successful batch.
  * // @fires wje-file-upload:error - Validation or upload error.
- * @attribute {string} label - Text of the file picker button.
+ * @attribute {string} label - Accessible name and fallback text of the picker button.
+ * @attribute {boolean} disabled - Prevent new selections, drops and queue additions without clearing existing files.
  * @attribute {string} accepted-types - Comma-separated MIME types or extensions, default image/*.
  * @attribute {number} max-files - Combined limit for queued, uploading and uploaded files, default 10.
  * @attribute {number} max-file-size - Maximum size per file in MB, default 1.
@@ -45,6 +48,7 @@ import styles from './styles/styles.css?inline';
  */
 export default class FileUpload extends WJElement {
     static delegatesFocus = true;
+    #dragDepth = 0;
 
     /**
      * Constructor for FileUpload.
@@ -150,6 +154,21 @@ export default class FileUpload extends WJElement {
     }
 
     /**
+     * Enables or disables new file selections and drops.
+     * @param {boolean} value Whether the picker should reject new files.
+     */
+    set disabled(value) {
+        this.toggleAttribute('disabled', Boolean(value));
+    }
+
+    /**
+     * @returns {boolean} Whether adding new files is disabled.
+     */
+    get disabled() {
+        return this.hasAttribute('disabled');
+    }
+
+    /**
      * Sets the noUploadButton attribute.
      * @param value
      */
@@ -242,20 +261,45 @@ export default class FileUpload extends WJElement {
     }
 
     /**
-     * Getter for observedAttributes.
-     * @returns {Array} An empty array as no attributes are observed.
+     * @returns {string[]} Picker attributes updated without replacing the input or listeners.
      */
     static get observedAttributes() {
-        return ['label'];
+        return ['label', 'disabled'];
     }
 
+    /**
+     * Updates the existing picker in place, preserving the queue and pending uploads.
+     * @param {string} name Picker setting to synchronize (label or disabled).
+     * @param {string|null} oldValue Attribute text before the change, or null if absent.
+     * @param {string|null} newValue Current attribute text, or null after removal.
+     */
     attributeChangedCallback(name, oldValue, newValue) {
-        super.attributeChangedCallback?.(name, oldValue, newValue);
-        if (name === 'label' && this.button) {
-            const nextLabel = this.label || this.localizer.translate('wj.file.upload.button');
-            this.button.innerText = nextLabel;
-            this.button.setAttribute('label', nextLabel);
-        }
+        if (oldValue === newValue || !this.fileInput) return;
+        if (name === 'disabled') this.#syncDisabled();
+        if (name === 'label') this.#syncButtonLabel();
+    }
+
+    /** Keeps the native input and picker button in sync with the drop zone. */
+    #syncDisabled() {
+        this.setAriaState({ disabled: this.disabled });
+        this.fileInput.disabled = this.disabled;
+        this.button?.toggleAttribute('disabled', this.disabled);
+        if (this.disabled) this.#resetDrag();
+    }
+
+    /** Use visible slotted text as the accessible name unless the author supplies a label. */
+    #syncButtonLabel() {
+        if (!this.button) return;
+        const fallback = this.label || this.localizer.translate('wj.file.upload.button');
+        if (this.buttonSlot.textContent !== fallback) this.buttonSlot.textContent = fallback;
+        const hasText = this.buttonSlot.assignedElements().some(element => element.textContent.trim());
+        this.button.label = this.label || (hasText ? null : fallback);
+    }
+
+    /** Clears nested drag entries on drop or when selection becomes disabled. */
+    #resetDrag() {
+        this.#dragDepth = 0;
+        this.native.classList.remove('highlight');
     }
 
     /**
@@ -310,13 +354,16 @@ export default class FileUpload extends WJElement {
 
         if (!this.noUploadButton) {
             let button = document.createElement('wje-button');
-            button.innerText = this.label || this.localizer.translate('wj.file.upload.button');
             button.setAttribute('part', 'upload-button');
-            button.setAttribute('label', button.innerText);
+            button.setAttribute('exportparts', 'native:upload-button-native');
 
-            label.appendChild(button);
+            let buttonSlot = document.createElement('slot');
+            buttonSlot.name = 'button';
+            button.append(buttonSlot);
+            label.append(button);
 
             this.button = button;
+            this.buttonSlot = buttonSlot;
         }
 
         native.appendChild(fileInput);
@@ -338,49 +385,32 @@ export default class FileUpload extends WJElement {
      * Method to perform actions after the component is drawn.
      */
     afterDraw() {
+        this.#syncDisabled();
+        this.#syncButtonLabel();
+        this.buttonSlot?.addEventListener('slotchange', () => this.#syncButtonLabel());
         this.button?.addEventListener('click', () => {
-            this.fileInput.click();
+            if (!this.disabled) this.fileInput.click();
         });
 
         this.fileInput.addEventListener('change', this.handleInputChange);
         this.native.addEventListener('drop', this.handleDrop);
 
-        let dragEventCounter = 0;
-
         this.native.addEventListener('dragenter', (e) => {
             e.preventDefault();
+            if (this.disabled) return;
 
-            if (dragEventCounter === 0) {
-                this.native.classList.add('highlight');
-            }
-
-            dragEventCounter += 1;
+            if (this.#dragDepth === 0) this.native.classList.add('highlight');
+            this.#dragDepth++;
         });
 
         this.native.addEventListener('dragover', (e) => {
             e.preventDefault();
-
-            if (dragEventCounter === 0) {
-                dragEventCounter = 1;
-            }
+            if (this.disabled && e.dataTransfer) e.dataTransfer.dropEffect = 'none';
         });
 
         this.native.addEventListener('dragleave', (e) => {
             e.preventDefault();
-
-            dragEventCounter -= 1;
-
-            if (dragEventCounter <= 0) {
-                dragEventCounter = 0;
-                this.native.classList.remove('highlight');
-            }
-        });
-
-        this.native.addEventListener('drop', (e) => {
-            e.preventDefault();
-
-            dragEventCounter = 0;
-            this.native.classList.remove('highlight');
+            if (this.#dragDepth > 0 && --this.#dragDepth === 0) this.#resetDrag();
         });
 
         this.addEventListener('wje-file-upload-item:remove', (e) => {
@@ -418,11 +448,11 @@ export default class FileUpload extends WJElement {
     handleDrop = (e) => {
         e.preventDefault();
 
-        const fileList = e.dataTransfer.files;
+        this.#resetDrag();
+        if (this.disabled) return;
 
         this.resetFormState();
-
-        this.addFilesToQueue(fileList);
+        this.addFilesToQueue(e.dataTransfer.files);
     };
 
     /**
@@ -430,6 +460,10 @@ export default class FileUpload extends WJElement {
      * @param {Event} e The file input change event object.
      */
     handleInputChange = (e) => {
+        if (this.disabled) {
+            this.fileInput.value = '';
+            return;
+        }
         const files = Array.from(e.target.files);
 
         event.dispatchCustomEvent(this, 'wje-file-upload:files-selected', files);
@@ -444,10 +478,12 @@ export default class FileUpload extends WJElement {
     };
 
     /**
-     * Adds files to the queue and starts the upload when automatic processing is enabled.
+     * Ignores new files while disabled. Otherwise queues them and starts automatic processing if enabled.
      * @param {FileList|File[]} files Files selected in the picker or dropped onto the component.
      */
     addFilesToQueue(files) {
+        if (this.disabled) return;
+
         const currentCount = (this.uploadedFiles?.length || 0) + this._uploadingCount + this._queuedFiles.length;
         const newTotal = currentCount + files.length;
 

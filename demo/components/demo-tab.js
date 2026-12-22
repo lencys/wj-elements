@@ -57,6 +57,31 @@ template.innerHTML = `<style>
       </div>
     </div>
     
+    <h2>Vlastný názov tlačidla pre ďalšie záložky</h2>
+    <p class="description">
+      Do slotu <span class="tok attr">more-trigger</span> vložte text a voliteľnú ikonu.
+      Keď sa všetky záložky nezmestia do riadka, v tlačidle sa namiesto troch bodiek zobrazí „Ďalšie“.
+      Otvorte ponuku a vyberte si záložku.
+    </p>
+    <div class="playground">
+      <div class="content" style="width: 100%; max-width: 20rem;">
+        <wje-card>
+          <wje-tab-group variant="top" aria-label="Účet">
+            <wje-tab slot="nav" panel="account-overview">Prehľad</wje-tab>
+            <wje-tab slot="nav" panel="account-invoices">Faktúry</wje-tab>
+            <wje-tab slot="nav" panel="account-payments">Platobné metódy</wje-tab>
+            <wje-tab slot="nav" panel="account-team">Členovia tímu</wje-tab>
+            <span slot="more-trigger">Ďalšie <wje-icon name="chevron-down" aria-hidden="true"></wje-icon></span>
+
+            <wje-tab-panel name="account-overview">Predplatné sa obnoví o 15 dní.</wje-tab-panel>
+            <wje-tab-panel name="account-invoices">Všetky faktúry sú uhradené.</wje-tab-panel>
+            <wje-tab-panel name="account-payments">Platíte bankovým prevodom.</wje-tab-panel>
+            <wje-tab-panel name="account-team">V tíme sú štyria členovia.</wje-tab-panel>
+          </wje-tab-group>
+        </wje-card>
+      </div>
+    </div>
+
     <!-- ROUTER -->
 
     <h2>Router</h2>
