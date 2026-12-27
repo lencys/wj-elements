@@ -3,7 +3,7 @@ import javascript from './javascript.md';
 import react from './react.md';
 import vue from './vue.md';
 
-export const dependencies = { 'wj-elements': '0.14.0' };
+export const dependencies = { 'wj-elements': '0.14.1' };
 
 <Playground
   version="7"

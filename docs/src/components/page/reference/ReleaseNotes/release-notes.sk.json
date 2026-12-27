@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.14.1 odstraňuje duplicitné označenie aktuálnej stránky v menu. Nastavte <code>aria-current=\"page\"</code> na <code>wje-menu-item</code>. Komponent presunie atribút na natívny odkaz a pri zmene stavu zachová fokus.</p><p>Na štýlovanie aktuálneho odkazu zmeňte selektor <code>wje-menu-item[aria-current]</code> na <code>wje-menu-item[data-current]</code>. Hodnotu prečítate cez <code>item.ariaCurrent</code>.</p>",
+    "name": "v0.14.1",
+    "published_at": "December 27 2026",
+    "tag_name": "v0.14.1",
+    "type": "patch",
+    "version": "0.14.1"
+  },
+  {
     "body": "<p>WebJET Elements 0.14.0 pridáva voliteľné nastavenia pre štyri komponenty. Existujúce ukážky si zachovajú predvolený vzhľad.</p><ul><li>Vo <code>wje-select</code> nastavíte veľkosť hodnoty a zástupného textu cez <code>--wje-select-font-size</code>. Slot <code>status-icon</code> zobrazí stavovú ikonu pred šípkou. Stav rozbalenia zodpovedá otvoreniu zoznamu.</li><li>Vo <code>wje-file-upload</code> atribút <code>disabled</code> zablokuje výber aj pretiahnutie súborov a zachová existujúce prílohy. Do slotu <code>button</code> vložíte text alebo ikonu. Obrys pri ovládaní klávesnicou upravíte cez <code>::part(upload-button-native)</code>.</li><li>Vo <code>wje-tab-group</code> môžete do slotu <code>more-trigger</code> vložiť názov a ikonu ponuky. Po zmene šírky zostane vybraný panel otvorený.</li><li>Vo <code>wje-pagination</code> pribudli sloty <code>previous-icon</code> a <code>next-icon</code>. Atribút <code>sibling-count</code> určuje počet čísel na každej strane aktuálnej stránky. Odkaz na poslednú stránku zostane dostupný aj pri párnom <code>max-pages</code>.</li></ul>",
     "name": "v0.14.0",
     "published_at": "December 22 2026",

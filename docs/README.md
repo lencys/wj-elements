@@ -11,9 +11,8 @@ package keeps its own version. Add matching Slovak and English entries to
 The changelog renders those JSON files; `sync:release-notes` writes a different, legacy file and is not
 part of this workflow.
 
-Version **0.14.0** adds a select font size token and status icon, a disabled file picker
-with a customizable button, a tab overflow label and configurable pagination icons and ranges.
-The new options are opt-in.
+Version **0.14.1** keeps `aria-current` on the interactive menu item. Use
+`wje-menu-item[data-current]` to style a current link from outside its shadow root.
 
 ## Build and verification
 
@@ -40,7 +39,7 @@ cd docs
 npx docusaurus serve --no-open
 ```
 
-Check `/api/select`, `/api/file-upload`, `/api/tab-group`, `/api/pagination`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
+Check `/api/menu-item`, `/api/select`, `/api/file-upload`, `/api/tab-group`, `/api/pagination`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
 
 - `/usage/v1/select/status-icon/demo.html` changes the field font size and shows a calendar next to the arrow.
 - `/usage/v1/tab-group/more-trigger/demo.html` uses a label and an icon for the overflow menu.
@@ -68,9 +67,9 @@ run `npm ci` and `npm run dev` from `examples/orgchart`.
 Confirm the release date in both release-note files and check that the working tree contains the
 intended source revision. Build, run the tests and review the package dry run. Commit the release
 changes and use `npm pack` to prepare a tarball from the verified checkout. Publish that exact file
-with `npm publish ./wj-elements-0.14.0.tgz`. Compare its integrity with `npm view wj-elements@0.14.0 dist.integrity`.
+with `npm publish ./wj-elements-0.14.1.tgz`. Compare its integrity with `npm view wj-elements@0.14.1 dist.integrity`.
 
-Tag the release as `v0.14.0` and publish the corresponding GitHub release notes. Deploy the
+Tag the release as `v0.14.1` and publish the corresponding GitHub release notes. Deploy the
 documentation through the existing hosting workflow after the package is available, so versioned
-CDN examples resolve correctly. Check the [IDSK theme](https://lencys.github.io/wj-elements-idsk/#podnet)
+CDN examples resolve correctly. Check the [IDSK theme](https://lencys.github.io/wj-elements-idsk/)
 with the pinned release before updating the live template.
