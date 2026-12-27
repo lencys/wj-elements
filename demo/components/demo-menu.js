@@ -81,12 +81,13 @@ template.innerHTML = `
     <p class="description">
       Šípkami do strán prejdite na Forms. Šípkou nadol otvorte podmenu, klávesom Escape sa vráťte.
       Odkazy s atribútom <span class="tok attr">href</span> otvoria dokumentáciu na novej karte.
+      Atribút <code>aria-current="page"</code> označuje Home ako aktuálnu stránku. Pri zmene stránky ho presuňte na nový odkaz.
       Dve CSS premenné na položke Forms otáčajú šípku pri otvorení a zatvorení.
     </p>
     <div class="playground">
       <div class="content" style="display: block;">
         <wje-menu active variant="megamenu" aria-label="Documentation">
-          <wje-menu-item href="https://elements.webjet.sk/" target="_blank" rel="noopener">
+          <wje-menu-item href="https://elements.webjet.sk/" aria-current="page" target="_blank" rel="noopener">
             <wje-icon slot="start" name="home"></wje-icon>
             Home
           </wje-menu-item>

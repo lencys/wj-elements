@@ -10,6 +10,7 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments {WJElement}
  * @attribute {string} href - Native link destination for an item without a route or submenu.
+ * @attribute {string} aria-current - Marks the current destination on the interactive item. Use page for the current page.
  * @attribute {string} target - Browsing context of the link.
  * @attribute {string} rel - Relationship between the current page and the linked document.
  * @attribute {boolean} disabled - Prevents activation and keyboard navigation to this item.
@@ -168,7 +169,14 @@ export default class MenuItem extends WJElement {
      * @param {string|null} value
      */
     attributeChangedCallback(name, oldValue, value) {
-        if (['target', 'rel', 'aria-current', 'aria-label'].includes(name)) {
+        if (name === 'aria-current') {
+            if (value !== null && this.native instanceof HTMLAnchorElement) {
+                this.#setLinkCurrent(value);
+            }
+            return;
+        }
+
+        if (['target', 'rel', 'aria-label'].includes(name)) {
             if (this.native instanceof HTMLAnchorElement) {
                 if (value === null) this.native.removeAttribute(name);
                 else this.native.setAttribute(name, value);
@@ -177,6 +185,46 @@ export default class MenuItem extends WJElement {
         }
 
         super.attributeChangedCallback?.(name, oldValue, value);
+    }
+
+    /**
+     * Read the current state from the interactive element, including before the first draw.
+     * @returns {string|null} The current ARIA token.
+     */
+    get ariaCurrent() {
+        return this.getAttribute('aria-current') ?? this.native?.getAttribute('aria-current') ?? null;
+    }
+
+    /**
+     * Reflect changes to the standard ARIA property without replacing the link.
+     * @param {string|null} value Current ARIA token, or null to clear it.
+     */
+    set ariaCurrent(value) {
+        if (value === null || value === undefined) this.removeAttribute('aria-current');
+        else this.setAttribute('aria-current', value);
+    }
+
+    /**
+     * Clear forwarded state even though the presentational host no longer has the attribute.
+     * @param {string} name Attribute to remove.
+     */
+    removeAttribute(name) {
+        if (name === 'aria-current' && this.native instanceof HTMLAnchorElement) {
+            this.#setLinkCurrent(null);
+            return;
+        }
+        super.removeAttribute(name);
+    }
+
+    /**
+     * Keep global ARIA state off role="none" and expose only a styling hook on the host.
+     * @param {string|null} value Current ARIA token, or null to clear it.
+     */
+    #setLinkCurrent(value) {
+        super.removeAttribute('aria-current');
+        if (value === null) this.native.removeAttribute('aria-current');
+        else this.native.setAttribute('aria-current', value);
+        this.toggleAttribute('data-current', !!value && value !== 'false');
     }
 
     /**
@@ -245,7 +293,7 @@ export default class MenuItem extends WJElement {
         let native = document.createElement(isLink ? 'a' : 'div');
         if (isLink) {
             native.setAttribute('role', 'menuitem');
-            for (const name of ['href', 'target', 'rel', 'aria-current', 'aria-label']) {
+            for (const name of ['href', 'target', 'rel', 'aria-label']) {
                 if (this.hasAttribute(name)) native.setAttribute(name, this.getAttribute(name));
             }
         }
@@ -326,8 +374,16 @@ export default class MenuItem extends WJElement {
             fragment.appendChild(submenu);
         }
 
+        const current = this.ariaCurrent;
         this.native = native;
         this.submenu = submenu;
+
+        if (isLink) {
+            this.#setLinkCurrent(current);
+        } else {
+            this.removeAttribute('data-current');
+            if (current !== null) this.setAttribute('aria-current', current);
+        }
 
         this.syncAria();
         return fragment;

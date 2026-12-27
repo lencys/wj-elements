@@ -1,7 +1,7 @@
 ```html
 <template>
   <wje-menu active variant="megamenu" aria-label="Documentation">
-    <wje-menu-item href="https://elements.webjet.sk/" target="_blank" rel="noopener">
+    <wje-menu-item href="https://elements.webjet.sk/" aria-current="page" target="_blank" rel="noopener">
       <wje-icon slot="start" name="home"></wje-icon>
       Home
     </wje-menu-item>

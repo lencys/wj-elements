@@ -199,6 +199,59 @@ describe('<wje-menu-item>', () => {
     expect(link.hasAttribute('aria-current')).to.equal(false);
   });
 
+  it('keeps aria-current only on the interactive menu item through redraws', async () => {
+    const menu = await fixture(html`
+      <wje-menu active>
+        <wje-menu-item href="#home" aria-current="page">Home</wje-menu-item>
+        <wje-menu-item href="#help">Help</wje-menu-item>
+      </wje-menu>
+    `);
+    await menu.updateComplete;
+    const [home, help] = menu.children;
+    await Promise.all([home.updateComplete, help.updateComplete]);
+    expect(home.getAttribute('role')).to.equal('none');
+    expect(home.hasAttribute('aria-current')).to.equal(false);
+    expect(home.native.getAttribute('aria-current')).to.equal('page');
+    expect(home.hasAttribute('data-current')).to.equal(true);
+    expect(help.native.hasAttribute('aria-current')).to.equal(false);
+    home.refresh();
+    await home.updateComplete;
+    expect(home.native.getAttribute('aria-current')).to.equal('page');
+    expect(home.hasAttribute('aria-current')).to.equal(false);
+    home.removeAttribute('aria-current');
+    expect(home.native.hasAttribute('aria-current')).to.equal(false);
+    expect(home.hasAttribute('data-current')).to.equal(false);
+    help.focus();
+    help.setAttribute('aria-current', 'location');
+    expect(help.hasAttribute('aria-current')).to.equal(false);
+    expect(help.native.getAttribute('aria-current')).to.equal('location');
+    expect(help.shadowRoot.activeElement).to.equal(help.native);
+  });
+
+  it('moves current state between the link and a non-link item and clears it via the property', async () => {
+    const item = await fixture(html`<wje-menu-item href="#docs">Docs</wje-menu-item>`);
+    await item.updateComplete;
+    item.ariaCurrent = 'page';
+    expect(item.ariaCurrent).to.equal('page');
+    expect(item.hasAttribute('aria-current')).to.equal(false);
+    item.setAttribute('disabled', '');
+    item.refresh();
+    await item.updateComplete;
+    expect(item.getAttribute('role')).to.equal('menuitem');
+    expect(item.getAttribute('aria-current')).to.equal('page');
+    expect(item.hasAttribute('data-current')).to.equal(false);
+    item.removeAttribute('disabled');
+    item.refresh();
+    await item.updateComplete;
+    expect(item.native.getAttribute('aria-current')).to.equal('page');
+    expect(item.hasAttribute('aria-current')).to.equal(false);
+    item.ariaCurrent = 'false';
+    expect(item.hasAttribute('data-current')).to.equal(false);
+    item.ariaCurrent = null;
+    expect(item.ariaCurrent).to.equal(null);
+    expect(item.native.hasAttribute('aria-current')).to.equal(false);
+  });
+
   it('keeps disabled items, routes and submenu triggers out of native links', async () => {
     const group = await fixture(html`
       <div>

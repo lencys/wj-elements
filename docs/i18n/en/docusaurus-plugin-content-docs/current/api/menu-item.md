@@ -57,7 +57,18 @@ Do not use multiple parallel navigation patterns that compete with each other.
 
 ## Accessibility
 
-Provide clear active/selected states, predictable tab order, and naming of controls.
+Mark one item per menu as the current page.
+
+```html
+<wje-menu active aria-label="Navigation">
+  <wje-menu-item href="/" aria-current="page">Home</wje-menu-item>
+  <wje-menu-item href="/contact">Contact</wje-menu-item>
+</wje-menu>
+```
+
+For links, the component moves `aria-current` to the anchor with the `menuitem` role. Style the outer element with role `none` using `wje-menu-item[data-current]`. Update any existing `wje-menu-item[aria-current]` selectors.
+
+Read the state through `item.ariaCurrent`. When the page changes, set `item.ariaCurrent = null` on the previous item and `item.ariaCurrent = 'page'` on the new one. You can also use `setAttribute` and `removeAttribute`. Updates preserve focus. Items without a native link retain `aria-current` on the component itself.
 
 ## Recommended practices
 

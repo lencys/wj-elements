@@ -58,7 +58,18 @@ Nepoužívajte viac paralelných navigačných vzorov, ktoré si navzájom konku
 
 ## Prístupnosť
 
-Zabezpečte jasné active/selected stavy, predvídateľné poradie tabulátora a pomenovanie ovládacích prvkov.
+Aktuálnu stránku označte na jednej položke v každom menu.
+
+```html
+<wje-menu active aria-label="Navigácia">
+  <wje-menu-item href="/" aria-current="page">Domov</wje-menu-item>
+  <wje-menu-item href="/kontakt">Kontakt</wje-menu-item>
+</wje-menu>
+```
+
+Pri položke s odkazom presunie komponent `aria-current` na odkaz s rolou `menuitem`. Na vonkajšom prvku s rolou `none` použite na štýlovanie selektor `wje-menu-item[data-current]`. Ak ste používali `wje-menu-item[aria-current]`, aktualizujte tento selektor.
+
+Stav môžete čítať cez `item.ariaCurrent`. Pri zmene stránky nastavte na pôvodnej položke `item.ariaCurrent = null` a na novej `item.ariaCurrent = 'page'`. Fungujú aj `setAttribute` a `removeAttribute`. Zmena zachová fokus. Na položke bez natívneho odkazu zostáva `aria-current` priamo na komponente.
 
 ## Odporúčané postupy
 
