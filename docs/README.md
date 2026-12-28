@@ -6,28 +6,39 @@ The official [WebJET](https://elements.webjet.sk) documentation, built with [Doc
 
 Keep the version in the root `package.json`, root `package-lock.json` (including `packages[""]`),
 and the local `packages[".."]` entry in `docs/package-lock.json` aligned. The private documentation
-package keeps its own version. Add matching Slovak and English entries to
-`src/components/page/reference/ReleaseNotes/release-notes.{sk,en}.json` and update both API translations.
-The changelog renders those JSON files; `sync:release-notes` writes a different, legacy file and is not
-part of this workflow.
+package keeps its own version. Check the exact dependency and lockfile in `examples/orgchart`.
+Add matching Slovak and English entries to `src/components/page/reference/ReleaseNotes/release-notes.{sk,en}.json`.
+The changelog renders those JSON files. Skip the legacy `sync:release-notes` script.
 
-Version **0.14.1** keeps `aria-current` on the interactive menu item. Use
-`wje-menu-item[data-current]` to style a current link from outside its shadow root.
+Review both API translations, the installation guides and versioned CDN examples. For new features
+and changed interactions, update the local demo in `demo/components/` and the public playground in
+`docs/static/usage/v1/`, including the relevant framework snippets.
+
+Version **0.14.2** fixes filtering and scrolling in dialog selects, preserves the original
+bytes of chunked uploads and restores rendering after a failed update. Check the
+[content handling guide](i18n/en/docusaurus-plugin-content-docs/current/intro/next.md#content-safety)
+when upgrading applications that use formatted data or custom icons.
 
 ## Build and verification
 
-Use Node.js 24 as specified in `.nvmrc`.
-From the repository root, after installing dependencies:
+Use the Node.js version specified in `.nvmrc`. Run these checks from the repository root.
 
 ```sh
+npm ci
+npm --prefix docs ci
 npm run build
 npm run lint
 npm test
-npm pack --dry-run
+npm run test:universal-service
+npm run test:file-upload:integration
+npm run test:select:integration
 npm --prefix docs run build:production
+git diff --check
+npm pack --dry-run --json
 ```
 
-The component tests use the built files in `dist`, so run them after building the new version. The production
+The component tests use the built files in `dist`, so run them after building the new version.
+The default test runner launches Chromium. Run the suite in WebKit and Firefox as well. The production
 documentation build generates the component manifest and design token data, copies `dist` into
 `docs/static/wje-elementy`, and builds both Slovak and English documentation. Rebuild the package before
 building the docs so playgrounds use the new implementation.
@@ -39,7 +50,8 @@ cd docs
 npx docusaurus serve --no-open
 ```
 
-Check `/api/menu-item`, `/api/select`, `/api/file-upload`, `/api/tab-group`, `/api/pagination`, `/reference/changelog` and their `/en/` counterparts. Standalone playgrounds:
+Check `/api/select`, `/api/file-upload`, `/api/menu-item`, `/api/icon`, `/api/infinite-scroll`,
+`/api/kanban`, `/reference/changelog` and their `/en/` counterparts. Try these standalone playgrounds.
 
 - `/usage/v1/select/status-icon/demo.html` changes the field font size and shows a calendar next to the arrow.
 - `/usage/v1/tab-group/more-trigger/demo.html` uses a label and an icon for the overflow menu.
@@ -48,7 +60,10 @@ Check `/api/menu-item`, `/api/select`, `/api/file-upload`, `/api/tab-group`, `/a
 - `/usage/v1/radio/form/demo.html` restores the selection and text with a form reset.
 - `/usage/v1/file-upload/queue/demo.html` lets you remove a pending file and select it again.
 - `/usage/v1/input/theming/demo.html` shows value typography, padding, a required label and a focus outline.
-- `/usage/v1/select/portaled/demo.html` shows an action in the select footer that clears the selection.
+- `/usage/v1/select/portaled/demo.html` includes a footer action and a **Choose template** dialog.
+  Scroll to the second page, search for `sk`, replace it with `en`, then clear the field.
+  Each search should show six matching templates without duplicates.
+- `/usage/v1/infinite-scroll/custom/demo.html` displays markup in a row title as plain text.
 - `/usage/v1/tree/toggle/demo.html` shows the expand and collapse control at the end of the row.
 
 The repository demo (`npm run dev` from the root, then `/select` or `/tree`) also contains these examples
@@ -64,12 +79,14 @@ run `npm ci` and `npm run dev` from `examples/orgchart`.
 
 ## Publication
 
-Confirm the release date in both release-note files and check that the working tree contains the
-intended source revision. Build, run the tests and review the package dry run. Commit the release
-changes and use `npm pack` to prepare a tarball from the verified checkout. Publish that exact file
-with `npm publish ./wj-elements-0.14.1.tgz`. Compare its integrity with `npm view wj-elements@0.14.1 dist.integrity`.
+For an approved release, substitute the version from the root `package.json` for `X.Y.Z`.
+Confirm the release date in both languages and review the full change set. Use `npm pack --json`
+to record the tarball name and integrity. Test that file in a clean consumer project. Commit the
+verified release changes and tag the release `vX.Y.Z`.
 
-Tag the release as `v0.14.1` and publish the corresponding GitHub release notes. Deploy the
-documentation through the existing hosting workflow after the package is available, so versioned
-CDN examples resolve correctly. Check the [IDSK theme](https://lencys.github.io/wj-elements-idsk/)
-with the pinned release before updating the live template.
+Publish the exact tested tarball to npm and compare `npm view wj-elements@X.Y.Z dist.integrity`
+with the recorded value. Verify a fresh install and the versioned jsDelivr scripts and styles in
+a browser. Publish the corresponding source, tag and GitHub Release. Deploy the documentation
+through the existing hosting workflow once the versioned CDN examples work. Check both live
+changelogs, API pages and playgrounds. Verify the [IDSK theme](https://lencys.github.io/wj-elements-idsk/)
+with the pinned release before any separately approved template update.

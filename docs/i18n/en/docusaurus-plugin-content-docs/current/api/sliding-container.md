@@ -72,7 +72,9 @@ Check availability with `canExpand()` before opening the preview. It returns `fa
 | `collapse(): Promise<boolean>` | Collapses only the expanded area and keeps the base panel open. |
 | `toggleExpanded(): Promise<boolean>` | Toggles the expanded area. |
 | `resetExpanded(): void` | Restores the base state immediately, without animation. |
-| `isExpanded: boolean` | Read-only expanded-state flag. |
+| `isExpanded: boolean` | Read-only state of the expanded area. During an animated collapse, it changes to `false` when the animation finishes. |
+
+When narrowing the viewport automatically collapses the preview, the base panel stays open. Listen for `wje-sliding-container:afterCollapse` to respond when the animation finishes. Once the viewport is wide enough again, you can reopen the preview with `expand()`.
 
 After collapse, the slotted DOM stays connected, while its wrapper is hidden, `inert`, and `aria-hidden`. Closing the whole container resets expansion, so the next open shows only the base panel. When loading another record, the application should call `resetExpanded()` and clear or replace the slot host content itself:
 

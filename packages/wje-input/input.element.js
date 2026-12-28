@@ -1,3 +1,4 @@
+import { copyControlAttributes } from '../utils/dom.js';
 import { FormAssociatedElement } from '../internals/form-associated-element.js';
 import { event } from '../utils/event.js';
 import styles from './styles/styles.css?inline';
@@ -367,13 +368,7 @@ export default class Input extends FormAssociatedElement {
         input.setAttribute('value', this.value || '');
         input.classList.add('form-control');
 
-        const attributes = Array.from(this.attributes).map((attr) => attr.name);
-
-        attributes.forEach((attr) => {
-            if (this.hasAttribute(attr)) {
-                input.setAttribute(attr, this[attr] || '');
-            }
-        });
+        copyControlAttributes(this, input);
 
         // Error
         let errorSlot = document.createElement('slot');

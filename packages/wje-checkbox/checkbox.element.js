@@ -258,7 +258,7 @@ export default class Checkbox extends FormAssociatedElement {
 
 		let label = document.createElement('label');
 		label.htmlFor = 'checkbox';
-		label.innerHTML = '<slot></slot>';
+		label.append(document.createElement('slot'));
 
 		// Error
 		let errorSlot = document.createElement('slot');

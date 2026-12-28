@@ -142,7 +142,7 @@ export default class Radio extends WJElement {
 
         let label = document.createElement('label');
         label.htmlFor = this.value + '-radio';
-        label.innerHTML = '<slot></slot>';
+        label.append(document.createElement('slot'));
 
         native.appendChild(this.input);
         native.appendChild(label);

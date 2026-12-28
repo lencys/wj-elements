@@ -1,6 +1,8 @@
+import { hasOwn } from '../utils/keys.js';
+
 export default class PubSub {
     constructor() {
-        this.events = {};
+        this.events = Object.create(null);
     }
 
     /**
@@ -18,7 +20,7 @@ export default class PubSub {
         // If there's not already an event with this name set in our collection
         // go ahead and create a new one and set it with an empty array, so we don't
         // have to type check it later down-the-line
-        if (!self.events.hasOwnProperty(event)) {
+        if (!hasOwn(self.events, event)) {
             self.events[event] = [];
         }
 
@@ -44,7 +46,7 @@ export default class PubSub {
         let self = this;
 
         // There's no event to publish to, so bail out
-        if (!self.events.hasOwnProperty(event)) {
+        if (!hasOwn(self.events, event)) {
             return [];
         }
 

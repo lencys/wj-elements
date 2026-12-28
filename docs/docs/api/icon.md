@@ -41,12 +41,31 @@ import Styles from '@site/static/usage/v1/icon/style/index.md';
 
 ## Custom
 
-Ukážka sa sústreďuje na použitie vlastnej ikony mimo predvolenej sady, čo je vhodné pri brandových alebo projektových ikonách.
+Ukážka mení veľkosť, farbu a hrúbku čiary ikony `check` pomocou CSS a `::part(svg)`.
 
 import Custom from '@site/static/usage/v1/icon/custom/index.md';
 
 <Custom />
 
+## Zdroje SVG
+
+Adresa v `src` má prednosť pred `name`. Relatívnu cestu bez prípony zapíšte ako `./logo`. Samotné `src="logo"` ponechá výber podľa `name`. Komponent prijíma relatívnu adresu, HTTP(S), `blob:` alebo `data:image/svg+xml` (UTF-8, percentové kódovanie alebo Base64). Rovnaké protokoly platia pre URL z alternatívnej knižnice.
+
+```js
+import { registerIconLibrary } from 'wj-elements';
+
+registerIconLibrary('project', {
+  resolver: (name, style) => `/icons/${style}/${name}.svg`,
+});
+```
+
+```html
+<wje-icon library="project" name="star" filled label="Obľúbené"></wje-icon>
+```
+
+Resolver dostane názov `star` a variant `filled`. Bez atribútu `filled` dostane `outline`. Komponent načíta ikonu pri vstupe do viditeľnej oblasti a zobrazí len vyčistené statické SVG. Použite tvary, cesty a lokálne odkazy na definície v tom istom SVG. Animácie, HTML, vložené štýly a odkazy na externé zdroje sa odstránia. Pri nepovolenej adrese alebo neúspešnom načítaní zostane ikona prázdna.
+
+Zdroje a resolvery vyberá aplikácia. Ak názov prichádza z API, priraďte ho k známej ikone a domény pre načítanie obmedzte v CSP cez `connect-src`. Externý server musí povoliť čítanie cez CORS.
 
 ## Kedy použiť
 

@@ -169,7 +169,7 @@ export default class ProgressBar extends WJElement {
             let text = document.createElementNS(svgNamespace, 'text');
             text.setAttribute('x', '50%');
             text.setAttribute('y', '50%');
-            text.innerHTML = this.progress + '%';
+            text.textContent = this.progress + '%';
 
             svg.appendChild(text);
         } else {

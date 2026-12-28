@@ -273,10 +273,10 @@ describe('<wje-breadcrumbs>', () => {
                     id: 'disk',
                     label: '',
                     title: 'Disk',
-                    href: '/files/example',
+                    href: '/private/file/USER/4f4026bb-8016-4fbe-9462-75aac86fa5c3',
                     icon: 'cloud',
                 },
-                { id: 'personal', label: 'Personal', href: '/files' },
+                { id: 'personal', label: 'Personal', href: '/private/file/USER' },
             ];
             await waitForBreadcrumbs(el);
 

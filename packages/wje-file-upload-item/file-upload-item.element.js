@@ -1,3 +1,4 @@
+import { createIcon } from '../utils/dom.js';
 import { Localizer } from '../utils/localize.js';
 import Button from '../wje-button/button.js';
 import { default as WJElement, event } from '../wje-element/element.js';
@@ -147,7 +148,7 @@ export default class FileUploadItem extends WJElement {
 
         let name = document.createElement('span');
         name.classList.add('name');
-        name.innerText = this.name;
+        name.textContent = this.name ?? '';
 
         let actions = document.createElement('slot');
         actions.classList.add('actions');
@@ -156,18 +157,24 @@ export default class FileUploadItem extends WJElement {
         let button = document.createElement('wje-button');
         button.setAttribute('fill', 'link');
         button.setAttribute('size', 'small');
-        button.innerHTML = `<wje-icon name="x" size="small"></wje-icon>`;
+        button.append(createIcon('x', { size: 'small' }));
 
         let sizeWrapper = document.createElement('span');
         sizeWrapper.classList.add('size');
 
         let uploaded = document.createElement('wje-format-digital');
         uploaded.setAttribute('value', this.uploaded || 0);
-        uploaded.innerHTML = `<span slot="start">${this.localizer.translate('wj.file.upload.uploaded')}</span>`;
+        const uploadedLabel = document.createElement('span');
+        uploadedLabel.slot = 'start';
+        uploadedLabel.textContent = this.localizer.translate('wj.file.upload.uploaded');
+        uploaded.append(uploadedLabel);
 
         let size = document.createElement('wje-format-digital');
         size.setAttribute('value', this.size || 0);
-        size.innerHTML = `<span slot="start">&nbsp;${this.localizer.translate('wj.file.upload.from')} </span>`;
+        const sizeLabel = document.createElement('span');
+        sizeLabel.slot = 'start';
+        sizeLabel.textContent = `\u00a0${this.localizer.translate('wj.file.upload.from')} `;
+        size.append(sizeLabel);
 
         let size2 = document.createElement('wje-format-digital');
         size2.setAttribute('value', this.size || 0);

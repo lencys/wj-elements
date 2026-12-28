@@ -21,6 +21,10 @@ Detailné návody na použitie a odporúčania doplníme v ďalšej obsahovej f�
 
 Použite `wje-options` ako zdroj možností pre `wje-select`. Pri kombinácii `lazy` a `find` môže používateľ vyhľadávať už počas prvého načítania. Nový dotaz nahradí predchádzajúcu požiadavku.
 
+Pri stránkovaní začína parameter `page` od nuly. V odpovedi API vráťte celkový počet stránok v poli `totalPages`. V atribúte `item-value` uveďte názov poľa s jedinečnou hodnotou možnosti (predvolene `value`), podľa ktorej komponent rozlišuje položky na jednotlivých stránkach.
+
+Bez `lazy` sa pri priamom presune do portálu počas načítania zachová pôvodná požiadavka. Po odstránení a opätovnom pripojení komponent ignoruje starú odpoveď. Položky aj udalosť `wje-options:load` pochádzajú z aktuálneho načítania.
+
 ## Kedy nepoužiť
 
 Nepoužívajte ho len ako vizuálny dekoratívny prvok bez interakcie. V takom prípade uprednostnite prezentačné komponenty.

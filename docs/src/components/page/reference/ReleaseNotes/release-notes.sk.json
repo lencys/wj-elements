@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.14.2 opravuje vyhľadávanie v dialógoch, prenos súborov po častiach a spracovanie dát z API.</p><ul><li>Vo <code>wje-select</code> s <code>portaled=\"dialog\"</code> nový filter nahradí predošlé možnosti. Pri posúvaní sa načítajú ďalšie stránky. Vo WebKite funguje posúvanie aj mimo okrajov dialógu bez portálu. Polia pre zobrazenie aj overenie hodnoty majú prístupný názov.</li><li>Pri použití <code>to-chunk</code> posiela File Upload pôvodné bajty súboru a započíta až potvrdené časti. Na serveri časti spojte v poradí podľa <code>chunkIndex</code> a po poslednej časti vráťte platný JSON. Vypnuté tlačidlo výberu súboru uvoľní fokus aj vo WebKite.</li><li>Po chybe vykresľovania môže <code>WJElement</code> obnoviť obsah cez <code>refresh()</code>. Zachová zámerné skrytie aj rozpracovanú aktualizáciu pri presune prvku.</li><li>Icon čistí SVG aj z vlastných knižníc. Infinite Scroll a Kanban zobrazujú textové hodnoty z API doslovne. Tooltip a Stepper čistia formátované HTML. Komponenty kontrolujú adresy podľa účelu.</li></ul><p>Pri aktualizácii presuňte formátovanie z dát do šablón. V ikonách používajte statické SVG bez vložených štýlov a externých odkazov. Vývojárske šablóny a DOM uzly zostávajú v zodpovednosti aplikácie.</p>",
+    "name": "v0.14.2",
+    "published_at": "December 28 2026",
+    "tag_name": "v0.14.2",
+    "type": "patch",
+    "version": "0.14.2"
+  },
+  {
     "body": "<p>WebJET Elements 0.14.1 odstraňuje duplicitné označenie aktuálnej stránky v menu. Nastavte <code>aria-current=\"page\"</code> na <code>wje-menu-item</code>. Komponent presunie atribút na natívny odkaz a pri zmene stavu zachová fokus.</p><p>Na štýlovanie aktuálneho odkazu zmeňte selektor <code>wje-menu-item[aria-current]</code> na <code>wje-menu-item[data-current]</code>. Hodnotu prečítate cez <code>item.ariaCurrent</code>.</p>",
     "name": "v0.14.1",
     "published_at": "December 27 2026",

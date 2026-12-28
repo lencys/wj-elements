@@ -27,7 +27,7 @@ Podporuje jednoduchý aj viacnásobný výber možností pomocou atribútu multi
 Ponúka rozšírené funkcie ako vymazateľný obsah pomocou atribútu `clearable`, vyhľadávanie v možnostiach pomocou `find` a lenivé načítavanie pre optimalizáciu výkonu s atribútom `lazy`. 
 Pri viacnásobnom výbere možností sa vybrané položky zobrazujú ako chipy s konfigurovateľným maximálnym počtom zobrazených položiek. 
 Komponent tiež podporuje dynamické načítanie možností z externých zdrojov prostredníctvom elementu [**Options**](../select-options).
-Ak je select umiestnený v kontajneri s `overflow: hidden`, v dialógu alebo v inom overlayi, použite atribút `portaled`.
+Vo `wje-dialog` môžete zoznam možností posúvať kolieskom myši aj bez atribútu `portaled`, a to aj vtedy, keď zoznam presahuje okraj dialógu. Ak rodičovský prvok zoznam orezáva, použite v dialógu `portaled="dialog"` a mimo dialógu `portaled`.
 
 ## Základné použitie
 
@@ -96,7 +96,15 @@ import Options from '@site/static/usage/v1/select/options/index.md';
 Pridaním atribútu `portaled` sa dropdown so zoznamom možností presunie do portálu podobne ako pri `wje-dropdown`.
 Tým sa vyhnete orezaniu zoznamu v rodičoch s `overflow: hidden` alebo v zložitejších overlay scenároch. Select pritom stále pracuje s pôvodnými `wje-option` prvkami a podporuje aj dynamické možnosti z `wje-options`.
 
+Vo `wje-dialog` použite `portaled="dialog"`, aby sa zoznam otvoril priamo v dialógu. Pre postupné načítavanie pridajte `lazy` na `wje-select` aj `wje-options`. Výšku zoznamu môžete obmedziť pomocou `max-height` na `wje-select`.
+
+Keď sa pri posúvaní priblížite ku koncu zoznamu, ďalšia stránka sa pridá bez zmeny pozície v zozname. Ak cez `find` zmeníte alebo vymažete filter, nové výsledky nahradia predchádzajúce a zoznam sa vráti na začiatok.
+
 Obsah slotu `footer` sa zobrazí pod možnosťami aj v portáli. V prvej ukážke tlačidlo v pätičke zruší výber. Ak pätičku štýlujete, použite selektor na jej prvku. Pri otvorení sa prvok presunie mimo `wje-select`.
+
+Kliknite na **Choose template** a otvorte zoznam šablón životopisu. Posuňte sa na ďalšiu stránku, vyhľadajte `sk`, zmeňte filter na `en` a potom ho vymažte. V zozname majú zostať iba aktuálne výsledky bez duplicít.
+
+Ukážka používa lokálne dáta. V ukážkach kódu nahraďte `/api/templates` vlastnou adresou. Vďaka `search-to-query-params` dostane API filter v parametri `search` spolu s `page` a `size`. Odpoveď obsahuje číslo stránky `number` od nuly, počet stránok `totalPages` a pole `data` s položkami `value` a `text`.
 
 import Portaled from '@site/static/usage/v1/select/portaled/index.md';
 
@@ -157,7 +165,7 @@ Nepoužívajte ho len ako vizuálny dekoratívny prvok bez interakcie. V takom p
 
 ## Prístupnosť
 
-Vždy prepojte komponent s popisom (`label`/`aria-label`), zachovajte ovládanie klávesnicou a pri validačných chybách zobrazte zrozumiteľnú správu.
+Pomenujte pole cez `label`, napríklad `label="Krajina"`. Ak už formulár obsahuje popis, prepojte ho cez `<label for="…">` alebo `aria-labelledby`. Bez viditeľného popisu použite `aria-label`. Select priradí názov aj vnútorným vstupom pre zobrazenie hodnoty a validáciu. `placeholder` používajte ako pomôcku pri výbere.
 
 ## Odporúčané postupy
 

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types dompurify">
+  <title>WebJET Elements content rendering under CSP</title>
+  <script type="module" src="./content-csp.js"></script>
+</head>
+<body>
+  <wje-icon name="alarm"></wje-icon>
+  <wje-tooltip content="&lt;strong&gt;Info&lt;/strong&gt;"><span>Help</span></wje-tooltip>
+  <wje-infinite-scroll>
+    <template iterate><wje-item>{{name}}</wje-item></template>
+  </wje-infinite-scroll>
+  <wje-kanban></wje-kanban>
+</body>
+</html>

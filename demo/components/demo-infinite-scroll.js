@@ -50,6 +50,8 @@ template.innerHTML = `<h1>Infinite Scroll</h1>
       Ukážka zároveň používa <span class="tok method">customForeach()</span> na vlastné
       vkladanie elementov (vrátane skupinových nadpisov „Dnes / Staršie“
       podľa <span class="tok attr">time</span>).
+      V prvom nadpise sa značky z poľa <span class="tok attr">title</span> zobrazia doslova.
+      Formátovanie určuje šablóna aplikácie.
     </p>
     <div class="playground">
       <div class="content">
@@ -174,7 +176,7 @@ export default class DemoInfinteScroll extends WJElement {
           data: [
             {
               id: '1',
-              title: 'Lorem ipsum dolor sit amet',
+              title: 'HTML <em>QA</em> & UI',
               description: 'Quasi cervus sordeo deprimo tunc curriculum verbum vox beatae turpis.',
               time: '2024-06-24T10:00:00Z',
             },

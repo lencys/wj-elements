@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '../utils/security.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import Popup from '../wje-popup/popup.js';
 import styles from './styles/styles.css?inline';
@@ -8,7 +9,7 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/tooltip
  * @status stable
  * @augments {WJElement}
- * @attribute {string} content - The content of the tooltip element. Accepts any valid string value.
+ * @attribute {string} content - Tooltip text or sanitized HTML with basic formatting.
  * @slot arrow - The arrow slot for the tooltip.
  * @slot anchor - The anchor slot for the tooltip.
  * @csspart native - The native tooltip wrapper.
@@ -112,7 +113,7 @@ export default class Tooltip extends WJElement {
         end.setAttribute('name', 'end');
 
         let content = document.createElement('div');
-        content.innerHTML = this.content;
+        content.append(sanitizeHtml(this.content));
 
         let native = document.createElement('div');
         native.setAttribute('part', 'native');
@@ -222,7 +223,8 @@ export default class Tooltip extends WJElement {
                     throw new Error('beforeShow method returned false or not string');
                 }
 
-                this.native.innerHTML = res;
+                // Preserve the existing slots and DOM when beforeShow returns the current content.
+                if (res !== this.native.innerHTML) this.native.replaceChildren(sanitizeHtml(res));
 
                 this.popup.show(); // Show tooltip
 

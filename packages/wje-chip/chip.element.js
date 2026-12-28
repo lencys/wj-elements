@@ -1,3 +1,4 @@
+import { createIcon } from '../utils/dom.js';
 import { default as WJElement, event, WjElementUtils } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
@@ -170,14 +171,8 @@ export default class Chip extends WJElement {
         remove.setAttribute('label', 'Remove');
         remove.round = !this.round;
 
-        if(this.hasAttribute('size')) {
-            if(this.size === 'small') {
-                remove.innerHTML = `<wje-icon name="x" size="small"></wje-icon>`;
-            } else if (this.size === 'large') {
-                remove.innerHTML = `<wje-icon name="x"></wje-icon>`;
-            }
-        } else {
-            remove.innerHTML = `<wje-icon name="x"></wje-icon>`;
+        if (!this.hasAttribute('size') || this.size === 'small' || this.size === 'large') {
+            remove.append(createIcon('x', { size: this.size === 'small' ? 'small' : undefined }));
         }
 
         let active = document.createElement('wje-icon');

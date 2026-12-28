@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>WebJET Elements 0.14.2 fixes search in dialogs, chunked uploads and rendering of API data.</p><ul><li>In <code>wje-select</code> with <code>portaled=\"dialog\"</code>, changing the filter replaces the previous options. Scrolling loads additional pages. In WebKit, lists also scroll beyond the dialog bounds without a portal. Both display and validation inputs have accessible names.</li><li>With <code>to-chunk</code>, File Upload sends the original bytes and counts only acknowledged chunks. Concatenate chunks in <code>chunkIndex</code> order on the server and return valid JSON after the final chunk. Disabling the file picker releases focus in WebKit.</li><li>After a rendering error, <code>WJElement</code> can recover through <code>refresh()</code>. It preserves intentional hiding and pending updates when an element moves.</li><li>Icon sanitizes SVG from all libraries. Infinite Scroll and Kanban display text values from APIs literally. Tooltip and Stepper sanitize formatted HTML. Components validate URLs according to their purpose.</li></ul><p>When upgrading, move formatting from data into templates. Use static SVG icons without embedded styles or external references. The application remains responsible for developer templates and DOM nodes.</p>",
+    "name": "v0.14.2",
+    "published_at": "December 28 2026",
+    "tag_name": "v0.14.2",
+    "type": "patch",
+    "version": "0.14.2"
+  },
+  {
     "body": "<p>WebJET Elements 0.14.1 removes duplicate aria-current attributes from menu links. Set <code>aria-current=\"page\"</code> on <code>wje-menu-item</code>. The component places the attribute on the native menu link and keeps focus when the state changes.</p><p>Use <code>wje-menu-item[data-current]</code> in place of <code>wje-menu-item[aria-current]</code> to style current links. Read the value with <code>item.ariaCurrent</code>.</p>",
     "name": "v0.14.1",
     "published_at": "December 27 2026",

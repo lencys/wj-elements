@@ -1,3 +1,5 @@
+import { createIcon } from '../utils/dom.js';
+import { setUrlAttribute } from '../utils/url.js';
 import { bindRouterLinks } from 'slick-router/middlewares/router-links.js';
 
 import { default as WJElement, event, WjElementUtils } from '../wje-element/element.js';
@@ -136,12 +138,7 @@ export default class MenuItem extends WJElement {
     get customEventParameters() {
         const attributes = Array.from(this.attributes).filter((attr) => attr.name.startsWith('custom-event-'));
 
-        return attributes.reduce((acc, attr) => {
-            const key = attr.name.replace('custom-event-', '');
-            acc[key] = attr.value;
-
-            return acc;
-        }, {});
+        return Object.fromEntries(attributes.map((attr) => [attr.name.slice('custom-event-'.length), attr.value]));
     }
 
     className = 'MenuItem';
@@ -293,7 +290,8 @@ export default class MenuItem extends WJElement {
         let native = document.createElement(isLink ? 'a' : 'div');
         if (isLink) {
             native.setAttribute('role', 'menuitem');
-            for (const name of ['href', 'target', 'rel', 'aria-label']) {
+            setUrlAttribute(native, 'href', this.getAttribute('href'));
+            for (const name of ['target', 'rel', 'aria-label']) {
                 if (this.hasAttribute(name)) native.setAttribute(name, this.getAttribute(name));
             }
         }
@@ -305,7 +303,7 @@ export default class MenuItem extends WJElement {
         let checkedIcon = document.createElement('span');
         checkedIcon.setAttribute('part', 'check');
         checkedIcon.classList.add('check-icon');
-        checkedIcon.innerHTML = `<wje-icon name="check"></wje-icon>`;
+        checkedIcon.append(createIcon('check'));
 
         if (this.hasAttribute('checked')) checkedIcon.classList.add('checked');
         else checkedIcon.classList.remove('checked');
@@ -333,9 +331,7 @@ export default class MenuItem extends WJElement {
         let submenuIcon = document.createElement('span');
         submenuIcon.setAttribute('part', 'submenu-icon');
         submenuIcon.classList.add('submenu-icon', submenuIconClass);
-        submenuIcon.innerHTML = this.collapse
-            ? `<wje-icon name="chevron-down"></wje-icon>`
-            : `<wje-icon name="chevron-right"></wje-icon>`;
+        submenuIcon.append(createIcon(this.collapse ? 'chevron-down' : 'chevron-right'));
 
         if (this.hasSubmenu) native.classList.add('has-submenu');
         else native.classList.remove('has-submenu');

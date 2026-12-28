@@ -13,7 +13,8 @@ template.innerHTML = `<h1>Kanban</h1>
     <p class="description">
       Základné použitie komponentu <span class="tok tag">&lt;wje-kanban&gt;</span> s načítaním dát zo servera
       cez atribút <span class="tok attr">url</span>. Komponent si sám riadi stĺpce a karty
-      podľa odpovede z API bez potreby dodatočného JavaScriptu.
+      podľa odpovede z API. Názov stĺpca <code>status.name</code> a obsah karty
+      <code>body</code> sa zobrazia ako text vrátane prípadných HTML značiek.
     </p>
     <div class="playground">
       <div class="content" style="width: 100%; height: 350px; display: block;">
@@ -29,7 +30,8 @@ template.innerHTML = `<h1>Kanban</h1>
       V <span class="tok method">afterDraw()</span> sa prepíše spôsob renderovania a každá položka
       sa vloží ako custom DOM štruktúra (tu <span class="tok css">.card</span> element).
       Ukážka zároveň demonštruje <span class="tok attr">draggable</span> karty a vlastné atribúty
-      (<span class="tok attr">data-id</span>).
+      (<span class="tok attr">data-id</span>). Vlastný kód vkladá hodnoty z API
+      cez <code>textContent</code>, aby sa zobrazili ako obyčajný text.
     </p>
     <div class="playground">
       <div class="content" style="width: 100%; height: 350px; display: block;">
@@ -66,14 +68,19 @@ export default class DemoKanban extends WJElement {
     codeSnippet.generateSnippet(this.context);
   }
 
+  /**
+   * Builds a custom card with its identifier and description as plain text.
+   * @param {object} item Card from the API.
+   * @returns {HTMLElement} Draggable card.
+   */
   htmlCard(item) {
     let card = document.createElement('div');
     card.classList.add('card');
     card.draggable = true;
     card.setAttribute('data-id', item.id);
-    card.innerHTML = `
-        <div>${item.id} - ${item.body}</div>
-    `;
+    const body = document.createElement('div');
+    body.textContent = `${item.id} - ${item.body}`;
+    card.append(body);
 
     return card;
   }

@@ -27,7 +27,7 @@ It supports both single and multiple option selection using the multiple attribu
 It offers advanced features such as clearable content with the `clearable` attribute, searching through options with `find`, and lazy loading to optimize performance with the `lazy` attribute.
 When multiple options are selected, the selected items are displayed as chips with a configurable maximum number of items displayed.
 The component also supports dynamic loading of options from external sources via the [**Options**](../select-options) element.
-If the select is placed in a container with `overflow: hidden`, in a dialog, or in another overlay, use the `portaled` attribute.
+Inside a `wje-dialog`, you can scroll the options with the mouse wheel without setting `portaled`, even when the list extends beyond the dialog. If a parent clips the list, use `portaled="dialog"` inside a dialog and `portaled` elsewhere.
 
 ## Basic usage
 
@@ -96,7 +96,15 @@ import Options from '@site/static/usage/v1/select/options/index.md';
 Adding the `portaled` attribute will move the dropdown with the list of options to the portal, similar to `wje-dropdown`.
 This avoids list clipping in parents with `overflow: hidden` or in more complex overlay scenarios. Select still works with the original `wje-option` elements and also supports dynamic options from `wje-options`.
 
+Inside a `wje-dialog`, use `portaled="dialog"` to open the list within the dialog. To load pages on demand, set `lazy` on both `wje-select` and `wje-options`. Set `max-height` on `wje-select` to limit the list height.
+
+Scrolling near the end of the list appends the next page without changing the scroll position. Changing or clearing the filter with `find` replaces the previous results and returns the list to the top.
+
 Content in the `footer` slot also appears below the options in the portal. In the first example, the footer button clears the selection. To style the footer, target the footer element directly. It moves outside `wje-select` while the dropdown is open.
+
+Click **Choose template** and open the list of CV templates. Scroll to the next page, search for `sk`, change the filter to `en`, then clear it. Only the current results should appear, with no duplicates.
+
+The demo uses local data. In the code snippets, replace `/api/templates` with your own endpoint. With `search-to-query-params`, the API receives the filter in `search` alongside `page` and `size`. The response contains a zero-based page `number`, the page count `totalPages` and a `data` array of objects with `value` and `text` fields.
 
 import Portaled from '@site/static/usage/v1/select/portaled/index.md';
 
@@ -156,7 +164,7 @@ Don't just use it as a visual decorative element without interaction. In this ca
 
 ## Accessibility
 
-Always link the component to the description (`label`/`aria-label`), keep keyboard control, and display a clear message on validation errors.
+Name the field with `label`, for example `label="Country"`. If the form already has a label, link it with `<label for="…">` or `aria-labelledby`. Use `aria-label` when there is no visible label. Select also names the internal inputs used for display and validation. Use `placeholder` as a hint for choosing an option.
 
 ## Recommended practices
 

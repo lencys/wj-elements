@@ -1,3 +1,4 @@
+import { isDataKey } from '../utils/keys.js';
 import { interceptLinks, Router } from 'slick-router';
 //import {Router as CoreRouter, interceptLinks} from 'slick-router/core.js';
 import { events } from 'slick-router/middlewares/events.js';
@@ -32,11 +33,8 @@ export default class Routerx extends WJElement {
 	}
 
 	get rootElement() {
-		const htmlString = this.outerHTML;
-
-		const parser = new DOMParser();
-		const htmlDocument = parser.parseFromString(htmlString, 'text/html');
-		return htmlDocument.querySelector('wje-router');
+		// Copy the route tree without serializing markup or upgrading its custom elements.
+		return document.implementation.createHTMLDocument().importNode(this, true);
 	}
 
 	className = 'Routerx';
@@ -97,7 +95,7 @@ export default class Routerx extends WJElement {
 			} else {
 				if (attributeName !== 'shadow') {
 					const camelCase = attributeName.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
-					obj[camelCase] = attributeValue;
+					if (isDataKey(camelCase)) obj[camelCase] = attributeValue;
 				}
 			}
 		}

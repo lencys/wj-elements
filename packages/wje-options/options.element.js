@@ -1,3 +1,5 @@
+import { fetchApi, safeUrl } from '../utils/url.js';
+import { hasOwn, isDataKey, optionField } from '../utils/keys.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import InfiniteScroll from '../wje-infinite-scroll/infinite-scroll.js';
 import List from '../wje-list/list.js';
@@ -16,6 +18,7 @@ import styles from './styles/styles.css?inline';
 export default class Options extends WJElement {
 
 	#loadedOptions = [];
+	#pageRequest = 0;
 
 	#drawPreloadedElements = [];
 
@@ -297,10 +300,12 @@ export default class Options extends WJElement {
 
 		if (this.lazy) {
 			if (this.contains(this.infiniteScroll)) {
+				this.#pageRequest++;
 				this.drawPreloadedElements.forEach((el) => { el.remove() });
 				this.loadedOptions = [];
 				this.#getLazyList()?.replaceChildren();
 				this.infiniteScroll.totalPages = 0;
+				this.infiniteScroll.isLoading = [];
 				this.infiniteScroll.refresh();
 			}
 
@@ -315,13 +320,26 @@ export default class Options extends WJElement {
 			infiniteScroll.setAttribute('object-name', this.optionArrayPath);
 			infiniteScroll.dataToHtml = this.htmlItem;
 			infiniteScroll.setCustomData = async (page, signal) => {
-				let processedUrl = `${this.url}${this.search ? `/${this.search}` : ''}?page=${page}&size=${this.lazyLoadSize}${this.queryParams ? `&${this.queryParams}` : ''}`;
-
-				if (this.hasSearchToQueryParams) {
-					processedUrl = `${this.url}?page=${page}&size=${this.lazyLoadSize}${this.queryParams ? `&${this.queryParams}` : ''}${this.search ? `&${this.searchParamName}=${this.search}` : ''}`;
+				const request = this.#pageRequest;
+				const endpoint = safeUrl(this.url, 'api');
+				if (!endpoint) throw new TypeError('Invalid options URL');
+				const search = this.search || '';
+				const query = new URLSearchParams({ page, size: this.lazyLoadSize });
+				let path = endpoint;
+				if (search && this.hasSearchToQueryParams) {
+					query.set(this.searchParamName, search);
+				} else if (search) {
+					if (search === '.' || search === '..') return [];
+					path += `/${encodeURIComponent(search)}`;
 				}
+				const processedUrl = `${path}${path.includes('?') ? '&' : '?'}${query}${this.queryParams ? `&${this.queryParams}` : ''}`;
 
-				let res = await this.service.get(processedUrl, null, false, signal);
+				const res = await this.service.get(processedUrl, null, false, signal);
+				// refresh() aborts the previous request on the next animation frame.
+				if (request !== this.#pageRequest) throw new DOMException('Options reloaded', 'AbortError');
+				// Each search can use a different value field than Infinite Scroll's default id.
+				const key = this.itemValue;
+				infiniteScroll.compareFunction = (item, drawn) => optionField(item, key) === optionField(drawn, key);
 				const filteredOptions = this.filterOutDrawnOptions(res);
 				this.loadedOptions.push(...this.processData(filteredOptions));
 
@@ -341,7 +359,10 @@ export default class Options extends WJElement {
 				this.infiniteScroll = infiniteScroll;
 			}
 		} else {
-			this.response = await this.getPages();
+			const request = ++this.#pageRequest;
+			const response = await this.getPages();
+			if (request !== this.#pageRequest) return fragment;
+			this.response = response;
 
 			let optionsData = this.filterOutDrawnOptions(this.response);
 			optionsData = this.processData(optionsData);
@@ -389,11 +410,12 @@ export default class Options extends WJElement {
 		const splittedOptionArrayPath = this.optionArrayPath ? this.optionArrayPath?.split('.') : null;
 		let options = data;
 
-		splittedOptionArrayPath?.forEach((path) => {
+		for (const path of splittedOptionArrayPath ?? []) {
+			if (!isDataKey(path) || !hasOwn(options, path)) return [];
 			options = options[path];
-		});
+		}
 
-		return options ?? [];
+		return Array.isArray(options) ? options : [];
 	}
 
 	/**
@@ -417,31 +439,15 @@ export default class Options extends WJElement {
 	 */
 	recursiveUpdate = (object, pathToProperty) => {
 		if (pathToProperty.length === 0) {
-			if (Array.isArray(object)) {
-				return object.filter(
-					(option) =>
-						!this.loadedOptions.some(
-							(loadedOption) => loadedOption[this.itemValue] === option[this.itemValue]
-						)
-				);
-			} else {
-				console.error('Expected an array but got:', object, pathToProperty);
-				return [];
-			}
+			if (!Array.isArray(object)) return [];
+			return object.filter((option) => option !== null && typeof option === 'object' &&
+				!this.loadedOptions.some((loaded) => loaded[this.itemValue] === option[this.itemValue])
+			);
 		}
 
 		const [currentPath, ...remainingPath] = pathToProperty;
-		if (remainingPath.length > 0) {
-			object[currentPath] = this.recursiveUpdate(object[currentPath], remainingPath);
-		} else {
-			object[currentPath] =
-				object[currentPath]?.filter(
-					(option) =>
-						!this.loadedOptions.some(
-							(loadedOption) => loadedOption[this.itemValue] === option[this.itemValue]
-						)
-				) ?? [];
-		}
+		if (!isDataKey(currentPath) || !hasOwn(object, currentPath) || typeof object !== 'object') return object;
+		object[currentPath] = this.recursiveUpdate(object[currentPath], remainingPath);
 		return object;
 	};
 
@@ -453,16 +459,10 @@ export default class Options extends WJElement {
 	htmlItem = (item) => {
 		let option = document.createElement('wje-option');
 
-		if (item[this.itemValue] === null || item[this.itemValue] === undefined) {
-			console.warn(`The item ${JSON.stringify(item)} does not have the property ${this.itemValue}`);
-		}
-
-		if (item[this.itemText] === null || item[this.itemText] === undefined) {
-			console.warn(`The item ${JSON.stringify(item)} does not have the property ${this.itemText}`);
-		}
-
-		option.setAttribute('value', item[this.itemValue] ?? '');
-		option.innerText = item[this.itemText] ?? '';
+		const value = optionField(item, this.itemValue);
+		const text = optionField(item, this.itemText);
+		option.setAttribute('value', value ?? '');
+		option.innerText = text ?? '';
 
 		return option;
 	};
@@ -474,7 +474,8 @@ export default class Options extends WJElement {
 	 * @throws Will throw an error if the response is not ok.
 	 */
 	async getPages(page) {
-		const response = await fetch(this.url);
+		if (!safeUrl(this.url, 'api')) return [];
+		const response = await fetchApi(this.url);
 		if (!response.ok) {
 			throw new Error(`An error occurred: ${response.status}`);
 		}
@@ -526,6 +527,11 @@ export default class Options extends WJElement {
 	addOptions(optionsData = [], silent = false) {
 		if (Array.isArray(optionsData)) optionsData?.forEach((od) => this.addOption(od, silent));
 		else this.addOption(optionsData, silent);
+	}
+
+	/** Discard pending results before they can append options or emit a load event. */
+	componentCleanup() {
+		this.#pageRequest++;
 	}
 
 	beforeDisconnect() {

@@ -1,5 +1,8 @@
+import { hasOwn } from '../utils/keys.js';
 import { default as WJElement, event } from '../wje-element/element.js';
-import { getBasePath } from "../utils/base-path.js";
+import { getBasePath } from '../utils/base-path.js';
+import { asHtmlText, createIcon } from '../utils/dom.js';
+import { fetchApi } from '../utils/url.js';
 import InfiniteScroll from '../wje-infinite-scroll/infinite-scroll.js';
 import Input from '../wje-input/input.js';
 import Tooltip from '../wje-tooltip/tooltip.js';
@@ -129,14 +132,17 @@ export default class IconPicker extends WJElement {
      * @returns {Promise<void>} Resolves when data preparation is complete.
      */
     async beforeDraw() {
-        this.tags = Object.values(await this.getTags());
+        this.tags = Object.values(await this.getTags()).filter((item) =>
+            typeof item?.name === 'string' && Array.isArray(item.tags) &&
+            (hasOwn(item.styles, 'outline') || hasOwn(item.styles, 'filled'))
+        );
 
         this.transformedObjects = this.convertObject(this.tags);
 
-        this.index = this.transformedObjects.map((item) => ({
-            ...item,
-            searchText: `${item.name.toLowerCase()} ${item.tags.join(' ').toLowerCase()}`,
-        }));
+        this.index = this.transformedObjects.map((item) => {
+            const tags = item.tags.filter((tag) => typeof tag === 'string' || typeof tag === 'number');
+            return { ...item, searchText: `${item.name} ${tags.join(' ')}`.toLowerCase() };
+        });
     }
 
     /**
@@ -154,8 +160,7 @@ export default class IconPicker extends WJElement {
 
         if (this.hasAttribute('icon') && this.icon) {
 
-            let icon = document.createElement('wje-icon');
-            icon.setAttribute('name', this.icon);
+            let icon = createIcon(this.icon);
             if(this.type === 'filled')
                 icon.setAttribute('filled', '');
 
@@ -179,7 +184,9 @@ export default class IconPicker extends WJElement {
         infiniteScroll.setAttribute('placement', '.icon-items');
         infiniteScroll.setAttribute('size', this.size);
         infiniteScroll.setAttribute('height', '223px');
-        infiniteScroll.innerHTML = '<div class="icon-items"></div>';
+        const items = document.createElement('div');
+        items.classList.add('icon-items');
+        infiniteScroll.append(items);
 
         // APPEND
         picker.append(input, infiniteScroll);
@@ -191,6 +198,7 @@ export default class IconPicker extends WJElement {
         this.input = input;
         this.picker = picker;
         this.infiniteScroll = infiniteScroll;
+        this.items = items;
 
         this.infiniteScroll.dataToHtml = this.dataToHtml;
         this.infiniteScroll.compareFunction = (i, item) => i.name === item.name;
@@ -262,19 +270,19 @@ export default class IconPicker extends WJElement {
         let name = icon.getAttribute('name');
         let stylesType = icon.hasAttribute('filled') ? 'filled' : 'outline';
         let uniqueObject = this.transformedObjects.find(
-          (i) => i.name === name && Object.keys(i.styles)[0] === stylesType
+            (i) => i.name === name && hasOwn(i.styles, stylesType)
         );
+        if (!uniqueObject) return;
 
-        const iconElement = document.createElement('wje-icon');
-        iconElement.setAttribute('name', name);
+        const iconElement = createIcon(name);
 
-        if (uniqueObject.styles?.hasOwnProperty('filled')) iconElement.setAttribute('filled', '');
+        if (stylesType === 'filled') iconElement.setAttribute('filled', '');
 
         uniqueObject.icon = iconElement;
 
         this.value = uniqueObject;
         this.icon = uniqueObject.name;
-        this.type = uniqueObject.styles?.hasOwnProperty('filled') ? 'filled' : 'outline';
+        this.type = stylesType;
 
         event.dispatchCustomEvent(this, 'wje-icon-picker:select', uniqueObject); // odpalenie custom eventu
     }
@@ -323,7 +331,7 @@ export default class IconPicker extends WJElement {
         let transformedObjects = [];
         for (let i = 0; i < originalObjects.length; i++) {
             const obj = originalObjects[i];
-            if (obj.styles.filled) {
+            if (hasOwn(obj.styles, 'outline') && hasOwn(obj.styles, 'filled')) {
                 transformedObjects.push(
                     { ...obj, styles: { outline: obj.styles.outline } },
                     { ...obj, styles: { filled: obj.styles.filled } }
@@ -365,12 +373,10 @@ export default class IconPicker extends WJElement {
         iconItem.classList.add('icon-item');
 
         let tooltip = document.createElement('wje-tooltip');
-        tooltip.setAttribute('content', data.name);
+        tooltip.setAttribute('content', asHtmlText(data.name));
 
-        let icon = document.createElement('wje-icon');
-        icon.setAttribute('name', data.name);
-        icon.setAttribute('size', 'large');
-        if (data.styles.hasOwnProperty('filled')) icon.setAttribute('filled', '');
+        let icon = createIcon(data.name, { size: 'large' });
+        if (hasOwn(data.styles, 'filled')) icon.setAttribute('filled', '');
 
         tooltip.appendChild(icon);
         iconItem.appendChild(tooltip);
@@ -379,12 +385,18 @@ export default class IconPicker extends WJElement {
     };
 
     /**
-     * Gets the tags.
-     * @returns {Promise<Array>} The tags of the component.
+     * Loads the icon catalog or leaves the picker empty if it is unavailable.
+     * @returns {Promise<object>} Icon metadata indexed by name.
      */
     async getTags() {
-        const response = await fetch(getBasePath('assets/tags.json'));
-        return response.json();
+        try {
+            const response = await fetchApi(getBasePath('assets/tags.json'));
+            if (!response.ok) return {};
+            const tags = await response.json();
+            return tags && typeof tags === 'object' ? tags : {};
+        } catch {
+            return {};
+        }
     }
 
     /**
@@ -413,7 +425,7 @@ export default class IconPicker extends WJElement {
             noResultsDiv.classList.add('no-results');
             noResultsDiv.textContent = 'No icons found';
 
-            this.infiniteScroll.querySelector('.icon-items').append(noResultsDiv);
+            this.items.append(noResultsDiv);
 
             return;
         }
@@ -439,7 +451,7 @@ export default class IconPicker extends WJElement {
      * Clears the icons container.
      */
     clearIconsContainer() {
-        this.context.querySelector('.icon-items').innerHTML = '';
+        this.items.replaceChildren();
     }
 
     /**

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Icon</title>
-    <script src="../../common.js"></script>
+    <script src="/usage/v1/common.js"></script>
     <script type="module">
       import { registerIconLibrary, getIconLibrary } from "/wje-elementy/wje-icon-library.js";
 
@@ -14,7 +14,7 @@
     </script>
     <script type="module" src="/wje-elementy/wje-master.js"></script>
 
-    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/usage/v1/common.css" />
     <link rel="stylesheet" href="/wje-elementy/light.css" />
     <link rel="stylesheet" href="/wje-elementy/dark.css" />
     <link rel="stylesheet" href="/wje-elementy/styles.css" />
@@ -35,7 +35,7 @@
 
     // Set up the custom data function
     infiniteScroll.setCustomData = async () => {
-      infiniteScroll.infiniteScrollTemplate = `<wje-item">
+      infiniteScroll.infiniteScrollTemplate = `<wje-item>
     <wje-label>
       <h4>{{title}}</h4>
       <p>{{description}}</p>
@@ -49,7 +49,7 @@
         data: [
           {
             id: '1',
-            title: 'Lorem ipsum dolor sit amet',
+            title: 'HTML <em>QA</em> & UI',
             description: 'Quasi cervus sordeo deprimo tunc curriculum verbum vox beatae turpis.',
             time: '2024-06-24T10:00:00Z',
           },

@@ -29,6 +29,8 @@ Pre viac informácií o použití FileUploadItem sa presuňte do dokumentácie e
 
 Ukážka zobrazuje jednu položku nahrávaného súboru v predvolenom stave, teda tak, ako sa bude javiť v zozname po výbere súboru.
 
+Názov súboru v atribúte `name` aj preklady popisov priebehu sa zobrazujú ako obyčajný text. Značky HTML sa zobrazia doslovne. Vlastný náhľad vložte ako DOM prvok do slotu `img`. Za obsah tohto slotu zodpovedá aplikácia.
+
 import Basic from '@site/static/usage/v1/file-upload-item/basic/index.md';
 
 <Basic />

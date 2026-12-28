@@ -29,6 +29,8 @@ For more information on using FileUploadItem, navigate to the [FileUpload] eleme
 
 The preview shows one item of the uploaded file in its default state, i.e. as it will appear in the list when the file is selected.
 
+The file name in `name` and translated progress labels appear as plain text, including any literal HTML tags. For a custom preview, add a DOM element to the `img` slot. The application is responsible for the content of this slot.
+
 import Basic from '@site/static/usage/v1/file-upload-item/basic/index.md';
 
 <Basic />

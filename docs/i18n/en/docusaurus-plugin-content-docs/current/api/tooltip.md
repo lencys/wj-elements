@@ -31,6 +31,18 @@ import Basic from '@site/static/usage/v1/tooltip/basic/index.md';
 
 <Basic />
 
+## Text and formatting
+
+The component treats `content` and new strings returned by `beforeShow()` as [sanitized HTML](../intro/next.md#content-safety). A `<strong>` tag emphasizes text and embedded styles are removed. To display an API name literally, including any tags, create a text node and return its HTML serialization.
+
+```js
+tooltip.beforeShow = () => {
+  const label = document.createElement('span');
+  label.textContent = item.name;
+  return label.innerHTML;
+};
+```
+
 ## When to use
 
 Use `wje-tooltip` when you need to instantly communicate a status, the result of an action, or the next step to the user.

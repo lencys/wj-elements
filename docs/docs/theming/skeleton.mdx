@@ -48,6 +48,18 @@ prístup je vhodný vtedy, keď má byť skeleton súčasťou implementácie kom
 
 <Authoring />
 
+## Obnova po chybe vykreslenia
+
+Ak `beforeDraw()`, `draw()` alebo `afterDraw()` vyhodí výnimku alebo vráti zamietnutý prísľub, `WJElement` ukončí dočasné skrytie a zachová pôvodnú viditeľnosť. Ak už zobrazil skeleton a príprava obsahu zlyhá, vráti pôvodné uzly. Pri chybe v `afterDraw()` ostane zobrazený nový obsah.
+
+Po odstránení príčiny zavolajte `element.refresh()` a potom `await element.updateComplete`. Dokončenie `updateComplete` znamená, že sa skončila aktualizácia vrátane spracovania prípadnej chyby. Úspech načítania dát vyhodnocujte v aplikácii. Pri odpojení prvku sa čakanie ukončí a oneskorený výsledok vykreslenia nenahradí obsah po opätovnom pripojení.
+
+## Presun počas načítania
+
+Pri priamom presune rozpracovaného prvku medzi pripojenými rodičmi cez `parent.append(element)`, napríklad do portálu, pokračuje pôvodné vykreslenie. Volajúci môže počkať na pôvodný `updateComplete`. Samostatné `element.remove()` ukončí aktualizáciu. Následné pripojenie začne novú. Vlastné požiadavky vo svojich hookoch zrušte pri odpojení alebo pred zápisom do stavu skontrolujte, či odpoveď stále patrí aktuálnemu výberu.
+
+Po skončení načítania, chybe aj odstránení prvku knižnica uvoľní dočasné rozmery skeletonu. Ak aplikácia potrebuje skryť celý komponent, použite `element.hidden`. Pri prepínaní záznamov odstráňte starý obsah hneď pri zmene výberu, ak nemá byť viditeľný ani počas oneskorenia skeletonu.
+
 ## Kedy použiť
 
 Použite skeleton vtedy, keď komponent načítava obsah asynchrónne a chcete počas čakania zachovať stabilný layout bez

@@ -20,6 +20,10 @@ Detailed instructions for use and recommendations will be added in the next cont
 
 Use `wje-options` as the data source for `wje-select`. With `lazy` and `find` enabled, users can search while the first page is loading. The new search replaces the previous request.
 
+The `page` parameter starts at zero. Return the page count in the `totalPages` field of the API response. Set `item-value` to the field that uniquely identifies each option across pages (defaults to `value`).
+
+Without `lazy`, moving the list directly into a portal while loading preserves the current request. After removal and reconnection the component ignores the earlier response. Only the current request adds options and emits `wje-options:load`.
+
 ## When not to use
 
 Don't just use it as a visual decorative element without interaction. In this case, give priority to the presentation components.

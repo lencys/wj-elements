@@ -93,20 +93,37 @@ export default class Item extends WJElement {
             this.classList.add('wje-item-list');
         }
 
-        return `<${TagType} class="item-native" part="native">
-			<slot name="start"></slot>
-			<div class="item-inner">
-					<div class="input-wrapper" part="inner">
-							<slot></slot>
-					</div>
-					<slot name="end"></slot>
-			</div>
-			<div class="item-highlight"></div>
-    </${TagType}>
-		<div class="item-bottom">
-				<slot name="error"></slot>
-				<slot name="helper"></slot>
-		</div>`;
+        const fragment = document.createDocumentFragment();
+        const native = document.createElement(TagType);
+        native.classList.add('item-native');
+        native.setAttribute('part', 'native');
+
+        const start = document.createElement('slot');
+        start.name = 'start';
+        const end = document.createElement('slot');
+        end.name = 'end';
+
+        const inner = document.createElement('div');
+        inner.classList.add('item-inner');
+        const wrapper = document.createElement('div');
+        wrapper.classList.add('input-wrapper');
+        wrapper.setAttribute('part', 'inner');
+        wrapper.append(document.createElement('slot'));
+        inner.append(wrapper, end);
+
+        const highlight = document.createElement('div');
+        highlight.classList.add('item-highlight');
+        native.append(start, inner, highlight);
+
+        const bottom = document.createElement('div');
+        bottom.classList.add('item-bottom');
+        const error = document.createElement('slot');
+        error.name = 'error';
+        const helper = document.createElement('slot');
+        helper.name = 'helper';
+        bottom.append(error, helper);
+        fragment.append(native, bottom);
+        return fragment;
     }
 
     /**

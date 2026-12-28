@@ -118,11 +118,45 @@ describe('<wje-file-upload>', () => {
     expect(button.native.matches(':focus')).to.be.true;
     await sendKeys({ press: 'Enter' });
     expect(click.calledOnce).to.be.true;
+    const blur = sinon.spy();
+    button.native.addEventListener('blur', blur);
     el.setAttribute('disabled', '');
     expect(button.native.disabled).to.be.true;
     expect(button.native.matches(':focus')).to.be.false;
+    expect(blur.calledOnce).to.be.true;
     button.click();
+    await sendKeys({ press: 'Enter' });
+    await sendKeys({ press: 'Space' });
     expect(click.calledOnce).to.be.true;
+    expect(blur.calledOnce).to.be.true;
+
+    el.removeAttribute('disabled');
+    await nextFrame();
+    el.focus();
+    await sendKeys({ press: 'Space' });
+    expect(click.calledTwice).to.be.true;
+  });
+
+  it('only releases focus from its own picker when disabled', async () => {
+    const form = await fixture(html`
+      <form>
+        <wje-file-upload label="Attach"></wje-file-upload>
+        <input aria-label="Description">
+      </form>
+    `);
+    const el = form.querySelector('wje-file-upload');
+    const description = form.querySelector('input');
+    await el.updateComplete;
+    await el.button.updateComplete;
+    el.focus();
+    el.disabled = true;
+    expect(el.button.shadowRoot.activeElement === null).to.be.true;
+    description.focus();
+    el.disabled = false;
+    await nextFrame();
+    el.disabled = true;
+    await nextFrame();
+    expect(document.activeElement === description).to.be.true;
   });
 
   it('rejects drops, late input events and direct additions without duplicating handlers on re-enable', async () => {
@@ -664,5 +698,158 @@ describe('<wje-file-upload>', () => {
     el.resetFormState();
 
     expect(el.fileList.textContent).to.equal('');
+  });
+});
+
+describe('<wje-file-upload> built-in transport and previews', () => {
+  let request;
+  let file;
+
+  beforeEach(() => {
+    file = new File(['abcde'], '<report> & "draft".png', { type: 'image/png' });
+    request = sinon.stub();
+    sinon.stub(window, 'fetch').callsFake((url, options) => {
+      if (options?.method === 'POST') return request(url, options);
+      return Promise.resolve(new Response('<svg xmlns="http://www.w3.org/2000/svg"></svg>'));
+    });
+  });
+
+  afterEach(() => sinon.restore());
+
+  it('keeps the original file, icon and server result on a successful upload', async () => {
+    const el = await fixture(html`<wje-file-upload upload-url="/attachments"></wje-file-upload>`);
+    request.resolves(Response.json({ id: 8 }));
+    const done = oneEventWithTimeout(el, 'wje-file-upload:files-uploaded');
+    el.addFilesToQueue([file]);
+    const [result] = (await done).detail;
+
+    expect(request.calledOnce).to.be.true;
+    expect(request.firstCall.args[0]).to.equal('/attachments');
+    expect(request.firstCall.args[1].body.get('file')).to.equal(file);
+    expect(result.file).to.equal(file);
+    expect(result.data).to.deep.equal({ id: 8 });
+    expect(result.item.getAttribute('uploaded')).to.equal(String(file.size));
+    expect(result.item.getAttribute('name')).to.equal(file.name);
+    expect(result.item.querySelector('wje-icon[slot="img"][size="large"][name="photo"]')).to.exist;
+    expect(result.item.children).to.have.length(1);
+    expect(el.fileInput.hidden).to.be.true;
+  });
+
+  it('sends numbered chunks and counts only the bytes acknowledged by the server', async () => {
+    const el = await fixture(html`<wje-file-upload to-chunk chunk-size="2"></wje-file-upload>`);
+    const progress = [];
+    request.callsFake(() => {
+      progress.push(el.querySelector('wje-file-upload-item').getAttribute('uploaded'));
+      return Promise.resolve(Response.json({ part: request.callCount }));
+    });
+    const done = oneEventWithTimeout(el, 'wje-file-upload:files-uploaded');
+    el.addFilesToQueue([file]);
+    const [result] = (await done).detail;
+
+    expect(request.callCount).to.equal(3);
+    request.getCalls().forEach(({ args }, index) => {
+      const body = args[1].body;
+      expect(body.get('chunkIndex')).to.equal(String(index));
+      expect(body.get('totalChunks')).to.equal('3');
+      expect(body.get('fileName')).to.equal(file.name);
+    });
+    expect(progress).to.deep.equal(['0', '2', '4']);
+    expect(result.item.getAttribute('uploaded')).to.equal('5');
+    expect(result.file).to.equal(file);
+    expect(result.data).to.deep.equal({ part: 3 });
+  });
+
+  it('reconstructs the original binary file from the serialized multipart requests', async () => {
+    const el = await fixture(html`<wje-file-upload to-chunk chunk-size="4" accepted-types="application/octet-stream"></wje-file-upload>`);
+    const original = new Uint8Array([0, 0xff, 13, 10, 0x80, 0, 0xc3, 0xa9, 0x1a]);
+    const binary = new File([original], 'príloha.bin', { type: 'application/octet-stream' });
+    const chunks = [];
+    request.callsFake(async (url, init) => {
+      const body = await new Request(url, init).formData();
+      chunks[Number(body.get('chunkIndex'))] = body.get('file');
+      return Response.json({ ok: true });
+    });
+    await el.createUploadPromise(binary);
+
+    expect(chunks.map(part => part.size)).to.deep.equal([4, 4, 1]);
+    const joined = await new Blob(chunks).arrayBuffer();
+    expect(new Uint8Array(joined)).to.deep.equal(original);
+  });
+
+  it('rejects invalid chunk sizes before posting any form data', async () => {
+    for (const size of ['0', '-1', '0.5', 'Infinity', 'large', '9007199254740992']) {
+      const el = await fixture(html`<wje-file-upload to-chunk chunk-size=${size}></wje-file-upload>`);
+      const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+      el.addFilesToQueue([file]);
+      expect((await failed).detail).to.be.instanceOf(RangeError);
+      expect(el.uploadedFiles).to.be.empty;
+    }
+    expect(request.called).to.be.false;
+  });
+
+  it('rejects non-HTTP destinations for both transfer modes', async () => {
+    for (const chunked of [true, false]) {
+      const el = await fixture(html`
+        <wje-file-upload ?to-chunk=${chunked} upload-url="ftp://assets.invalid/files"></wje-file-upload>
+      `);
+      const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+      el.addFilesToQueue([file]);
+      expect((await failed).detail).to.be.instanceOf(TypeError);
+      expect(el.uploadedFiles).to.be.empty;
+    }
+    expect(request.called).to.be.false;
+  });
+
+  for (const chunked of [true, false]) {
+    it(`does not report success or log response details on a failed ${chunked ? 'later chunk' : 'file'}`, async () => {
+      const el = await fixture(html`<wje-file-upload ?to-chunk=${chunked} chunk-size="2"></wje-file-upload>`);
+      const log = sinon.spy(console, 'error');
+      const success = sinon.spy();
+      el.addEventListener('wje-file-upload:file-uploaded', success);
+      el.addEventListener('wje-file-upload:files-uploaded', success);
+      if (chunked) request.onFirstCall().resolves(Response.json({ part: 1 }));
+      request.resolves(Response.json({ message: 'Response detail' }, { status: 413, statusText: 'Status detail' }));
+
+      const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+      el.addFilesToQueue([file]);
+      const { detail } = await failed;
+      expect(request.callCount).to.equal(chunked ? 2 : 1);
+      expect(el.querySelector('wje-file-upload-item').getAttribute('uploaded')).to.equal(chunked ? '2' : '0');
+      expect(detail.message).to.equal('Upload failed (HTTP 413)');
+      expect(el.errorMessage.hidden).to.be.false;
+      expect(el.errorMessage.textContent).not.to.include('detail');
+      expect(success.called || log.called).to.be.false;
+      expect(el.uploadedFiles).to.be.empty;
+    });
+  }
+
+  it('reports an invalid response without copying its body to the error', async () => {
+    const el = await fixture(html`<wje-file-upload></wje-file-upload>`);
+    request.resolves(new Response('Response detail'));
+    const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+    el.addFilesToQueue([file]);
+    expect((await failed).detail.message).to.equal('Invalid upload response');
+    expect(el.uploadedFiles).to.be.empty;
+  });
+
+  it('shows a selection error without logging the original exception', async () => {
+    const el = await fixture(html`<wje-file-upload></wje-file-upload>`);
+    const log = sinon.spy(console, 'error');
+    const error = new Error('Selection detail');
+    sinon.stub(el, 'handleSubmit').throws(error);
+    const failed = oneEventWithTimeout(el, 'wje-file-upload:error');
+    el.fileInput.dispatchEvent(new Event('change'));
+    expect((await failed).detail).to.equal(error);
+    expect(log.called).to.be.false;
+    expect(el.errorMessage.textContent).not.to.include(error.message);
+  });
+
+  it('keeps raster data URLs and omits unsupported thumbnail sources', async () => {
+    const el = await fixture(html`<wje-file-upload></wje-file-upload>`);
+    const result = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+    expect(el.createThumbnail(file, { result }).getAttribute('src')).to.equal(result);
+    for (const source of ['data:text/plain,document', 'data:image/svg+xml,%3Csvg%2F%3E', 'ftp://assets.invalid/file']) {
+      expect(el.createThumbnail(file, { result: source }).hasAttribute('src')).to.be.false;
+    }
   });
 });

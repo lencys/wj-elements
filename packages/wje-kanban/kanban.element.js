@@ -1,3 +1,4 @@
+import { safeUrl } from '../utils/url.js';
 import Checkbox from '../wje-checkbox/checkbox.js';
 import { default as WJElement } from '../wje-element/element.js';
 import MenuItem from '../wje-menu-item/menu-item.js';
@@ -9,11 +10,15 @@ import styles from './styles/styles.css?inline';
  * @documentation https://elements.webjet.sk/components/kanban
  * @status stable
  * @augments {WJElement}
+ * @attribute {string} url - Relative or HTTP(S) endpoint returning cards with id, body and status.name.
  * @slot - The default slot for the Kanban board.
  * @csspart native-infinite-scroll - Styles the native part of the Kanban board.
  * @tag wje-kanban
  */
 export default class Kanban extends WJElement {
+    #draggedCard = null;
+    #pageRequest = 0;
+
     /**
      * Creates an instance of Kanban.
      * @class
@@ -106,7 +111,14 @@ export default class Kanban extends WJElement {
      * @param {object} params The parameters for drawing.
      */
     async beforeDraw(context, store, params) {
-        this.response = await this.getPages();
+        const request = ++this.#pageRequest;
+        const cards = await this.getPages();
+        if (request === this.#pageRequest) this.response = cards;
+    }
+
+    /** Prevent late pages from changing the selection model after removal. */
+    componentCleanup() {
+        this.#pageRequest++;
     }
 
     /**
@@ -123,15 +135,10 @@ export default class Kanban extends WJElement {
         let pools = this.getPool(this.response, this.poolName);
 
         // Add pools to the native element
-        for (const statusName in pools) {
-            if (pools.hasOwnProperty(statusName)) {
-                let pool = this.htmlPool(statusName, pools[statusName].length);
-
-                native.appendChild(pool);
-                const items = pools[statusName];
-
-                this.customForeach(pool, items);
-            }
+        for (const [statusName, items] of Object.entries(pools)) {
+            const pool = this.htmlPool(statusName, items.length);
+            native.appendChild(pool);
+            this.customForeach(pool, items);
         }
 
         fragment.appendChild(native);
@@ -187,6 +194,7 @@ export default class Kanban extends WJElement {
     setupDragAndDropEvents() {
         this.live('dragstart', '.pool .card', (e) => {
             this.isDragging = true;
+            this.#draggedCard = e.target;
             e.dataTransfer.clearData();
             e.dataTransfer.setData('text/plain', e.target.dataset.id);
             e.dataTransfer.dropEffect = 'move';
@@ -204,6 +212,7 @@ export default class Kanban extends WJElement {
                 this.ui.elCardPlaceholder.remove();
             }
             this.ui.elCardPlaceholder = null;
+            this.#draggedCard = null;
             this.isDragging = false;
         });
 
@@ -220,10 +229,8 @@ export default class Kanban extends WJElement {
 
         this.live('drop', '.pool, .pool .card-placeholder', (e) => {
             e.preventDefault();
-            if (!this.isDragging) return;
-
-            const todo_id = +e.dataTransfer.getData('text');
-            const card = this.shadowRoot.querySelector('.card[data-id="' + todo_id + '"]');
+            const card = this.#draggedCard;
+            if (!this.isDragging || !this.shadowRoot.contains(card)) return;
 
             if (e.target.classList.contains('pool')) {
                 e.target.querySelector('.pool-content').appendChild(card);
@@ -312,7 +319,7 @@ export default class Kanban extends WJElement {
             const itemCount = pool.querySelectorAll('.pool-content .card').length;
             let itemCountDisplay = pool.querySelector('.item-count');
 
-            itemCountDisplay.innerHTML = itemCount;
+            itemCountDisplay.textContent = itemCount;
         });
     };
 
@@ -368,7 +375,9 @@ export default class Kanban extends WJElement {
         const newName = prompt('Zadajte nový názov pre stĺpec:');
         if (newName) {
             const header = pool.querySelector('.pool-header h4');
-            header.innerHTML = `${newName} (<span class="item-count">0</span> položiek)`;
+            const count = document.createElement('span');
+            count.classList.add('item-count');
+            header.replaceChildren(newName, ' (', count, ' položiek)');
             this.updateColumnItemCount(); // Aktualizovať počet položiek po premenovaní
         }
     }
@@ -443,40 +452,44 @@ export default class Kanban extends WJElement {
      */
     setSelectedItems() {
         const selectedIds = this.selectedCards.map((card) => card.getAttribute('data-id'));
-        this.selectedItems = this.response.filter((item) => selectedIds.includes(item.id));
+        this.selectedItems = this.response.filter((item) => selectedIds.includes(item?.id));
     }
 
     /**
-     * Fetches the pages.
-     * @param page
-     * @returns {Promise<any>}
+     * Fetches cards from an HTTP(S) endpoint. An invalid URL leaves the board empty.
+     * @param {number} page Zero-based page number.
+     * @returns {Promise<Array>} Cards returned by the endpoint.
      */
     async getPages(page = 0) {
-        let hasParams = this.url.includes('?');
-        const response = await fetch(
-            `${this.url}${hasParams ? '&' : '?'}page=${page}&size=${this.size}${this?.queryParams}`
-        );
+        const url = safeUrl(this.url, 'api');
+        if (!url) return [];
+
+        const params = new URLSearchParams({ page });
+        if (this.size !== undefined && this.size !== null) params.set('size', this.size);
+        const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}${params}${this.queryParams ?? ''}`);
         if (!response.ok) {
             throw new Error(`An error occurred: ${response.status}`);
         }
-        return await response.json();
+        const cards = await response.json();
+        return Array.isArray(cards) ? cards : [];
     }
 
     /**
-     * Gets the pool.
-     * @param data {Array}
-     * @param poolName {string}
-     * @returns {*}
+     * Groups cards by status without reserving any names for inherited object properties.
+     * @param {Array} data Cards from the API.
+     * @param {string} poolName Reserved for custom grouping.
+     * @returns {Record<string, Array>} Cards indexed by column name.
      */
     getPool = (data, poolName) => {
         return data.reduce((acc, item) => {
-            const statusName = item.status.name;
+            const statusName = item?.status?.name;
+            if (typeof statusName !== 'string' && typeof statusName !== 'number') return acc;
             if (!acc[statusName]) {
                 acc[statusName] = [];
             }
             acc[statusName].push(item);
             return acc;
-        }, {});
+        }, Object.create(null));
     };
 
     /**
@@ -509,22 +522,30 @@ export default class Kanban extends WJElement {
         dropdown.setAttribute('placement', 'bottom-start');
         dropdown.setAttribute('offset', '5');
         dropdown.setAttribute('collapsible', '');
-        dropdown.innerHTML = `
-            <wje-button fill="link" slot="trigger" size="small" round>
-                <wje-icon name="dots-vertical"></wje-icon>
-            </wje-button>
-            <wje-menu active>
-                <wje-menu-item data-action="rename-pool">
-                    <wj-label>Zmeniť názov</wj-label>
-                </wje-menu-item>
-                <wje-menu-item data-action="move-left">
-                    <wj-label>Posunúť doľava</wj-label>
-                </wje-menu-item>
-                <wje-menu-item data-action="move-right">
-                    <wj-label>Posunúť doprava</wj-label>
-                </wje-menu-item>
-            </wje-menu>
-        `;
+        const trigger = document.createElement('wje-button');
+        trigger.setAttribute('fill', 'link');
+        trigger.setAttribute('slot', 'trigger');
+        trigger.setAttribute('size', 'small');
+        trigger.setAttribute('round', '');
+        const icon = document.createElement('wje-icon');
+        icon.setAttribute('name', 'dots-vertical');
+        trigger.append(icon);
+
+        const menu = document.createElement('wje-menu');
+        menu.setAttribute('active', '');
+        for (const [action, titleText] of [
+            ['rename-pool', 'Zmeniť názov'],
+            ['move-left', 'Posunúť doľava'],
+            ['move-right', 'Posunúť doprava'],
+        ]) {
+            const item = document.createElement('wje-menu-item');
+            item.dataset.action = action;
+            const label = document.createElement('wj-label');
+            label.textContent = titleText;
+            item.append(label);
+            menu.append(item);
+        }
+        dropdown.append(trigger, menu);
 
         header.appendChild(checkbox);
         header.appendChild(h4);
@@ -541,19 +562,24 @@ export default class Kanban extends WJElement {
     };
 
     /**
-     * Returns the HTML for the card.
-     * @param item {Object}
-     * @returns {Element}
+     * Creates a draggable card with a checkbox and a plain-text body.
+     * @param {object} item Card with a scalar id and body.
+     * @returns {HTMLElement} Card element.
      */
     htmlCard = (item) => {
         let card = document.createElement('div');
         card.classList.add('card');
         card.draggable = true;
-        card.setAttribute('data-id', item.id);
-        card.innerHTML = `
-            <wje-checkbox type="checkbox" class="select-card" title="Select card"></wje-checkbox>
-            <div>${item.body}</div>
-        `;
+        card.dataset.id = typeof item.id === 'object' ? '' : (item.id ?? '');
+
+        const checkbox = document.createElement('wje-checkbox');
+        checkbox.setAttribute('type', 'checkbox');
+        checkbox.classList.add('select-card');
+        checkbox.title = 'Select card';
+
+        const body = document.createElement('div');
+        body.textContent = typeof item.body === 'object' ? '' : (item.body ?? '');
+        card.append(checkbox, body);
 
         return card;
     };

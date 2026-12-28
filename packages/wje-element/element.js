@@ -1,11 +1,9 @@
+import { isDataKey } from '../utils/keys.js';
 import { UniversalService } from '../utils/universal-service.js';
 import { Permissions } from '../utils/permissions.js';
 import { WjElementUtils } from '../utils/element-utils.js';
 import { event } from '../utils/event.js';
 import { defaultStoreActions, store } from '../wje-store/store.js';
-
-const template = document.createElement('template');
-template.innerHTML = ``;
 
 export default class WJElement extends HTMLElement {
 	/** Controls with an internal focus target can opt in to native focus delegation. */
@@ -14,7 +12,11 @@ export default class WJElement extends HTMLElement {
 	#drawingStatus;
 	#isAttached;
 	#isRendering;
+	#moving = false;
+	#renderId = 0;
 	#originalVisibility;
+	#skeletonState = null;
+	#updatePending = false;
 	#pristine;
 
 	/**
@@ -94,10 +96,7 @@ export default class WJElement extends HTMLElement {
 		this.#originalVisibility = null;
 		this.params = {};
 
-		this.updateComplete = new Promise((resolve, reject) => {
-			this.finisPromise = resolve;
-			this.rejectPromise = reject;
-		});
+		this.#prepareUpdate();
 	}
 
 	get drawingStatus() {
@@ -289,7 +288,8 @@ export default class WJElement extends HTMLElement {
 	 */
 	static processTemplates = (pTemplate, inputTemplate) => {
 		const newTemplate = document.createElement('template');
-		newTemplate.innerHTML = [inputTemplate.innerHTML, pTemplate?.innerHTML || ''].join('');
+		newTemplate.content.append(inputTemplate.content.cloneNode(true));
+		if (pTemplate) newTemplate.content.append(pTemplate.content.cloneNode(true));
 		return newTemplate;
 	};
 
@@ -333,7 +333,7 @@ export default class WJElement extends HTMLElement {
 	 * @param params Additional parameters or attributes for rendering the component.
 	 * @returns This implementation does not render anything and returns `null`.
 	 * @description
-	 * The `draw` method is responsible for rendering the component's content.
+	 * String results are trusted application templates. Bind API fields with DOM text and property setters.
 	 * Override this method in subclasses to define custom rendering logic.
 	 * @example
 	 * class MyComponent extends WJElement {
@@ -359,7 +359,7 @@ export default class WJElement extends HTMLElement {
 	}
 
 	/**
-	 * Optional hook: return skeleton markup used while async draw is in progress.
+	 * Optional hook returning application-authored skeleton markup or nodes. Never interpolate untrusted strings.
 	 * Prefer declarative skeleton via `<div slot="skeleton">...</div>`.
 	 * Return: string | Node | DocumentFragment | null | Promise of those.
 	 */
@@ -472,53 +472,62 @@ export default class WJElement extends HTMLElement {
 	 * Lifecycle method invoked when the component is connected to the DOM.
 	 */
 	connectedCallback() {
-		if (!this.#isRendering) {
-			this.#originalVisibility = this.#originalVisibility ?? this.style.visibility;
-			this.style.visibility = 'hidden';
+		if (this.#moving) {
+			this.#moving = false;
+			return;
+		}
+		if (this.#isRendering) return;
 
+		this.#prepareUpdate();
+		this.#originalVisibility ??= {
+			value: this.style.visibility,
+			priority: this.style.getPropertyPriority('visibility'),
+		};
+		this.style.visibility = 'hidden';
+		this.#drawingStatus = this.drawingStatuses.ATTACHED;
+
+		try {
 			this.setupAttributes?.();
 			this.setUpAccessors();
-
-			this.#drawingStatus = this.drawingStatuses.ATTACHED;
-			this.#pristine = false;
 			this.#enqueueUpdate();
+		} catch {
+			this.stopRenderLoop();
+			this.#pristine = true;
+			this.#finishUpdate();
+			console.error(`Attribute setup failed for <${this.localName}>.`);
 		}
 	}
 
 	/**
 	 * Initializes the component, setting up attributes and rendering.
 	 * @param [force] Whether to force initialization.
-	 * @returns A promise that resolves when initialization is complete.
+	 * @returns {Promise<*>} A promise that resolves when initialization is complete.
 	 */
-	initWjElement = (force = false) => {
-		return new Promise(async (resolve, reject) => {
-			this.#drawingStatus = this.drawingStatuses.BEGINING;
+	initWjElement = async (force = false) => {
+		this.#drawingStatus = this.drawingStatuses.BEGINING;
 
-			this.setupAttributes?.();
-			if (this.hasShadowRoot) {
-				if (!this.shadowRoot) this.attachShadow({ mode: this.shadowType || 'open', delegatesFocus: this.constructor.delegatesFocus });
-			}
-			this.setUpAccessors();
+		this.setupAttributes?.();
+		if (this.hasShadowRoot) {
+			if (!this.shadowRoot) this.attachShadow({ mode: this.shadowType || 'open', delegatesFocus: this.constructor.delegatesFocus });
+		}
+		this.setUpAccessors();
 
-			this.#drawingStatus = this.drawingStatuses.START;
+		this.#drawingStatus = this.drawingStatuses.START;
 
-			// Adopt component + skeleton styles BEFORE display, so skeleton is visible in Shadow DOM.
-			const sheet = new CSSStyleSheet();
-			sheet.replaceSync(this.constructor.cssStyleSheet);
+		// Adopt component + skeleton styles BEFORE display, so skeleton is visible in Shadow DOM.
+		const sheet = new CSSStyleSheet();
+		sheet.replaceSync(this.constructor.cssStyleSheet);
 
-			if (this.shadowRoot) {
-				const existing = this.shadowRoot.adoptedStyleSheets || [];
-				const next = [...existing];
+		if (this.shadowRoot) {
+			const existing = this.shadowRoot.adoptedStyleSheets || [];
+			const next = [...existing];
 
-				if (!next.includes(sheet)) next.push(sheet);
+			if (!next.includes(sheet)) next.push(sheet);
 
-				this.shadowRoot.adoptedStyleSheets = next;
-			}
+			this.shadowRoot.adoptedStyleSheets = next;
+		}
 
-			await this.display(force);
-
-			resolve();
-		});
+		await this.display(force);
 	};
 
 	/**
@@ -570,17 +579,26 @@ export default class WJElement extends HTMLElement {
 	 * Lifecycle method invoked when the component is disconnected from the DOM.
 	 */
 	disconnectedCallback() {
-		if (this.#isAttached) {
-			this.beforeDisconnect?.();
-			this.context.innerHTML = '';
-			this.afterDisconnect?.();
-			this.#isAttached = false;
-			this.style.visibility = this.#originalVisibility;
-			this.#originalVisibility = null;
+		// Moving a node with append() fires both callbacks after insertion into the new parent.
+		// Keep the pending frame, hooks and updateComplete together across that pair.
+		if (this.isConnected && (this.#isRendering || this.#updatePending || this.rafId !== null)) {
+			this.#moving = true;
+			return;
 		}
 
-		if (this.#isRendering) {
-			this.stopRenderLoop();
+		// Invalidate outstanding hooks before the same instance can be mounted again.
+		this.#renderId++;
+		this.stopRenderLoop();
+		this.#isRendering = false;
+		if (this.#updatePending) this.#finishUpdate();
+
+		// Before the first commit the host may still own its original light DOM.
+		this.#endSkeleton(!this.#isAttached);
+		if (this.#isAttached) {
+			this.beforeDisconnect?.();
+			this.context.replaceChildren();
+			this.afterDisconnect?.();
+			this.#isAttached = false;
 		}
 
 		this.#drawingStatus = this.drawingStatuses.DISCONNECTED;
@@ -589,13 +607,54 @@ export default class WJElement extends HTMLElement {
 	}
 
 	/**
-	 * Enqueues an update for the component.
-	 * This method processes the current render promise and then refreshes the component.
+	 * Keep one promise for the entire batch, including refreshes requested from a hook.
+	 * Replacing a pending resolver would leave earlier callers waiting indefinitely.
 	 */
-	#enqueueUpdate() {
-		if (!this.#isRendering) {
-			this.rafId = requestAnimationFrame(() => this.#refresh());
+	#prepareUpdate() {
+		if (this.#updatePending) return;
+		this.#updatePending = true;
+		this.updateComplete = new Promise((resolve, reject) => {
+			this.finisPromise = resolve;
+			this.rejectPromise = reject;
+		});
+	}
+
+	/** Undo only the temporary visibility change made during connection. */
+	#restoreVisibility() {
+		if (this.#originalVisibility === null) return;
+		const { value, priority } = this.#originalVisibility;
+		this.style.setProperty('visibility', value, priority);
+		this.#originalVisibility = null;
+	}
+
+	/**
+	 * Release temporary skeleton sizing without overwriting later application styles.
+	 * @param {boolean} restoreContent Restore the previous nodes when the new view did not commit.
+	 */
+	#endSkeleton(restoreContent) {
+		if (!this.#skeletonState) return;
+		const { context, content, styles } = this.#skeletonState;
+		this.#skeletonState = null;
+		for (const { name, temporary, value, priority } of styles) {
+			if (this.style[name] === temporary && !this.style.getPropertyPriority(name)) {
+				this.style.setProperty(name, value, priority);
+			}
 		}
+		if (restoreContent) context.replaceChildren(...content);
+	}
+
+	/** Resolve the lifecycle barrier even after a handled error so routing and retries can continue. */
+	#finishUpdate() {
+		this.#restoreVisibility();
+		this.#updatePending = false;
+		this.finisPromise();
+	}
+
+	/** Coalesce requests before a frame and defer requests made during an active render. */
+	#enqueueUpdate() {
+		this.#pristine = false;
+		if (this.#isRendering || this.rafId !== null) return;
+		this.rafId = requestAnimationFrame(() => this.#refresh());
 	}
 
 	/**
@@ -605,71 +664,43 @@ export default class WJElement extends HTMLElement {
 	 * @param newName The new value of the attribute.
 	 */
 	attributeChangedCallback(name, old, newName) {
-		if (old !== newName) {
-			this.#pristine = false;
-			this.#enqueueUpdate();
-		}
+		if (old !== newName) this.#enqueueUpdate();
 	}
 
 	/**
-	 * Triggers a refresh operation by initializing the update lifecycle and setting up promises
-	 * to track its completion or failure status. Marks the instance as not pristine and queues
-	 * an update.
-	 * @returns {void} Does not return a value.
+	 * Request a render and expose its completion through updateComplete.
+	 * @returns {void}
 	 */
 	refresh() {
-		this.updateComplete = new Promise((resolve, reject) => {
-			this.finisPromise = resolve;
-			this.rejectPromise = reject;
-		});
-
-		this.#pristine = false;
+		this.#prepareUpdate();
 		this.#enqueueUpdate();
 	}
 
-	/**
-	 * Refreshes the component by reinitializing it if it is in a drawing state.
-	 * This method checks if the component's drawing status is at least in the START state.
-	 * If so, it performs the following steps:
-	 * 1. Calls the `beforeRedraw` hook if defined.
-	 * 2. Calls the `beforeDisconnect` hook if defined.
-	 * 3. Refreshes the update promise to manage the rendering lifecycle.
-	 * 4. Calls the `afterDisconnect` hook if defined.
-	 * 5. Reinitializes the component by calling `initWjElement` with `true` to force initialization.
-	 * If the component is not in a drawing state, it simply returns a resolved promise.
-	 */
+	/** Only the latest render may finish the batch or release the next pending request. */
 	async #refresh() {
-		if (this.#isRendering) {
-			this.rafId = requestAnimationFrame(() => this.#refresh());
-			return; // Skip if async render is still processing
-		}
+		const renderId = ++this.#renderId;
+		this.rafId = null;
+		this.#pristine = true;
+		this.#isRendering = true;
 
-		if (!this.#pristine) {
-			this.#pristine = true;
-			this.#isRendering = true;
-
+		try {
 			if (this.#isAttached) {
 				this.beforeRedraw?.();
 				this.beforeDisconnect?.();
 				this.afterDisconnect?.();
-			} else {
-				this.stopRenderLoop();
 			}
-
-			try {
-				await this.initWjElement(true);
-			} catch (error) {
-				console.error('Render error:', error);
-			} finally {
+			await this.initWjElement(true);
+		} catch {
+			if (renderId === this.#renderId && this.isConnected) {
+				this.#drawingStatus = this.#isAttached ? this.drawingStatuses.DONE : this.drawingStatuses.ATTACHED;
+			}
+			// A rejected application hook may contain a complete API response.
+			console.error(`Render failed for <${this.localName}>.`);
+		} finally {
+			if (renderId === this.#renderId) {
 				this.#isRendering = false;
-
-				if (!this.#pristine) {
-					this.#pristine = false;
-					this.#enqueueUpdate();
-				} else {
-					this.finisPromise();
-					this.style.visibility = this.#originalVisibility;
-				}
+				if (this.#pristine) this.#finishUpdate();
+				else this.#enqueueUpdate();
 			}
 		}
 	}
@@ -679,7 +710,7 @@ export default class WJElement extends HTMLElement {
 	 * @returns {void} This method does not return a value.
 	 */
 	stopRenderLoop() {
-		if (this.rafId) {
+		if (this.rafId !== null) {
 			cancelAnimationFrame(this.rafId);
 			this.rafId = null;
 		}
@@ -703,6 +734,8 @@ export default class WJElement extends HTMLElement {
 			return Promise.resolve();
 		}
 
+		const renderId = this.#renderId;
+		const liveContext = this.hasShadowRoot ? this.shadowRoot : this;
 		let skeletonTimer = null;
 		let renderFinished = false;
 		let skeletonShownAt = null;
@@ -755,26 +788,21 @@ export default class WJElement extends HTMLElement {
 		};
 
 		const showSkeleton = async () => {
-			if (renderFinished) return;
+			if (renderFinished || renderId !== this.#renderId) return;
 			if (!this.hasAttribute('skeleton')) return;
 
 			const frag = await buildSkeletonFragment();
-			if (!frag) return;
+			if (!frag || renderFinished || renderId !== this.#renderId || !this.hasAttribute('skeleton')) return;
 
-			try {
-				const cs = getComputedStyle(this);
-				if (cs.display === 'inline') this.style.display = 'block';
-				if (cs.width === '0px') this.style.width = '100%';
-			} catch (e) {
-				// ignore
+			const styles = [];
+			const computed = getComputedStyle(this);
+			for (const [name, initial, temporary] of [['display', 'inline', 'block'], ['width', '0px', '100%']]) {
+				if (computed[name] !== initial) continue;
+				styles.push({ name, temporary, value: this.style[name], priority: this.style.getPropertyPriority(name) });
+				this.style[name] = temporary;
 			}
-
-			// REPLACE mode only
-			if (this.hasShadowRoot) {
-				this.shadowRoot.replaceChildren(frag);
-			} else {
-				this.replaceChildren(frag);
-			}
+			this.#skeletonState = { context: liveContext, content: Array.from(liveContext.childNodes), styles };
+			liveContext.replaceChildren(frag);
 
 			skeletonShownAt = performance.now();
 
@@ -788,23 +816,21 @@ export default class WJElement extends HTMLElement {
 			}
 		};
 
-		if (this.hasAttribute('skeleton') && this.style.visibility === 'hidden') {
-			this.style.visibility = this.#originalVisibility ?? 'visible';
-		}
-
 		let skeletonPlannedAt;
 
 		if (this.hasAttribute('skeleton')) {
+			this.#restoreVisibility();
 			skeletonPlannedAt = performance.now();
 			skeletonTimer = setTimeout(() => {
-				showSkeleton();
+				showSkeleton().catch(() => console.error(`Skeleton render failed for <${this.localName}>.`));
 			}, this.skeletonDelay);
 		}
 
-		return this.#resolveRender(nextContext, { skipAfterDraw: true })
+		return this.#resolveRender(nextContext, renderId)
 			.then(async () => {
 				renderFinished = true;
 				clearSkeletonTimer();
+				if (renderId !== this.#renderId) return;
 
 				if (skeletonShownAt === null) {
 					const elapsed = skeletonPlannedAt ? (performance.now() - skeletonPlannedAt) : 0;
@@ -823,10 +849,13 @@ export default class WJElement extends HTMLElement {
 					}
 				}
 
-				if (this.hasShadowRoot) {
-					this.shadowRoot.replaceChildren(nextContext);
-				} else {
-					this.replaceChildren(nextContext);
+				if (renderId !== this.#renderId) return;
+				liveContext.replaceChildren(nextContext);
+				this.#endSkeleton(false);
+				this.#isAttached = true;
+				this.#drawingStatus = this.drawingStatuses.DONE;
+				if (this.removeClassAfterConnect) {
+					this.classList.remove(...this.removeClassAfterConnect);
 				}
 
 				if (skeletonShownAt !== null) {
@@ -842,16 +871,18 @@ export default class WJElement extends HTMLElement {
 					}));
 				}
 
-				const liveContext = this.hasShadowRoot ? this.shadowRoot : this;
-				const _afterDraw = this.afterDraw?.(liveContext, this.store, WjElementUtils.getAttributes(this));
-				if (_afterDraw instanceof Promise || _afterDraw?.constructor.name === 'Promise') {
-					await _afterDraw;
-				}
+				// A new search can supersede an in-flight afterDraw (e.g. Infinite Scroll).
+				this.#isRendering = false;
+				if (!this.#pristine) this.#enqueueUpdate();
+				await this.afterDraw?.(liveContext, this.store, WjElementUtils.getAttributes(this));
 			})
 			.finally(() => {
 				renderFinished = true;
 				clearSkeletonTimer();
-				if (!this.#isRendering) {
+				if (renderId !== this.#renderId) return;
+				const restore = this.#skeletonState !== null;
+				this.#endSkeleton(true);
+				if (restore || !this.#isRendering) {
 					this.dispatchEvent(new CustomEvent('wj-skeleton:hide', {
 						detail: { reason: 'finally' },
 						bubbles: true,
@@ -876,6 +907,8 @@ export default class WJElement extends HTMLElement {
 		if (_draw instanceof Promise || _draw?.constructor.name === 'Promise') {
 			_draw = await _draw;
 		}
+
+		if (_draw === null || _draw === undefined) return;
 
 		let rend = _draw;
 		let element;
@@ -904,7 +937,7 @@ export default class WJElement extends HTMLElement {
 	 */
 	sanitizeName(name) {
 		let parts = name.split('-');
-		return [parts.shift(), ...parts.map((n) => n[0].toUpperCase() + n.slice(1))].join('');
+		return [parts.shift(), ...parts.map((n) => n.charAt(0).toUpperCase() + n.slice(1))].join('');
 	}
 
 	/**
@@ -952,8 +985,10 @@ export default class WJElement extends HTMLElement {
 		let attrs = this.getAttributeNames();
 		attrs.forEach((name) => {
 			const sanitizedName = this.sanitizeName(name);
+			if (!isDataKey(sanitizedName) || sanitizedName === 'updateComplete') return;
 
 			const { hasGetter, hasSetter } = this.checkGetterSetter(this, sanitizedName);
+			if (!hasGetter && !hasSetter && typeof this[sanitizedName] === 'function') return;
 
 			Object.defineProperty(this, sanitizedName, {
 				set: hasSetter ?? ((value) => this.setAttribute(name, value)),
@@ -963,46 +998,15 @@ export default class WJElement extends HTMLElement {
 	}
 
 	/**
-	 * Resolves the rendering process of the component, using the given target context.
-	 * @param {HTMLElement|ShadowRoot|DocumentFragment} targetContext Target for rendering (defaults to this.context)
-	 * @returns A promise that resolves when rendering is complete.
-	 * @private
+	 * Prepare the next view offscreen. Let hook errors propagate to the render lifecycle.
+	 * @param {DocumentFragment} targetContext Detached target for the pending content.
+	 * @param {number} renderId Identifies the active render across asynchronous hooks.
+	 * @returns {Promise<void>}
 	 */
-	#resolveRender(targetContext = this.context, { skipAfterDraw = false } = {}) {
+	async #resolveRender(targetContext, renderId) {
 		this.params = WjElementUtils.getAttributes(this);
-
-		return new Promise(async (resolve, reject) => {
-			const _beforeDraw = this.beforeDraw(targetContext, this.store, WjElementUtils.getAttributes(this));
-
-			if (_beforeDraw instanceof Promise || _beforeDraw?.constructor.name === 'Promise') {
-				await _beforeDraw;
-			}
-
-			await this.render(targetContext);
-
-			if (!skipAfterDraw) {
-				const _afterDraw = this.afterDraw?.(targetContext, this.store, WjElementUtils.getAttributes(this));
-
-				if (_afterDraw instanceof Promise || _afterDraw?.constructor.name === 'Promise') {
-					await _afterDraw;
-				}
-			}
-
-			// RHR toto je bicykel pre slickRouter  pretože routovanie nieje vykonané pokiaľ sa nezavolá updateComplete promise,
-			// toto bude treba rozšíriť aby sme lepšie vedeli kontrolovať vykreslovanie elementov, a flow hookov.
-			this.#isRendering = false;
-			this.#isAttached = true;
-
-			if (this.removeClassAfterConnect) {
-				this.classList.remove(...this.removeClassAfterConnect);
-			}
-
-			this.#drawingStatus = this.drawingStatuses.DONE;
-
-			resolve();
-		}).catch((e) => {
-			console.error(e);
-		});
+		await this.beforeDraw(targetContext, this.store, WjElementUtils.getAttributes(this));
+		if (renderId === this.#renderId) await this.render(targetContext);
 	}
 }
 

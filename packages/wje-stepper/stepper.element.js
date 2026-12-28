@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '../utils/security.js';
 import { Localizer } from '../utils/localize.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
@@ -107,15 +108,15 @@ export default class Stepper extends WJElement {
 
 		const prevButton = document.createElement('wje-button');
 		prevButton.setAttribute('label', this.localizer.translate('wj.stepper.button.previous'));
-		prevButton.innerHTML = this.localizer.translate('wj.stepper.button.previous');
+		prevButton.textContent = this.localizer.translate('wj.stepper.button.previous');
 
 		let nextButton = document.createElement('wje-button');
 		nextButton.setAttribute('label', this.localizer.translate('wj.stepper.button.next'));
-		nextButton.innerHTML = this.localizer.translate('wj.stepper.button.next');
+		nextButton.textContent = this.localizer.translate('wj.stepper.button.next');
 
 		let finishButton = document.createElement('wje-button');
 		finishButton.setAttribute('label', this.localizer.translate('wj.stepper.button.next'));
-		finishButton.innerHTML = this.localizer.translate('wj.stepper.button.finish');
+		finishButton.textContent = this.localizer.translate('wj.stepper.button.finish');
 		finishButton.setAttribute('color', 'primary');
 
 		const navButtonPrevSlot = document.createElement('slot');
@@ -182,7 +183,7 @@ export default class Stepper extends WJElement {
 		const badge = document.createElement('wje-badge');
 		badge.setAttribute('label', (index + 1).toString());
 		badge.className = 'step-badge';
-		badge.innerHTML = index + 1;
+		badge.textContent = index + 1;
 
 		const label = document.createElement('span');
 		label.innerText = step.getAttribute('label') || `${this.localizer.translate('wj.stepper.step')} ${index + 1}`; // default label
@@ -344,7 +345,7 @@ export default class Stepper extends WJElement {
 		if (!badge) {
 			badge = nav.querySelector('wje-badge');
 		}
-		badge.innerHTML = stepIndex + 1;
+		badge.textContent = stepIndex + 1;
 		badge.removeAttribute('color');
 	}
 
@@ -362,7 +363,7 @@ export default class Stepper extends WJElement {
 		if (!badge) {
 			badge = nav.querySelector('wje-badge');
 		}
-		badge.innerHTML = stepIndex + 1;
+		badge.textContent = stepIndex + 1;
 		badge.setAttribute('color', this.active);
 	}
 
@@ -394,7 +395,7 @@ export default class Stepper extends WJElement {
 	/**
 	 * Appends or replaces content inside the step container.
 	 * @param {number} stepIndex
-	 * @param {Node|string|Node[]} content DOM node(s) or HTML string to insert.
+	 * @param {Node|string|Node[]} content Application DOM node(s) or a string of formatted HTML to sanitize.
 	 * @param {{ replace?: boolean }} [options]
 	 */
 	renderStepContent(stepIndex, content, options = {}) {
@@ -405,9 +406,7 @@ export default class Stepper extends WJElement {
 
 		let frag = document.createDocumentFragment();
 		if (typeof content === 'string') {
-			const tpl = document.createElement('template');
-			tpl.innerHTML = content;
-			frag.append(tpl.content);
+			frag.append(sanitizeHtml(content));
 		} else if (Array.isArray(content)) {
 			content.forEach(node => {
 				if (node instanceof Node) frag.appendChild(node);
@@ -441,7 +440,7 @@ export default class Stepper extends WJElement {
 		}
 
 		badge.setAttribute('color', this.done);
-		badge.innerHTML = '';
+		badge.textContent = '';
 		badge.appendChild(checkIcon);
 	}
 
@@ -457,7 +456,7 @@ export default class Stepper extends WJElement {
 		if (!badge) {
 			badge = nav.querySelector('wje-badge');
 		}
-		badge.innerHTML = '';
+		badge.textContent = '';
 		badge.removeAttribute('color');
 		badge.classList.add('disabled');
 		badge.appendChild(lockIcon);

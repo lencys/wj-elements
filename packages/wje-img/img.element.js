@@ -1,3 +1,4 @@
+import { setUrlAttribute } from '../utils/url.js';
 import { getBasePath } from '../utils/base-path.js';
 import { default as WJElement } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
@@ -27,8 +28,9 @@ export default class Img extends WJElement {
         this._fallout = false;
 
         this.actions = {
+            __proto__: null,
             delete: () => this.deleteImage(),
-            log: () => console.error('Error log pre obrázok:', this.src),
+            log: () => console.error('Image could not be loaded.'),
         };
     }
 
@@ -175,12 +177,11 @@ export default class Img extends WJElement {
 
         let native = document.createElement('img');
         native.setAttribute('part', 'native');
-        native.setAttribute('src', this.noLazy ? this.src : this.loader);
+        setUrlAttribute(native, 'src', this.noLazy ? this.src : this.loader, 'image');
         native.setAttribute('alt', this.alt || '');
         native.classList.add('lazy-loaded-image', 'lazy');
         native.addEventListener('error', (e) => {
-            const absoluteLoaderUrl = new URL(this.loader, window.location.origin).href;
-            if (e.target.src === absoluteLoaderUrl) return;
+            if (e.target.getAttribute('src') === this.loader.trim()) return;
 
             this.setAvatarInitials(true);
         });
@@ -212,7 +213,7 @@ export default class Img extends WJElement {
         let lazyImageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.src = this.src;
+                    setUrlAttribute(entry.target, 'src', this.src, 'image');
                     this.classList.remove('lazy');
 
                     lazyImageObserver.unobserve(entry.target);
@@ -277,7 +278,7 @@ export default class Img extends WJElement {
         if (this.actions[this.fallout]) {
             img.onerror = this.actions[this.fallout];
         } else {
-            console.error('Unsupported value:', this.fallout);
+            console.error('Unsupported image action.');
         }
     };
 }

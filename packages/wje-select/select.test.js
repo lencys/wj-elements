@@ -1,4 +1,5 @@
 import { fixture, expect, assert, html, oneEvent, waitUntil } from '@open-wc/testing';
+import sinon from 'sinon';
 import '../translations/en-gb.js';
 import '../translations/sk-sk.js';
 
@@ -13,6 +14,7 @@ async function loadWjeModulesOnce() {
   await import('../../dist/wje-option.js');
   await import('../../dist/wje-options.js');
   await import('../../dist/wje-popup.js');
+  await import('../../dist/wje-dialog.js');
   await import('../../dist/wje-input.js');
   await import('../../dist/wje-button.js');
   await import('../../dist/wje-dropdown.js');
@@ -241,6 +243,75 @@ describe('<wje-select>', () => {
   });
 
   describe('aria', () => {
+    it('labels both native inputs without a placeholder and preserves focus and required validation', async () => {
+      const form = await fixture(html`
+        <form>
+          <wje-select name="country" label="Country" variant="standard" required>
+            <wje-option value="sk">Slovakia</wje-option>
+          </wje-select>
+        </form>
+      `);
+      const el = form.querySelector('wje-select');
+      await el.updateComplete;
+      await el.popup.updateComplete;
+      for (const input of [el.input, el.displayInput]) {
+        const label = el.shadowRoot.getElementById(input.getAttribute('aria-labelledby'));
+        expect(label?.textContent).to.equal('Country');
+        expect(label).to.equal(el.labelElement);
+      }
+      expect(el.input.validity.valueMissing).to.be.true;
+      el.input.focus();
+      expect(el.shadowRoot.activeElement).to.equal(el.input);
+      el.selectOption('sk');
+      expect(el.checkValidity()).to.be.true;
+      expect(new FormData(form).get('country')).to.equal('sk');
+      await assert.isAccessible(el);
+    });
+
+    it('keeps an explicit accessible name on multiple selects and their inputs across redraws', async () => {
+      const el = await fixture(html`
+        <wje-select label="Country" aria-label="Country of residence" multiple>
+          <wje-option value="sk">Slovakia</wje-option>
+        </wje-select>
+      `);
+      await el.updateComplete;
+      const first = el.input;
+      el.readonly = true;
+      await waitUntil(() => el.input !== first);
+      for (const control of [el, el.input, el.displayInput]) {
+        expect(control.getAttribute('aria-label')).to.equal('Country of residence');
+        expect(control.hasAttribute('aria-labelledby')).to.be.false;
+      }
+      expect(el.input.readOnly).to.be.true;
+    });
+
+    it('uses the placeholder for both inputs when no label is supplied', async () => {
+      const el = await fixture(html`<wje-select placeholder="Choose a country"></wje-select>`);
+      await el.updateComplete;
+      for (const input of [el.input, el.displayInput]) {
+        expect(input.getAttribute('aria-label')).to.equal('Choose a country');
+      }
+    });
+
+    it('preserves external labels across the shadow boundary instead of replacing them with placeholders', async () => {
+      const form = await fixture(html`
+        <form>
+          <label for="origin">Origin</label>
+          <wje-select id="origin" placeholder="Choose"></wje-select>
+          <span id="destination-label">Destination</span>
+          <wje-select aria-labelledby="destination-label" placeholder="Choose"></wje-select>
+        </form>
+      `);
+      for (const el of form.querySelectorAll('wje-select')) {
+        await el.updateComplete;
+        expect(el.internals.ariaLabel).to.equal(null);
+        expect(el.hasAttribute('aria-label')).to.be.false;
+        for (const input of [el.input, el.displayInput]) {
+          expect(input.ariaLabelledByElements?.[0]?.textContent).to.equal(el.previousElementSibling.textContent);
+        }
+      }
+    });
+
     it('synchronizes aria-expanded with the select popup and ignores nested popup events', async () => {
       const el = await fixture(html`
         <wje-select label="Country">
@@ -358,6 +429,86 @@ describe('<wje-select>', () => {
       expect(Math.abs(nativeWidth - anchorWidth)).to.be.lessThan(2);
 
       popup.hide(false);
+    });
+  });
+
+  describe('wheel scrolling in dialogs', () => {
+    afterEach(() => sinon.restore());
+
+    it('releases the dialog listener on selection, silent close, redraw and disconnect', async () => {
+      const dialog = await fixture(html`<wje-dialog><div></div></wje-dialog>`);
+      const root = dialog.querySelector('div').attachShadow({ mode: 'open' });
+      root.innerHTML = '<wje-select><wje-option value="a">A</wje-option></wje-select>';
+      const el = root.querySelector('wje-select');
+      await el.updateComplete;
+      await el.popup.updateComplete;
+      const add = sinon.spy(dialog, 'addEventListener').withArgs('wheel');
+      const remove = sinon.spy(dialog, 'removeEventListener').withArgs('wheel');
+      dialog.onOpen(new Event('open'));
+      await waitUntil(() => dialog.dialog.open);
+      expect(add.called).to.be.false;
+
+      el.popup.show(false);
+      await nextFrame();
+      expect(add.calledOnce).to.be.true;
+      const [, handler, options] = add.lastCall.args;
+      expect(options.passive).to.be.false;
+      const wheel = new WheelEvent('wheel', { bubbles: true, composed: true, cancelable: true, deltaY: 100 });
+      el.list.dispatchEvent(wheel);
+      expect(wheel.defaultPrevented).to.be.false;
+      remove.resetHistory();
+      el.querySelector('wje-option').click();
+      await nextFrame();
+      expect(remove.calledWith('wheel', handler)).to.be.true;
+      expect(el.value).to.deep.equal(['a']);
+
+      el.popup.show();
+      await nextFrame();
+      expect(add.calledTwice).to.be.true;
+      remove.resetHistory();
+      const previous = el.popup;
+      el.portaled = 'dialog';
+      await waitUntil(() => el.popup !== previous);
+      await el.popup.updateComplete;
+      expect(remove.calledWith('wheel', handler)).to.be.true;
+      el.popup.show();
+      await nextFrame();
+      expect(add.calledThrice).to.be.true;
+      const current = add.lastCall.args[1];
+      remove.resetHistory();
+      el.popup.hide(false);
+      await nextFrame();
+      expect(remove.calledWith('wheel', current)).to.be.true;
+      el.popup.show();
+      await nextFrame();
+      remove.resetHistory();
+      el.remove();
+      expect(remove.calledWith('wheel', current)).to.be.true;
+    });
+
+    it('stops handling wheel input when the dialog closes and skips body portals', async () => {
+      const dialog = await fixture(html`
+        <wje-dialog>
+          <wje-select><wje-option value="a">A</wje-option></wje-select>
+          <wje-select portaled><wje-option value="b">B</wje-option></wje-select>
+        </wje-dialog>
+      `);
+      const [inline, body] = dialog.querySelectorAll('wje-select');
+      const add = sinon.spy(dialog, 'addEventListener').withArgs('wheel');
+      const remove = sinon.spy(dialog, 'removeEventListener').withArgs('wheel');
+      dialog.onOpen(new Event('open'));
+      await waitUntil(() => dialog.dialog.open);
+      body.popup.show();
+      await nextFrame();
+      expect(add.called).to.be.false;
+      body.popup.hide();
+      inline.popup.show();
+      await nextFrame();
+      expect(add.calledOnce).to.be.true;
+      remove.resetHistory();
+      dialog.onClose(new Event('close'));
+      await waitUntil(() => !dialog.dialog.open);
+      expect(remove.calledWith('wheel', add.lastCall.args[1])).to.be.true;
     });
   });
 
@@ -493,6 +644,352 @@ describe('<wje-select>', () => {
 
       expect(optionsEl.querySelectorAll('wje-option').length).to.equal(2);
       expect(optionsEl.querySelector('wje-option[value="cz"]').hasAttribute('selected')).to.equal(true);
+    });
+  });
+
+  describe('portaled lazy search', () => {
+    const sk = { id: 'sk', name: 'Template SK' };
+    const en = { id: 'en', name: 'Template EN' };
+    const pageSize = 36;
+
+    beforeEach(() => {
+      fetchSearchOptions = (url) => {
+        const search = url.searchParams.get('search');
+        return { content: [sk, en].filter((item) => !search || item.id === search), totalPages: 1 };
+      };
+    });
+
+    afterEach(() => {
+      fetchSearchOptions = undefined;
+    });
+
+    /** Open the real portal so lazy attachment, option moves and restoration all run. */
+    async function openSelect({ multiple = false, preload, portal = 'dialog', htmlItem, itemValue = 'id' } = {}) {
+      const form = html`
+        <form>
+          <wje-select name="template" portaled=${portal} lazy find ?multiple=${multiple} max-options="3" max-height="200px">
+            <wje-options lazy url="http://localhost:5174/api/options-search" search-to-query-params
+              option-array-path="content" item-value=${itemValue} item-text="name" lazy-load-size=${pageSize}></wje-options>
+          </wje-select>
+        </form>
+      `;
+      const host = await fixture(portal === 'dialog' ? html`<wje-dialog>${form}</wje-dialog>` : form);
+      if (portal === 'dialog') {
+        host.onOpen(new Event('open'));
+        await waitUntil(() => host.dialog.open);
+      }
+      const el = host.querySelector('wje-select');
+      await el.updateComplete;
+      if (htmlItem) el.querySelector('wje-options').htmlItem = htmlItem;
+      if (preload) {
+        el.addOption(preload);
+        el.selectOption(preload.id, true);
+      }
+      await el.popup.updateComplete;
+      const loaded = oneEvent(el, 'wje-options:load');
+      el.popup.show();
+      await loaded;
+      await nextFrame();
+      expect(el.popup._portalContainer.parentElement).to.equal(portal === 'dialog' ? host : document.body);
+      return el;
+    }
+
+    /** Run the same search and clear events as the input in the portal. */
+    async function search(el, value) {
+      const loaded = oneEvent(el, 'wje-options:load');
+      el.findEl.value = value;
+      el.findEl.dispatchEvent(value
+        ? new KeyboardEvent('keyup', { bubbles: true, composed: true })
+        : new CustomEvent('wje-input:clear', { bubbles: true, composed: true }));
+      await loaded;
+      await nextFrame();
+    }
+
+    /** Check the visible list separately from the select's tracked option nodes. */
+    function expectOptions(el, values) {
+      const rendered = Array.from(el.popup._portalContainer.querySelectorAll('wje-option'));
+      expect(rendered.map((option) => option.value)).to.deep.equal(values);
+      expect(el.getAllOptions()).to.deep.equal(rendered);
+      expect(el.emptyState.hidden).to.equal(values.length > 0);
+    }
+
+    it('replaces results on search, clear and no match, including after reopening the dialog portal', async () => {
+      const el = await openSelect();
+      expectOptions(el, ['sk', 'en']);
+      const old = el.getAllOptions()[0];
+      await search(el, 'sk');
+      expectOptions(el, ['sk']);
+      expect(old.isConnected).to.be.false;
+      old.dispatchEvent(new CustomEvent('wje-option:change', { bubbles: true, composed: true }));
+      expect(el.popup.hasAttribute('active')).to.be.true;
+      await search(el, '');
+      expectOptions(el, ['sk', 'en']);
+      await search(el, 'sk');
+      expectOptions(el, ['sk']);
+      await search(el, 'none');
+      expectOptions(el, []);
+      el.popup.hide();
+      el.popup.show();
+      expectOptions(el, []);
+      await search(el, 'en');
+      expectOptions(el, ['en']);
+      el.getAllOptions()[0].click();
+      expect(new FormData(el.closest('form')).getAll('template')).to.deep.equal(['en']);
+      expect(el.querySelectorAll('wje-option')).to.have.length(1);
+    });
+
+    it('retains preselected values and chips when their rows leave and return to the portal', async () => {
+      const el = await openSelect({ multiple: true, preload: sk });
+      expectOptions(el, ['sk', 'en']);
+      await search(el, 'en');
+      expectOptions(el, ['en']);
+      el.getAllOptions()[0].click();
+      expect(new FormData(el.closest('form')).getAll('template')).to.have.members(['sk', 'en']);
+      expect(el.chips.querySelectorAll('wje-chip')).to.have.length(2);
+      await search(el, '');
+      expectOptions(el, ['sk', 'en']);
+      expect(el.getAllOptions().every((option) => option.selected)).to.be.true;
+      el.getAllOptions()[0].click();
+      expect(el.value).to.deep.equal(['en']);
+    });
+
+    it('drops options whose custom htmlItem wrapper left the source list', async () => {
+      const el = await openSelect({
+        htmlItem(item) {
+          const wrapper = document.createElement('div');
+          const option = document.createElement('wje-option');
+          option.value = item.id;
+          option.textContent = item.name;
+          wrapper.append(option);
+          return wrapper;
+        },
+      });
+      expectOptions(el, ['sk', 'en']);
+      await search(el, 'sk');
+      expectOptions(el, ['sk']);
+      el.popup.hide();
+      expect(el.querySelector('wje-list > div > wje-option')?.value).to.equal('sk');
+    });
+
+    it('clears rows even when the options source stops the scroll event from bubbling', async () => {
+      const el = await openSelect();
+      el.querySelector('wje-options').addEventListener('wje-infinite-scroll:start', (e) => e.stopPropagation());
+      await search(el, 'en');
+      expectOptions(el, ['en']);
+    });
+
+    /** Return enough options to scroll past the infinite scroll threshold. */
+    function pageOfOptions(page, key = 'id', prefix = '') {
+      const content = Array.from({ length: pageSize }, (_, index) => {
+        const name = `${prefix}${page * pageSize + index}`;
+        return { [key]: name, name };
+      });
+      return { content, totalPages: 3 };
+    }
+
+    for (const [portal, key] of [['dialog', 'id'], ['', 'value']]) {
+      it(`loads pages by scrolling the ${portal || 'body'} portal and keeps the scroll position (${key})`, async () => {
+        const requests = [];
+        fetchSearchOptions = (url) => {
+          const page = Number(url.searchParams.get('page'));
+          requests.push(page);
+          return pageOfOptions(page, key);
+        };
+        const el = await openSelect({ portal, itemValue: key });
+        const list = el.popup._portalContainer.querySelector('.list');
+        expect(list.scrollHeight - list.clientHeight).to.be.greaterThan(320);
+        list.scrollTop = 10;
+        await nextFrame();
+        expect(requests).to.deep.equal([0]);
+
+        for (const page of [1, 2]) {
+          const loaded = oneEvent(el, 'wje-options:load');
+          list.scrollTop = list.scrollHeight;
+          const position = list.scrollTop;
+          await waitUntil(() => requests.includes(page), 'scroll did not request the next page');
+          await loaded;
+          await nextFrame();
+          expect(list.scrollTop).to.be.closeTo(position, 1);
+          expectOptions(el, Array.from({ length: (page + 1) * pageSize }, (_, i) => String(i)));
+        }
+
+        list.scrollTop = list.scrollHeight;
+        await nextFrame();
+        expect(requests).to.deep.equal([0, 1, 2]);
+        expect(el.querySelector('wje-options').infiniteScroll.currentPage).to.equal(2);
+        const last = el.getAllOptions().at(-1);
+        last.click();
+        expect(new FormData(el.closest('form')).get('template')).to.equal(last.value);
+        expect(el.contains(last)).to.be.true;
+        el.popup.show();
+        expect(el.getAllOptions().at(-1)).to.equal(last);
+        expect(last.selected).to.be.true;
+      });
+    }
+
+    it('keeps pages received while closed and resumes scrolling after reopening the portal', async () => {
+      let finish;
+      const requests = [];
+      fetchSearchOptions = (url) => {
+        const page = Number(url.searchParams.get('page'));
+        requests.push(page);
+        if (page === 1) return new Promise((resolve) => { finish = () => resolve(pageOfOptions(page)); });
+        return pageOfOptions(page);
+      };
+      const el = await openSelect();
+      el.list.scrollTop = el.list.scrollHeight;
+      await waitUntil(() => finish);
+      el.popup.hide();
+      const loaded = oneEvent(el, 'wje-options:load');
+      finish();
+      await loaded;
+      expect(el.popup._portalContainer).to.be.null;
+      expect(el.querySelectorAll('wje-option')).to.have.length(2 * pageSize);
+      el.popup.show();
+      await nextFrame();
+      expectOptions(el, Array.from({ length: 2 * pageSize }, (_, i) => String(i)));
+      const next = oneEvent(el, 'wje-options:load');
+      el.list.scrollTop = el.list.scrollHeight;
+      await waitUntil(() => requests.includes(2));
+      await next;
+      expect(requests).to.deep.equal([0, 1, 2]);
+      expectOptions(el, Array.from({ length: 3 * pageSize }, (_, i) => String(i)));
+    });
+
+    it('uses the current item-value when the next search changes the option mapping', async () => {
+      fetchSearchOptions = (url) => pageOfOptions(Number(url.searchParams.get('page')),
+        url.searchParams.has('search') ? 'code' : 'id');
+      const el = await openSelect();
+      el.querySelector('wje-options').itemValue = 'code';
+      await search(el, 'test');
+      const loaded = oneEvent(el, 'wje-options:load');
+      el.list.scrollTop = el.list.scrollHeight;
+      await loaded;
+      expectOptions(el, Array.from({ length: 2 * pageSize }, (_, i) => String(i)));
+    });
+
+    it('restarts pagination for each search and ignores repeated scrolling while the next page is pending', async () => {
+      const requests = [];
+      let finish;
+      fetchSearchOptions = (url) => {
+        const page = Number(url.searchParams.get('page'));
+        const query = url.searchParams.get('search') || '';
+        requests.push([query, page]);
+        const response = pageOfOptions(page, 'id', query);
+        if (page === 1 && query) return new Promise((resolve) => { finish = () => resolve(response); });
+        return response;
+      };
+      const el = await openSelect();
+      const list = el.list;
+      const loaded = oneEvent(el, 'wje-options:load');
+      list.scrollTop = list.scrollHeight;
+      await waitUntil(() => requests.length === 2);
+      await loaded;
+      await search(el, 'test');
+      expect(list.scrollTop).to.equal(0);
+      expect(el.getAllOptions()).to.have.length(pageSize);
+      const next = oneEvent(el, 'wje-options:load');
+      list.scrollTop = list.scrollHeight;
+      await waitUntil(() => finish);
+      list.scrollTop -= 5;
+      await nextFrame();
+      list.scrollTop += 5;
+      await nextFrame();
+      expect(requests).to.deep.equal([['', 0], ['', 1], ['test', 0], ['test', 1]]);
+      finish();
+      await next;
+      expectOptions(el, Array.from({ length: 2 * pageSize }, (_, i) => `test${i}`));
+    });
+
+    it('ignores a late page between clearing the previous search and starting the next request', async () => {
+      let finish;
+      fetchSearchOptions = (url) => {
+        if (url.searchParams.get('search')) return { content: [sk], totalPages: 1 };
+        if (url.searchParams.get('page') === '0') return pageOfOptions(0);
+        return new Promise((resolve) => { finish = () => resolve(pageOfOptions(1)); });
+      };
+      const el = await openSelect();
+      el.list.scrollTop = el.list.scrollHeight;
+      await waitUntil(() => finish);
+      const options = el.querySelector('wje-options');
+      options.search = 'sk';
+      await nextFrame();
+      expect(options.loadedOptions).to.have.length(0);
+      finish();
+      await waitUntil(() => el.getAllOptions().some((option) => option.value === 'sk'));
+      expectOptions(el, ['sk']);
+      expect(options.loadedOptions.map((option) => option.id)).to.deep.equal(['sk']);
+    });
+
+    it('appends pages of the current search and preserves static options across a new query', async () => {
+      fetchSearchOptions = (url) => ({
+        content: [url.searchParams.get('page') === '1' ? en : sk],
+        totalPages: 2,
+      });
+      const el = await openSelect();
+      const options = el.querySelector('wje-options');
+      const fixed = document.createElement('wje-option');
+      fixed.value = 'fixed';
+      el.popup.hide();
+      el.prepend(fixed);
+      el.popup.show();
+      const loaded = oneEvent(options, 'wje-options:load');
+      await options.infiniteScroll.loadPages(1);
+      await loaded;
+      expectOptions(el, ['fixed', 'sk', 'en']);
+      await search(el, 'sk');
+      expectOptions(el, ['fixed', 'sk']);
+      el.popup.hide();
+      expect(el.querySelector('wje-option')).to.equal(fixed);
+      expect(options.querySelectorAll('wje-option')).to.have.length(1);
+    });
+
+    it('restores current results when disabling the select replaces the open popup', async () => {
+      const el = await openSelect();
+      await search(el, 'sk');
+      const current = el.getAllOptions()[0];
+      el.disabled = true;
+      await waitUntil(() => el.contains(current));
+      expect(el.getAllOptions()).to.deep.equal([current]);
+      const disabledPopup = el.popup;
+      el.disabled = false;
+      await waitUntil(() => el.popup !== disabledPopup);
+      await el.popup.updateComplete;
+      el.popup.show();
+      expectOptions(el, ['sk']);
+    });
+
+    it('drops old rows before the response even if the portal closes during a search', async () => {
+      const el = await openSelect();
+      let respond;
+      fetchSearchOptions = () => new Promise((resolve) => { respond = resolve; });
+      const loaded = oneEvent(el, 'wje-options:load');
+      el.querySelector('wje-options').search = 'en';
+      await waitUntil(() => respond);
+      expect(el.popup._portalContainer.querySelectorAll('wje-option')).to.have.length(0);
+      expect(el.getAllOptions()).to.have.length(0);
+      el.popup.hide();
+      respond({ content: [en], totalPages: 1 });
+      await loaded;
+      el.popup.show();
+      expectOptions(el, ['en']);
+    });
+
+    it('keeps only the latest query when a search in the body portal is superseded', async () => {
+      const el = await openSelect({ portal: '' });
+      let pending;
+      fetchSearchOptions = (url, signal) => {
+        if (url.searchParams.get('search') === 'en') return { content: [en], totalPages: 1 };
+        pending = signal;
+        return new Promise((resolve, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+        });
+      };
+      el.querySelector('wje-options').search = 'sk';
+      await waitUntil(() => pending);
+      await search(el, 'en');
+      expect(pending.aborted).to.be.true;
+      expectOptions(el, ['en']);
     });
   });
 

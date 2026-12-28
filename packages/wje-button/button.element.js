@@ -1,3 +1,4 @@
+import { setUrlAttribute } from '../utils/url.js';
 import { bindRouterLinks } from 'slick-router/middlewares/router-links.js';
 
 import { bool } from '../utils/utils.js';
@@ -296,12 +297,7 @@ export default class Button extends WJElement {
     get customEventParameters() {
         const attributes = Array.from(this.attributes).filter((attr) => attr.name.startsWith('custom-event-'));
 
-        return attributes.reduce((acc, attr) => {
-            const key = attr.name.replace('custom-event-', '');
-            acc[key] = attr.value;
-
-            return acc;
-        }, {});
+        return Object.fromEntries(attributes.map((attr) => [attr.name.slice('custom-event-'.length), attr.value]));
     }
 
     /**
@@ -397,7 +393,7 @@ export default class Button extends WJElement {
         if (this.hasAttribute('href')) {
             this.#syncLinkAttributes();
             if (!this.disabled) {
-                native.setAttribute('href', this.getAttribute('href'));
+                setUrlAttribute(native, 'href', this.getAttribute('href'));
             }
         } else {
             if (this.type === 'submit') {
@@ -635,7 +631,7 @@ export default class Button extends WJElement {
                 native.setAttribute('aria-disabled', 'true');
                 native.setAttribute('tabindex', '-1');
             } else {
-                native.setAttribute('href', this.getAttribute('href'));
+                setUrlAttribute(native, 'href', this.getAttribute('href'));
                 native.removeAttribute('aria-disabled');
                 native.removeAttribute('tabindex');
             }

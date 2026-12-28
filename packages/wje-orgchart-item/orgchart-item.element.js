@@ -113,7 +113,7 @@ export default class OrgchartItem extends WJElement {
         let expander = document.createElement('div');
         expander.setAttribute('part', 'expander');
         expander.classList.add('expander');
-        expander.innerHTML = '-';
+        expander.textContent = '-';
 
         card.appendChild(slot);
         if (!this.virtual && this.children.length > 0 && Array.from(this.children).some((el) => el.tagName === 'WJE-ORGCHART'))
@@ -155,7 +155,7 @@ export default class OrgchartItem extends WJElement {
     toggleChildren = (e) => {
         e.stopPropagation();
         this.classList.toggle('collapse');
-        if (this.classList.contains('collapse')) e.target.innerHTML = '+';
-        else e.target.innerHTML = '-';
+        if (this.classList.contains('collapse')) e.target.textContent = '+';
+        else e.target.textContent = '-';
     };
 }

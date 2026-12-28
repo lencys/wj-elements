@@ -1,4 +1,7 @@
 import { default as WJElement, event, WjElementUtils } from '../wje-element/element.js';
+import { hasOwn } from '../utils/keys.js';
+import { safeUrl } from '../utils/url.js';
+import { bindTemplate, createTemplate } from './template.js';
 import styles from './styles/styles.css?inline';
 
 /**
@@ -21,6 +24,7 @@ export default class InfiniteScroll extends WJElement {
     #loadedItems;
     #response;
     #infiniteScrollTemplate;
+    #template;
     #abortController;
     #signal;
     #loading;
@@ -43,16 +47,18 @@ export default class InfiniteScroll extends WJElement {
     }
 
     /**
-     * Dependencies of the InfiniteScroll component.
-     * @param value
+     * Sets the trusted application markup used to render each item.
+     * @param {string|null} value Template with field placeholders.
      */
     set infiniteScrollTemplate(value) {
+        if (this.#infiniteScrollTemplate === value) return;
+        this.#template = value === null || value === undefined ? null : createTemplate(value);
         this.#infiniteScrollTemplate = value;
     }
 
     /**
-     * Getter for the infiniteScrollTemplate property.
-     * @returns {null}
+     * Returns the template without substituting row data.
+     * @returns {string|null} Application markup or null before a template is set.
      */
     get infiniteScrollTemplate() {
         return this.#infiniteScrollTemplate;
@@ -131,13 +137,14 @@ export default class InfiniteScroll extends WJElement {
                 console.error('The iterate attribute must be a template element');
                 this.infiniteScrollTemplate = this.iterate?.outerHTML;
             } else {
-                this.infiniteScrollTemplate = this.iterate?.innerHTML;
+                this.#template = this.iterate;
+                this.#infiniteScrollTemplate = this.iterate.innerHTML;
             }
 
             this.iterate?.remove(); // remove template
         }
 
-        this.setAttribute('style', 'height: ' + this.height);
+        this.style.height = this.height || '';
 
         // if this.#loading is not fulfilled then cancel the promise
         if (this.#signal) {
@@ -268,9 +275,11 @@ export default class InfiniteScroll extends WJElement {
      * @returns {Promise<object>} The response from the server.
      */
     async getPages(page) {
-        let hasParams = this.url?.includes('?');
+        const url = safeUrl(this.url, 'api');
+        if (!url) throw new TypeError('Invalid infinite scroll API URL');
+        const hasParams = url.includes('?');
         const response = await fetch(
-            `${this.url}${hasParams ? '&' : '?'}page=${page}&size=${this.size}${this?.queryParams}`,
+            `${url}${hasParams ? '&' : '?'}page=${page}&size=${this.size}${this.queryParams || ''}`,
             {
                 signal: this.#signal,
             }
@@ -317,15 +326,13 @@ export default class InfiniteScroll extends WJElement {
             event.dispatchCustomEvent(this, 'wje-infinite-scroll:start');
             if (this.hasMorePages(page)) {
                 let response;
-                this.parser = new DOMParser();
-
                 if (typeof this.setCustomData === 'function') {
                     response = await this.setCustomData(page, this.#signal);
                 } else {
                     response = await this.getPages(page);
                 }
 
-                this.totalPages = Number(response?.totalPages ?? 0);
+                this.totalPages = hasOwn(response, 'totalPages') ? Number(response.totalPages ?? 0) : 0;
                 this.currentPage = page;
 
                 this.placementObj = this;
@@ -341,9 +348,9 @@ export default class InfiniteScroll extends WJElement {
                 let items;
                 if (Array.isArray(response)) {
                     items = response;
-                } else if (this.objectName && Array.isArray(response?.[this.objectName])) {
+                } else if (this.objectName && hasOwn(response, this.objectName) && Array.isArray(response[this.objectName])) {
                     items = response[this.objectName];
-                } else if (Array.isArray(response?.content)) {
+                } else if (hasOwn(response, 'content') && Array.isArray(response.content)) {
                     // common Spring pageable style
                     items = response.content;
                 } else {
@@ -365,7 +372,7 @@ export default class InfiniteScroll extends WJElement {
                 this.endingEl.classList.add('show');
             }
         } catch (error) {
-            console.error(error);
+            if (error?.name !== 'AbortError') console.error('Unable to load infinite scroll items.');
         } finally {
             this.hideLoader();
         }
@@ -374,17 +381,15 @@ export default class InfiniteScroll extends WJElement {
     compareFunction = (i, item) => i.id === item.id;
 
     /**
-     * Converts a data item into an HTML element based on a template.
-     * This function takes a data item, interpolates it into a predefined template,
-     * parses the resulting HTML string, and returns the first child element of the parsed HTML content.
-     * @param {object} item The data object to interpolate into the HTML template.
-     * @returns {Element} The first child element generated from the interpolated HTML string.
+     * Clones the first element in the application template and fills its text and supported attributes.
+     * @param {object} item Data for one row.
+     * @returns {Element} Detached row ready for insertion.
+     * @throws {TypeError} If no template element was supplied.
      */
     dataToHtml = (item) => {
-        let interpolateItem = this.interpolate(this.infiniteScrollTemplate, item);
-        let doc = this.parser.parseFromString(interpolateItem, 'text/html');
-        let element = doc.activeElement.firstElementChild;
-
+        const element = this.#template?.content.firstElementChild?.cloneNode(true);
+        if (!element) throw new TypeError('Infinite scroll requires an item template');
+        bindTemplate(element, item);
         return element;
     };
 
@@ -410,29 +415,15 @@ export default class InfiniteScroll extends WJElement {
     };
 
     /**
-     * Interpolates a string template with values from the provided parameters object.
-     * The template contains placeholders in the format `{{key}}` or `{{key.subkey}}`,
-     * which are replaced with the corresponding values from the `params` object.
-     * Placeholders support dot notation for accessing nested properties within the `params` object.
-     * @param {string} template The string template containing placeholders to be replaced.
-     * @param {object} params The object containing key-value pairs used for substitution in the template.
-     * @returns {string} A string with all placeholders replaced by their respective values from the `params` object.
+     * Serializes a trusted template after binding fields such as `{{key.subkey}}`.
+     * @param {string} template Application markup, never user-supplied data.
+     * @param {object} params Data for one row.
+     * @returns {string} HTML with field values encoded for their context.
      */
     interpolate = (template, params) => {
-        let keys = template.match(/\{{.*?\}}/g);
-
-        if (keys) {
-            for (let key of keys) {
-                let cleanKey = key.replace('{{', '').replace('}}', '');
-                let val = '';
-                cleanKey.split('.').forEach((k) => {
-                    val = val === '' ? params[k] : val[k];
-                });
-
-                template = template.replace(key, val);
-            }
-        }
-        return template;
+        const row = createTemplate(template);
+        bindTemplate(row.content, params);
+        return row.innerHTML;
     };
 
     addItem(item, place = 'beforeend') {
@@ -482,6 +473,6 @@ export default class InfiniteScroll extends WJElement {
         this.response = {};
         this.#drawnItems = [];
         this.#loadedItems = [];
-        this.placementObj.innerHTML = '';
+        this.placementObj.replaceChildren();
     }
 }

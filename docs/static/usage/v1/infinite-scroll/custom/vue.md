@@ -26,7 +26,7 @@ export default defineComponent({
       const infiniteScroll = document.querySelector('#custom-data');
       
       infiniteScroll.setCustomData = async () => {
-        infiniteScroll.infiniteScrollTemplate = `<wje-item">
+        infiniteScroll.infiniteScrollTemplate = `<wje-item>
           <wje-label>
             <h4>{{title}}</h4>
             <p>{{description}}</p>
@@ -40,7 +40,7 @@ export default defineComponent({
           data: [
             {
               id: '1',
-              title: 'Lorem ipsum dolor sit amet',
+              title: 'HTML <em>QA</em> & UI',
               description: 'Quasi cervus sordeo deprimo tunc curriculum verbum vox beatae turpis.',
               time: '2024-06-24T10:00:00Z',
             },

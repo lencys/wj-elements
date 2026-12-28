@@ -31,6 +31,17 @@ import Basic from '@site/static/usage/v1/tooltip/basic/index.md';
 
 <Basic />
 
+## Text a formátovanie
+
+Komponent spracuje `content` aj nový reťazec z `beforeShow()` ako [filtrované HTML](../intro/next.md#content-safety). Značka `<strong>` zvýrazní text, vložené štýly sa odstránia. Ak sa má názov z API zobraziť doslova vrátane značiek, vytvorte textový uzol a vráťte jeho HTML zápis.
+
+```js
+tooltip.beforeShow = () => {
+  const label = document.createElement('span');
+  label.textContent = item.name;
+  return label.innerHTML;
+};
+```
 
 ## Kedy použiť
 

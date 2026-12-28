@@ -28,11 +28,24 @@ Tasks are displayed as tabs that can be moved between columns to set and track t
 
 ## Basic use
 
-The demonstration represents kanban in its basic structure, i.e. with columns and cards without further extensions.
+The example loads an array of cards from `/api/applicants`. The `url` attribute accepts relative addresses and HTTP or HTTPS URLs.
+The application chooses the endpoint. If the address is disallowed, the component sends no request and the board stays empty.
+
+Moving a loading board directly into a portal preserves the current request. Removing and reconnecting the board reloads the cards. A late response from the previous connection cannot change the data for the selected cards.
 
 import Basic from '@site/static/usage/v1/kanban/basic/index.md';
 
 <Basic />
+
+## Card content
+
+`status.name` determines the column and `id` is stored in the card's `data-id` attribute.
+The component displays `body`, the column title and any renamed title as plain text.
+For example, `<b>Priority</b>` appears with its tags. Pass the original text without HTML encoding.
+
+If the application overrides `customForeach(pool, items)`, it creates the card content itself.
+Build formatting with `document.createElement()` and assign API values via `textContent`.
+If HTML is required, sanitize it with a maintained HTML sanitizer in the application before insertion.
 
 ## When to use
 

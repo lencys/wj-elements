@@ -72,7 +72,9 @@ Pred otvorením náhľadu si dostupnosť overte cez `canExpand()`. Metóda vrát
 | `collapse(): Promise<boolean>` | Zbalí iba rozšírenú časť a ponechá základný panel otvorený. |
 | `toggleExpanded(): Promise<boolean>` | Prepne rozšírenú časť. |
 | `resetExpanded(): void` | Okamžite a bez animácie obnoví základný stav. |
-| `isExpanded: boolean` | Read-only informácia o otvorení rozšírenej časti. |
+| `isExpanded: boolean` | Stav rozšírenej časti na čítanie. Pri animovanom zbalení sa zmení na `false` po dokončení animácie. |
+
+Pri automatickom zbalení po zúžení okna zostane základný panel otvorený. Ak potrebujete reagovať na dokončenie animácie, počkajte na udalosť `wje-sliding-container:afterCollapse`. Po opätovnom rozšírení okna môžete náhľad otvoriť cez `expand()`.
 
 Pri zbalení zostáva slotted DOM pripojený, ale wrapper je skrytý, `inert` a `aria-hidden`. Zatvorenie celého kontajnera rozšírenie resetuje, takže ďalšie otvorenie zobrazí iba základný panel. Pri načítaní iného záznamu má aplikácia zavolať `resetExpanded()` a sama vyčistiť alebo nahradiť obsah hostiteľa slotu:
 

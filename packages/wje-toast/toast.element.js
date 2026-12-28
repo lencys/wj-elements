@@ -539,7 +539,13 @@ export default class Toast extends WJElement {
 
         let content = document.createElement('div');
         content.classList.add('content');
-        content.innerHTML = `<div class="headline">${this.headline}</div><div class="message"><slot></slot></div>`;
+        const headline = document.createElement('div');
+        headline.classList.add('headline');
+        headline.textContent = this.headline;
+        const message = document.createElement('div');
+        message.classList.add('message');
+        message.append(document.createElement('slot'));
+        content.append(headline, message);
 
         let iconX = document.createElement('wje-icon');
         iconX.setAttribute('name', 'x');

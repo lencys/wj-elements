@@ -56,7 +56,7 @@ export default class OrgchartGroup extends WJElement {
 
         let title = document.createElement('h4');
         title.setAttribute('part', 'title');
-        title.innerHTML = this.getAttribute('title') || '';
+        title.textContent = this.getAttribute('title') || '';
 
         let items = document.createElement('div');
         items.setAttribute('part', 'items');

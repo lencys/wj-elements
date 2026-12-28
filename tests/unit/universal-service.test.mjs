@@ -614,3 +614,22 @@ test('opt-in notifications are safe without the shell window or its notify funct
     }
   }
 });
+
+test('rejects non-HTTP endpoints for all request paths without invoking fetch', async () => {
+  const fetch = mock.method(globalThis, 'fetch', async () => Response.json({}));
+  const service = new UniversalService();
+  const url = 'file:///records';
+  await assert.rejects(service.get(url, null, false), /Invalid API URL/);
+  await assert.rejects(service.post(url, { title: 'Review' }, null, false), /Invalid API URL/);
+  await assert.rejects(service.loadPromise(url), /Invalid API URL/);
+  await assert.rejects(service.loadOnePromise(url), /Invalid API URL/);
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('legacy store dispatch does not write a response envelope to the console', async () => {
+  const log = mock.method(console, 'error', () => {});
+  mock.method(globalThis, 'fetch', async () => Response.json({ success: false, message: 'Example data' }));
+  const service = new UniversalService();
+  await service.get('/items', null, true, null, { responseType: 'data' });
+  assert.deepEqual(log.mock.calls[0].arguments, ['Request or store update failed.']);
+});

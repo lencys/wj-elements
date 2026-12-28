@@ -1,5 +1,5 @@
 import '../../dist/wje-element.js';
-import { aTimeout, expect, fixture, html } from '@open-wc/testing';
+import { aTimeout, expect, fixture, html, oneEvent, waitUntil } from '@open-wc/testing';
 import '../../dist/wje-sliding-container.js';
 
 describe('<wje-sliding-container>', () => {
@@ -513,15 +513,20 @@ describe('<wje-sliding-container>', () => {
         `);
         await el.updateComplete;
 
+        const previousPanel = el.nativeElement;
         el.trigger = 'open-new-detail';
-        await waitForRedraw();
+        await waitUntil(() => el.nativeElement !== previousPanel);
 
+        const openRequests = [];
+        el.beforeOpen = (event) => { openRequests.push(event.type); };
         document.dispatchEvent(new CustomEvent('open-old-detail'));
-        await aTimeout(10);
+        expect(openRequests).to.be.empty;
         expect(el.isOpen).to.equal(false);
 
+        const opened = oneEvent(el, 'wje-sliding-container:open');
         document.dispatchEvent(new CustomEvent('open-new-detail'));
-        await aTimeout(10);
+        await opened;
+        expect(openRequests).to.deep.equal(['open-new-detail']);
         expect(el.isOpen).to.equal(true);
     });
 
@@ -825,7 +830,7 @@ describe('<wje-sliding-container>', () => {
     });
 
     it('auto-collapses when the expanded group no longer fits the viewport', async () => {
-        const { el } = await createExpandedContainer();
+        const { el, expandedContent } = await createExpandedContainer();
         expect(await el.expand()).to.equal(true);
 
         const baseBounds = el.nativeInner.getBoundingClientRect();
@@ -837,11 +842,17 @@ describe('<wje-sliding-container>', () => {
             width: 10,
             height: 800,
         });
+        const collapsed = oneEvent(el, 'wje-sliding-container:afterCollapse');
         el.handleExpandedViewportChange();
-        await aTimeout(10);
+        await collapsed;
 
         expect(el.isOpen).to.equal(true);
+        expect(el.nativeElement.hasAttribute('inert')).to.equal(false);
         expect(el.isExpanded).to.equal(false);
+        expect(el.expandedElement.hasAttribute('inert')).to.equal(true);
+        expect(el.expandedElement.getAttribute('aria-hidden')).to.equal('true');
+        expect(el.expandedElement.getBoundingClientRect().width).to.equal(0);
+        expect(el.querySelector('[slot="expanded"]')).to.equal(expandedContent);
     });
 
     it('moves left expanded content into the base panel while collapsing', async () => {

@@ -1,12 +1,38 @@
+import { asHtmlText } from './dom.js';
+import { isDataKey } from './keys.js';
+import { safeUrl } from './url.js';
+
+const apiAttributes = new Set(['action', 'formaction', 'url', 'upload-url', 'poster']);
+const urlAttributes = new Set(['href', 'src', 'loader', ...apiAttributes]);
+
+/**
+ * Resolve plain component attributes separately from addresses and application behavior.
+ * @param {string} key Attribute name supplied by the caller.
+ * @param {*} value Data to apply to the control.
+ * @param {string} [tag] Target component, when known.
+ * @returns {string|null} Attribute value, or null for unsupported attributes.
+ */
+function attributeValue(key, value, tag) {
+    const name = key.toLowerCase();
+    if (!/^[a-z_][a-z0-9_.-]*$/.test(name) || !isDataKey(name) || name.startsWith('on')) return null;
+    if (['style', 'srcdoc', 'srcset', 'ping', 'is', 'nonce', 'data', 'codebase', 'background'].includes(name)) return null;
+    if (name === 'href') return safeUrl(value);
+    if (name === 'src' || name === 'loader') return safeUrl(value, tag === 'wje-icon' ? 'icon' : 'image');
+    if (apiAttributes.has(name)) return safeUrl(value, 'api');
+    return String(value);
+}
+
 export class WjElementUtils {
     /**
-     * This function creates an element.
+     * Apply supported data attributes to an existing application control.
      * @param element : HTMLElement - The element value.
      * @param object : Object - The object value.
      */
     static setAttributesToElement(element, object) {
         Object.entries(object).forEach(([key, value]) => {
-            element.setAttribute(key, value);
+            const attr = attributeValue(key, value, element.localName);
+            if (attr !== null) element.setAttribute(key, attr);
+            else if (urlAttributes.has(key.toLowerCase())) element.removeAttribute(key);
         });
     }
 
@@ -18,8 +44,8 @@ export class WjElementUtils {
     static getAttributes(el) {
         if (typeof el === 'string') el = document.querySelector(el);
 
-        return Array.from(el.attributes)
-            .filter((a) => !a.name.startsWith('@'))
+        return Object.fromEntries(Array.from(el.attributes)
+            .filter((a) => !a.name.startsWith('@') && isDataKey(a.name))
             .map((a) => [
                 a.name
                     .split('-')
@@ -32,11 +58,7 @@ export class WjElementUtils {
                     })
                     .join(''),
                 a.value,
-            ])
-            .reduce((acc, attr) => {
-                acc[attr[0]] = attr[1];
-                return acc;
-            }, {});
+            ]));
     }
 
     /**
@@ -57,15 +79,17 @@ export class WjElementUtils {
     }
 
     /**
-     * This function converts an object to a string.
+     * Serialize supported component attributes for a double-quoted HTML template.
      * @param {object} object The object to convert.
      * @returns {string} - The string value.
      */
     static attributesToString(object) {
         return Object.entries(object)
             .map(([key, value]) => {
-                return `${key}="${value}"`;
+                const attr = attributeValue(key, value);
+                return attr === null ? null : `${key}="${asHtmlText(attr).replace(/"/g, '&quot;')}"`;
             })
+            .filter(Boolean)
             .join(' ');
     }
 

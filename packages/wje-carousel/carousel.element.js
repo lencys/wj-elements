@@ -1,3 +1,5 @@
+import { createIcon } from '../utils/dom.js';
+import { setUrlAttribute } from '../utils/url.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
@@ -550,7 +552,7 @@ export default class Carousel extends WJElement {
         nextButton.setAttribute('circle', '');
         nextButton.setAttribute('fill', 'link');
         nextButton.setAttribute('slot', 'next');
-        nextButton.innerHTML = '<wje-icon name="chevron-right" size="large"></wje-icon>';
+        nextButton.append(createIcon('chevron-right', { size: 'large' }));
         nextButton.classList.add('next');
 
         return nextButton;
@@ -566,7 +568,7 @@ export default class Carousel extends WJElement {
         previousButton.setAttribute('circle', '');
         previousButton.setAttribute('fill', 'link');
         previousButton.setAttribute('slot', 'prev');
-        previousButton.innerHTML = '<wje-icon name="chevron-left" size="large"></wje-icon>';
+        previousButton.append(createIcon('chevron-left', { size: 'large' }));
         previousButton.classList.add('prev');
 
         return previousButton;
@@ -606,7 +608,9 @@ export default class Carousel extends WJElement {
         const slides = this.getSlides();
         slides.forEach((slide, i) => {
             const thumbnail = document.createElement('wje-thumbnail');
-            thumbnail.innerHTML = `<img src="${slide.querySelector('wje-img').getAttribute('src')}"></img>`;
+            const image = document.createElement('img');
+            setUrlAttribute(image, 'src', slide.querySelector('wje-img')?.getAttribute('src'), 'image');
+            thumbnail.append(image);
             thumbnail.addEventListener('click', (e) => {
                 this.removeActiveSlide();
                 e.target.closest('wje-thumbnail').classList.add('active');

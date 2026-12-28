@@ -27,6 +27,16 @@ import Basic from '@site/static/usage/v1/infinite-scroll/basic/index.md';
 
 <Basic />
 
+## Templates and API data
+
+Define the row structure in your application using `<template iterate>` or `infiniteScrollTemplate`. Keep user input out of the template source and API endpoint. The `url` attribute accepts relative addresses and HTTP(S). The application decides which servers to trust.
+
+The component clones the first template element for each row. A binding such as `{{user.name}}` reads a string, number or boolean from the row's own fields. Missing fields render as empty text. The value `<em>QA</em>` appears literally, including in the `content` of `wje-tooltip`. For emphasis, put `<em>{{user.name}}</em>` in the template.
+
+- Bind text attributes such as `title`, `label`, `value`, `data-*`, `aria-*` or a custom element's `post-id`. The component validates link `href` and image and icon `src` values after substituting all fields.
+- Unsupported dynamic attributes, including `style`, `on*` and `srcdoc`, are omitted. Keep placeholders out of scripts, styles and SVG markup. Static template attributes remain intact.
+- In a custom `customForeach`, use `dataToHtml(item)` or create DOM nodes and assign `textContent`. The application controls how its own renderers and nested custom elements process the data.
+
 ## Number of items loaded (size)
 
 The `size` attribute defines the number of items each time new content is loaded.
@@ -45,7 +55,7 @@ import Card from '@site/static/usage/v1/infinite-scroll/card/index.md';
 
 ## Custom data
 
-The sample connects the infinite scroll to a custom data source instead of a predefined list, so it's closer to real-world use in an application.
+The example supplies rows through `setCustomData` and groups them by date in `customForeach`. The first heading shows how `dataToHtml` displays markup in the `title` field as text.
 
 import Custom from '@site/static/usage/v1/infinite-scroll/custom/index.md';
 

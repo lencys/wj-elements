@@ -1,3 +1,4 @@
+import { createIcon } from '../utils/dom.js';
 import { Localizer } from '../utils/localize.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import { paginate } from './service/service.js';
@@ -394,7 +395,7 @@ export default class Pagination extends WJElement {
         let info = document.createElement('div');
         info.setAttribute('part', 'info');
         info.classList.add('info');
-        info.innerHTML = `${this.paginateObj?.startIndex + 1} - ${this.paginateObj?.endIndex + 1} ${this.localizer.translate('wj.pagination.of')} ${this.totalItems}`;
+        info.textContent = `${this.paginateObj?.startIndex + 1} - ${this.paginateObj?.endIndex + 1} ${this.localizer.translate('wj.pagination.of')} ${this.totalItems}`;
 
         let pagination = document.createElement('div');
         pagination.setAttribute('part', 'pages');
@@ -410,7 +411,7 @@ export default class Pagination extends WJElement {
         firstButton.setAttribute('part', 'page-button first-button');
         firstButton.title = this.localizer.translate('wj.pagination.first');
         firstButton.setAttribute('label', firstButton.title);
-        firstButton.innerHTML = `<wje-icon name="chevron-left-pipe" slot="icon-only"></wje-icon>`;
+        firstButton.append(createIcon('chevron-left-pipe', { slot: 'icon-only' }));
         firstButton.addEventListener('click', (e) => this.pageClickAction(e, 0));
 
         // Previous button
@@ -418,7 +419,11 @@ export default class Pagination extends WJElement {
         prevButton.setAttribute('part', 'page-button previous-button');
         prevButton.title = this.localizer.translate('wj.pagination.prev');
         prevButton.setAttribute('label', prevButton.title);
-        prevButton.innerHTML = `<slot name="previous-icon" slot="icon-only"><wje-icon name="chevron-left"></wje-icon></slot>`;
+        const prevIcon = document.createElement('slot');
+        prevIcon.name = 'previous-icon';
+        prevIcon.slot = 'icon-only';
+        prevIcon.append(createIcon('chevron-left'));
+        prevButton.append(prevIcon);
         if (this.page === 0) prevButton.disabled = true;
         prevButton.addEventListener('click', (e) => this.pageClickAction(e, this.page - 1));
 
@@ -427,7 +432,11 @@ export default class Pagination extends WJElement {
         nextButton.setAttribute('part', 'page-button next-button');
         nextButton.title = this.localizer.translate('wj.pagination.next');
         nextButton.setAttribute('label', nextButton.title);
-        nextButton.innerHTML = `<slot name="next-icon" slot="icon-only"><wje-icon name="chevron-right"></wje-icon></slot>`;
+        const nextIcon = document.createElement('slot');
+        nextIcon.name = 'next-icon';
+        nextIcon.slot = 'icon-only';
+        nextIcon.append(createIcon('chevron-right'));
+        nextButton.append(nextIcon);
         if (this.page + 1 >= this.paginateObj?.totalPages) nextButton.disabled = true;
         nextButton.addEventListener('click', (e) => this.pageClickAction(e, this.page + 1));
 
@@ -436,7 +445,7 @@ export default class Pagination extends WJElement {
         lastButton.setAttribute('part', 'page-button last-button');
         lastButton.title = this.localizer.translate('wj.pagination.last');
         lastButton.setAttribute('label', lastButton.title);
-        lastButton.innerHTML = `<wje-icon name="chevron-right-pipe" slot="icon-only"></wje-icon>`;
+        lastButton.append(createIcon('chevron-right-pipe', { slot: 'icon-only' }));
         lastButton.disabled = this.paginateObj?.endIndex + 1 >= this.totalItems;
         lastButton.addEventListener('click', (e) =>
             this.pageClickAction(e, this.paginateObj?.totalPages - 1)

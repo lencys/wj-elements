@@ -29,6 +29,13 @@ function Example() {
       <wje-select portaled label="Portaled options" placeholder="Select option from API" variant="standard" max-height="200px" find clearable>
         <wje-options url="/api/options" item-value="value" item-text="text" option-array-path="data"></wje-options>
       </wje-select>
+
+      <wje-button dialog="cv-templates">Choose template</wje-button>
+      <wje-dialog trigger="cv-templates" headline="New CV">
+        <wje-select portaled="dialog" lazy find clearable label="Template" placeholder="Choose a template" variant="standard" max-height="120px">
+          <wje-options lazy url="/api/templates" search-to-query-params lazy-load-size="8" option-array-path="data"></wje-options>
+        </wje-select>
+      </wje-dialog>
     </>
   );
 }

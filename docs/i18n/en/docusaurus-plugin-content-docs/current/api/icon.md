@@ -41,11 +41,31 @@ import Styles from '@site/static/usage/v1/icon/style/index.md';
 
 ## Custom
 
-The demonstration focuses on using a custom icon outside of the default set, which is useful for brand or project icons.
+This example changes the size, color and stroke width of the `check` icon using CSS and `::part(svg)`.
 
 import Custom from '@site/static/usage/v1/icon/custom/index.md';
 
 <Custom />
+
+## SVG sources
+
+A URL in `src` takes precedence over `name`. Use `./logo` for a relative path without an extension. A bare token like `src="logo"` falls back to `name`. The component accepts relative URLs, HTTP(S), `blob:` and `data:image/svg+xml` (UTF-8, percent-encoded or Base64). The same protocols apply to URLs returned by an alternate library.
+
+```js
+import { registerIconLibrary } from 'wj-elements';
+
+registerIconLibrary('project', {
+  resolver: (name, style) => `/icons/${style}/${name}.svg`,
+});
+```
+
+```html
+<wje-icon library="project" name="star" filled label="Favorite"></wje-icon>
+```
+
+The resolver receives the name `star` and variant `filled`. Without the `filled` attribute, it receives `outline`. The component loads the icon when it enters the viewport and displays only sanitized static SVG. Use shapes, paths and local references to definitions in the same SVG. Animations, HTML, embedded styles and external references are removed. A rejected URL or failed request leaves the icon empty.
+
+The application selects sources and resolvers. Map names from API data to known icons and restrict the allowed domains using CSP `connect-src`. External servers must allow CORS reads.
 
 ## When to use
 

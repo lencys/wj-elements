@@ -1,19 +1,27 @@
 import { default as WJElement } from '../wje-element/element.js';
-import { getSvgContent, getUrl, iconContent } from './service/service.js';
+import { getSvgContent, getUrl } from './service/service.js';
 import styles from './styles/styles.css?inline';
 
 /**
- * @summary This element represents an icon. `IconElement` is a custom web component that represents an icon.
+ * @summary Loads a static SVG from a URL or registered icon library when the icon enters the viewport.
  * @documentation https://elements.webjet.sk/components/icon
  * @status stable
  * @augments WJElement
- * @csspart svg - The SVG part of the icon
+ * @attribute {string} src - Direct SVG URL. Takes precedence over a named icon.
+ * @attribute {string} name - Icon name passed to the library resolver.
+ * @attribute {string} library - The registered icon library to use. Defaults to "default".
+ * @attribute {boolean} filled - Requests the filled variant instead of the outline variant.
+ * @attribute {string} label - Accessible name for an informative icon.
+ * @csspart native - Wrapper that centers the SVG within the icon.
+ * @csspart svg - The sanitized SVG displayed by the icon.
  * @cssproperty [--wje-icon-size=1rem] - The size of the icon element
  * @cssproperty [--wje-icon-width=var(--wje-icon-size, 100%)] - The width of the icon element
  * @cssproperty [--wje-icon-height=var(--wje-icon-size, 100%)] - The height of the icon element
  * @tag wje-icon
  */
 export default class Icon extends WJElement {
+    #observer;
+
     /**
      * Creates an instance of IconElement.
      * @class
@@ -43,7 +51,7 @@ export default class Icon extends WJElement {
      * @returns {Array<string>}
      */
     static get observedAttributes() {
-        return ['name', 'filled', 'label'];
+        return ['name', 'filled', 'label', 'src', 'library'];
     }
 
     /**
@@ -80,25 +88,31 @@ export default class Icon extends WJElement {
     }
 
     /**
-     * Called after the component has been drawn.
+     * Loads the current source lazily and keeps late responses out of subsequent renders.
      */
     afterDraw() {
         this.syncAria();
-        let lazyImageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    getSvgContent(this.url).then((svgContent) => {
-                        this.native.innerHTML = iconContent?.get(this.url);
-                        this.native.querySelector('svg')?.setAttribute('part', 'svg');
-                    });
+        const { native, url } = this;
+        this.#observer = new IntersectionObserver(async (entries, observer) => {
+            if (!entries.some((entry) => entry.isIntersecting) || this.native !== native) return;
 
-                    this.classList.remove('lazy');
-                    lazyImageObserver.unobserve(entry.target);
-                }
-            });
+            observer.disconnect();
+            this.classList.remove('lazy');
+            const svg = await getSvgContent(url);
+            if (!svg || this.native !== native || !this.isConnected) return;
+
+            svg.setAttribute('part', 'svg');
+            native.replaceChildren(svg);
         });
 
-        lazyImageObserver.observe(this.native);
+        this.#observer.observe(native);
+    }
+
+    /**
+     * Stops watching the old wrapper before a redraw or removal.
+     */
+    beforeDisconnect() {
+        this.#observer?.disconnect();
     }
 
     /**

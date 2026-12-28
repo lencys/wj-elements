@@ -32,6 +32,14 @@ import Basic from '@site/static/usage/v1/stepper/basic/index.md';
 
 <Basic />
 
+## Dynamický obsah kroku
+
+Metóda `renderStepContent()` spracuje reťazec ako [filtrované HTML](../intro/next.md#content-safety). Formulárové prvky vytvorte v aplikácii a odovzdajte ako uzol DOM alebo pole uzlov. Stepper ich vloží priamo. Nasledujúci príklad nahradí obsah prvého kroku obyčajným textom z API.
+
+```js
+stepper.renderStepContent(0, document.createTextNode(item.description), { replace: true });
+```
+
 ## Disabled (Deaktivované) kroky
 
 Ukážka blokuje niektoré kroky steppera, takže je vidieť, ako komponent komunikuje nedostupnú navigáciu.

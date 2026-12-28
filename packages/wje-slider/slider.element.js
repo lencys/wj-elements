@@ -30,7 +30,7 @@ export default class Slider extends WJElement {
             this.setHandlePosition();
         }
         if (this.output && this.hasAttribute('bubble')) {
-            this.output.innerHTML = value;
+            this.output.textContent = value;
             setTimeout(this.setBubble, 0);
         }
     }
@@ -127,7 +127,7 @@ export default class Slider extends WJElement {
             if (name === 'bubble' && this.output) {
                 if (this.hasAttribute('bubble')) {
                     this.output.removeAttribute('hidden');
-                    this.output.innerHTML = this.input?.value ?? this.value;
+                    this.output.textContent = this.input?.value ?? this.value;
                     setTimeout(this.setBubble, 0);
                 } else {
                     this.output.setAttribute('hidden', '');
@@ -228,7 +228,7 @@ export default class Slider extends WJElement {
         this.setHandlePosition();
 
         if (this.hasAttribute('bubble')) {
-            this.output.innerHTML = this.input.value;
+            this.output.textContent = this.input.value;
             this.output.removeAttribute('hidden');
 
             setTimeout(this.setBubble, 50);
@@ -302,7 +302,7 @@ export default class Slider extends WJElement {
     setBubble = () => {
         let newValue = this.getPercentage(this.input.min, this.input.max, this.input.value);
         this.output.style.left = `calc(${newValue}% + (${8 - newValue * 0.15}px) - ${this.output.offsetWidth / 2}px)`;
-        this.output.innerHTML = this.input.value;
+        this.output.textContent = this.input.value;
     };
 
     /**

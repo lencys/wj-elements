@@ -32,6 +32,14 @@ import Basic from '@site/static/usage/v1/stepper/basic/index.md';
 
 <Basic />
 
+## Dynamic step content
+
+`renderStepContent()` treats strings as [sanitized HTML](../intro/next.md#content-safety). Create form controls in the application and pass a DOM node or an array of nodes. Stepper inserts them directly. This example replaces the first step’s content with plain text from an API.
+
+```js
+stepper.renderStepContent(0, document.createTextNode(item.description), { replace: true });
+```
+
 ## Disabled (Deactivated) steps
 
 The sample blocks some steps of the stepper, so you can see how the component communicates unavailable navigation.

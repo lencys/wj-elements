@@ -1,3 +1,5 @@
+import { fetchApi } from './url.js';
+
 export class UniversalService {
     constructor(props = {}) {
         this._store = props.store;
@@ -50,7 +52,7 @@ export class UniversalService {
             headers['Content-Type'] = 'application/json';
         }
 
-        let promise = fetch(url, {
+        let promise = fetchApi(url, {
             method: method,
             ...(data ? { body: JSON.stringify(data) } : {}),
             headers,
@@ -207,7 +209,7 @@ export class UniversalService {
                     return data;
                 })
                 .catch((error) => {
-                    console.error(error);
+                    console.error('Request or store update failed.');
                 });
         }
         return promise;
@@ -223,7 +225,7 @@ export class UniversalService {
             // No empty function
         }
     ) => {
-        return fetch(url, {
+        return fetchApi(url, {
             method: method,
             body: data,
             headers: {
@@ -248,7 +250,7 @@ export class UniversalService {
     };
 
     loadOnePromise = (url, action) => {
-        return fetch(url, {
+        return fetchApi(url, {
             headers: {
                 'Content-Type': 'application/json',
             },

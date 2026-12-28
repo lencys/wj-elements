@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Select Portaled</title>
-    <script src="../../common.js"></script>
+    <script src="/usage/v1/common.js"></script>
     <script type="module">
       import { registerIconLibrary } from "/wje-elementy/wje-icon-library.js";
 
@@ -14,7 +14,7 @@
     </script>
     <script type="module" src="/wje-elementy/wje-master.js"></script>
 
-    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/usage/v1/common.css" />
     <link rel="stylesheet" href="/wje-elementy/light.css" />
     <link rel="stylesheet" href="/wje-elementy/dark.css" />
     <link rel="stylesheet" href="/wje-elementy/styles.css" />
@@ -33,12 +33,22 @@
           </wje-select>
 
           <wje-select portaled label="Portaled options" placeholder="Select option from API" variant="standard" max-height="200px" find clearable>
-            <wje-options url="./options.json" item-value="value" item-text="text" option-array-path="data"></wje-options>
+            <wje-options url="/usage/v1/select/portaled/options.json" item-value="value" item-text="text" option-array-path="data"></wje-options>
           </wje-select>
+
+          <wje-button dialog="cv-templates">Choose template</wje-button>
+          <wje-dialog trigger="cv-templates" headline="New CV">
+            <wje-select portaled="dialog" lazy find clearable label="Template" placeholder="Choose a template" variant="standard" max-height="120px">
+              <wje-options lazy url="/api/templates" search-to-query-params lazy-load-size="8" option-array-path="data"></wje-options>
+            </wje-select>
+          </wje-dialog>
         </div>
       </div>
     </div>
     <script type="module">
+      import { getTemplates } from '/usage/v1/select/portaled/templates.js';
+
+      document.querySelector('wje-dialog wje-options').service.get = getTemplates;
       const select = document.querySelector('#portaled-select');
       select.querySelector('[slot="footer"]').addEventListener('wje-button:click', () => select.clearSelections());
     </script>

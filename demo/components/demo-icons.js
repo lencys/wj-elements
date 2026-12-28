@@ -19,6 +19,19 @@ template.innerHTML = `<h1>Icons</h1>
         <wje-icon library="default" name="check" size="4x-large"></wje-icon>
       </div>
     </div>
+
+    <h2>SVG z vlastného zdroja</h2>
+    <p class="description">
+      Atribút <span class="tok attr">src</span> prijíma aj SVG v dátovej URL.
+      Komponent spracuje vložené SVG rovnako ako ikony z registrovanej knižnice.
+      Farbu statickej ikony určuje <span class="tok attr">currentColor</span>.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-icon size="4x-large" color="success" label="Hotovo"
+          src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%3E%3Cpath%20d%3D%22M5%2012l5%205l10%20-10%22%2F%3E%3C%2Fsvg%3E"></wje-icon>
+      </div>
+    </div>
     
     <!-- STROKE -->
 

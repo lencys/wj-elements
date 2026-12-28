@@ -1,3 +1,4 @@
+import { optionField } from '../utils/keys.js';
 import { FormAssociatedElement } from '../internals/form-associated-element.js';
 import { event } from '../utils/event.js';
 import { Localizer } from '../utils/localize.js';
@@ -78,6 +79,7 @@ export class Select extends FormAssociatedElement {
 	#htmlOptions = [];
 	#portaledOptionRecords = [];
 	#portaledFooterRecords = [];
+	#stopWatchingDialog;
 	#remoteOptionsLoaded = false;
 	#isRemoteOptionsLoading = false;
 
@@ -553,6 +555,7 @@ export class Select extends FormAssociatedElement {
 	}
 
 	beforeDraw() {
+		this.#stopWatchingDialog?.();
 		if (this.hasAttribute('value')) {
 			// If a value attribute is explicitly provided, respect it.
 			this.value = this.getAttribute('value');
@@ -816,6 +819,7 @@ export class Select extends FormAssociatedElement {
 		this.emptyState = emptyState;
 		this.slotFooter = slotFooter;
 
+		this.#labelInputs();
 		this.syncAria();
 		return fragment;
 	}
@@ -843,6 +847,7 @@ export class Select extends FormAssociatedElement {
 
 		event.addListener(this.popup, 'wje-router:rebind', null, this.#syncPortalStyles);
 		event.addListener(this.popup, 'wje-portal:restored', null, this.#restorePortaledContent);
+		this.#watchDialogWheel();
 
 		this.selectedOptions = this.#getSelectedOptions();
 		this.selectOptions(this.value, true);
@@ -928,6 +933,7 @@ export class Select extends FormAssociatedElement {
 		});
 
 		this.list.addEventListener('wje-options:load', this.#handleOptionsLoad);
+		this.list.addEventListener('scroll', this.#handlePortalScroll, { passive: true });
 		this.addEventListener('wje-options:load', this.#handleOptionsLoad);
 
 		// skontrolujeme ci ma select atribut find
@@ -1028,7 +1034,7 @@ export class Select extends FormAssociatedElement {
 			this.input.value = this.value.map(a => a).join(" ").trim();
 
 			if (this.placeholder && length === 0) {
-				this.chips.innerHTML = this.placeholder;
+				this.chips.textContent = this.placeholder;
 			} else {
 				if (options !== null) Array.from(options).slice(0, +this.maxOptions).forEach(option => this.chips.appendChild(this.getChip(option)));
 				if (this.counterEl instanceof HTMLElement || !this.maxOptions || length > +this.maxOptions) {
@@ -1047,8 +1053,8 @@ export class Select extends FormAssociatedElement {
 			this.displayText.textContent = displayValue;
 			this.displayText.toggleAttribute('data-placeholder-visible', !displayValue && Boolean(this.placeholder));
 
-			this.slotStart.innerHTML = '';
-			this.slotEnd.innerHTML = '';
+			this.slotStart.replaceChildren();
+			this.slotEnd.replaceChildren();
 
 			if (option && option instanceof HTMLElement) {
 				let optionSlotStart = option?.querySelector('wje-option > [slot=start]');
@@ -1082,7 +1088,7 @@ export class Select extends FormAssociatedElement {
 		}
 
 		if (this.chips) {
-			this.chips.innerHTML = '';
+			this.chips.replaceChildren();
 		}
 
 		if (this.selectedOptions.length > 0) {
@@ -1163,18 +1169,12 @@ export class Select extends FormAssociatedElement {
 	htmlOption(item, map = { value: 'value', text: 'text' }) {
 		let option = document.createElement('wje-option');
 
-		if (item[map.value] === null) {
-			console.warn(`The item ${JSON.stringify(item)} does not have the property ${map.value}`);
-		}
+		const value = optionField(item, map.value);
+		const text = optionField(item, map.text);
+		option.setAttribute('value', value ?? '');
+		option.innerText = text ?? '';
 
-		if (item[map.text] === null) {
-			console.warn(`The item ${JSON.stringify(item)} does not have the property ${map.text}`);
-		}
-
-		option.setAttribute('value', item[map.value] ?? '');
-		option.innerText = item[map.text] ?? '';
-
-		this.#addedOptions.push({ [map.value]: item[map.value], [map.text]: item[map.text] });
+		this.#addedOptions.push({ [map.value]: value, [map.text]: text });
 		return option;
 	}
 
@@ -1435,6 +1435,52 @@ export class Select extends FormAssociatedElement {
 		}
 	}
 
+	/**
+	 * In a portal the visible list scrolls instead of the original infinite scroll.
+	 * Let the source handle the threshold and pending request for the next page.
+	 * @param {Event} e Native scroll event from the options list.
+	 */
+	#handlePortalScroll = (e) => {
+		const list = e.currentTarget;
+		if (list.scrollTop <= 0 || !this.popup.hasAttribute('active') || !this.popup._portalContainer?.contains(list)) return;
+
+		const scroll = this.querySelector('wje-options[lazy]')?.infiniteScroll;
+		if (scroll && scroll.currentPage + 1 < scroll.totalPages) scroll.onScroll(e);
+	}
+
+	/**
+	 * Enable native wheel scrolling outside the modal's bounds in WebKit.
+	 * Watch the actual open state since selecting an option calls hide(false)
+	 * without emitting a popup hide event.
+	 */
+	#watchDialogWheel() {
+		if (this.isPortaled && this.portaled !== 'dialog') return;
+		const popup = this.popup;
+		const dialog = popup.findDialog(this);
+		if (!dialog) return;
+
+		const onWheel = () => {
+			// WebKit needs a non-passive listener on the dialog. Leave scrolling to the browser.
+		};
+		const sync = () => {
+			if (popup.hasAttribute('active') && dialog.hasAttribute('open')) {
+				dialog.addEventListener('wheel', onWheel, { passive: false });
+			} else {
+				dialog.removeEventListener('wheel', onWheel);
+			}
+		};
+		const observer = new MutationObserver(sync);
+		observer.observe(popup, { attributeFilter: ['active'] });
+		observer.observe(dialog, { attributeFilter: ['open'] });
+		sync();
+
+		this.#stopWatchingDialog = () => {
+			observer.disconnect();
+			dialog.removeEventListener('wheel', onWheel);
+			this.#stopWatchingDialog = null;
+		};
+	}
+
 	#handleOptionsLoad = (e) => {
 		this.#remoteOptionsLoaded = true;
 		this.#isRemoteOptionsLoading = false;
@@ -1463,11 +1509,12 @@ export class Select extends FormAssociatedElement {
 		this.#syncOptionOwners();
 		this.#portalOptions();
 
-		this.list.scrollTo(0, 0);
+		if (!this.popup._portaled || !e.target.infiniteScroll?.currentPage) this.list.scrollTo(0, 0);
 		event.dispatchCustomEvent(this.popup, 'wje-popup:content-ready'); // Notify that the content is ready
 	}
 
 	disconnectedCallback() {
+		this.#stopWatchingDialog?.();
 		this.#restorePortaledContent();
 		document.removeEventListener('mousedown', this.#onMenuItemClickCapture, true);
 	}
@@ -1480,6 +1527,30 @@ export class Select extends FormAssociatedElement {
 		if (e.target !== this.popup) return;
 		this.setAriaState({ expanded: e.type === 'wje-popup:show' });
 	};
+
+	/**
+	 * Name the validation and display inputs without forwarding label clicks
+	 * through the popup anchor. External label IDs cannot resolve in shadow DOM.
+	 */
+	#labelInputs() {
+		const explicitName = this.getAttribute('aria-label')?.trim();
+		const labelText = this.labelElement.textContent.trim();
+		const placeholder = this.getAttribute('placeholder')?.trim();
+		const references = this.ariaLabelledByElements;
+		const labels = references?.length ? references : this.internals.labels;
+
+		this.internals.ariaLabel = labels?.length ? null : labelText || placeholder || null;
+		for (const input of [this.input, this.displayInput]) {
+			if (labels?.length && (references?.length || !explicitName) && 'ariaLabelledByElements' in input) {
+				input.ariaLabelledByElements = Array.from(labels);
+			} else if (!explicitName && labelText) {
+				this.labelElement.id = `wje-select-${this._instanceId}-label`;
+				input.setAttribute('aria-labelledby', this.labelElement.id);
+			} else if (explicitName || placeholder) {
+				input.setAttribute('aria-label', explicitName || placeholder);
+			}
+		}
+	}
 
 	/**
 	 * Syncs ARIA attributes on the host element.
@@ -1524,6 +1595,7 @@ export class Select extends FormAssociatedElement {
 		if (!(container instanceof HTMLElement) || container !== this.popup._portalContainer) return;
 
 		container.setAttribute('data-wje-select-portal', '');
+		this.addEventListener('wje-infinite-scroll:start', this.#prunePortaledOptions, true);
 		this.#copyPortalCustomProperties(container);
 		for (const footer of this.querySelectorAll(':scope > [slot="footer"]')) {
 			const placeholder = document.createComment('wje-select-portaled-footer');
@@ -1579,29 +1651,55 @@ export class Select extends FormAssociatedElement {
 			option.setAttribute('data-wje-select-portaled-option', '');
 			option.addEventListener('wje-option:change', this.optionChange);
 
-			this.#portaledOptionRecords.push({ option, placeholder });
+			this.#portaledOptionRecords.push({ option, placeholder, parent: list });
 			list.insertBefore(option, this.emptyState);
 		});
 	}
 
+	/**
+	 * A new lazy search clears the source list. A placeholder may still have a
+	 * detached wrapper as its parent, so check that it belongs to this select.
+	 * Keep previous pages and static options while their source positions exist.
+	 */
+	#prunePortaledOptions = () => {
+		if (!this.#portaledOptionRecords.length) return;
+
+		this.#portaledOptionRecords = this.#portaledOptionRecords.filter((record) => {
+			if (this.contains(record.placeholder) && record.option.parentNode === record.parent) return true;
+			this.#releasePortaledOption(record);
+			return false;
+		});
+	}
+
+	/**
+	 * Restore a live row or discard it if its source was cleared during a search.
+	 * @param {{option: HTMLElement, placeholder: Comment, parent: HTMLElement}} record
+	 * The option, its source position and the portal list that received it before any redraw.
+	 */
+	#releasePortaledOption({ option, placeholder, parent }) {
+		option.removeEventListener('wje-option:change', this.optionChange);
+		option.removeAttribute('data-wje-select-portaled-option');
+
+		if (option.parentNode !== parent) {
+			// Lazy attachment can move a preloaded option into its new source list.
+			placeholder.remove();
+		} else if (this.contains(placeholder)) {
+			placeholder.replaceWith(option);
+		} else {
+			option.remove();
+		}
+	}
+
 	#restorePortaledContent = (e) => {
 		if (e && e.composedPath()[0] !== e.currentTarget) return;
+		this.removeEventListener('wje-infinite-scroll:start', this.#prunePortaledOptions, true);
 		for (const { footer, placeholder, parent } of this.#portaledFooterRecords) {
 			if (footer.parentNode === parent) placeholder.replaceWith(footer);
 			else placeholder.remove();
 		}
 		this.#portaledFooterRecords = [];
 
-		this.#portaledOptionRecords.forEach(({ option, placeholder }) => {
-			option.removeEventListener('wje-option:change', this.optionChange);
-			option.removeAttribute('data-wje-select-portaled-option');
-
-			if (placeholder.parentNode) {
-				placeholder.parentNode.insertBefore(option, placeholder);
-				placeholder.remove();
-			}
-		});
-
+		for (const record of this.#portaledOptionRecords) this.#releasePortaledOption(record);
 		this.#portaledOptionRecords = [];
 	}
 

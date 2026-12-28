@@ -28,12 +28,24 @@ Kanban tabuľa je rozdelená do stĺpcov, pričom každý stĺpec reprezentuje u
 
 ## Základné použitie
 
-Ukážka predstavuje kanban v jeho základnej štruktúre, teda so stĺpcami a kartami bez ďalších rozšírení.
+Ukážka načíta z `/api/applicants` pole kariet. Atribút `url` prijíma relatívnu adresu alebo URL s protokolom HTTP či HTTPS.
+Adresu API určuje aplikácia. Pri nepovolenej adrese komponent neodošle požiadavku a tabuľa ostane prázdna.
+
+Pri priamom presune načítavanej tabule do portálu pokračuje pôvodná požiadavka. Ak tabuľu odstránite a znova pripojíte, načíta karty nanovo. Oneskorená odpoveď z predošlého pripojenia už nezmení údaje vybraných kariet.
 
 import Basic from '@site/static/usage/v1/kanban/basic/index.md';
 
 <Basic />
 
+## Obsah kariet
+
+Hodnota `status.name` určuje stĺpec a `id` sa uloží do atribútu `data-id` karty.
+Komponent zobrazí `body`, názov stĺpca aj nový názov po premenovaní ako obyčajný text.
+Napríklad `<b>Priorita</b>` sa zobrazí aj so značkami. Odovzdávajte pôvodný text bez HTML kódovania.
+
+Ak aplikácia prepíše `customForeach(pool, items)`, vytvára obsah kariet sama.
+Formátovanie vytvorte cez `document.createElement()` a hodnoty z API priraďte cez `textContent`.
+Ak potrebujete spracovať HTML, pred vložením ho v aplikácii vyčistite overeným sanitizérom.
 
 ## Kedy použiť
 

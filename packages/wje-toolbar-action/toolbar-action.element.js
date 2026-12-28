@@ -1,3 +1,4 @@
+import { createIcon } from '../utils/dom.js';
 import { default as WJElement } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
@@ -144,7 +145,7 @@ export default class ToolbarAction extends WJElement {
         trigger.setAttribute('slot', 'trigger');
         trigger.setAttribute('fill', 'link');
         trigger.setAttribute('label', 'Show more actions');
-        trigger.innerHTML = '<wje-icon name="dots"></wje-icon>';
+        trigger.append(createIcon('dots'));
 
         let menu = document.createElement('wje-menu');
         menu.setAttribute('variant', 'context');

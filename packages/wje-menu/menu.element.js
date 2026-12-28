@@ -166,6 +166,6 @@ export default class Menu extends WJElement {
      */
     beforeDisconnect() {
         this.removeEventListener('keydown', this.handleKeyDown);
-        this.context.innerHTML = '';
+        this.context.replaceChildren();
     }
 }

@@ -1,3 +1,4 @@
+import { hasOwn } from '../utils/keys.js';
 import * as defaultStoreActions from './default-store-actions.js';
 import PubSub from './pubsub.js';
 
@@ -37,7 +38,7 @@ class Store {
         // Attach our PubSub module as an `events` element
         this.events = new PubSub();
 
-        if (params?.hasOwnProperty('reducer')) {
+        if (hasOwn(params, 'reducer')) {
             this._reducer = params.reducer;
         }
 
@@ -165,7 +166,7 @@ class Store {
      */
     makeEveryArrayEntryAsStoreState(storeKey, array = [], identificator = 'id') {
         array.forEach((entry) => {
-            if (this.getState().hasOwnProperty(`${storeKey}-${entry[identificator]}`)) {
+            if (hasOwn(this.getState(), `${storeKey}-${entry[identificator]}`)) {
                 this.dispatch(defaultStoreActions.updateAction(`${storeKey}-${entry[identificator]}`)(entry));
             } else {
                 this.define(
@@ -193,7 +194,7 @@ class Store {
      * store.define('items', [], null, 'itemId');
      */
     define(stateValueName, defaultValue, reducer, key = 'id') {
-        if (this._state.hasOwnProperty(stateValueName)) {
+        if (hasOwn(this._state, stateValueName)) {
             console.warn(`STATE už obsahuje premennú ${stateValueName},ktorú sa pokúšate pridať`);
             return;
         }
@@ -227,13 +228,13 @@ class Store {
         // state is passed in
         this._state = new Proxy(newState || {}, {
             set: (state, key, value) => {
-                if (JSON.stringify(state[key]) === JSON.stringify(value)) {
+                const oldState = hasOwn(state, key) ? state[key] : undefined;
+                if (JSON.stringify(oldState) === JSON.stringify(value)) {
                     return true;
                 }
 
-                //Set the value as we would normally
-                let oldState = state[key];
-                state[key] = value;
+                // Define a data property even when the name matches an inherited setter.
+                Object.defineProperty(state, key, { value, writable: true, enumerable: true, configurable: true });
 
                 // TODO vieme to rozšíríť a subscripe sa len na zmenu určitej časti statu
                 // Publish the change event for the components that are listening
@@ -348,8 +349,8 @@ class Store {
                                 (obj) =>
                                     !action.payload.some(
                                         (item) =>
-                                            (obj.hasOwnProperty(key) && obj[key] !== item[key]) ||
-                                            (!obj.hasOwnProperty(key) && obj !== item)
+                                            (hasOwn(obj, key) && obj[key] !== item[key]) ||
+                                            (!hasOwn(obj, key) && obj !== item)
                                     )
                             ),
                         ];
@@ -358,8 +359,8 @@ class Store {
                     return [
                         ...state.filter(
                             (obj) =>
-                                (obj.hasOwnProperty(key) && obj[key] !== action.payload[key]) ||
-                                (!obj.hasOwnProperty(key) && obj !== action.payload)
+                                (hasOwn(obj, key) && obj[key] !== action.payload[key]) ||
+                                (!hasOwn(obj, key) && obj !== action.payload)
                         ),
                     ];
 

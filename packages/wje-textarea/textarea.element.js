@@ -1,3 +1,4 @@
+import { copyControlAttributes } from '../utils/dom.js';
 import { FormAssociatedElement } from '../internals/form-associated-element.js';
 import { event } from '../utils/event.js';
 import styles from './styles/styles.css?inline';
@@ -223,7 +224,7 @@ export default class Textarea extends FormAssociatedElement {
         let label = document.createElement('label');
         label.setAttribute('part', 'label');
         label.htmlFor = 'textarea';
-        label.innerHTML = this.label || '';
+        label.textContent = this.label || '';
 
         let input = document.createElement('textarea');
         input.id = 'textarea';
@@ -236,13 +237,7 @@ export default class Textarea extends FormAssociatedElement {
         input.rows = Number(this.getAttribute('rows') || 3);
         input.setAttribute('spellcheck', false);
 
-        const attributes = Array.from(this.attributes).map((attr) => attr.name);
-
-        attributes.forEach((attr) => {
-            if (this.hasAttribute(attr)) {
-                input.setAttribute(attr, this[attr] || '');
-            }
-        });
+        copyControlAttributes(this, input);
 
         let error = document.createElement('div');
         error.setAttribute('slot', 'error');

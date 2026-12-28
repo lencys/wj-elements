@@ -1,3 +1,5 @@
+import { createIcon } from '../utils/dom.js';
+import { setUrlAttribute } from '../utils/url.js';
 import { default as WJElement, event, WjElementUtils } from '../wje-element/element.js';
 import styles from './styles/styles.css?inline';
 
@@ -237,7 +239,7 @@ export default class Breadcrumb extends WJElement {
 
                 separator.append(slotSeparator);
             } else {
-                separator.innerHTML = `<wje-icon name=${this.separator || 'chevron-right'}></wje-icon>`;
+                separator.append(createIcon(this.separator || 'chevron-right'));
             }
 
             fragment.append(separator);
@@ -287,13 +289,7 @@ export default class Breadcrumb extends WJElement {
         if (!native) return;
 
         const isDisabled = this.disabled;
-        const href = this.href;
-
-        if (href !== null && href !== undefined && !isDisabled) {
-            native.setAttribute('href', href);
-        } else {
-            native.removeAttribute('href');
-        }
+        setUrlAttribute(native, 'href', isDisabled ? null : this.href);
 
         ['target', 'rel', 'download'].forEach((attr) => {
             if (this.hasAttribute(attr) && !isDisabled) {
@@ -792,7 +788,7 @@ export default class Breadcrumb extends WJElement {
         button.setAttribute('slot', 'trigger');
         button.setAttribute('fill', 'link');
         button.setAttribute('label', 'Show more breadcrumbs');
-        button.innerHTML = `<wje-icon name="${this.getCollapsedDropdownIcon(isBreakpointMenuIndicator)}"></wje-icon>`;
+        button.append(createIcon(this.getCollapsedDropdownIcon(isBreakpointMenuIndicator)));
 
         return button;
     }
@@ -900,7 +896,7 @@ export default class Breadcrumb extends WJElement {
         let button = document.createElement('button');
         button.setAttribute('aria-label', 'Show more breadcrumbs');
         button.setAttribute('part', 'collapsed-indicator');
-        button.innerHTML = `<wje-icon name="dots"></wje-icon>`;
+        button.append(createIcon('dots'));
 
         event.addListener(button, 'click', null, (e) => {
             this.native.classList.remove('hidden');

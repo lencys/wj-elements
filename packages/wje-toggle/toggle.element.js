@@ -202,7 +202,7 @@ export default class Toggle extends FormAssociatedElement {
 
         const text = document.createElement('div');
         text.classList.add('text');
-        text.innerHTML = '<slot></slot>';
+        text.append(document.createElement('slot'));
 
         // Error
         let errorSlot = document.createElement('slot');

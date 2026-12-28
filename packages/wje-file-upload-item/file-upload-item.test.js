@@ -3,6 +3,26 @@ import '../../dist/wje-element.js';
 import '../../dist/wje-file-upload-item.js';
 
 describe('<wje-file-upload-item>', () => {
+    it('displays names and translated progress labels literally and keeps the remove icon', async () => {
+        const el = document.createElement('wje-file-upload-item');
+        const name = '<b>report</b> & "draft".pdf';
+        el.setAttribute('name', name);
+        el.size = 50;
+        el.setAttribute('uploaded', '25');
+        el.localizer.translate = key => key === 'wj.file.upload.uploaded' ? '<i>Uploaded</i>' : '<b>of</b>';
+        await fixture(html`${el}`);
+        await el.updateComplete;
+
+        const root = el.shadowRoot;
+        expect(root.querySelector('.name').textContent).to.equal(name);
+        expect(root.querySelector('i, b')).to.be.null;
+        expect(root.querySelector('wje-button').getAttribute('label')).to.equal(`Remove ${name}`);
+        expect(root.querySelector('wje-button wje-icon[name="x"][size="small"]')).to.exist;
+        const labels = root.querySelectorAll('wje-format-digital span[slot="start"]');
+        expect(labels[0].textContent).to.equal('<i>Uploaded</i>');
+        expect(labels[1].textContent).to.equal('\u00a0<b>of</b> ');
+    });
+
     it('preserves a custom aria-label on the remove button', async () => {
         const el = await fixture(html`<wje-file-upload-item name="report.pdf"></wje-file-upload-item>`);
         await el.updateComplete;

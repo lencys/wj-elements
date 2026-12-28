@@ -27,6 +27,16 @@ import Basic from '@site/static/usage/v1/infinite-scroll/basic/index.md';
 
 <Basic />
 
+## Šablóna a dáta z API
+
+Štruktúru položky definujte v aplikácii cez `<template iterate>` alebo `infiniteScrollTemplate`. Šablónu ani adresu API neskladajte z údajov používateľa. Atribút `url` prijíma relatívnu adresu alebo HTTP(S). Povolené servery určuje aplikácia.
+
+Komponent klonuje prvý prvok šablóny pre každý záznam. Do `{{user.name}}` dosadí text, číslo alebo logickú hodnotu z vlastných polí záznamu. Chýbajúce polia zostanú prázdne. Text `<em>QA</em>` sa zobrazí doslova aj v `wje-tooltip` cez `content`. Ak chcete kurzívu, napíšte `<em>{{user.name}}</em>` do šablóny.
+
+- Hodnoty možno dosadiť do textových atribútov ako `title`, `label`, `value`, `data-*`, `aria-*` alebo `post-id` vlastného komponentu. Adresy v `href` pri odkazoch a `src` pri obrázkoch a ikonách sa overujú až po dosadení celej hodnoty.
+- Nepodporované dynamické atribúty vrátane `style`, `on*` a `srcdoc` sa vynechajú. V skriptoch, štýloch a značkách SVG nepoužívajte zástupné výrazy. Statické atribúty šablóny zostávajú zachované.
+- Vo vlastnom `customForeach` použite `dataToHtml(item)` alebo vytvorte uzly cez DOM a priraďte `textContent`. Za spracovanie dát vo vlastnom vykresľovaní a vnorených aplikačných komponentoch zodpovedá aplikácia.
+
 ## Počet načítaných položiek (size)
 
 Atribút `size` definuje počet položiek pri každom načítaní nového obsahu.
@@ -45,7 +55,7 @@ import Card from '@site/static/usage/v1/infinite-scroll/card/index.md';
 
 ## Vlastné dáta
 
-Ukážka pripája infinite scroll na vlastný zdroj dát namiesto predpripraveného zoznamu, takže je bližšie reálnemu použitiu v aplikácii.
+Ukážka poskytuje záznamy cez `setCustomData` a v `customForeach` ich zoskupí podľa dátumu. Prvý nadpis ukazuje, ako `dataToHtml` zobrazí značky v hodnote `title` ako text.
 
 import Custom from '@site/static/usage/v1/infinite-scroll/custom/index.md';
 

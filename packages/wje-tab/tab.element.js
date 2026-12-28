@@ -1,3 +1,4 @@
+import { setUrlAttribute } from '../utils/url.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import { bindRouterLinks } from 'slick-router/middlewares/router-links.js';
 import styles from './styles/styles.css?inline';
@@ -111,7 +112,7 @@ export default class Tab extends WJElement {
         let href = this.panel || this.route || "#";
 
         let a = document.createElement('a');
-        a.setAttribute('href', (this.panel ? "#" : "") + href);
+        setUrlAttribute(a, 'href', (this.panel ? "#" : "") + href);
         a.setAttribute('part', 'native');
         a.classList.add('native-tab');
         a.appendChild(slot);

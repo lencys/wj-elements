@@ -1,5 +1,6 @@
 import WJElement from '../../dist/wje-element.js';
 import CodeSnippet from '../assets/js/code-snippet-builder.js';
+import { getTemplates } from '../../docs/static/usage/v1/select/portaled/templates.js';
 
 const template = document.createElement('template');
 
@@ -169,6 +170,24 @@ template.innerHTML = `
       </div>
     </div>
     
+    <h2>Vyhľadávanie v dialógu</h2>
+    <p class="description">
+      Otvorte výber šablóny životopisu. Atribút <span class="tok attr">portaled="dialog"</span>
+      zobrazí možnosti v dialógu. Posunutím zoznamu načítate ďalšiu stránku cez <span class="tok attr">lazy</span>.
+      Do poľa <span class="tok attr">find</span> napíšte <strong>sk</strong>, potom <strong>en</strong>
+      a filter vymažte. Každé vyhľadanie nahradí predchádzajúce výsledky. Ukážka používa lokálne dáta.
+    </p>
+    <div class="playground">
+      <div class="content">
+        <wje-button dialog="cv-templates">Vybrať šablónu</wje-button>
+        <wje-dialog trigger="cv-templates" headline="Nový životopis">
+          <wje-select portaled="dialog" lazy find clearable label="Šablóna" placeholder="Vyberte šablónu" variant="standard" max-height="120px">
+            <wje-options lazy url="/api/templates" search-to-query-params lazy-load-size="8" option-array-path="data"></wje-options>
+          </wje-select>
+        </wje-dialog>
+      </div>
+    </div>
+
     <!-- STANDARD --> 
 
     <h2>Standard</h2>
@@ -638,6 +657,8 @@ export default class DemoSelect extends WJElement {
 	}
 
 	afterDraw() {
+		this.querySelector('wje-dialog[trigger="cv-templates"] wje-options').service.get = getTemplates;
+
 		const portaledSelect = this.querySelector('#portaled-footer-select');
 		portaledSelect.querySelector('[slot="footer"]').addEventListener('wje-button:click', () => portaledSelect.clearSelections());
 

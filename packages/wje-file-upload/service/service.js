@@ -1,3 +1,5 @@
+import { fetchApi } from '../../utils/url.js';
+
 /**
  * Returns a list of file type categories and their corresponding icon names.
  * @returns {Array<object>} An array of objects representing file type categories.
@@ -144,109 +146,69 @@ export function upload(url, chunkSize = 1024 * 1024, wholeFile = false) {
 }
 
 /**
- * Uploads a file in chunks to a specified URL, allowing for progress tracking and resuming in case of errors.
- * @param {string} url The URL to which the file chunks will be uploaded.
- * @param {File} file The file to be uploaded in chunks.
- * @param {HTMLElement} preview The element used to display upload progress.
- * @param {number} [chunkSize] The size of each chunk in bytes (default is 1MB).
- * @returns {Promise<object>} Resolves with the response of the last chunk uploaded, parsed as JSON.
- * @throws {Error} - Throws an error if a chunk fails to upload.
+ * Sends one multipart request and checks the status before reading an upload result.
+ * @param {string} url Configured upload endpoint.
+ * @param {FormData} body File or chunk and its metadata.
+ * @param {boolean} final Whether this response contains the upload result.
+ * @returns {Promise<unknown>} JSON result for the final request.
  */
-export async function uploadFileInChunks(url, file, preview, chunkSize = 1024 * 1024) {
-    let offset = 0;
-    const totalChunks = Math.ceil(file.size / chunkSize);
-    const partResponses = [];
+async function postFile(url, body, final) {
+    const response = await fetchApi(url, { method: 'POST', body });
+    if (!response.ok) throw new Error(`Upload failed (HTTP ${response.status})`);
+    if (!final) return null;
 
-    while (offset < file.size) {
-        const chunk = file.slice(offset, offset + chunkSize);
-
-        // Creating a custom ReadableStream to track progress of the current chunk
-        const stream = new ReadableStream({
-            start(controller) {
-                const reader = chunk.stream().getReader();
-                let uploadedBytes = 0;
-
-                reader.read().then(function process({ done, value }) {
-                    if (done) {
-                        controller.close();
-                        return Promise.resolve();
-                    }
-
-                    // Track progress
-                    uploadedBytes += value.byteLength;
-                    const percentComplete = ((offset + uploadedBytes) / file.size) * 100;
-                    preview.setAttribute('uploaded', offset + uploadedBytes);
-
-                    // Enqueue chunk data into the stream
-                    controller.enqueue(value);
-
-                    // Read the next chunk
-                    return reader.read().then(process);
-                });
-            },
-        });
-
-        const formData = new FormData();
-        formData.append('file', new Blob([stream])); // Send the current stream (chunk)
-        formData.append('chunkIndex', Math.floor(offset / chunkSize)); // Send chunk index
-        formData.append('totalChunks', totalChunks); // Send total chunks
-        formData.append('fileName', file.name); // Send file name
-
-        try {
-            // Send the current chunk via Fetch
-            const response = await fetch(url, {
-                method: 'POST',
-                body: formData,
-            });
-
-            if (!response.ok) {
-                throw new Error(`Failed to upload chunk ${Math.floor(offset / chunkSize) + 1}: ${response.statusText}`);
-            }
-
-            partResponses.push(response);
-        } catch (error) {
-            console.error('Error uploading chunk:', error);
-            break;
-        }
-
-        // Move to the next chunk
-        offset += chunkSize;
+    try {
+        return await response.json();
+    } catch {
+        throw new Error('Invalid upload response');
     }
-
-    const response = await partResponses.at(-1).json();
-
-    return {
-        data: response,
-        file,
-    };
 }
 
 /**
- * Uploads a file to a specified URL using a `POST` request and updates the preview element with the uploaded file size.
- * @param {string} url The URL to which the file will be uploaded.
- * @param {File} file The file to be uploaded.
- * @param {HTMLElement} preview The element that displays the upload preview. It will be updated with the file size.
- * @returns {Promise<{data: object, file: File}>} - A promise that resolves with the server response and the uploaded file.
- * @throws {Error} - Logs an error to the console if the request fails.
+ * Sends the original byte slices in order. Progress counts only acknowledged chunks.
+ * @param {string} url Upload endpoint.
+ * @param {File} file File to send in chunks.
+ * @param {HTMLElement} preview Element showing upload progress.
+ * @param {number|string} [chunkSize] Positive integer number of bytes per chunk.
+ * @returns {Promise<object>} Original file and final JSON result.
+ * @throws {Error} Rejects invalid sizes and stops at the first failed request.
  */
-export function uploadWholeFile(url, file, preview) {
+export async function uploadFileInChunks(url, file, preview, chunkSize = 1024 * 1024) {
+    const bytes = Number(chunkSize);
+    if (!Number.isSafeInteger(bytes) || bytes <= 0) throw new RangeError('Invalid chunk size');
+    if (!file.size) throw new RangeError('Cannot split an empty file');
+
+    const totalChunks = Math.ceil(file.size / bytes);
+    let data;
+    for (let index = 0; index < totalChunks; index++) {
+        const offset = index * bytes;
+        const chunk = file.slice(offset, offset + bytes);
+
+        const formData = new FormData();
+        formData.append('file', chunk);
+        formData.append('chunkIndex', index);
+        formData.append('totalChunks', totalChunks);
+        formData.append('fileName', file.name);
+
+        data = await postFile(url, formData, index === totalChunks - 1);
+        preview.setAttribute('uploaded', offset + chunk.size);
+    }
+    return { data, file };
+}
+
+/**
+ * Uploads a complete file and updates the preview after the server acknowledges it.
+ * @param {string} url Upload endpoint.
+ * @param {File} file File to send.
+ * @param {HTMLElement} preview Element showing upload progress.
+ * @returns {Promise<object>} Original file and JSON result.
+ * @throws {Error} Rejects failed requests and invalid JSON responses.
+ */
+export async function uploadWholeFile(url, file, preview) {
     const formData = new FormData();
     formData.append('file', file);
 
-    //use fetch
-    return fetch(url, {
-        method: 'POST',
-        body: formData,
-    })
-        .then((response) => response.json())
-        .then((data) => {
-            preview.setAttribute('uploaded', file.size);
-            return {
-                data,
-                file,
-            };
-        })
-        .catch((error) => {
-            console.error('Error:', error);
-        });
+    const data = await postFile(url, formData, true);
+    preview.setAttribute('uploaded', file.size);
+    return { data, file };
 }

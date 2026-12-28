@@ -1,4 +1,6 @@
+import { createIcon } from '../utils/dom.js';
 import { Localizer } from '../utils/localize.js';
+import { setUrlAttribute } from '../utils/url.js';
 import { default as WJElement, event } from '../wje-element/element.js';
 import Button from '../wje-button/button.js';
 import { isValidFileType } from '../utils/utils.js';
@@ -40,8 +42,8 @@ import styles from './styles/styles.css?inline';
  * @attribute {number} max-files - Combined limit for queued, uploading and uploaded files, default 10.
  * @attribute {number} max-file-size - Maximum size per file in MB, default 1.
  * @attribute {boolean} to-chunk - Send the file in chunks.
- * @attribute {number} chunk-size - Number of bytes per chunk, default 1048576.
- * @attribute {string} upload-url - Upload endpoint, default /upload.
+ * @attribute {number} chunk-size - Positive integer number of bytes per chunk, default 1048576.
+ * @attribute {string} upload-url - Relative or HTTP(S) upload endpoint, default /upload.
  * @attribute {boolean} auto-process-files - Set to "false" to wait for uploadFiles().
  * @attribute {boolean} no-upload-button - Hide the file picker button and keep drag and drop.
  * @tag wje-file-upload
@@ -279,12 +281,16 @@ export default class FileUpload extends WJElement {
         if (name === 'label') this.#syncButtonLabel();
     }
 
-    /** Keeps the native input and picker button in sync with the drop zone. */
+    /** Disable the picker and release its focus without affecting other controls. */
     #syncDisabled() {
         this.setAriaState({ disabled: this.disabled });
         this.fileInput.disabled = this.disabled;
         this.button?.toggleAttribute('disabled', this.disabled);
-        if (this.disabled) this.#resetDrag();
+        if (this.disabled) {
+            this.#resetDrag();
+            // WebKit can keep focus until the button redraws, skipping the blur event.
+            if (this.button && this.shadowRoot.activeElement === this.button) this.button.blur();
+        }
     }
 
     /** Use visible slotted text as the accessible name unless the author supplies a label. */
@@ -349,7 +355,7 @@ export default class FileUpload extends WJElement {
         let fileInput = document.createElement('input');
         fileInput.setAttribute('type', 'file');
         fileInput.setAttribute('multiple', '');
-        fileInput.setAttribute('style', 'display:none;');
+        fileInput.hidden = true;
         fileInput.setAttribute('aria-hidden', 'true');
 
         if (!this.noUploadButton) {
@@ -473,7 +479,7 @@ export default class FileUpload extends WJElement {
         try {
             this.handleSubmit(e);
         } catch (err) {
-            console.error(err);
+            this.#reportError(err);
         }
     };
 
@@ -554,10 +560,16 @@ export default class FileUpload extends WJElement {
                 event.dispatchCustomEvent(this, 'wje-file-upload:files-uploaded', this.uploadedFiles);
 
                 this.onAllFilesUploaded?.();
-            }).catch((err) => {
-                this.showError(err);
-                event.dispatchCustomEvent(this, 'wje-file-upload:error', err);
-            });
+            }).catch((err) => this.#reportError(err));
+    }
+
+    /**
+     * Shows the localized message and forwards the error to the application without logging file details.
+     * @param {Error} error Selection or upload failure.
+     */
+    #reportError(error) {
+        this.showError(error);
+        event.dispatchCustomEvent(this, 'wje-file-upload:error', error);
     }
 
     /**
@@ -612,7 +624,7 @@ export default class FileUpload extends WJElement {
         preview.setAttribute('name', file.name);
         preview.setAttribute('size', file.size);
         preview.setAttribute('uploaded', '0');
-        preview.innerHTML = `<wje-icon slot="img" name="${icon}" size="large"></wje-icon>`;
+        preview.append(createIcon(icon, { slot: 'img', size: 'large' }));
         preview.data = file;
 
         return preview;
@@ -626,7 +638,7 @@ export default class FileUpload extends WJElement {
      */
     createThumbnail(file, reader) {
         let img = document.createElement('img');
-        img.setAttribute('src', reader.result);
+        setUrlAttribute(img, 'src', reader.result, 'image');
 
         return img;
     }

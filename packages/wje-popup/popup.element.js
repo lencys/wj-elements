@@ -619,7 +619,7 @@ export default class Popup extends WJElement {
                 this._portalContainer.removeAttribute(name);
             }
             for (const attr of Array.from(this.attributes)) {
-                this._portalContainer.setAttribute(attr.name, attr.value ?? '');
+                if (!attr.name.startsWith('on')) this._portalContainer.setAttribute(attr.name, attr.value ?? '');
             }
             this._portalContainer.setAttribute('class', this.getAttribute('class') || '');
         };
@@ -628,6 +628,7 @@ export default class Popup extends WJElement {
             for (const r of records) {
                 if (r.type === 'attributes') {
                     const name = r.attributeName;
+                    if (name.startsWith('on')) continue;
                     const val = this.getAttribute(name);
                     if (val === null) this._portalContainer.removeAttribute(name);
                     else this._portalContainer.setAttribute(name, val);

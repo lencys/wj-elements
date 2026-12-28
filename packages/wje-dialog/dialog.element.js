@@ -208,8 +208,12 @@ export default class Dialog extends WJElement {
         header.setAttribute('part', 'header');
         header.classList.add('dialog-header');
         header.id = `${dialogId}-header`;
-        if (this.hasAttribute('headline'))
-            header.innerHTML = `<span part="headline">${this.headline}</span>`;
+        if (this.hasAttribute('headline')) {
+            const headline = document.createElement('span');
+            headline.setAttribute('part', 'headline');
+            headline.textContent = this.headline;
+            header.append(headline);
+        }
 
         let slotHeader = document.createElement('slot');
         slotHeader.setAttribute('name', 'header');
@@ -229,7 +233,6 @@ export default class Dialog extends WJElement {
         let footer = document.createElement('div');
         footer.setAttribute('part', 'footer');
         footer.classList.add('dialog-footer');
-        footer.innerHTML = '';
 
         let slotFooter = document.createElement('slot');
         slotFooter.setAttribute('name', 'footer');
