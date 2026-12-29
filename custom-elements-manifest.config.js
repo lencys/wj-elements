@@ -20,7 +20,7 @@ export default {
   outdir: 'dist',
   dev: false,
   watch: false,
-  dependencies: true,
+  dependencies: false,
   packagejson: true,
   litelement: false,
   catalyst: false,

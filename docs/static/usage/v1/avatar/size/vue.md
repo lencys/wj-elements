@@ -11,12 +11,9 @@
   <wje-avatar size="5x-large"><wje-img src="/img/demos/avatar.svg"></wje-img></wje-avatar>
 </template>
 
-<script lang="ts">
-  import { Avatar, Image } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Avatar, Image },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

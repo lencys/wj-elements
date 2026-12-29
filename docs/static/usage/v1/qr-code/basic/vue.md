@@ -15,12 +15,9 @@
   </wje-qr-code>
 </template>
 
-<script lang="ts">
-  import { QrCode } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { QrCode },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

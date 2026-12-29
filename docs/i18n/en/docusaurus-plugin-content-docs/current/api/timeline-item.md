@@ -2,12 +2,12 @@
 title: 'Timeline Item'
 ---
 
-import Props from '@ionic-internal/component-api/v1/timeline-item/props.md';
-import Events from '@ionic-internal/component-api/v1/timeline-item/events.md';
-import Methods from '@ionic-internal/component-api/v1/timeline-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/timeline-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/timeline-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/timeline-item/slots.md';
+import Props from '@wje-internal/component-api/v1/timeline-item/props.md';
+import Events from '@wje-internal/component-api/v1/timeline-item/events.md';
+import Methods from '@wje-internal/component-api/v1/timeline-item/methods.md';
+import Parts from '@wje-internal/component-api/v1/timeline-item/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/timeline-item/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/timeline-item/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

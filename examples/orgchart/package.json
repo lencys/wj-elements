@@ -8,9 +8,9 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "wj-elements": "0.14.2"
+        "wj-elements": "0.14.3"
     },
     "devDependencies": {
-        "vite": "7.3.7"
+        "vite": "7.3.8"
     }
 }

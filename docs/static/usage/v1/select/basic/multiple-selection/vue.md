@@ -1,6 +1,6 @@
 ```html
 <template>
-  <wje-select placeholder="Select options" variant="standard" max-options="2" variant="standard" multiple clearable>
+  <wje-select placeholder="Select options" variant="standard" max-options="2" multiple clearable>
     <wje-option value="option-1">Option 1</wje-option>
     <wje-option value="option-2">
       Option 2
@@ -13,12 +13,9 @@
   </wje-select>
 </template>
 
-<script>
-  import { Select, Option } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Select, Option },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

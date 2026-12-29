@@ -1,12 +1,14 @@
 ```tsx
 import React from 'react';
-import { Toggle } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
     <>
       <wje-toggle id="custom-toggle" checked>Default Toggle
-        <style>
+        <style>{`
           #custom-toggle {
             --wje-toggle-color-base: #ff0000;
             --wje-toggle-width: 60px;
@@ -19,7 +21,7 @@ function Example() {
             --wje-toggle-handle-shadow: none !important;
             --wje-toggle-handle-shadow-checked: none !important;
           }
-        </style>
+        `}</style>
       </wje-toggle>
     </>
   );

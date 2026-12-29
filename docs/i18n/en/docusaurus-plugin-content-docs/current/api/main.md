@@ -2,12 +2,12 @@
 title: 'Main'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/main/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/main/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/main/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/main/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/main/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/main/slots.md';
+import Props from '@wje-internal/component-api/v1/main/props.md';
+import Events from '@wje-internal/component-api/v1/main/events.md';
+import Methods from '@wje-internal/component-api/v1/main/methods.md';
+import Parts from '@wje-internal/component-api/v1/main/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/main/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/main/slots.md';
 
 <head>
   <title>Main | Element for creating layouts</title>

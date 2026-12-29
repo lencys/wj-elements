@@ -735,7 +735,10 @@ function renderPreview(token: TokenDefinition, previewValue: string) {
     case 'borderStyle':
       return (
         <div className={styles.borderPreview}>
-          <span className={styles.borderStroke} style={{ borderTopStyle: previewValue, borderTopWidth: '4px' }} />
+          <span
+            className={styles.borderStroke}
+            style={{ borderTopStyle: previewValue as React.CSSProperties['borderTopStyle'], borderTopWidth: '4px' }}
+          />
         </div>
       );
 

@@ -7,20 +7,18 @@
     <div style="height: 377px">4</div>
     <div style="height: 200px">5</div>
   </wje-masonry>
-  <style>
-    #example-gap div {
-      color: var(--wje-color-white);
-      background: var(--wje-color-danger);
-    }
-  </style>
 </template>
 
-<script lang="ts">
-  import Masonry from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: Masonry,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
+
+<style>
+  #example-gap div {
+    color: var(--wje-color-white);
+    background: var(--wje-color-danger);
+  }
+</style>
 ```

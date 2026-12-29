@@ -2,12 +2,12 @@
 title: 'Option'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/option/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/option/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/option/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/option/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/option/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/option/slots.md';
+import Props from '@wje-internal/component-api/v1/option/props.md';
+import Events from '@wje-internal/component-api/v1/option/events.md';
+import Methods from '@wje-internal/component-api/v1/option/methods.md';
+import Parts from '@wje-internal/component-api/v1/option/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/option/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/option/slots.md';
 
 <head>
   <title>Option | individual options within the Select component</title>

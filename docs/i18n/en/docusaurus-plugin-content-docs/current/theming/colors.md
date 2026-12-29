@@ -1,12 +1,6 @@
 ---
 title: Colors
-initialTab: 'Preview'
-inlineHtmlPreviews: true
 ---
-
-import LayeredColorsSelect from '@components/page/theming/LayeredColorsSelect';
-import NewColorGenerator from '@components/page/theming/NewColorGenerator';
-import CodeColor from '@components/page/theming/CodeColor';
 
 <head>
   <title>Colors: customize your palette colors or create a new one</title>

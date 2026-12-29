@@ -2,12 +2,12 @@
 title: 'Radio'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/radio/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/radio/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/radio/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/radio/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/radio/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/radio/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/radio/props.md';
+import Events from '@wje-internal/component-api/v1-sk/radio/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/radio/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/radio/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/radio/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/radio/slots.md';
 
 <head>
   <title>Radio komponent | Vylepšená verzia štandardného HTML radio elementu</title>

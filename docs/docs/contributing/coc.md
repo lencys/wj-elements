@@ -1,13 +1,7 @@
-# Code of Conduct
+# Pravidlá správania
 
-As contributors and maintainers of the Ionic project, we pledge to respect everyone who contributes by posting issues, updating documentation, submitting pull requests, providing feedback in comments, and any other activities.
+V diskusiách o WJ Elements sa správajte ku každému s rešpektom bez ohľadu na pôvod, vek, rod, sexuálnu orientáciu, vierovyznanie, zdravotné znevýhodnenie či skúsenosti.
 
-Communication through any of Ionic's channels (GitHub, Slack, Forum, IRC, mailing lists, Twitter, etc.) must be constructive and never resort to personal attacks, trolling, public or private harassment, insults, or other unprofessional conduct.
+Pri kontrole kódu alebo dokumentácie pomenujte konkrétny problém, vysvetlite jeho dôsledky a navrhnite zlepšenie. Osobné útoky, urážky, diskriminácia a obťažovanie sú neprijateľné.
 
-We promise to extend courtesy and respect to everyone involved in this project regardless of gender, gender identity, sexual orientation, disability, age, race, ethnicity, religion, or level of experience. We expect anyone contributing to the Ionic project to do the same.
-
-If any member of the community violates this code of conduct, the maintainers of the Ionic project may take action, removing issues, comments, and PRs or blocking accounts as deemed appropriate.
-
-If you are subject to or witness unacceptable behavior, or have any other concerns, please email us at <a href="mailto:devrel@ionic.io">devrel@ionic.io</a>.
-
-Please click <a href="https://ionic.io/code-of-conduct" target="_blank" rel="noopener">here</a> to review to Ionic's full code of conduct.
+Ak ste zažili alebo videli takéto správanie, napíšte súkromne [autorovi projektu](mailto:lukas.ondrejcek@gmail.com). Uveďte, čo sa stalo, a podľa možnosti pridajte odkaz na diskusiu. Osobné údaje nezverejňujte.

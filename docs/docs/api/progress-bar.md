@@ -2,12 +2,12 @@
 title: 'Progress bar'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/progress-bar/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/progress-bar/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/progress-bar/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/progress-bar/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/progress-bar/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/progress-bar/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/progress-bar/props.md';
+import Events from '@wje-internal/component-api/v1-sk/progress-bar/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/progress-bar/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/progress-bar/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/progress-bar/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/progress-bar/slots.md';
 
 <head>
   <title>Progress Bar | Komponent na vizualizáciu priebehu</title>

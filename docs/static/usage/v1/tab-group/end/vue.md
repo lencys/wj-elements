@@ -15,12 +15,9 @@
   </wje-card>
 </template>
 
-<script lang="ts">
-  import { TabGroup, Tab, Card } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { TabGroup, Tab, Card },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

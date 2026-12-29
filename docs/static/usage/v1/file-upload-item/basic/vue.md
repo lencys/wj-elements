@@ -5,12 +5,9 @@
   </wje-file-upload-item>
 </template>
 
-<script lang="ts">
-  import { FileUploadItem, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { FileUploadItem, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

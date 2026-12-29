@@ -6,12 +6,9 @@
   <wje-icon name="check" size="large" color="danger"></wje-icon>
 </template>
 
-<script lang="ts">
-  import { Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -2,12 +2,12 @@
 title: 'Dialog'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/dialog/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/dialog/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/dialog/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/dialog/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/dialog/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/dialog/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/dialog/props.md';
+import Events from '@wje-internal/component-api/v1-sk/dialog/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/dialog/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/dialog/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/dialog/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/dialog/slots.md';
 
 <head>
   <title>Dialog | Dialógové okno s prispôsobiteľným obsahom</title>

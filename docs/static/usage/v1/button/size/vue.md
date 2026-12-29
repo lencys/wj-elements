@@ -8,12 +8,9 @@
     <wje-button size="large"><wje-icon slot="start" name="star"></wje-icon>Large</wje-button>
 </template>
 
-<script lang="ts">
-  import { Button, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

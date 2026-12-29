@@ -18,8 +18,8 @@ import Popup from '../wje-popup/popup.element.js';
  * @property {string} mobileBreakPoint - Viewport width where the mobile presentation becomes active. Defaults to "768".
  * @attribute {string} mobile-presentation - Enables a responsive presentation, currently "bottom-sheet".
  * @attribute {string} mobile-break-point - Viewport width where the mobile presentation becomes active. Defaults to "768".
- * // @fires wje-dropdown:open - Event fired when the dropdown is opened.
- * // @fires wje-dropdown:close - Event fired when the dropdown is closed.
+ * @fires wje-dropdown:open - Event fired when the dropdown is opened.
+ * @fires wje-dropdown:close - Event fired when the dropdown is closed.
  * @cssproperty [--wje-popup-backdrop-background=var(--wje-backdrop)] - Backdrop background used by mobile bottom sheet dropdowns.
  * @cssproperty [--wje-popup-backdrop-opacity=1] - Backdrop opacity used by mobile bottom sheet dropdowns.
  * @cssproperty [--wje-popup-mobile-background=var(--wje-select-options-background-color)] - Background of the mobile bottom sheet panel.

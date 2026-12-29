@@ -23,12 +23,9 @@
     </wje-stepper>
 </template>
 
-<script lang="ts">
-  import { Stepper, Step, Button, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Stepper, Step, Button, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

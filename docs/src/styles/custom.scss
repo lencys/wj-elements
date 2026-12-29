@@ -7,6 +7,7 @@
 
 /* You can override the default Infima variables here. */
 
+@use 'palette';
 @use 'components/admonition';
 @use 'components/back-to-top-button';
 @use 'components/code';
@@ -127,10 +128,6 @@ body {
 
 .theme-doc-version-badge {
   display: none;
-}
-
-ion-grid {
-  margin: 1em 0;
 }
 
 figure {

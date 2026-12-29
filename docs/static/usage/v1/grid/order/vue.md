@@ -22,12 +22,9 @@
   </wje-grid>
 </template>
 
-<script>
-  import { Col, Grid, Row } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Col, Grid, Row },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

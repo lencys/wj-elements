@@ -1,29 +1,28 @@
 ```html
-<wje-reorder>
-  <wje-reorder-item>
-    <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
-    Reorder item 1
-  </wje-reorder-item>
-  <wje-reorder-item>
-    <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
-    Reorder item 2
-  </wje-reorder-item>
-  <wje-reorder-item>
-    <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
-    Reorder item 3
-  </wje-reorder-item>
-  <wje-reorder-item>
-    <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
-    Reorder item 4
-  </wje-reorder-item>
-</wje-reorder>
+<template>
+  <wje-reorder>
+    <wje-reorder-item>
+      <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
+      Reorder item 1
+    </wje-reorder-item>
+    <wje-reorder-item>
+      <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
+      Reorder item 2
+    </wje-reorder-item>
+    <wje-reorder-item>
+      <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
+      Reorder item 3
+    </wje-reorder-item>
+    <wje-reorder-item>
+      <wje-icon name="baseline-density-medium" slot="handle"></wje-icon>
+      Reorder item 4
+    </wje-reorder-item>
+  </wje-reorder>
+</template>
 
-<script lang="ts">
-  import { Reorder } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Reorder },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

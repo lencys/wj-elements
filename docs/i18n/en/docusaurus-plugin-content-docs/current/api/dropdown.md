@@ -2,12 +2,12 @@
 title: 'Dropdown'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/dropdown/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/dropdown/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/dropdown/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/dropdown/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/dropdown/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/dropdown/slots.md';
+import Props from '@wje-internal/component-api/v1/dropdown/props.md';
+import Events from '@wje-internal/component-api/v1/dropdown/events.md';
+import Methods from '@wje-internal/component-api/v1/dropdown/methods.md';
+import Parts from '@wje-internal/component-api/v1/dropdown/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/dropdown/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/dropdown/slots.md';
 
 <head>
   <title>Dropdown | WebJET Element to display the context menu</title>

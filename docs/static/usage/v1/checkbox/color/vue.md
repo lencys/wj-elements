@@ -36,12 +36,9 @@
     <wje-checkbox color="info" indeterminate>Default info indeterminate</wje-checkbox>
 </template>
 
-<script lang="ts">
-  import { Checkbox } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Checkbox },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

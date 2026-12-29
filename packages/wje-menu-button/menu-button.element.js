@@ -8,7 +8,7 @@ import styles from './styles/styles.css?inline';
  * @status stable
  * @augments {WJElement}
  * @slot - The default slot for the menu button.
- * // @fires click - Event fired when the menu button is clicked.
+ * @fires click - Event fired when the menu button is clicked.
  * @tag wje-menu-button
  */
 

@@ -2,12 +2,12 @@
 title: 'Rate'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/rate/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/rate/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/rate/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/rate/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/rate/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/rate/slots.md';
+import Props from '@wje-internal/component-api/v1/rate/props.md';
+import Events from '@wje-internal/component-api/v1/rate/events.md';
+import Methods from '@wje-internal/component-api/v1/rate/methods.md';
+import Parts from '@wje-internal/component-api/v1/rate/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/rate/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/rate/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

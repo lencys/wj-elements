@@ -13,7 +13,7 @@ import styles from './styles/styles.css?inline';
  * @csspart - Styles the element.
  * @csspart native - Styles the native element.
  * @csspart expander - Styles the expander element.
- * // @fires wje-orgchart-item:click - Emitted when the item card is clicked.
+ * @fires wje-orgchart-item:click - Emitted when the item card is clicked.
  * @tag wje-orgchart-item
  */
 export default class OrgchartItem extends WJElement {

@@ -1,6 +1,8 @@
 ```tsx
 import React from 'react';
-import { Chip } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 import './main.css';
 

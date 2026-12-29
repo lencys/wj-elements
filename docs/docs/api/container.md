@@ -2,12 +2,12 @@
 title: 'Container'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/container/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/container/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/container/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/container/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/container/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/container/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/container/props.md';
+import Events from '@wje-internal/component-api/v1-sk/container/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/container/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/container/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/container/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/container/slots.md';
 
 <head>
   <title>Container | Kľúčový prvok pre tvorbu layoutov</title>

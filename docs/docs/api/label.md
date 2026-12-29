@@ -2,12 +2,12 @@
 title: 'Label'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/label/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/label/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/label/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/label/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/label/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/label/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/label/props.md';
+import Events from '@wje-internal/component-api/v1-sk/label/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/label/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/label/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/label/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/label/slots.md';
 
 <head>
   <title>Label | Element pre pridávanie popisného textového obsahu do komponentov</title>

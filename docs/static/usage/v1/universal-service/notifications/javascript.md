@@ -1,13 +1,13 @@
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.11.0/dist/light.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.11.0/dist/styles.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/light.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/styles.css" />
 <script>
   window.translations = new Map();
 </script>
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.11.0/dist/wje-master.js"
-  data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.11.0/dist/"
+  src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/wje-master.js"
+  data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/"
 ></script>
 
 <style>
@@ -36,12 +36,12 @@
     <wje-button data-response="warning" color="warning">Warning</wje-button>
     <wje-button data-response="error" color="danger">Error</wje-button>
   </div>
-  <p>Local JSON responses; no server data is changed.</p>
+  <p>Each button loads a local JSON file. No data is saved.</p>
   <pre id="result" role="status">Choose a response.</pre>
 </main>
 
 <script type="module">
-  import { UniversalService } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.11.0/dist/universal-service.js';
+  import { UniversalService } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/universal-service.js';
 
   await Promise.all(['wje-button', 'wje-checkbox', 'wje-toast'].map((tag) => customElements.whenDefined(tag)));
 
@@ -65,19 +65,9 @@
     toast.start();
   };
 
-  const responses = {
-    success: { success: true, message: 'Changes saved.', data: { id: 42 } },
-    warning: { success: true, warning: true, message: 'Saved with a warning.', data: { id: 42 } },
-    error: { success: false, message: 'Changes could not be saved.' },
-  };
-
   document.querySelectorAll('[data-response]').forEach((button) => {
     button.addEventListener('wje-button:click', async () => {
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(responses[button.dataset.response])], {
-          type: 'application/json',
-        })
-      );
+      const url = `./${button.dataset.response}.json`;
       const before = notificationCount;
       const options = {
         responseType: document.querySelector('#blob').checked ? 'blob' : 'data',
@@ -104,8 +94,6 @@
           null,
           2
         );
-      } finally {
-        URL.revokeObjectURL(url);
       }
     });
   });

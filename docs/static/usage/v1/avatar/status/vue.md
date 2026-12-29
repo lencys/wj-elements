@@ -22,12 +22,9 @@
     </wje-avatar>
 </template>
 
-<script lang="ts">
-  import { Avatar, Status } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Avatar, Status },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

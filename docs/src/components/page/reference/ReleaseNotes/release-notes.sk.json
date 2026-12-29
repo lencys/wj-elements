@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>V ukážke <code>UniversalService</code> si môžete vyskúšať úspešnú odpoveď, upozornenie a chybu. Každé tlačidlo načíta lokálny súbor JSON. V režimoch <code>data</code> aj <code>blob</code> sa pri zapnutých notifikáciách zobrazí jedna správa.</p><ul><li>Príklady pre React a Vue používajú priamo balík <code>wj-elements</code>. Náhľady načítajú súbory aj po presmerovaní adresy ukážky. V ukážkach s viacerými súbormi môžete prepínať medzi zdrojovým kódom a dátami.</li><li>Opravili sme nesprávne náhľady, smerovanie v ukážke Router a jazyk tabuliek v anglickej dokumentácii. Generátor farieb teraz vytvára tokeny <code>--wje-color-contrast-0</code> až <code>--wje-color-contrast-11</code>.</li><li>V príručkách nájdete postup na spustenie administrácie Forma a webu mesta Lipový Brod v štýle IDSK.</li></ul><p>Aktualizácia nevyžaduje zmeny v kóde aplikácie.</p>",
+    "name": "v0.14.3",
+    "published_at": "December 29 2026",
+    "tag_name": "v0.14.3",
+    "type": "patch",
+    "version": "0.14.3"
+  },
+  {
     "body": "<p>WebJET Elements 0.14.2 opravuje vyhľadávanie v dialógoch, prenos súborov po častiach a spracovanie dát z API.</p><ul><li>Vo <code>wje-select</code> s <code>portaled=\"dialog\"</code> nový filter nahradí predošlé možnosti. Pri posúvaní sa načítajú ďalšie stránky. Vo WebKite funguje posúvanie aj mimo okrajov dialógu bez portálu. Polia pre zobrazenie aj overenie hodnoty majú prístupný názov.</li><li>Pri použití <code>to-chunk</code> posiela File Upload pôvodné bajty súboru a započíta až potvrdené časti. Na serveri časti spojte v poradí podľa <code>chunkIndex</code> a po poslednej časti vráťte platný JSON. Vypnuté tlačidlo výberu súboru uvoľní fokus aj vo WebKite.</li><li>Po chybe vykresľovania môže <code>WJElement</code> obnoviť obsah cez <code>refresh()</code>. Zachová zámerné skrytie aj rozpracovanú aktualizáciu pri presune prvku.</li><li>Icon čistí SVG aj z vlastných knižníc. Infinite Scroll a Kanban zobrazujú textové hodnoty z API doslovne. Tooltip a Stepper čistia formátované HTML. Komponenty kontrolujú adresy podľa účelu.</li></ul><p>Pri aktualizácii presuňte formátovanie z dát do šablón. V ikonách používajte statické SVG bez vložených štýlov a externých odkazov. Vývojárske šablóny a DOM uzly zostávajú v zodpovednosti aplikácie.</p>",
     "name": "v0.14.2",
     "published_at": "December 28 2026",

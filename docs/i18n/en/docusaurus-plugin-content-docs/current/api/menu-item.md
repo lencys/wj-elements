@@ -2,12 +2,12 @@
 title: 'MenuItem'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu-item/props.md';
-import Events from '@ionic-internal/component-api/v1/menu-item/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu-item/slots.md';
+import Props from '@wje-internal/component-api/v1/menu-item/props.md';
+import Events from '@wje-internal/component-api/v1/menu-item/events.md';
+import Methods from '@wje-internal/component-api/v1/menu-item/methods.md';
+import Parts from '@wje-internal/component-api/v1/menu-item/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/menu-item/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/menu-item/slots.md';
 
 <head>
   <title>MenuItem | Element to display items in the Menu item</title>

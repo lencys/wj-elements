@@ -7,12 +7,9 @@
   </wje-split-view>
 </template>
 
-<script lang="ts">
-  import { SplitView, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { SplitView, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -2,12 +2,12 @@
 title: 'Card Subtitle'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/card-subtitle/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/card-subtitle/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/card-subtitle/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/card-subtitle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/card-subtitle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/card-subtitle/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/card-subtitle/props.md';
+import Events from '@wje-internal/component-api/v1-sk/card-subtitle/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/card-subtitle/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/card-subtitle/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/card-subtitle/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/card-subtitle/slots.md';
 
 <head>
   <title>Card Subtitle | Doplnkový alebo sekundárny text Card</title>

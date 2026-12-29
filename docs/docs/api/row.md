@@ -2,12 +2,12 @@
 title: 'Row'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/row/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/row/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/row/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/row/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/row/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/row/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/row/props.md';
+import Events from '@wje-internal/component-api/v1-sk/row/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/row/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/row/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/row/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/row/slots.md';
 
 <head>
   <title>Row | Horizontálny kontajner pre systém Grid</title>

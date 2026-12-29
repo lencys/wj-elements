@@ -1,5 +1,5 @@
 ```css
-ion-item {
-  --padding-start: 0;
+wje-card wje-item {
+  --wje-item-padding-start: 0;
 }
 ```

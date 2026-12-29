@@ -1,59 +1,49 @@
 ```tsx
 import React from 'react';
-import {
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardSubtitle,
-  IonCardTitle,
-  IonItem,
-  IonLabel,
-  IonList,
-  IonThumbnail,
-} from '@ionic/react';
-
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 import './main.css';
 
-function Example() {
+export default function Example() {
   return (
-    <IonCard>
-      <IonCardHeader>
-        <IonCardTitle>Card Title</IonCardTitle>
-        <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
-      </IonCardHeader>
-      <IonCardContent>
-        <IonList>
-          <IonItem>
-            <IonThumbnail slot="start">
-              <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-            </IonThumbnail>
-            <IonLabel>Item</IonLabel>
-          </IonItem>
+    <wje-card>
+      <wje-card-header>
+        <wje-card-subtitle>Subtitle</wje-card-subtitle>
+        <wje-card-title>Title</wje-card-title>
+      </wje-card-header>
+      <wje-card-content>
+        <wje-list>
+          <wje-item>
+            <wje-thumbnail slot="start">
+              <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+            </wje-thumbnail>
+            <wje-label>Item</wje-label>
+          </wje-item>
 
-          <IonItem>
-            <IonThumbnail slot="start">
-              <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-            </IonThumbnail>
-            <IonLabel>Item</IonLabel>
-          </IonItem>
+          <wje-item>
+            <wje-thumbnail slot="start">
+              <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+            </wje-thumbnail>
+            <wje-label>Item</wje-label>
+          </wje-item>
 
-          <IonItem>
-            <IonThumbnail slot="start">
-              <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-            </IonThumbnail>
-            <IonLabel>Item</IonLabel>
-          </IonItem>
+          <wje-item>
+            <wje-thumbnail slot="start">
+              <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+            </wje-thumbnail>
+            <wje-label>Item</wje-label>
+          </wje-item>
 
-          <IonItem lines="none">
-            <IonThumbnail slot="start">
-              <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-            </IonThumbnail>
-            <IonLabel>Item</IonLabel>
-          </IonItem>
-        </IonList>
-      </IonCardContent>
-    </IonCard>
+          <wje-item lines="none">
+            <wje-thumbnail slot="start">
+              <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+            </wje-thumbnail>
+            <wje-label>Item</wje-label>
+          </wje-item>
+        </wje-list>
+      </wje-card-content>
+    </wje-card>
   );
 }
-export default Example;
 ```

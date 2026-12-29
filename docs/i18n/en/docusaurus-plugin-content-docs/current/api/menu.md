@@ -2,12 +2,12 @@
 title: 'Menu'
 ---
 
-import Props from '@ionic-internal/component-api/v1/menu/props.md';
-import Events from '@ionic-internal/component-api/v1/menu/events.md';
-import Methods from '@ionic-internal/component-api/v1/menu/methods.md';
-import Parts from '@ionic-internal/component-api/v1/menu/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/menu/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/menu/slots.md';
+import Props from '@wje-internal/component-api/v1/menu/props.md';
+import Events from '@wje-internal/component-api/v1/menu/events.md';
+import Methods from '@wje-internal/component-api/v1/menu/methods.md';
+import Parts from '@wje-internal/component-api/v1/menu/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/menu/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/menu/slots.md';
 
 <head>
   <title>Menu | Element to display the menu</title>

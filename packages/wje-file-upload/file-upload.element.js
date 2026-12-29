@@ -29,13 +29,13 @@ import styles from './styles/styles.css?inline';
  * @cssproperty --wje-file-upload-error-background - Validation message background.
  * @cssproperty --wje-file-upload-error-border-color - Validation message border color.
  * @cssproperty --wje-file-upload-error-color - Validation message text color.
- * // @fires wje-file-upload:files-selected - Files selected in the picker before checking max-files.
- * // @fires wje-file-upload:files-added - Files added to the queue by selection or drop.
- * // @fires wje-file-upload:file-removed - The File removed from the queue or uploaded list.
- * // @fires wje-file-upload:started - The File about to be sent.
- * // @fires wje-file-upload:file-uploaded - Upload result for a single file.
- * // @fires wje-file-upload:files-uploaded - Uploaded files after a successful batch.
- * // @fires wje-file-upload:error - Validation or upload error.
+ * @fires wje-file-upload:files-selected - Files selected in the picker before checking max-files.
+ * @fires wje-file-upload:files-added - Files added to the queue by selection or drop.
+ * @fires wje-file-upload:file-removed - The File removed from the queue or uploaded list.
+ * @fires wje-file-upload:started - The File about to be sent.
+ * @fires wje-file-upload:file-uploaded - Upload result for a single file.
+ * @fires wje-file-upload:files-uploaded - Uploaded files after a successful batch.
+ * @fires wje-file-upload:error - Validation or upload error.
  * @attribute {string} label - Accessible name and fallback text of the picker button.
  * @attribute {boolean} disabled - Prevent new selections, drops and queue additions without clearing existing files.
  * @attribute {string} accepted-types - Comma-separated MIME types or extensions, default image/*.

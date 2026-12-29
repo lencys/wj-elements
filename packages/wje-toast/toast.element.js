@@ -40,8 +40,8 @@ const STACKED_ENTER_OFFSET = 24;
  * @attribute {number} stack-depth - Defines how many visual levels the collapsed stacked toast can show. Older toasts beyond this limit stay at the last reduced level. Default is `3`.
  * @attribute {string} icon - Adds a leading icon into the `media` slot by icon name.
  * @cssproperty [--wje-toast-stack-width=300px] - Defines the width of the toast stack container. Useful for centered stacked toasts and demo layouts.
- * // @fires wje-toast:after-show - Fired after the toast is shown.
- * // @fires wje-toast:after-hide - Fired after the toast is hidden.
+ * @fires wje-toast:after-show - Fired after the toast is shown.
+ * @fires wje-toast:after-hide - Fired after the toast is hidden.
  */
 
 export default class Toast extends WJElement {

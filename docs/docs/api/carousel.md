@@ -2,16 +2,16 @@
 title: 'Carousel'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/carousel/props.md';
+import Props from '@wje-internal/component-api/v1-sk/carousel/props.md';
 
-import Events from '@ionic-internal/component-api/v1-sk/carousel/events.md';
+import Events from '@wje-internal/component-api/v1-sk/carousel/events.md';
 
-import Methods from '@ionic-internal/component-api/v1-sk/carousel/methods.md';
+import Methods from '@wje-internal/component-api/v1-sk/carousel/methods.md';
 
-import Parts from '@ionic-internal/component-api/v1-sk/carousel/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/carousel/custom-props.md';
+import Parts from '@wje-internal/component-api/v1-sk/carousel/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/carousel/custom-props.md';
 
-import Slots from '@ionic-internal/component-api/v1-sk/carousel/slots.md';
+import Slots from '@wje-internal/component-api/v1-sk/carousel/slots.md';
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 import Basic from '@site/static/usage/v1/carousel/basic/index.md';
 import Pagination from '@site/static/usage/v1/carousel/pagination/index.md';

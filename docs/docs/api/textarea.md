@@ -2,12 +2,12 @@
 title: 'Textarea'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/textarea/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/textarea/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/textarea/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/textarea/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/textarea/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/textarea/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/textarea/props.md';
+import Events from '@wje-internal/component-api/v1-sk/textarea/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/textarea/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/textarea/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/textarea/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/textarea/slots.md';
 
 <head>
   <title>Textarea | Element textarea rozšírený o nové funkcie</title>

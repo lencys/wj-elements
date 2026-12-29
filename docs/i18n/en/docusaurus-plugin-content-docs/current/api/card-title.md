@@ -2,12 +2,12 @@
 title: 'Card Title'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/card-title/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/card-title/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/card-title/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/card-title/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/card-title/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/card-title/slots.md';
+import Props from '@wje-internal/component-api/v1/card-title/props.md';
+import Events from '@wje-internal/component-api/v1/card-title/events.md';
+import Methods from '@wje-internal/component-api/v1/card-title/methods.md';
+import Parts from '@wje-internal/component-api/v1/card-title/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/card-title/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/card-title/slots.md';
 
 <head>
   <title>Card Title | Showing card title</title>

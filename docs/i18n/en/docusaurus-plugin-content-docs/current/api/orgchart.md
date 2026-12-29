@@ -3,8 +3,8 @@ title: OrgChart
 description: Build an organization chart with Web Components using HTML or JSON data. Group employees into teams, filter departments and show teams without a manager.
 ---
 
-import Props from '@ionic-internal/component-api/v1/orgchart/props.md';
-import Methods from '@ionic-internal/component-api/v1/orgchart/methods.md';
+import Props from '@wje-internal/component-api/v1/orgchart/props.md';
+import Methods from '@wje-internal/component-api/v1/orgchart/methods.md';
 
 `wje-orgchart` arranges cards in a tree and draws the lines between them. Use [OrgChartItem](./orgchart-item.md) for a person or department and [OrgChartGroup](./orgchart-group.md) to group cards into a team.
 

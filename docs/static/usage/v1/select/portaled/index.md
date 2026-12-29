@@ -3,11 +3,8 @@ import javascript from './javascript.md';
 import react from './react.md';
 import vue from './vue.md';
 
-export const dependencies = { 'wj-elements': '0.14.2' };
-
 <Playground
-  version="7"
   size="420px"
-  code={{ javascript, react: { files: { 'src/main.tsx': react }, dependencies }, vue: { files: { 'src/components/Example.vue': vue }, dependencies } }}
+  code={{ javascript, react: { files: { 'src/main.tsx': react } }, vue: { files: { 'src/components/Example.vue': vue } } }}
   src="usage/v1/select/portaled/demo.html"
 />

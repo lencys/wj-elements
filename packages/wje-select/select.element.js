@@ -177,14 +177,14 @@ export class Select extends FormAssociatedElement {
 	 * Each property in the object maps a custom component name (as a string key)
 	 * to its corresponding class or constructor.
 	 * @typedef {{[key: string]: Function}} Dependencies
-	 * @property {Function} 'wje-button' Represents the Button component class.
-	 * @property {Function} 'wje-popup' Represents the Popup component class.
-	 * @property {Function} 'wje-icon' Represents the Icon component class.
-	 * @property {Function} 'wje-label' Represents the Label component class.
-	 * @property {Function} 'wje-chip' Represents the Chip component class.
-	 * @property {Function} 'wje-input' Represents the Input component class.
-	 * @property {Function} 'wje-option' Represents the Option component class.
-	 * @property {Function} 'wje-checkbox' Represents the Checkbox component class.
+	 * @property {Function} wje-button Represents the Button component class.
+	 * @property {Function} wje-popup Represents the Popup component class.
+	 * @property {Function} wje-icon Represents the Icon component class.
+	 * @property {Function} wje-label Represents the Label component class.
+	 * @property {Function} wje-chip Represents the Chip component class.
+	 * @property {Function} wje-input Represents the Input component class.
+	 * @property {Function} wje-option Represents the Option component class.
+	 * @property {Function} wje-checkbox Represents the Checkbox component class.
 	 */
 	dependencies = {
 		'wje-button': Button,

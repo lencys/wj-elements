@@ -2,12 +2,12 @@
 title: 'Toolbar'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/toolbar/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/toolbar/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/toolbar/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/toolbar/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/toolbar/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/toolbar/slots.md';
+import Props from '@wje-internal/component-api/v1/toolbar/props.md';
+import Events from '@wje-internal/component-api/v1/toolbar/events.md';
+import Methods from '@wje-internal/component-api/v1/toolbar/methods.md';
+import Parts from '@wje-internal/component-api/v1/toolbar/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/toolbar/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/toolbar/slots.md';
 
 <head>
   <title>Toolbar | Flexible container designed to display different content in an organized way</title>

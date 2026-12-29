@@ -6,11 +6,12 @@
 </template>
 
 <script lang="ts">
-import { Button } from '@elements/vue';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 import { defineComponent } from 'vue';
 
 export default defineComponent({
-  components: { Button },
   methods: {
     openDialog() {
       const myDialog = document.createElement('wje-dialog');

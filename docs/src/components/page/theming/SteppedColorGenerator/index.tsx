@@ -1,12 +1,9 @@
-import React from 'react';
-import { Component, Element, Listen, State, h } from '@stencil/core';
-import { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import CodeColor from '../CodeColor';
 
 import ColorDot from '../ColorDot';
 import ColorInput from '../ColorInput';
-
-import { Color } from '../_utils/color';
 
 import { generateSteppedColors } from '../_utils';
 import clsx from 'clsx';
@@ -16,17 +13,14 @@ export default function ColorGenerator(props) {
   const [backgroundColor, setBackgroundColor] = useState('#ffffff');
   const [textColor, setTextColor] = useState('#000000');
 
-  const [steppedColors, setSteppedColors] = useState(generateSteppedColors(backgroundColor, textColor));
-
-  useEffect(() => {
-    setSteppedColors(generateSteppedColors(backgroundColor, textColor));
-  }, [backgroundColor, textColor]);
+  const { i18n } = useDocusaurusContext();
+  const steppedColors = generateSteppedColors(backgroundColor, textColor);
 
   return (
     <div className={clsx(props.className, 'stepped-color-generator')}>
       <div className={clsx(styles.inputRows)}>
         <ColorDot color={backgroundColor} />
-        <h3>Pozadie</h3>
+        <h3>{i18n.currentLocale === 'en' ? 'Background' : 'Pozadie'}</h3>
         <ColorInput color={backgroundColor} setColor={setBackgroundColor} />
         <ColorDot color={textColor} />
         <h3>Text</h3>
@@ -36,18 +30,13 @@ export default function ColorGenerator(props) {
         <code>
           :root {'{'}
           {'\n'}
-          {'\t'}--wj-background-color: <CodeColor color={backgroundColor}>{backgroundColor}</CodeColor>;{'\n'}
-          {'\t'}--wj-background-color-rgb:{' '}
-          <CodeColor color={backgroundColor}>{new Color(backgroundColor).toList()}</CodeColor>;{'\n'}
-          {'\n'}
-          {'\t'}--wj-text-color: <CodeColor color={textColor}>{textColor}</CodeColor>;{'\n'}
-          {'\t'}--wj-text-color-rgb: <CodeColor color={textColor}>{new Color(textColor).toList()}</CodeColor>;{'\n'}
-          {'\n'}
           {steppedColors.map((color, i) => (
-            <>
-              {'\t'}--wj-color-step-{i + 1}: <CodeColor color={color}>{color}</CodeColor>;{'\n'}
-            </>
+            <React.Fragment key={i}>
+              {'\t'}--wje-color-contrast-{i}: <CodeColor color={color}>{color}</CodeColor>;{'\n'}
+            </React.Fragment>
           ))}
+          {'\t'}--wje-background: var(--wje-color-contrast-0);{'\n'}
+          {'\t'}--wje-color: var(--wje-color-contrast-11);{'\n'}
           {'}'}
           {'\n'}
         </code>

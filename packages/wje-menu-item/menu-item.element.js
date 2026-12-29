@@ -17,7 +17,7 @@ import styles from './styles/styles.css?inline';
  * @attribute {string} rel - Relationship between the current page and the linked document.
  * @attribute {boolean} disabled - Prevents activation and keyboard navigation to this item.
  * @attribute {boolean} manual - Open the submenu on activation instead of hover.
- * // @fires wje-menu-item:click - Emitted when an enabled leaf item is activated.
+ * @fires wje-menu-item:click - Emitted when an enabled leaf item is activated.
  * @csspart submenu-icon - The submenu chevron container.
  * @csspart native - The native part of the menu item.
  * @csspart submenu - The submenu part of the menu item.

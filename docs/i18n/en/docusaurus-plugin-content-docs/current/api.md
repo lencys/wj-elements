@@ -5,10 +5,10 @@ title: API Index
 import APIList from '@components/page/api/APIList';
 
 <head>
-  <title>API Index | Ionic Docs API Index for all API Custom Elements</title>
+  <title>API index | WebJET Elements</title>
   <meta
     name="description"
-    content="Každý WebJET komponent sa skladá z jedného alebo viacerých custom elementov. Každý element zasa môže sprístupňovať vlastnosti, metódy, eventy a custom CSS vlastnosti."
+    content="Explore the properties, methods, events and CSS custom properties exposed by WebJET Elements."
   />
 </head>
 
@@ -85,8 +85,12 @@ without a boolean `success` do not trigger notifications. Invalid JSON, network 
 requests also have no server notification. The `dispatchMethod: true` rule described above still
 applies with `notify`.
 
-This example uses local JSON responses through Blob URLs and a demo implementation of `window.notify`
-with `wje-toast`. Try success, warning, failure and disabling notifications; no server data is changed.
+Each button loads a local JSON file. In both `data` and `blob` modes, the example's `window.notify` function
+shows one message using `wje-toast`. Disable notifications to see the result only below the buttons.
+The `blob` mode controls how the response is read. The API URL must use HTTP or HTTPS.
+
+To run the example locally, save `index.html` and all three JSON files from the tabs in the same folder
+and open the page through a local web server.
 
 import Notifications from '@site/static/usage/v1/universal-service/notifications/index.md';
 

@@ -2,12 +2,12 @@
 title: 'Slider'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/slider/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/slider/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/slider/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/slider/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/slider/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/slider/slots.md';
+import Props from '@wje-internal/component-api/v1/slider/props.md';
+import Events from '@wje-internal/component-api/v1/slider/events.md';
+import Methods from '@wje-internal/component-api/v1/slider/methods.md';
+import Parts from '@wje-internal/component-api/v1/slider/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/slider/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/slider/slots.md';
 
 <head>
   <title>Slider | Element extends the capabilities of the standard HTML select element.</title>

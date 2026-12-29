@@ -2,12 +2,12 @@
 title: 'ButtonGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/button-group/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/button-group/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/button-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/button-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/button-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/button-group/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/button-group/props.md';
+import Events from '@wje-internal/component-api/v1-sk/button-group/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/button-group/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/button-group/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/button-group/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/button-group/slots.md';
 
 <head>
   <title>ButtonGroup: Element pre zoskupovanie tlačidiel</title>

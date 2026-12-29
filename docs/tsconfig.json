@@ -1,4 +1,7 @@
 {
   "extends": "@docusaurus/tsconfig",
-  "exclude": ["static/code/stackblitz/"]
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["node", "react", "@docusaurus/theme-classic"]
+  }
 }

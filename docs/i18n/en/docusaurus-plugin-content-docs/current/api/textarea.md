@@ -2,12 +2,12 @@
 title: 'Textarea'
 ---
 
-import Props from '@ionic-internal/component-api/v1/textarea/props.md';
-import Events from '@ionic-internal/component-api/v1/textarea/events.md';
-import Methods from '@ionic-internal/component-api/v1/textarea/methods.md';
-import Parts from '@ionic-internal/component-api/v1/textarea/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/textarea/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/textarea/slots.md';
+import Props from '@wje-internal/component-api/v1/textarea/props.md';
+import Events from '@wje-internal/component-api/v1/textarea/events.md';
+import Methods from '@wje-internal/component-api/v1/textarea/methods.md';
+import Parts from '@wje-internal/component-api/v1/textarea/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/textarea/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/textarea/slots.md';
 
 <head>
   <title>Textarea | Textarea element extended with new functions</title>

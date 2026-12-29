@@ -1,6 +1,5 @@
 actionsheet
 allowtransparency
-Appflow
 appstore
 authed
 autogrow
@@ -21,11 +20,8 @@ frontmatter
 fullscreen
 Genymotion
 geolocation
-Hygen
 infinitescroll
 interactives
-Ionicon
-Ionicons
 isopen
 jank
 janky

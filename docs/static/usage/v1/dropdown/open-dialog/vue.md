@@ -34,12 +34,9 @@
   </wje-dropdown>
 </template>
 
-<script lang="ts">
-  import { Dropdown, Dialog, Button, Menu, MenuItem, Label } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Dropdown, Dialog, Button, Menu, MenuItem, Label },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

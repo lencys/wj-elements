@@ -1,6 +1,8 @@
 ```tsx
 import React, { useRef } from 'react';
-import { Button } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 type StackPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
 type ToastMode = 'stacked' | 'default';
@@ -65,7 +67,7 @@ function Example() {
         </div>
 
         <div>
-          <Button
+          <wje-button
             color="primary"
             onClick={() => {
               const stackPosition = (positionRef.current?.value?.[0] || 'top-center') as StackPosition;
@@ -76,7 +78,7 @@ function Example() {
             }}
           >
             Show configured toast
-          </Button>
+          </wje-button>
         </div>
       </div>
 

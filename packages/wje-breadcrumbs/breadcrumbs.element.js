@@ -20,7 +20,7 @@ const MOBILE_COLLAPSED_VARIANTS = new Set(['text', 'back', 'parent-title', 'menu
  * @attribute {string} breakpoint - The viewport breakpoint where collapsing starts.
  * @attribute {string} breakpoint-collapse - The collapse behavior used below the breakpoint. Use "menu" to put the whole trail into one menu.
  * @attribute {string} breakpoint-collapse-icon - Icon used by the default breakpoint menu trigger.
- * // @fires wje-breadcrumbs:item-click - Dispatched when a data-driven breadcrumb item is clicked.
+ * @fires wje-breadcrumbs:item-click - Dispatched when a data-driven breadcrumb item is clicked.
  * @tag wje-breadcrumbs
  * @example
  * <!-- Example usage -->

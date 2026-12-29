@@ -4,12 +4,9 @@
   <wje-format-digital value="9900000"><span slot="start">&nbsp;z </span></wje-format-digital>
 </template>
 
-<script lang="ts">
-  import FormatDigital from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: FormatDigital,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

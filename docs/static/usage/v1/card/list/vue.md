@@ -1,56 +1,53 @@
 ```html
 <template>
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Card Title</ion-card-title>
-      <ion-card-subtitle>Card Subtitle</ion-card-subtitle>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-thumbnail slot="start">
-            <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-          </ion-thumbnail>
-          <ion-label>Item</ion-label>
-        </ion-item>
+  <wje-card>
+    <wje-card-header>
+      <wje-card-subtitle>Subtitle</wje-card-subtitle>
+      <wje-card-title>Title</wje-card-title>
+    </wje-card-header>
+    <wje-card-content>
+      <wje-list>
+        <wje-item>
+          <wje-thumbnail slot="start">
+            <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+          </wje-thumbnail>
+          <wje-label>Item</wje-label>
+        </wje-item>
 
-        <ion-item>
-          <ion-thumbnail slot="start">
-            <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-          </ion-thumbnail>
-          <ion-label>Item</ion-label>
-        </ion-item>
+        <wje-item>
+          <wje-thumbnail slot="start">
+            <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+          </wje-thumbnail>
+          <wje-label>Item</wje-label>
+        </wje-item>
 
-        <ion-item>
-          <ion-thumbnail slot="start">
-            <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-          </ion-thumbnail>
-          <ion-label>Item</ion-label>
-        </ion-item>
+        <wje-item>
+          <wje-thumbnail slot="start">
+            <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+          </wje-thumbnail>
+          <wje-label>Item</wje-label>
+        </wje-item>
 
-        <ion-item lines="none">
-          <ion-thumbnail slot="start">
-            <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-          </ion-thumbnail>
-          <ion-label>Item</ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
+        <wje-item lines="none">
+          <wje-thumbnail slot="start">
+            <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
+          </wje-thumbnail>
+          <wje-label>Item</wje-label>
+        </wje-item>
+      </wje-list>
+    </wje-card-content>
+  </wje-card>
 </template>
 
-<script lang="ts">
-  import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 
 <style scoped>
-  ion-item {
-    --padding-start: 0;
+  wje-card wje-item {
+    --wje-item-padding-start: 0;
   }
 </style>
 ```

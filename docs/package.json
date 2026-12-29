@@ -6,25 +6,25 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "prebuild": "npm run sync:wje-assets; npm run generate-markdown; npm run audit:components; if [ -n \"$CROWDIN_PERSONAL_TOKEN\" ]; then npm run crowdin:sync; fi",
+    "prebuild": "npm run generate-markdown && npm run audit:components",
     "audit:components": "node scripts/audit-components.mjs",
     "build": "npm run build:${VERCEL_ENV:-preview}",
     "prepare:component-manifest": "npm --prefix .. run analyze",
     "build:preview": "npm run prepare:component-manifest && npm run generate:design-token-data && npm run sync:wje-assets && docusaurus build --locale sk",
     "build:production": "npm run prepare:component-manifest && npm run generate:design-token-data && npm run sync:wje-assets && docusaurus build",
     "clear": "docusaurus clear",
-    "crowdin:sync": "docusaurus write-translations && crowdin upload && crowdin download",
     "deploy": "docusaurus deploy",
     "docusaurus": "docusaurus",
     "generate:design-token-data": "node scripts/generate-design-token-data.mjs",
-    "generate-markdown": "node scripts/native.mjs",
+    "generate-markdown": "npm run prepare:component-manifest",
     "lint": "npm run prettier -- --write --cache",
     "preserve": "npm run build:preview",
     "serve": "docusaurus serve",
-    "playground:new": "hygen playground new",
-    "prestart": "npm run generate:design-token-data; npm run sync:wje-assets; npm run generate-markdown; npm run audit:components",
+    "playground:new": "node scripts/create-playground.mjs",
+    "prestart": "npm run generate-markdown && npm run generate:design-token-data && npm run sync:wje-assets && npm run audit:components",
     "prettier": "prettier \"./**/*.{html,ts,tsx,js,jsx,md}\"",
     "start": "docusaurus start",
+    "typecheck": "tsc --noEmit",
     "sync:api-pages": "node scripts/sync-api-pages.mjs",
     "sync:release-notes": "node scripts/release-notes.mjs",
     "sync:wje-assets": "node scripts/sync-wje-assets.mjs",
@@ -46,41 +46,57 @@
     ]
   },
   "dependencies": {
-    "@docusaurus/core": "^3.8.0",
-    "@docusaurus/mdx-loader": "^3.8.0",
-    "@docusaurus/plugin-client-redirects": "^3.8.0",
-    "@docusaurus/preset-classic": "^3.8.0",
-    "@iconify/react": "^3.0.0",
-    "@ionic-internal/ionic-ds": "^7.0.0",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/mdx-loader": "3.10.2",
+    "@docusaurus/plugin-client-redirects": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
-    "@stackblitz/sdk": "^1.6.0",
     "@tippyjs/react": "^4.2.6",
-    "clsx": "^1.1.1",
-    "crowdin": "^3.5.0",
-    "docusaurus-plugin-dotenv": "^1.0.1",
+    "clsx": "^2.1.1",
     "docusaurus-plugin-module-alias": "^0.0.2",
-    "docusaurus-plugin-sass": "^0.2.6",
-    "fs-extra": "^9.1.0",
+    "docusaurus-plugin-sass": "^0.2.7",
+    "fs-extra": "^11.3.0",
     "modern-normalize": "^1.1.0",
     "prism-react-renderer": "^2.1.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "remark-html": "^16.0.1",
     "remark-parse": "^11.0.0",
     "sass": "^1.44.0",
-    "semver": "^7.3.5",
+    "semver": "^7.8.6",
+    "tippy.js": "^6.3.7",
+    "unified": "^11.0.5",
     "wj-elements": "file:.."
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.8.0",
-    "@docusaurus/tsconfig": "^3.8.0",
-    "@ionic/prettier-config": "^3.0.0",
+    "@babel/parser": "^7.29.0",
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
     "@types/react": "^18.2.29",
-    "cspell": "^6.31.3",
-    "html-loader": "^3.1.0",
-    "hygen": "^6.2.11",
-    "prettier": "^2.8.8",
-    "typescript": "^5.2.2"
+    "cspell": "^9.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
   },
-  "prettier": "@ionic/prettier-config"
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "overrides": [
+      {
+        "files": "*.md",
+        "options": {
+          "parser": "mdx"
+        }
+      }
+    ]
+  },
+  "overrides": {
+    "css-what@6": "^8.1.0",
+    "domutils@<4.1.0": "^4.1.2",
+    "parse5@7": "^8.1.1",
+    "serialize-javascript@6": "^7.1.7",
+    "tinypool@1": "^2.2.0",
+    "uuid@8": "^11.1.1",
+    "websocket-driver@0.7": "^0.8.3"
+  }
 }

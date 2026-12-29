@@ -3,7 +3,6 @@ title: WebJET Elementy
 hide_table_of_contents: true
 ---
 
-import DocsCard from '@components/global/DocsCard';
 import DocsCards from '@components/global/DocsCards';
 
 <head>

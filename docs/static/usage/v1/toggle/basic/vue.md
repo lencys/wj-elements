@@ -17,12 +17,9 @@
   </wje-item>
 </template>
 
-<script lang="ts">
-  import { Toggle, Item } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Toggle, Item },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

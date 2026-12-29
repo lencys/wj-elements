@@ -18,35 +18,33 @@
       <div>H</div>
     </wje-carousel-item>
   </wje-carousel>
-  <style>
-    .example-content {
-      --wje-carousel-width: 400px;
-    }
-
-    .example-content div {
-      width: 200px;
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .example-content div:first-child {
-      background-color: #f00;
-    }
-
-    .example-content div:last-child {
-      background-color: #00f;
-    }
-  </style>
 </template>
 
-<script lang="ts">
-  import { Carousel } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Carousel },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
+
+<style>
+  .example-content {
+    --wje-carousel-width: 400px;
+  }
+
+  .example-content div {
+    width: 200px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .example-content div:first-child {
+    background-color: #f00;
+  }
+
+  .example-content div:last-child {
+    background-color: #00f;
+  }
+</style>
 ```

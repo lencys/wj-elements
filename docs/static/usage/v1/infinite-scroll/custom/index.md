@@ -5,7 +5,6 @@ import react from './react.md';
 import vue from './vue.md';
 
 <Playground
-  version="1"
   size="450px"
   code={{ javascript, react, vue }}
   src="usage/v1/infinite-scroll/custom/demo.html"

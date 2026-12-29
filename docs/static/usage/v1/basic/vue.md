@@ -10,12 +10,9 @@
   <wje-relative-time date="2024-01-01T00:00:00+00:00"></wje-relative-time><br />
 </template>
 
-<script lang="ts">
-  import RelativeTime from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: RelativeTime,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

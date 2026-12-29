@@ -38,12 +38,9 @@
   </wje-grid>
 </template>
 
-<script lang="ts">
-  import { Input, Grid, Row, Col } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Input, Grid, Row, Col },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -121,8 +121,8 @@ template.innerHTML = `
       <div class="content">
         <wje-card>
           <img
-            alt="Lorem ipsum"
-            src="https://ionicframework.com/docs/img/demos/card-media.png"
+            alt="Silueta hôr"
+            src="/docs/static/img/demos/card-media.png"
           />
           <wje-card-header>
             <wje-card-subtitle>Subtitle</wje-card-subtitle>

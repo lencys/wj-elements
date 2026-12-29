@@ -45,13 +45,14 @@ function toTitle(tag) {
 
 function getPageTemplate(tag, locale) {
   const title = toTitle(tag);
+  const version = locale === 'sk' ? 'v1-sk' : 'v1';
   const imports = `
-import Props from '@ionic-internal/component-api/v1/${tag}/props.md';
-import Events from '@ionic-internal/component-api/v1/${tag}/events.md';
-import Methods from '@ionic-internal/component-api/v1/${tag}/methods.md';
-import Parts from '@ionic-internal/component-api/v1/${tag}/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/${tag}/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/${tag}/slots.md';
+import Props from '@wje-internal/component-api/${version}/${tag}/props.md';
+import Events from '@wje-internal/component-api/${version}/${tag}/events.md';
+import Methods from '@wje-internal/component-api/${version}/${tag}/methods.md';
+import Parts from '@wje-internal/component-api/${version}/${tag}/parts.md';
+import CustomProps from '@wje-internal/component-api/${version}/${tag}/custom-props.md';
+import Slots from '@wje-internal/component-api/${version}/${tag}/slots.md';
 `;
 
   if (locale === 'en') {

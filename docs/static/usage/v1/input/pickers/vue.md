@@ -18,11 +18,12 @@
 </template>
 
 <script lang="ts">
-  import { Input, IconPicker, ColorPicker } from '@elements/vue';
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
   import { defineComponent } from 'vue';
 
   export default defineComponent({
-    components: { Input, IconPicker, ColorPicker },
     mounted() {
       const iconInput = this.$refs.iconInput as any;
       const colorInput = this.$refs.colorInput as any;

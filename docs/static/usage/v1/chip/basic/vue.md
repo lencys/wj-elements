@@ -5,12 +5,9 @@
   <wje-chip disabled>Disabled</wje-chip>
 </template>
 
-<script lang="ts">
-  import { Chip, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Chip },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

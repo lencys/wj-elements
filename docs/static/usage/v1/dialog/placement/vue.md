@@ -39,12 +39,9 @@
   </wje-dialog>
 </template>
 
-<script lang="ts">
-  import { Button, Dialog } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, Dialog },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

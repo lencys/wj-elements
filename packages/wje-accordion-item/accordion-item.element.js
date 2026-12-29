@@ -27,8 +27,8 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-accordion-content-color=var(--wje-color-contrast-6)] - Text color of the expandable content area.
  * @cssproperty [--wje-accordion-content-margin=0 var(--wje-spacing-small, 0.75rem) var(--wje-spacing-small, 0.75rem)] - Margin around the slotted expandable content.
  * @cssproperty [--wje-accordion-marker-rotate=0deg] - Rotation applied to the toggle marker icon.
- * // @fires wje-accordion-item:open - Dispatched when the item is expanded.
- * // @fires wje-accordion-item:close - Dispatched when the item is collapsed.
+ * @fires wje-accordion-item:open - Dispatched when the item is expanded.
+ * @fires wje-accordion-item:close - Dispatched when the item is collapsed.
  * @tag wje-accordion-item
  */
 export default class AccordionItem extends WJElement {

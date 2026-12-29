@@ -90,7 +90,6 @@ export default class Routerx extends WJElement {
 			const attributeValue = attributes[i].value;
 
 			if (attributeName === 'component' && attributeValue.indexOf('.js') > -1) {
-				// eslint-disable-next-line jsdoc/no-bad-blocks
 				obj.component = () => import(/* @vite-ignore */ attributeValue);
 			} else {
 				if (attributeName !== 'shadow') {

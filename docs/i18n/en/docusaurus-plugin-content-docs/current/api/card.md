@@ -2,12 +2,12 @@
 title: 'Card'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/card/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/card/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/card/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/card/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/card/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/card/slots.md';
+import Props from '@wje-internal/component-api/v1/card/props.md';
+import Events from '@wje-internal/component-api/v1/card/events.md';
+import Methods from '@wje-internal/component-api/v1/card/methods.md';
+import Parts from '@wje-internal/component-api/v1/card/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/card/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/card/slots.md';
 
 <head>
   <title>Card | Card format container</title>

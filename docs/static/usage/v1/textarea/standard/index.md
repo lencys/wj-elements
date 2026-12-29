@@ -5,7 +5,6 @@ import react from './react.md';
 import vue from './vue.md';
 
 <Playground
-  version="7"
   code={{
     javascript,
     react,

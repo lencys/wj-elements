@@ -6,12 +6,9 @@
   </wje-progress-bar>
 </template>
 
-<script lang="ts">
-  import { ProgressBar, Label } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { ProgressBar, Label },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

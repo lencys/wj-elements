@@ -2,12 +2,12 @@
 title: 'Toggle'
 ---
 
-import Props from '@ionic-internal/component-api/v1/toggle/props.md';
-import Events from '@ionic-internal/component-api/v1/toggle/events.md';
-import Methods from '@ionic-internal/component-api/v1/toggle/methods.md';
-import Parts from '@ionic-internal/component-api/v1/toggle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/toggle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/toggle/slots.md';
+import Props from '@wje-internal/component-api/v1/toggle/props.md';
+import Events from '@wje-internal/component-api/v1/toggle/events.md';
+import Methods from '@wje-internal/component-api/v1/toggle/methods.md';
+import Parts from '@wje-internal/component-api/v1/toggle/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/toggle/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/toggle/slots.md';
 
 <head>
   <title>Toggle | Element allowing to switch between two states</title>

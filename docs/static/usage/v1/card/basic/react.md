@@ -1,18 +1,18 @@
 ```tsx
 import React from 'react';
-import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
-function Example() {
+export default function Example() {
   return (
-    <IonCard>
-      <IonCardHeader>
-        <IonCardTitle>Card Title</IonCardTitle>
-        <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
-      </IonCardHeader>
-
-      <IonCardContent>Here's a small text description for the card content. Nothing more, nothing less.</IonCardContent>
-    </IonCard>
+    <wje-card>
+      <wje-card-header>
+        <wje-card-subtitle>Subtitle</wje-card-subtitle>
+        <wje-card-title>Title</wje-card-title>
+      </wje-card-header>
+      <wje-card-content> Lorem ipsum dolor sit amet, consectetur adipiscing elit. </wje-card-content>
+    </wje-card>
   );
 }
-export default Example;
 ```

@@ -25,12 +25,9 @@
   </wje-breadcrumbs>
 </template>
 
-<script lang="ts">
-  import { Breadcrumb, Breadcrumbs } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Breadcrumb, Breadcrumbs },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -1,19 +1,15 @@
 ```tsx
 import React from 'react';
-import { ProgressBar } from '@elemets/react';
-function Example() {
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
+export default function Example() {
   return (
-    <IonList>
-      <IonItem>
-        <IonBadge slot="start">11</IonBadge>
-        <IonLabel>Badge in start slot</IonLabel>
-      </IonItem>
-      <IonItem>
-        <IonBadge slot="end">22</IonBadge>
-        <IonLabel>Badge in end slot</IonLabel>
-      </IonItem>
-    </IonList>
+    <>
+      <wje-progress-bar progress="60"></wje-progress-bar>
+      <wje-progress-bar progress="60" type="circle" radius="30"></wje-progress-bar>
+    </>
   );
 }
-export default Example;
 ```

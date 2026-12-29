@@ -12,7 +12,7 @@
       <wje-menu class="custom-menu" active>
         <div>
           <wje-avatar>
-            <wje-img src="/assets/img/avatar.svg"></wje-img>
+            <wje-img src="/img/demos/avatar.svg"></wje-img>
           </wje-avatar>
           <h5>Petr Rahman</h5>
         </div>

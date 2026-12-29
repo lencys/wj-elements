@@ -1,19 +1,10 @@
 ```tsx
-import React, { useEffect, useRef } from 'react';
-import '@elements/react'; // Ak treba explicitne importovať Web Components
+import React from 'react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
-  const treeRef = useRef(null);
-
-  useEffect(() => {
-    if (treeRef.current) {
-      // Ak je potrebné manipulovať s Web Component
-      treeRef.current.addEventListener('expand', (event) => {
-        console.log('Expanded item:', event.detail);
-      });
-    }
-  }, []);
-
   return (
     <wje-tree>
 			<wje-tree-item expanded>

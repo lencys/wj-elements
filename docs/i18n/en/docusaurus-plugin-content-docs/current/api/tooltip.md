@@ -2,12 +2,12 @@
 title: 'Tooltip'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/tooltip/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/tooltip/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/tooltip/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/tooltip/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/tooltip/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/tooltip/slots.md';
+import Props from '@wje-internal/component-api/v1/tooltip/props.md';
+import Events from '@wje-internal/component-api/v1/tooltip/events.md';
+import Methods from '@wje-internal/component-api/v1/tooltip/methods.md';
+import Parts from '@wje-internal/component-api/v1/tooltip/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/tooltip/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/tooltip/slots.md';
 
 <head>
   <title>Tooltip | Mouseover popup tooltip</title>

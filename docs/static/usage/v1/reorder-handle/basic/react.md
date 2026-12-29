@@ -1,6 +1,9 @@
 ```tsx
 import React from 'react';
-import { Reorder } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
 function Example() {
   return (
     <wje-menu active>                   
@@ -43,4 +46,5 @@ function Example() {
     </wje-menu>
   );
 }
+export default Example;
 ```

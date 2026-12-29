@@ -1,10 +1,12 @@
 ```tsx
 import React from 'react';
-import { Select, Option } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
-    <wje-select placeholder="Select options" variant="standard" max-options="2" variant="standard" multiple clearable>
+    <wje-select placeholder="Select options" variant="standard" max-options="2" multiple clearable>
       <wje-option value="option-1">Option 1</wje-option>
       <wje-option value="option-2">
         Option 2<wje-icon name="heart" slot="end"></wje-icon>

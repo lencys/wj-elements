@@ -4,7 +4,7 @@
       <wje-menu class="custom-menu" active>
         <div style="display: flex; align-items: center;">
           <wje-avatar>
-            <wje-img src="/assets/img/avatar.svg"></wje-img>
+            <wje-img src="/img/demos/avatar.svg"></wje-img>
           </wje-avatar>
           <h5 style="margin: 0 0 0 .5rem; line-height: normal;">Petr Rahman</h5>
         </div>

@@ -2,12 +2,12 @@
 title: 'RadioGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/radio-group/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/radio-group/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/radio-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/radio-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/radio-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/radio-group/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/radio-group/props.md';
+import Events from '@wje-internal/component-api/v1-sk/radio-group/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/radio-group/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/radio-group/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/radio-group/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/radio-group/slots.md';
 
 <head>
   <title>RadioGroup | Kontajner pre rádiové tlačidlá</title>

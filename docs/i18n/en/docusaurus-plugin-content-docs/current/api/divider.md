@@ -2,12 +2,12 @@
 title: 'Divider'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/divider/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/divider/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/divider/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/divider/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/divider/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/divider/slots.md';
+import Props from '@wje-internal/component-api/v1/divider/props.md';
+import Events from '@wje-internal/component-api/v1/divider/events.md';
+import Methods from '@wje-internal/component-api/v1/divider/methods.md';
+import Parts from '@wje-internal/component-api/v1/divider/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/divider/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/divider/slots.md';
 
 <head>
   <title>Divider | WebJET Element to display the divider</title>

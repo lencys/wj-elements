@@ -8,7 +8,6 @@ import react_main_tsx from './react/main_tsx.md';
 import vue from './vue.md';
 
 <Playground
-  version="7"
   code={{
     javascript,
     react: {

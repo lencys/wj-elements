@@ -1,6 +1,9 @@
 ```tsx
 import React from 'react';
-import { Select, Options } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
 function Example() {
   return (
     <wje-select lazy id="lazy-update" placeholder="Select options" variant="standard" max-options="2" max-height="200px" multiple clearable>

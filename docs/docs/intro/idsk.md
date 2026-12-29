@@ -43,4 +43,6 @@ Rozbaľte ZIP a otvorte `index.html` v prehliadači. Šablóna sa spúšťa bez 
 
 Rozloženie stránky a štýly nadpisov nájdete v [css/styles.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/styles.css). Nastavenia konkrétnych variantov komponentov sú v [css/custom.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/custom.css).
 
+Pred zverejnením vlastného webu si prečítajte [poznámky k použitým prvkom](https://github.com/lencys/wj-elements-idsk#credits). V hlavičke aj päte nahraďte štátny znak vlastným logom.
+
 [Zdrojový kód a licencia MIT](https://github.com/lencys/wj-elements-idsk)

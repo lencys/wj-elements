@@ -2,12 +2,12 @@
 title: 'Accordion Item'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/accordion-item/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/accordion-item/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/accordion-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/accordion-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/accordion-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/accordion-item/slots.md';
+import Props from '@wje-internal/component-api/v1/accordion-item/props.md';
+import Events from '@wje-internal/component-api/v1/accordion-item/events.md';
+import Methods from '@wje-internal/component-api/v1/accordion-item/methods.md';
+import Parts from '@wje-internal/component-api/v1/accordion-item/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/accordion-item/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/accordion-item/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

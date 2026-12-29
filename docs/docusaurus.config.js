@@ -26,7 +26,7 @@ module.exports = {
     },
   },
   onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },
   favicon: '/logos/wj-favicon.png',
   organizationName: 'WebJET',
   projectName: 'webjet-elements-docs',
@@ -57,7 +57,6 @@ module.exports = {
         theme: {
           customCss: [
             require.resolve('./node_modules/modern-normalize/modern-normalize.css'),
-            require.resolve('./node_modules/@ionic-internal/ionic-ds/dist/tokens/tokens.css'),
             require.resolve('./src/styles/custom.scss'),
           ],
         },
@@ -122,14 +121,6 @@ module.exports = {
           type: 'localeDropdown',
           position: 'right',
           dropdownItemsBefore: [],
-          // dropdownItemsAfter: [
-          //   {
-          //     href: 'https://ionicframework.com/translate',
-          //     label: 'Translate',
-          //     target: '_blank',
-          //     rel: null,
-          //   },
-          // ],
           className: 'icon-link language navbar__item',
         },
         {
@@ -159,18 +150,23 @@ module.exports = {
       indexName: 'elements-webjet',
       contextualSearch: true,
     },
-    playground: {
-      // Disable ios and md previews
-      disableDevices: ['ios', 'md']
-    }
   },
   plugins: [
     'docusaurus-plugin-sass',
     [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          { from: '/theming/color-generator/', to: '/theming/colors/' },
+          { from: '/theming/advanced/', to: '/theming/themes/' },
+          { from: '/api/qr-generator/', to: '/api/qr-code/' },
+        ],
+      },
+    ],
+    [
       'docusaurus-plugin-module-alias',
       {
         alias: {
-          'styled-components': path.resolve(__dirname, './node_modules/styled-components'),
           react: path.resolve(__dirname, './node_modules/react'),
           'react-dom': path.resolve(__dirname, './node_modules/react-dom'),
           '@components': path.resolve(__dirname, './src/components'),
@@ -179,7 +175,7 @@ module.exports = {
       },
     ],
     [
-      path.resolve(__dirname, 'plugins', 'docusaurus-plugin-ionic-component-api'),
+      path.resolve(__dirname, 'plugins', 'docusaurus-plugin-wje-component-api'),
       {
         versions: VERSIONS_JSON,
       },

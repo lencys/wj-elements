@@ -19,12 +19,9 @@
     </wje-dialog>
 </template>
 
-<script lang="ts">
-  import {Carousel, Button, Dialog, CarouselItem, Image  } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Carousel, Button, Dialog, CarouselItem, Image  },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

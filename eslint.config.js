@@ -1,6 +1,5 @@
 import globals from 'globals';
 import { default as wc } from 'eslint-plugin-wc';
-import { default as importPlugin } from 'eslint-plugin-import';
 import jsdoc from 'eslint-plugin-jsdoc';
 
 export default [
@@ -19,9 +18,12 @@ export default [
 		},
 		plugins: {
 			wc: wc,
-			import: importPlugin,
 		},
 		settings: {
+			jsdoc: {
+				// WJE event names such as wje-input:clear are literal DOM events.
+				structuredTags: { fires: { name: 'text' } },
+			},
 			wc: {
 				elementBaseClasses: ['WJElement'], // Recognize `LitElement` as a Custom Element base class
 			},
@@ -44,7 +46,7 @@ export default [
 			'default-param-last': 'error',
 			eqeqeq: 'error',
 			'func-names': ['warn', 'never'],
-			'import/no-duplicates': 'warn',
+			'no-duplicate-imports': 'warn',
 			'jsdoc/check-tag-names': [
 				'error',
 				{

@@ -4,6 +4,7 @@
 @use 'sass:meta';
 @use 'sass:list';
 @use 'sass:math';
+@use 'sass:string';
 
 // Grid system
 //
@@ -23,7 +24,9 @@
 
 @mixin make-col-ready($gutter: var.$grid-gutter-width) {
     // Add box sizing if only the grid is loaded
-    box-sizing: if(variable-exists(include-column-box-sizing) and $include-column-box-sizing, border-box, null);
+    @if meta.variable-exists(include-column-box-sizing) and $include-column-box-sizing {
+        box-sizing: border-box;
+    }
     // Prevent columns from becoming too narrow when at smaller grid tiers by
     // always setting `width: 100%;`. This works because we set the width
     // later on to override this initial width.
@@ -54,7 +57,7 @@
 
 @mixin make-col-offset($size, $columns: var.$grid-columns) {
     $num: divide($size, $columns);
-    margin-left: if($num == 0, 0, math.percentage($num));
+    margin-left: if(sass($num == 0): 0; else: math.percentage($num));
 }
 
 // Row columns
@@ -172,22 +175,27 @@
         } @else {
             $property-class: default-value; // Nahraďte "default-value" vhodnou hodnotou
         }
-        $property-class: if($property-class == null, '', $property-class);
+        @if $property-class == null {
+            $property-class: '';
+        }
 
         // State params to generate pseudo-classes
-        $state: if(map.has-key($utility, state), map.get($utility, state), ());
+        $state: if(sass(map.has-key($utility, state)): map.get($utility, state); else: ());
 
-        $infix: if($property-class == '' and str-slice($infix, 1, 1) == '-', str-slice($infix, 2), $infix);
+        @if $property-class == '' and string.slice($infix, 1, 1) == '-' {
+            $infix: string.slice($infix, 2);
+        }
 
         // Don't prefix if value key is null (eg. with shadow class)
-        $property-class-modifier: if($key, (if($property-class == '' and $infix == '', '', '-') + $key), '');
+        $separator: if(sass($property-class == '' and $infix == ''): ''; else: '-');
+        $property-class-modifier: if(sass($key): $separator + $key; else: '');
 
         $is-rtl: map.get($utility, rtl);
 
         @if $value != null {
             :host(.#{$property-class + $infix + $property-class-modifier}) {
                 @each $property in $properties {
-                    #{$property}: #{$value} #{if(var.$enable-important-utilities, '!important', '')};
+                    #{$property}: #{$value} #{if(sass(var.$enable-important-utilities): '!important'; else: '')};
                 }
             }
         }
@@ -196,7 +204,7 @@
 
 // LON 11.08.23 - Potrebne pre generovanie grid-u
 @function divide($dividend, $divisor, $precision: 10) {
-    $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+    $sign: if(sass($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0): 1; else: -1);
     $dividend: math.abs($dividend);
     $divisor: math.abs($divisor);
     @if $dividend == 0 {

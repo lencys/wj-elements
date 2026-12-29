@@ -13,26 +13,9 @@
   </wje-breadcrumbs>
 </template>
 
-<script lang="ts">
-  import { Breadcrumb, Breadcrumbs, Content, Item, Label, List, Popover } from '@elements/vue';
-  import Popover from './Popover.vue';
-
-  export default {
-    components: { Breadcrumb, Breadcrumbs, Content, Item, Label, List, Popover },
-    data() {
-      return {
-        popoverOpen: false,
-        collapsedBreadcrumbs: [],
-        event: null,
-      };
-    },
-    methods: {
-      presentPopover(e: Event) {
-        this.collapsedBreadcrumbs = (e as CustomEvent).detail.collapsedBreadcrumbs;
-        this.event = e;
-        this.popoverOpen = true;
-      },
-    },
-  };
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

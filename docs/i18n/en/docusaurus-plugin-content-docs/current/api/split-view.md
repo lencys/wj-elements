@@ -2,12 +2,12 @@
 title: 'SplitView'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/split-view/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/split-view/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/split-view/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/split-view/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/split-view/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/split-view/slots.md';
+import Props from '@wje-internal/component-api/v1/split-view/props.md';
+import Events from '@wje-internal/component-api/v1/split-view/events.md';
+import Methods from '@wje-internal/component-api/v1/split-view/methods.md';
+import Parts from '@wje-internal/component-api/v1/split-view/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/split-view/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/split-view/slots.md';
 
 <head>
   <title>SplitView | individual options within the Select component</title>

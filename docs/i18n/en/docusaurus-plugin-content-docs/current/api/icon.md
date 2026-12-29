@@ -2,12 +2,12 @@
 title: 'Icon'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/icon/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/icon/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/icon/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/icon/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/icon/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/icon/slots.md';
+import Props from '@wje-internal/component-api/v1/icon/props.md';
+import Events from '@wje-internal/component-api/v1/icon/events.md';
+import Methods from '@wje-internal/component-api/v1/icon/methods.md';
+import Parts from '@wje-internal/component-api/v1/icon/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/icon/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/icon/slots.md';
 
 <head>
   <title>Icon | WebJET Element for displaying icons</title>

@@ -2,12 +2,12 @@
 title: 'Footer'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/footer/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/footer/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/footer/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/footer/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/footer/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/footer/slots.md';
+import Props from '@wje-internal/component-api/v1/footer/props.md';
+import Events from '@wje-internal/component-api/v1/footer/events.md';
+import Methods from '@wje-internal/component-api/v1/footer/methods.md';
+import Parts from '@wje-internal/component-api/v1/footer/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/footer/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/footer/slots.md';
 
 <head>
   <title>Footer | Element for creating layouts</title>

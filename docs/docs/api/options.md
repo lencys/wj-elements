@@ -2,12 +2,12 @@
 title: 'Options'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/options/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/options/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/options/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/options/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/options/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/options/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/options/props.md';
+import Events from '@wje-internal/component-api/v1-sk/options/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/options/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/options/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/options/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/options/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

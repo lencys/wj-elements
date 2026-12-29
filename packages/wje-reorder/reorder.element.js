@@ -10,7 +10,7 @@ import styles from './styles/styles.css?inline';
  * @augments WJElement
  * @csspart native - The native part of the reorder.
  * @slot - The default slot for the reorder.
- * // @fires wje-reorder:change - Event fired when the reorder is changed.
+ * @fires wje-reorder:change - Event fired when the reorder is changed.
  * @tag wje-reorder
  */
 
@@ -337,7 +337,7 @@ export default class Reorder extends WJElement {
      * @param {number} from The original index of the dragged item.
      * @param {number} to The new index of the dragged item after reordering.
      * @param {Array<number>} order The updated order of items after the reordering.
-     * // @fires wje-reorder:change - Dispatched when the reordering is completed.
+     * @fires wje-reorder:change - Dispatched when the reordering is completed.
      * The event includes details about the initial position, the new position, and the new order.
      */
     dispatchChange(from, to, order, orderElements) {

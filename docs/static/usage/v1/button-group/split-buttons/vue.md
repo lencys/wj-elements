@@ -15,12 +15,9 @@
   </wje-button-group>
 </template>
 
-<script lang="ts">
-  import { Button, ButtonGroup, Dropdown, Menu, MenuItem, VisuallyHidden } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, ButtonGroup, Dropdown, Menu, MenuItem, VisuallyHidden },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

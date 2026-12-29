@@ -5,12 +5,9 @@
   </wje-tooltip>
 </template>
 
-<script lang="ts">
-  import { Avatar, Tooltip } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Avatar, Tooltip },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -1,6 +1,8 @@
 ```tsx
 import React, { useEffect, useRef } from 'react';
-import { Input, IconPicker, ColorPicker } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   const iconInputRef = useRef<any>(null);

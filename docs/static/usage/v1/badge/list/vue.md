@@ -12,12 +12,9 @@
   </wje-list>
 </template>
 
-<script lang="ts">
-  import { Badge, Item, Label, List } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Badge, Item, Label, List },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

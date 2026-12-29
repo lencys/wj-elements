@@ -2,12 +2,12 @@
 title: 'Panel'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/panel/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/panel/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/panel/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/panel/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/panel/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/panel/slots.md';
+import Props from '@wje-internal/component-api/v1/panel/props.md';
+import Events from '@wje-internal/component-api/v1/panel/events.md';
+import Methods from '@wje-internal/component-api/v1/panel/methods.md';
+import Parts from '@wje-internal/component-api/v1/panel/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/panel/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/panel/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

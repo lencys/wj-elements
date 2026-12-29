@@ -16,12 +16,9 @@
     <wje-relative-time date="Invalid Date"></wje-relative-time>
 </template>
 
-<script lang="ts">
-  import RelativeTime from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: RelativeTime,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

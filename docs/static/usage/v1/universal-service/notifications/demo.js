@@ -22,19 +22,9 @@ window.notify = (message, countdown, type) => {
   toast.start();
 };
 
-const responses = {
-  success: { success: true, message: 'Changes saved.', data: { id: 42 } },
-  warning: { success: true, warning: true, message: 'Saved with a warning.', data: { id: 42 } },
-  error: { success: false, message: 'Changes could not be saved.' },
-};
-
 document.querySelectorAll('[data-response]').forEach((button) => {
   button.addEventListener('wje-button:click', async () => {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(responses[button.dataset.response])], {
-        type: 'application/json',
-      })
-    );
+    const url = new URL(`./${button.dataset.response}.json`, import.meta.url).href;
     const before = notificationCount;
     const options = {
       responseType: document.querySelector('#blob').checked ? 'blob' : 'data',
@@ -61,8 +51,6 @@ document.querySelectorAll('[data-response]').forEach((button) => {
         null,
         2
       );
-    } finally {
-      URL.revokeObjectURL(url);
     }
   });
 });

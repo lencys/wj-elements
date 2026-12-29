@@ -1,6 +1,9 @@
 ```tsx
 import React from 'react';
-import { Menu, MenuItem, Divider, Icon } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
 function Example() {
   return (
     <>

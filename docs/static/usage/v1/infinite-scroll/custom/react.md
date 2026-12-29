@@ -1,6 +1,8 @@
 ```tsx
 import React, { useEffect } from 'react';
-import { InfiniteScroll, List, Icon } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   useEffect(() => {

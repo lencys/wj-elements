@@ -3,12 +3,9 @@
   <wje-textarea label="Label" name="dog" rows="4" variant="standard"></wje-textarea>
 </template>
 
-<script lang="ts">
-  import { Textarea } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Textarea },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

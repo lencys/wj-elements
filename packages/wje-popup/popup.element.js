@@ -23,9 +23,9 @@ const POPUP_MOBILE_SHEET_TRANSITION_FALLBACK_MS = 250;
  * @property {string} mobileBreakPoint - Viewport width where the mobile presentation becomes active. Defaults to "768".
  * @attribute {string} mobile-presentation - Enables a responsive presentation, currently "bottom-sheet".
  * @attribute {string} mobile-break-point - Viewport width where the mobile presentation becomes active. Defaults to "768".
- * // @fires wje-popup:reposition - Event fired when the popup is repositioned.
- * // @fires wje-popup:show - Event fired when the popup is shown.
- * // @fires wje-popup:hide - Event fired when the popup is hidden.
+ * @fires wje-popup:reposition - Event fired when the popup is repositioned.
+ * @fires wje-popup:show - Event fired when the popup is shown.
+ * @fires wje-popup:hide - Event fired when the popup is hidden.
  * @cssproperty [--wje-popup-backdrop-background=var(--wje-backdrop)] - Backdrop background used by mobile bottom sheet popups.
  * @cssproperty [--wje-popup-backdrop-opacity=1] - Backdrop opacity used by mobile bottom sheet popups.
  * @cssproperty [--wje-popup-mobile-background=var(--wje-select-options-background-color)] - Background of the mobile bottom sheet panel.

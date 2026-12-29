@@ -2,12 +2,12 @@
 title: 'Col'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/col/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/col/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/col/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/col/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/col/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/col/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/col/props.md';
+import Events from '@wje-internal/component-api/v1-sk/col/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/col/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/col/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/col/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/col/slots.md';
 
 <head>
   <title>Col | Horizontálne rozmiestnenie obsahu na základe veľkosti obrazovky.</title>

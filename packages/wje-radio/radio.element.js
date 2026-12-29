@@ -13,8 +13,8 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-radio-margin-inline=0] - Specifies the horizontal (left and right) margin for the radio button. Accepts any valid CSS length unit (e.g., `px`, `rem`, `%`) to control spacing on both sides of the component.
  * @cssproperty [--wje-radio-margin-top=0] - Defines the top margin for the radio button. Accepts any valid CSS length value to adjust vertical spacing above the component.
  * @cssproperty [--wje-radio-margin-bottom=0] - Sets the bottom margin for the radio button. Accepts any valid CSS length value to adjust vertical spacing below the component.
- * // @fires wje-radio:change - Dispatched when the radio button's state changes.
- * // @fires wje-radio:input - Dispatched when the radio button is interacted with.
+ * @fires wje-radio:change - Dispatched when the radio button's state changes.
+ * @fires wje-radio:input - Dispatched when the radio button is interacted with.
  */
 
 export default class Radio extends WJElement {

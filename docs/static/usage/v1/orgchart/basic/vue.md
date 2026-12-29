@@ -29,12 +29,9 @@
 </wje-orgchart>
 </template>
 
-<script lang="ts">
-  import { OrgChart, OrgChartItem } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { OrgChart, OrgChartItem },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

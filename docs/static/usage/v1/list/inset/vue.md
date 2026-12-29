@@ -19,12 +19,9 @@
   </wje-list>
 </template>
 
-<script lang="ts">
-  import { Item, Label, List } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Item, Label, List },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

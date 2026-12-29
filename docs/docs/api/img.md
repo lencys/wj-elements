@@ -2,12 +2,12 @@
 title: 'Image'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/image/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/image/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/image/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/image/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/image/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/image/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/image/props.md';
+import Events from '@wje-internal/component-api/v1-sk/image/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/image/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/image/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/image/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/image/slots.md';
 
 <head>
   <title>Image Element | Element pre zobrazovanie obrázkov</title>

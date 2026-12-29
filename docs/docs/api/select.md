@@ -2,13 +2,12 @@
 title: 'Select'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/select/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/select/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/select/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/select/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/select/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/select/slots.md';
-import { Icon } from '@iconify/react';
+import Props from '@wje-internal/component-api/v1-sk/select/props.md';
+import Events from '@wje-internal/component-api/v1-sk/select/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/select/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/select/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/select/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/select/slots.md';
 
 <head>
   <title>Select | Element rozširuje možnosti štandardného HTML select elementu.</title>
@@ -47,7 +46,7 @@ import MultipleSelectionExample from '@site/static/usage/v1/select/basic/multipl
 
 ## Clearable
 
-Pridaním atribútu `clearable` umožníte používateľovi odstrániť všetky zvolené možnosti kliknutím na ikonu <Icon icon="radix-icons:cross-2" height="14" />.
+Atribút `clearable` pridá tlačidlo ×, ktorým používateľ zruší celý výber.
 
 import Clearable from '@site/static/usage/v1/select/clearable/index.md';
 

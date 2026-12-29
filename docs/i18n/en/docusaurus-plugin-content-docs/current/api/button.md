@@ -2,12 +2,12 @@
 title: 'Button'
 ---
 
-import Props from '@ionic-internal/component-api/v1/button/props.md';
-import Events from '@ionic-internal/component-api/v1/button/events.md';
-import Methods from '@ionic-internal/component-api/v1/button/methods.md';
-import Parts from '@ionic-internal/component-api/v1/button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/button/slots.md';
+import Props from '@wje-internal/component-api/v1/button/props.md';
+import Events from '@wje-internal/component-api/v1/button/events.md';
+import Methods from '@wje-internal/component-api/v1/button/methods.md';
+import Parts from '@wje-internal/component-api/v1/button/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/button/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/button/slots.md';
 
 <head>
   <title>Button | Button</title>

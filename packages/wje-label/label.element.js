@@ -12,7 +12,7 @@ import styles from './styles/styles.css?inline';
  * @slot - The default slot for the label.
  * @cssproperty [--wje-label-color=black] - Defines the text color of the label. This property determines the color of the label's text. Accepts any valid CSS color value (e.g., named colors like `black`, `red`, or values like `#000000`, `rgb(0, 0, 0)`).
  * @cssproperty [--wje-label-font-size=16px] - Specifies the font size of the label. This property sets the size of the label's text. Accepts any valid CSS length unit (e.g., `px`, `em`, `rem`). The default value is `16px`, which provides optimal readability in most designs.
- * // @fires wje-label:change - Event fired when the label is changed.
+ * @fires wje-label:change - Event fired when the label is changed.
  * @tag wje-label
  */
 export default class Label extends WJElement {

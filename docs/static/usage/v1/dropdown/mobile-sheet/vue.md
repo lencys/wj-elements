@@ -35,13 +35,10 @@
   </div>
 </template>
 
-<script lang="ts">
-  import { Dropdown, Button, Menu, MenuItem, Icon, Label, Divider } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Dropdown, Button, Menu, MenuItem, Icon, Label, Divider },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 
 <style>

@@ -2,12 +2,12 @@
 title: 'Stepper'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/stepper/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/stepper/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/stepper/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/stepper/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/stepper/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/stepper/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/stepper/props.md';
+import Events from '@wje-internal/component-api/v1-sk/stepper/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/stepper/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/stepper/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/stepper/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/stepper/slots.md';
 
 <head>
   <title>Stepper | Tlačidlo záložkovej navigácie</title>

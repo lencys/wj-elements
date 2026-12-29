@@ -1,7 +1,5 @@
 ---
 title: Tmavý režim
-initialTab: 'preview'
-inlineHtmlPreviews: true
 ---
 
 <head>

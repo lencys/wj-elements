@@ -2,60 +2,33 @@
 title: 'Relative Time'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/relative-time/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/relative-time/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/relative-time/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/relative-time/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/relative-time/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/relative-time/slots.md';
+import Props from '@wje-internal/component-api/v1/relative-time/props.md';
+import Methods from '@wje-internal/component-api/v1/relative-time/methods.md';
+import Parts from '@wje-internal/component-api/v1/relative-time/parts.md';
+import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <head>
-  <title>Reorder | ion-reorder: Drag and Drop Icon to Reorder Items</title>
-  <meta
-    name="description"
-    content="Komponent RelativeTime je element slúžiaci na zobrazenie relatívneho času na základe vloženého dátumu. Vypočíta a zobrazí relatívny časový rozdiel medzi aktuálnym dátumom a zadaným dátumom."
-  />
+  <title>Relative Time | Time since or until an event</title>
+  <meta name="description" content="Use wje-relative-time to display the difference between a date and the current time in the selected language." />
 </head>
-
-import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-The RelativeTime component is an element used to display the relative time based on the inserted date. Calculates and displays the relative time difference between the current date and the specified date. The relative time format is localized based on the language of the user's browser.
+`wje-relative-time` displays the time since or until an event, such as “3 minutes ago” or “tomorrow”. Include the exact date and time alongside it for time-sensitive deadlines.
 
 ## Basic usage
 
-The sample shows the basic output of the relative time component, i.e. the conversion of a date to relative time text.
+The timestamp in seconds and the ISO date in this example represent the same instant. Setting `lang="sk-sk"` displays the result in Slovak. Omitting `date` uses the current time. An invalid date leaves the text empty.
 
 import Basic from '@site/static/usage/v1/relative-time/basic/index.md';
 
 <Basic />
 
-## When to use
-
-Use `wje-relative-time` to display content that improves the readability, scannability, or context of the information.
-
-## When not to use
-
-Do not use it as a substitute for structured data where precise interaction is needed.
-
-## Accessibility
-
-Add alternative text for images, legible contrasts and text equivalents for icons without description.
-
-## Recommended practices
-
-- Compress media and use lazy loading for large lists.
-- Keep information priorities consistent for tabs and lists.
-- Do not repeat the same information in text and icon at the same time with no added value.
+Changing `date` or `lang` recalculates the text. If the label needs to stay current as time passes, schedule regular calls to `refresh()` in your application.
 
 ## Attributes and properties
 
 <Props />
-
-## Events
-
-<Events />
 
 ## Methods
 
@@ -64,11 +37,3 @@ Add alternative text for images, legible contrasts and text equivalents for icon
 ## CSS shadow parts
 
 <Parts />
-
-## CSS custom variables
-
-<CustomProps />
-
-## Slots
-
-<Slots />

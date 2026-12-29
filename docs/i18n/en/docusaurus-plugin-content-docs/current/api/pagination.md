@@ -2,12 +2,12 @@
 title: 'Pagination'
 ---
 
-import Props from '@ionic-internal/component-api/v1/pagination/props.md';
-import Events from '@ionic-internal/component-api/v1/pagination/events.md';
-import Methods from '@ionic-internal/component-api/v1/pagination/methods.md';
-import Parts from '@ionic-internal/component-api/v1/pagination/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/pagination/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/pagination/slots.md';
+import Props from '@wje-internal/component-api/v1/pagination/props.md';
+import Events from '@wje-internal/component-api/v1/pagination/events.md';
+import Methods from '@wje-internal/component-api/v1/pagination/methods.md';
+import Parts from '@wje-internal/component-api/v1/pagination/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/pagination/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/pagination/slots.md';
 
 <head>
   <title>Pagination | Pagination component in applications</title>

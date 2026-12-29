@@ -2,12 +2,12 @@
 title: 'List'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/list/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/list/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/list/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/list/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/list/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/list/slots.md';
+import Props from '@wje-internal/component-api/v1/list/props.md';
+import Events from '@wje-internal/component-api/v1/list/events.md';
+import Methods from '@wje-internal/component-api/v1/list/methods.md';
+import Parts from '@wje-internal/component-api/v1/list/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/list/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/list/slots.md';
 
 <head>
   <title>List | List of items display component</title>

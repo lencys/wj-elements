@@ -2,12 +2,12 @@
 title: 'Accordion'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/accordion/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/accordion/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/accordion/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/accordion/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/accordion/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/accordion/slots.md';
+import Props from '@wje-internal/component-api/v1/accordion/props.md';
+import Events from '@wje-internal/component-api/v1/accordion/events.md';
+import Methods from '@wje-internal/component-api/v1/accordion/methods.md';
+import Parts from '@wje-internal/component-api/v1/accordion/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/accordion/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/accordion/slots.md';
 
 <head>
   <title>Accordion: managing drop-down content sections</title>

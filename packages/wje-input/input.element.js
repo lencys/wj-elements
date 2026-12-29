@@ -35,8 +35,8 @@ import styles from './styles/styles.css?inline';
  * @cssproperty [--wje-input-margin-bottom=.5rem] - Adds spacing below the input field.
  * @cssproperty [--wje-input-line-height=20px] - Sets the line height of the text within the input field.
  * @cssproperty [--wje-input-slot-padding-inline=.5rem] - Controls the padding on the left and right of the input slot content.
- * // @fires wje-input:input - Dispatched when the input value changes.
- * // @fires wje-input:clear - Dispatched when the input is cleared.
+ * @fires wje-input:input - Dispatched when the input value changes.
+ * @fires wje-input:clear - Dispatched when the input is cleared.
  */
 export default class Input extends FormAssociatedElement {
     static _instanceId = 0;
@@ -545,7 +545,7 @@ export default class Input extends FormAssociatedElement {
 
     /**
      * Syncs an attribute from the host element to the native input without redrawing.
-     * @param {string} name The attribute name.
+     * @param {string} name Host attribute to mirror on the native input.
      * @param {string|null} value The new attribute value.
      */
     #syncNativeAttribute(name, value) {

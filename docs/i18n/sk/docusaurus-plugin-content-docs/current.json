@@ -203,26 +203,6 @@
     "message": "Toolbar TODO",
     "description": "The label for category Toolbar TODO in sidebar api"
   },
-  "sidebar.cli.category.CLI Documentation": {
-    "message": "CLI Documentation",
-    "description": "The label for category CLI Documentation in sidebar cli"
-  },
-  "sidebar.cli.category.Command Reference": {
-    "message": "Command Reference",
-    "description": "The label for category Command Reference in sidebar cli"
-  },
-  "sidebar.cli.link.Changelog": {
-    "message": "Changelog",
-    "description": "The label for link Changelog in sidebar cli, linking to https://github.com/ionic-team/ionic-cli/blob/develop/packages/@ionic/cli/CHANGELOG.md"
-  },
-  "sidebar.native.category.Getting Started": {
-    "message": "Getting Started",
-    "description": "The label for category Getting Started in sidebar native"
-  },
-  "sidebar.native.category.Plugins": {
-    "message": "Plugins",
-    "description": "The label for category Plugins in sidebar native"
-  },
   "sidebar.docs.category.Prispôsobenie": {
     "message": "Prispôsobenie",
     "description": "The label for category Prispôsobenie in sidebar docs"

@@ -1,10 +1,13 @@
 ```tsx
 import React from 'react';
-import { ColorPicker } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
-  return;
-  <wje-color-picker></wje-color-picker>;
+  return (
+    <wje-color-picker></wje-color-picker>
+  );
 }
 export default Example;
 ```

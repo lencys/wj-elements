@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Card</title>
-    <script src="../../common.js"></script>
+    <script src="/usage/v1/common.js"></script>
     <script type="module">
       import { registerIconLibrary, getIconLibrary } from "/wje-elementy/wje-icon-library.js";
 
@@ -14,7 +14,7 @@
     </script>
     <script type="module" src="/wje-elementy/wje-master.js"></script>
 
-    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/usage/v1/common.css" />
     <link rel="stylesheet" href="/wje-elementy/light.css" />
     <link rel="stylesheet" href="/wje-elementy/dark.css" />
     <link rel="stylesheet" href="/wje-elementy/styles.css" />
@@ -26,6 +26,9 @@
       }
       wje-card {
         width: 100%;
+      }
+      wje-card wje-item {
+        --wje-item-padding-start: 0;
       }
     </style>
   </head>
@@ -42,28 +45,28 @@
             <wje-list>
               <wje-item>
                 <wje-thumbnail slot="start">
-                  <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+                  <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
                 </wje-thumbnail>
                 <wje-label>Item</wje-label>
               </wje-item>
 
               <wje-item>
                 <wje-thumbnail slot="start">
-                  <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+                  <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
                 </wje-thumbnail>
                 <wje-label>Item</wje-label>
               </wje-item>
 
               <wje-item>
                 <wje-thumbnail slot="start">
-                  <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+                  <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
                 </wje-thumbnail>
                 <wje-label>Item</wje-label>
               </wje-item>
 
               <wje-item lines="none">
                 <wje-thumbnail slot="start">
-                  <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+                  <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
                 </wje-thumbnail>
                 <wje-label>Item</wje-label>
               </wje-item>

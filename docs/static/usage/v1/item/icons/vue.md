@@ -21,12 +21,9 @@
   </wje-item>
 </template>
 
-<script lang="ts">
-  import { Item, Label, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Item, Label, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

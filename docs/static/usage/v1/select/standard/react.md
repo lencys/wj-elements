@@ -1,6 +1,9 @@
 ```tsx
 import React from 'react';
-import { Select, Option, Icon } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
 function Example() {
   return (
     <wje-select label="Label test" placeholder="Select option" variant="standard">

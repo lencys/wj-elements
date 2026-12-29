@@ -26,12 +26,9 @@
   </wje-card>
 </template>
 
-<script lang="ts">
-  import { Button, Card, CardContent, CardControls, CardHeader, CardSubtitle, CardTitle } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, Card, CardContent, CardControls, CardHeader, CardSubtitle, CardTitle },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

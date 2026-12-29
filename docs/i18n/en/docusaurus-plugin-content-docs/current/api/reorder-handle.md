@@ -2,12 +2,12 @@
 title: Reorder Handle
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/reorder-handle/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/reorder-handle/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/reorder-handle/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/reorder-handle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/reorder-handle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/reorder-handle/slots.md';
+import Props from '@wje-internal/component-api/v1/reorder-handle/props.md';
+import Events from '@wje-internal/component-api/v1/reorder-handle/events.md';
+import Methods from '@wje-internal/component-api/v1/reorder-handle/methods.md';
+import Parts from '@wje-internal/component-api/v1/reorder-handle/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/reorder-handle/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/reorder-handle/slots.md';
 
 <head>
   <title>Reorder Handle</title>

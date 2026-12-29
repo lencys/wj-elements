@@ -2,12 +2,12 @@
 title: 'Tree Item'
 ---
 
-<!-- import Props from '@ionic-internal/component-api/v1-sk/tree-item/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/tree-item/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/tree-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/tree-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/tree-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/tree-item/slots.md'; -->
+<!-- import Props from '@wje-internal/component-api/v1/tree-item/props.md';
+import Events from '@wje-internal/component-api/v1/tree-item/events.md';
+import Methods from '@wje-internal/component-api/v1/tree-item/methods.md';
+import Parts from '@wje-internal/component-api/v1/tree-item/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/tree-item/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/tree-item/slots.md'; -->
 
 <head>
   <title>Tree Item: Tree item</title>

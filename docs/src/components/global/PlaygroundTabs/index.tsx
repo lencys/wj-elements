@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, { useState, cloneElement, isValidElement, type ReactElement, useRef, createRef, useEffect } from 'react';
+import React, { useState, isValidElement, type ReactElement, useRef, useEffect } from 'react';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import { duplicates } from '@docusaurus/theme-common';
 import { useScrollPositionBlocker } from '@docusaurus/theme-common/internal';
@@ -26,7 +26,7 @@ function TabsComponent(props: Props): JSX.Element {
   const { lazy, block, defaultValue: defaultValueProp, values: valuesProp, groupId, className } = props;
   const [leftNavVisible, setLeftNavVisible] = useState(false);
   const [rightNavVisible, setRightNavVisible] = useState(false);
-  const tabsNavEl = createRef<HTMLUListElement>();
+  const tabsNavEl = useRef<HTMLUListElement>(null);
   const children = React.Children.map(props.children, (child) => {
     if (isValidElement(child) && isTabItem(child)) {
       return child;
@@ -173,7 +173,7 @@ function TabsComponent(props: Props): JSX.Element {
                 tabIndex={isSelected ? 0 : -1}
                 aria-selected={isSelected}
                 key={value}
-                ref={(tabControl) => tabRefs.push(tabControl)}
+                ref={(tabControl) => { if (tabControl) tabRefs.push(tabControl); }}
                 onKeyDown={handleKeydown}
                 onFocus={handleTabChange}
                 onClick={handleTabChange}
@@ -215,20 +215,17 @@ function TabsComponent(props: Props): JSX.Element {
         </ul>
       </div>
 
-      {lazy ? (
-        cloneElement(children.filter((tabItem) => isTabSelected(tabItem.props.value))[0]!, {
-          className: 'margin-top--md',
-        })
-      ) : (
-        <div className="margin-top--md">
-          {children.map((tabItem, i) =>
-            cloneElement(tabItem, {
-              key: i,
-              className: `${tabItem.props.className} ${!isTabSelected(tabItem.props.value) ? 'hidden' : ''}`,
-            })
-          )}
-        </div>
-      )}
+      <div className="margin-top--md">
+        {children.map(({ props: { value, className, children: content } }) => {
+          const selected = isTabSelected(value);
+          if (lazy && !selected) return null;
+          return (
+            <div key={value} role="tabpanel" className={className} hidden={!selected}>
+              {content}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

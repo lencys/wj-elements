@@ -2,12 +2,12 @@
 title: 'Checkbox'
 ---
 
-import Props from '@ionic-internal/component-api/v1/checkbox/props.md';
-import Events from '@ionic-internal/component-api/v1/checkbox/events.md';
-import Methods from '@ionic-internal/component-api/v1/checkbox/methods.md';
-import Parts from '@ionic-internal/component-api/v1/checkbox/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/checkbox/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/checkbox/slots.md';
+import Props from '@wje-internal/component-api/v1/checkbox/props.md';
+import Events from '@wje-internal/component-api/v1/checkbox/events.md';
+import Methods from '@wje-internal/component-api/v1/checkbox/methods.md';
+import Parts from '@wje-internal/component-api/v1/checkbox/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/checkbox/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/checkbox/slots.md';
 
 <head>
   <title>Checkbox | WebJET Element for selecting multiple options</title>

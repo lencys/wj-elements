@@ -14,12 +14,9 @@
   </wje-chip>
 </template>
 
-<script lang="ts">
-  import { Chip, Avatar, Label, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Chip, Avatar, Label, Icon },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

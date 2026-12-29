@@ -2,12 +2,12 @@
 title: 'Grid'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/grid/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/grid/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/grid/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/grid/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/grid/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/grid/slots.md';
+import Props from '@wje-internal/component-api/v1/grid/props.md';
+import Events from '@wje-internal/component-api/v1/grid/events.md';
+import Methods from '@wje-internal/component-api/v1/grid/methods.md';
+import Parts from '@wje-internal/component-api/v1/grid/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/grid/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/grid/slots.md';
 
 <head>
   <title>Grid | Flexible way to create responsive layouts</title>

@@ -1,30 +1,27 @@
 ```html
 <template>
-  <ion-list>
-    <ion-item>
-      <ion-label>Pokémon Yellow</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Mega Man X</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>The Legend of Zelda</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Pac-Man</ion-label>
-    </ion-item>
-    <ion-item>
-      <ion-label>Super Mario World</ion-label>
-    </ion-item>
-  </ion-list>
+  <wje-list>
+    <wje-item>
+      <wje-label>Pokémon Yellow</wje-label>
+    </wje-item>
+    <wje-item>
+      <wje-label>Mega Man X</wje-label>
+    </wje-item>
+    <wje-item>
+      <wje-label>The Legend of Zelda</wje-label>
+    </wje-item>
+    <wje-item>
+      <wje-label>Pac-Man</wje-label>
+    </wje-item>
+    <wje-item>
+      <wje-label>Super Mario World</wje-label>
+    </wje-item>
+  </wje-list>
 </template>
 
-<script lang="ts">
-  import { Item, Label, List } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Item, Label, List },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

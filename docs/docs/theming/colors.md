@@ -1,12 +1,6 @@
 ---
 title: Farby
-initialTab: 'preview'
-inlineHtmlPreviews: true
 ---
-
-import LayeredColorsSelect from '@components/page/theming/LayeredColorsSelect';
-import NewColorGenerator from '@components/page/theming/NewColorGenerator';
-import CodeColor from '@components/page/theming/CodeColor';
 
 <head>
   <title>Farby: Prispôsobte si farby palety alebo vytvorte novú</title>

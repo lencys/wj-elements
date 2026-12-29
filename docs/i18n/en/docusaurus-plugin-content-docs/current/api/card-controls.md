@@ -2,12 +2,12 @@
 title: 'Card Controls'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/card-controls/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/card-controls/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/card-controls/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/card-controls/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/card-controls/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/card-controls/slots.md';
+import Props from '@wje-internal/component-api/v1/card-controls/props.md';
+import Events from '@wje-internal/component-api/v1/card-controls/events.md';
+import Methods from '@wje-internal/component-api/v1/card-controls/methods.md';
+import Parts from '@wje-internal/component-api/v1/card-controls/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/card-controls/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/card-controls/slots.md';
 
 <head>
   <title>Card Controls</title>

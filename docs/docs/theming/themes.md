@@ -2,7 +2,6 @@
 title: Šablóny
 ---
 
-import CodeColor from '@components/page/theming/CodeColor';
 import SteppedColorGenerator from '@components/page/theming/SteppedColorGenerator';
 
 <head>
@@ -20,7 +19,7 @@ WebJET Elements definuje predvolenú tému pomocou globálnych CSS tokenov. Náj
 V praxi sa téma skladá z niekoľkých vrstiev:
 
 1. **Globálne povrchy a text** – napríklad `--wje-background`, `--wje-color`, `--wje-border-color`.
-2. **Typografia a rhythmus** – napríklad `--wje-font-family`, `--wje-font-size`, `--wje-line-height-normal`.
+2. **Typografia a rytmus** – napríklad `--wje-font-family`, `--wje-font-size`, `--wje-line-height-normal`.
 3. **Rohy, spacing a tiene** – napríklad `--wje-border-radius-medium`, `--wje-spacing-medium`, `--wje-shadow-medium`.
 4. **Sémantické farebné škály** – napríklad `--wje-color-primary-1` až `--wje-color-primary-11`.
 5. **Komponentové tokeny** – napríklad `--wje-card-background`, `--wje-input-border-color`, `--wje-button-border-radius`.
@@ -66,6 +65,6 @@ V praxi sa téma skladá z niekoľkých vrstiev:
 
 ## Generátor odstupňovaných farieb
 
-Ak chcete experimentovať s tónmi pozadia a textu, využite generátor nižšie ako pomocný nástroj pri tvorbe vlastnej témy.
+Vyberte farbu pozadia a textu. Generátor medzi nimi vytvorí rovnomerné prechody pre tokeny `--wje-color-contrast-0` až `--wje-color-contrast-11`. Pred použitím skontrolujte čitateľnosť textu a ovládacích prvkov.
 
 <SteppedColorGenerator />

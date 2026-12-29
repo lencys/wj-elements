@@ -4,29 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Router</title>
-    <script src="../../common.js"></script>
-    <script type="module">
-      import { registerIconLibrary, getIconLibrary } from "/wje-elementy/wje-icon-library.js";
-
-      registerIconLibrary("default", {
-        resolver: (name, style) => `/wje-elementy/assets/img/icons/${style}/${name}.svg`
-      });
-    </script>
+    <script src="/usage/v1/common.js"></script>
     <script type="module" src="/wje-elementy/wje-master.js"></script>
-
-    <link rel="stylesheet" href="../../common.css" />
+    <link rel="stylesheet" href="/usage/v1/common.css" />
     <link rel="stylesheet" href="/wje-elementy/light.css" />
     <link rel="stylesheet" href="/wje-elementy/dark.css" />
     <link rel="stylesheet" href="/wje-elementy/styles.css" />
+    <style>
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      wje-router-outlet {
+        display: block;
+        min-height: 2rem;
+      }
+    </style>
   </head>
   <body>
     <div class="container">
-      <div class="content">
+      <main>
         <wje-router>
-          <wje-route href="/" component="page-one"></wje-route>
-          <wje-route href="/page-two" component="page-two"></wje-route>
+          <wje-route name="home" path="/" component="team-home"></wje-route>
+          <wje-route name="member" path="/team/:id" component="team-member"></wje-route>
         </wje-router>
-      </div>
+
+        <nav aria-label="Team navigation">
+          <ul>
+            <li><wje-router-link route="home"><a>Team</a></wje-router-link></li>
+            <li><wje-router-link route="member" param-id="42"><a>Member profile</a></wje-router-link></li>
+          </ul>
+        </nav>
+        <wje-router-outlet animation="fade" aria-live="polite"></wje-router-outlet>
+      </main>
     </div>
+
+    <script>
+      // Use the example's own URL as the base in both documentation languages.
+      document.querySelector('wje-router').setAttribute('root', location.pathname);
+
+      customElements.define('team-home', class extends HTMLElement {
+        /** Display the team overview when the home route opens. */
+        connectedCallback() {
+          this.textContent = 'Design team';
+        }
+      });
+
+      customElements.define('team-member', class extends HTMLElement {
+        /** Read the member ID from the active route. */
+        connectedCallback() {
+          this.textContent = 'Member ID ' + this.$route.params.id;
+        }
+      });
+    </script>
   </body>
 </html>

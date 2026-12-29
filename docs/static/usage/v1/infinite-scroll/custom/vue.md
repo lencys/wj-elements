@@ -8,19 +8,12 @@
 </template>
 
 <script lang="ts">
-import {
-  InfiniteScroll,
-  List,
-  Icon
-} from '@elements/vue';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 import { defineComponent, onMounted } from 'vue';
 
 export default defineComponent({
-  components: {
-    InfiniteScroll,
-    List,
-    Icon
-  },
   setup() {
     onMounted(() => {
       const infiniteScroll = document.querySelector('#custom-data');

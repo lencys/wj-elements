@@ -34,24 +34,27 @@ function getManifestTags(manifest) {
   return new Set(tags);
 }
 
-function getDocsApiPages() {
-  const docsApiDir = path.resolve(docsRoot, 'docs/api');
-  const files = fs.readdirSync(docsApiDir);
-  const pages = files
-    .filter((fileName) => fileName.endsWith('.md'))
-    .map((fileName) => fileName.replace(/\.md$/, ''));
-
-  return new Set(pages);
+function getDocsApiPages(directory, version) {
+  const docsApiDir = path.resolve(docsRoot, directory);
+  const pages = new Set();
+  for (const file of fs.readdirSync(docsApiDir).filter((name) => name.endsWith('.md'))) {
+    const source = fs.readFileSync(path.join(docsApiDir, file), 'utf8');
+    for (const [, module] of source.matchAll(/from ['"]([^'"]+\/component-api\/[^'"]+)['"]/g)) {
+      if (!module.startsWith(`@wje-internal/component-api/${version}/`)) {
+        throw new Error(`${directory}/${file} must use ${version} API tables. Found ${module}`);
+      }
+    }
+    pages.add(file.slice(0, -3));
+  }
+  return pages;
 }
 
 function sorted(values) {
   return [...values].sort((a, b) => a.localeCompare(b));
 }
 
-function main() {
-  const manifest = readManifest();
-  const manifestTags = getManifestTags(manifest);
-  const docsPages = getDocsApiPages();
+function checkLocale(manifestTags, directory, version) {
+  const docsPages = getDocsApiPages(directory, version);
 
   const missingPages = sorted([...manifestTags].filter((tag) => !docsPages.has(tag)));
   const extraPages = sorted(
@@ -59,12 +62,12 @@ function main() {
   );
 
   if (missingPages.length > 0) {
-    console.error('Component API pages missing for the following custom elements:');
+    console.error(`Component API pages missing in ${directory}`);
     missingPages.forEach((page) => console.error(`- ${page}`));
     process.exit(1);
   }
 
-  console.log(`Component API coverage OK. ${manifestTags.size} custom elements are covered.`);
+  console.log(`${directory} covers ${manifestTags.size} custom elements with ${version} API tables.`);
 
   if (extraPages.length > 0) {
     console.warn('Extra docs API pages found (not in current custom-elements manifest):');
@@ -72,4 +75,6 @@ function main() {
   }
 }
 
-main();
+const manifestTags = getManifestTags(readManifest());
+checkLocale(manifestTags, 'docs/api', 'v1-sk');
+checkLocale(manifestTags, 'i18n/en/docusaurus-plugin-content-docs/current/api', 'v1');

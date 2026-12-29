@@ -126,7 +126,7 @@ export default class Tab extends WJElement {
 
     /**
      * Sets up event listeners after the component is rendered.
-     * // @fires wje-tab:change - Dispatched when the component is clicked, indicating a tab change.
+     * @fires wje-tab:change - Dispatched when the component is clicked, indicating a tab change.
      */
     afterDraw() {
         this.unbindRouterLinks = bindRouterLinks(this.parentElement, { selector: false });

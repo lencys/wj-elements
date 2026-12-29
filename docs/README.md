@@ -14,10 +14,9 @@ Review both API translations, the installation guides and versioned CDN examples
 and changed interactions, update the local demo in `demo/components/` and the public playground in
 `docs/static/usage/v1/`, including the relevant framework snippets.
 
-Version **0.14.2** fixes filtering and scrolling in dialog selects, preserves the original
-bytes of chunked uploads and restores rendering after a failed update. Check the
-[content handling guide](i18n/en/docusaurus-plugin-content-docs/current/intro/next.md#content-safety)
-when upgrading applications that use formatted data or custom icons.
+Version **0.14.3** fixes the UniversalService notification demo and updates the framework
+examples to use the published package. Check the three sample responses with notifications
+enabled and disabled, then repeat with the blob response mode.
 
 ## Build and verification
 
@@ -30,8 +29,12 @@ npm run build
 npm run lint
 npm test
 npm run test:universal-service
+npm run test:universal-service:integration
 npm run test:file-upload:integration
 npm run test:select:integration
+node --test tests/unit/docs-playground.test.mjs
+npm --prefix docs run typecheck
+npm --prefix docs run audit:components
 npm --prefix docs run build:production
 git diff --check
 npm pack --dry-run --json
@@ -42,6 +45,11 @@ The default test runner launches Chromium. Run the suite in WebKit and Firefox a
 documentation build generates the component manifest and design token data, copies `dist` into
 `docs/static/wje-elementy`, and builds both Slovak and English documentation. Rebuild the package before
 building the docs so playgrounds use the new implementation.
+
+The `overrides` in the documentation package select patched versions of indirect dependencies
+used by the build and development server. When upgrading Docusaurus, check each override
+with `npm explain` in `docs`. Remove it when upstream dependencies allow the patched version.
+Check the production build and the development server after any change.
 
 For a local documentation preview after building:
 
@@ -69,6 +77,13 @@ Check `/api/select`, `/api/file-upload`, `/api/menu-item`, `/api/icon`, `/api/in
 The repository demo (`npm run dev` from the root, then `/select` or `/tree`) also contains these examples
 and uses source modules during development.
 
+## Translations
+
+Edit Slovak pages in `docs/docs/` and their English counterparts in
+`docs/i18n/en/docusaurus-plugin-content-docs/current/` in the same change.
+Keep the relative path identical in both directories. Run `npm --prefix docs run build:production`
+from the repository root to verify both languages locally.
+
 ## Org chart example
 
 The docs and the StackBlitz project share `examples/orgchart`. Edit the example there.
@@ -88,5 +103,10 @@ Publish the exact tested tarball to npm and compare `npm view wj-elements@X.Y.Z 
 with the recorded value. Verify a fresh install and the versioned jsDelivr scripts and styles in
 a browser. Publish the corresponding source, tag and GitHub Release. Deploy the documentation
 through the existing hosting workflow once the versioned CDN examples work. Check both live
-changelogs, API pages and playgrounds. Verify the [IDSK theme](https://lencys.github.io/wj-elements-idsk/)
-with the pinned release before any separately approved template update.
+changelogs, API pages and playgrounds.
+
+At each release, verify the Slovak and English guides for the
+[Forma dashboard](https://lencys.github.io/wj-elements-admin-dashboard/) and
+[Lipový Brod IDSK example](https://lencys.github.io/wj-elements-idsk/). Check both projects'
+startup instructions, links, screenshots, interactions and pinned WJ Elements versions.
+Update the guides where needed and verify their live pages after deployment.

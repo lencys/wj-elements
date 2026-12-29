@@ -8,7 +8,6 @@ import react_main_css from './react/main_css.md';
 import vue from './vue.md';
 
 <Playground
-  version="1"
   code={{
     javascript,
     react: {

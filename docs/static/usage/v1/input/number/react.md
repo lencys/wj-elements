@@ -1,6 +1,8 @@
 ```tsx
 import React, { useEffect, useRef, useState } from 'react';
-import Input from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   const clearableRef = useRef<any>(null);

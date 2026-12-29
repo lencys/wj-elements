@@ -2,12 +2,12 @@
 title: 'Level Indicator'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/level-indicator/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/level-indicator/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/level-indicator/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/level-indicator/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/level-indicator/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/level-indicator/slots.md';
+import Props from '@wje-internal/component-api/v1/level-indicator/props.md';
+import Events from '@wje-internal/component-api/v1/level-indicator/events.md';
+import Methods from '@wje-internal/component-api/v1/level-indicator/methods.md';
+import Parts from '@wje-internal/component-api/v1/level-indicator/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/level-indicator/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/level-indicator/slots.md';
 
 <head>
   <title>Level Indicator | Element showing the level or progress of the process.</title>

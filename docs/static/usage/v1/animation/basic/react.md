@@ -1,6 +1,8 @@
 ```tsx
 import React from 'react';
-import { Animation, Avatar, Image, Button } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
@@ -10,7 +12,7 @@ function Example() {
           <wje-img alt="Silhouette of a person's head" src="/img/demos/avatar.svg"></wje-img>
         </wje-avatar>
       </wje-animation>
-      <div style="margin-top: 1rem">
+      <div style={{ marginTop: '1rem' }}>
         <wje-button id="stop">Stop</wje-button>
         <wje-button id="play">Play</wje-button>
       </div>

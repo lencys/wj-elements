@@ -2,12 +2,12 @@
 title: 'Menu'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/menu/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/menu/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/menu/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/menu/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/menu/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/menu/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/menu/props.md';
+import Events from '@wje-internal/component-api/v1-sk/menu/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/menu/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/menu/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/menu/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/menu/slots.md';
 
 <head>
   <title>Menu | Element pre zobrazenie menu</title>

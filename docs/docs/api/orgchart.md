@@ -3,8 +3,8 @@ title: OrgChart
 description: Vytvorte organizačnú štruktúru z HTML alebo dát vo formáte JSON. Zoskupte zamestnancov do tímov a zobrazte oddelenie aj bez vedúceho.
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/orgchart/props.md';
-import Methods from '@ionic-internal/component-api/v1-sk/orgchart/methods.md';
+import Props from '@wje-internal/component-api/v1-sk/orgchart/props.md';
+import Methods from '@wje-internal/component-api/v1-sk/orgchart/methods.md';
 
 `wje-orgchart` rozmiestni karty v strome a prepojí ich spojnicami. Kartu človeka alebo oddelenia vytvoríte pomocou [OrgChartItem](./orgchart-item.md). Viacero kariet môžete spojiť do tímu pomocou [OrgChartGroup](./orgchart-group.md).
 

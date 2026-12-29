@@ -64,6 +64,10 @@ After phase 1, provide a concise summary that includes:
 
 This task-level impact is only an estimate for that branch, not the final release bump for the whole project.
 
+## Example guides
+
+- [ ] At every release, compare the **Admin Dashboard (Forma)** and **IDSK (Lipový Brod)** guides against the actual published examples and their source repositories. Review `intro/admin-dashboard.md` and `intro/idsk.md` under both `docs/docs/` and `docs/i18n/en/docusaurus-plugin-content-docs/current/`. Check links, download and startup steps, screenshots, example counts, interactions and the WJ Elements version each project actually loads. Update both languages and stale screenshots as needed. Keep the projects’ own version pins unless a separate upgrade is requested. Record the checks even when no edit is needed.
+
 ## Changelog in docs
 
 Treat the documentation changelog as a user-facing artifact, not just an internal release note.

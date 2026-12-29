@@ -17,12 +17,9 @@
   </wje-toolbar>
 </template>
 
-<script lang="ts">
-  import { Toolbar, ToolbarAction, Breadcrumbs, Breadcrumb, Button } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Toolbar, ToolbarAction, Breadcrumbs, Breadcrumb, Button },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

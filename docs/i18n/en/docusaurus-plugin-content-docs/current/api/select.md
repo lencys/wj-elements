@@ -2,13 +2,12 @@
 title: 'Select'
 ---
 
-import Props from '@ionic-internal/component-api/v1/select/props.md';
-import Events from '@ionic-internal/component-api/v1/select/events.md';
-import Methods from '@ionic-internal/component-api/v1/select/methods.md';
-import Parts from '@ionic-internal/component-api/v1/select/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/select/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/select/slots.md';
-import { Icon } from '@iconify/react';
+import Props from '@wje-internal/component-api/v1/select/props.md';
+import Events from '@wje-internal/component-api/v1/select/events.md';
+import Methods from '@wje-internal/component-api/v1/select/methods.md';
+import Parts from '@wje-internal/component-api/v1/select/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/select/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/select/slots.md';
 
 <head>
   <title>Select | Element extends the capabilities of the standard HTML select element.</title>
@@ -47,7 +46,7 @@ import MultipleSelectionExample from '@site/static/usage/v1/select/basic/multipl
 
 ## Clearable
 
-Adding the `clearable` attribute allows the user to remove all selected options by clicking on the <Icon icon="radix-icons:cross-2" height="14" /> icon.
+The `clearable` attribute adds a × button that clears the entire selection.
 
 import Clearable from '@site/static/usage/v1/select/clearable/index.md';
 

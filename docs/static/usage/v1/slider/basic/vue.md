@@ -3,12 +3,9 @@
   <wje-slider></wje-slider>
 </template>
 
-<script lang="ts">
-  import { Slider } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Slider },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

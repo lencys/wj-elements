@@ -2,12 +2,12 @@
 title: 'Kanban'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/kanban/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/kanban/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/kanban/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/kanban/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/kanban/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/kanban/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/kanban/props.md';
+import Events from '@wje-internal/component-api/v1-sk/kanban/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/kanban/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/kanban/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/kanban/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/kanban/slots.md';
 
 <head>
   <title>Kanban | Element zobrazujúci plnoohodnotnú Kanban tabuľu</title>

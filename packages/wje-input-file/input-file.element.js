@@ -10,7 +10,7 @@ import styles from './styles/styles.css?inline';
  * @csspart native - The native file input wrapper.
  * @csspart input - The text input.
  * @csspart file-input - The file input element.
- * // @fires wje-input-file:change - Event fired when the file input changes.
+ * @fires wje-input-file:change - Event fired when the file input changes.
  * @tag wje-input-file
  */
 export default class InputFile extends WJElement {

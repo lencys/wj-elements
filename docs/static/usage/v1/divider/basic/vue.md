@@ -15,12 +15,9 @@
     </wje-menu>
 </template>
 
-<script lang="ts">
-  import {  Divider, Menu, MenuItem } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: {  Divider, Menu, MenuItem },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

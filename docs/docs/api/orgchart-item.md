@@ -2,12 +2,12 @@
 title: 'OrgChartItem'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/orgchart-item/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/orgchart-item/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/orgchart-item/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/orgchart-item/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/orgchart-item/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/orgchart-item/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/orgchart-item/props.md';
+import Events from '@wje-internal/component-api/v1-sk/orgchart-item/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/orgchart-item/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/orgchart-item/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/orgchart-item/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/orgchart-item/slots.md';
 
 <head>
   <title>OrgChartItem | OrgChartItem</title>

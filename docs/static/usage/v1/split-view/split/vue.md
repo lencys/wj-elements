@@ -11,12 +11,9 @@
   </wje-split-view>
 </template>
 
-<script lang="ts">
-  import { SplitView } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { SplitView },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

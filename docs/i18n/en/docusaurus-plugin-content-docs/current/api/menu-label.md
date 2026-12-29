@@ -2,12 +2,12 @@
 title: 'MenuLabel'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/menu-label/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/menu-label/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/menu-label/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/menu-label/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/menu-label/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/menu-label/slots.md';
+import Props from '@wje-internal/component-api/v1/menu-label/props.md';
+import Events from '@wje-internal/component-api/v1/menu-label/events.md';
+import Methods from '@wje-internal/component-api/v1/menu-label/methods.md';
+import Parts from '@wje-internal/component-api/v1/menu-label/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/menu-label/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/menu-label/slots.md';
 
 <head>
   <title>MenuLabel | Element for displaying descriptive text of navigation items.</title>

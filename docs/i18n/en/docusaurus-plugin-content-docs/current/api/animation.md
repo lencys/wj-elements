@@ -2,12 +2,12 @@
 title: 'Animation'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/animation/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/animation/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/animation/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/animation/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/animation/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/animation/slots.md';
+import Props from '@wje-internal/component-api/v1/animation/props.md';
+import Events from '@wje-internal/component-api/v1/animation/events.md';
+import Methods from '@wje-internal/component-api/v1/animation/methods.md';
+import Parts from '@wje-internal/component-api/v1/animation/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/animation/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/animation/slots.md';
 
 <head>
   <title>Animation: animating the first inserted element using Animate.css</title>

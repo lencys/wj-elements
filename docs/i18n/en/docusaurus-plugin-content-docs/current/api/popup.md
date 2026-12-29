@@ -2,12 +2,12 @@
 title: 'Popup'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/popup/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/popup/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/popup/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/popup/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/popup/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/popup/slots.md';
+import Props from '@wje-internal/component-api/v1/popup/props.md';
+import Events from '@wje-internal/component-api/v1/popup/events.md';
+import Methods from '@wje-internal/component-api/v1/popup/methods.md';
+import Parts from '@wje-internal/component-api/v1/popup/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/popup/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/popup/slots.md';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 

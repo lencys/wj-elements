@@ -40,11 +40,12 @@
 </template>
 
 <script lang="ts">
-  import { Input } from '@elements/vue';
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
   import { defineComponent } from 'vue';
 
   export default defineComponent({
-    components: { Input },
     data() {
       return {
         clearableValue: '12.50',

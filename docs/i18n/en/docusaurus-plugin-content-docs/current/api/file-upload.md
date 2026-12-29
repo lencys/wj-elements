@@ -2,12 +2,12 @@
 title: 'FileUpload'
 ---
 
-import Props from '@ionic-internal/component-api/v1/file-upload/props.md';
-import Events from '@ionic-internal/component-api/v1/file-upload/events.md';
-import Methods from '@ionic-internal/component-api/v1/file-upload/methods.md';
-import Parts from '@ionic-internal/component-api/v1/file-upload/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/file-upload/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/file-upload/slots.md';
+import Props from '@wje-internal/component-api/v1/file-upload/props.md';
+import Events from '@wje-internal/component-api/v1/file-upload/events.md';
+import Methods from '@wje-internal/component-api/v1/file-upload/methods.md';
+import Parts from '@wje-internal/component-api/v1/file-upload/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/file-upload/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/file-upload/slots.md';
 
 <head>
   <title>FileUpload | File Upload for Web Apps</title>

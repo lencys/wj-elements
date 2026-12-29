@@ -1,6 +1,8 @@
 ```tsx
 import React, { useEffect, useRef } from 'react';
-import '@elements/react'; // Ak treba explicitne importovať Web Components
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   const treeRef = useRef(null);

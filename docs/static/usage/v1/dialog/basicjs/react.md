@@ -1,6 +1,8 @@
 ```tsx
 import React, { useRef } from 'react';
-import { Button } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   const containerRef = useRef(null);

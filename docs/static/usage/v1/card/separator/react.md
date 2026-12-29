@@ -1,6 +1,8 @@
 ```tsx
 import React from 'react';
-import { Button, Card, CardContent, CardControls, CardHeader, CardSubtitle, CardTitle } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (

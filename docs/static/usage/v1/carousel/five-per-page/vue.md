@@ -16,13 +16,10 @@
   </div>
 </template>
 
-<script lang="ts">
-  import { Carousel, CarouselItem } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Carousel, CarouselItem },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 
 <style scoped>

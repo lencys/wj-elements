@@ -2,12 +2,12 @@
 title: 'Toast'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/toast/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/toast/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/toast/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/toast/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/toast/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/toast/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/toast/props.md';
+import Events from '@wje-internal/component-api/v1-sk/toast/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/toast/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/toast/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/toast/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/toast/slots.md';
 import Stacked from '@site/static/usage/v1/toast/stacked/index.md';
 
 <head>

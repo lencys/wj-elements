@@ -1,8 +1,8 @@
 ```tsx
 import React from 'react';
-import { Col, Grid, Row } from '@elements/react';
-
-import './main.css';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
@@ -39,7 +39,7 @@ function Example() {
         <wje-row>
           <wje-col>1</wje-col>
           <wje-col size="auto">
-            <div style="width: 150px">2</div>
+            <div style={{ width: '150px' }}>2</div>
           </wje-col>
         </wje-row>
       </wje-grid>

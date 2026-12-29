@@ -1,6 +1,8 @@
 ```tsx
 import React from 'react';
-import { Dropdown, Button, Menu, MenuItem, Icon, Label, Divider } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
@@ -21,7 +23,7 @@ function Example() {
               <p>On desktop the menu stays anchored to the trigger; on mobile it slides up from the bottom.</p>
             </div>
 
-            <wje-divider style="--wje-divider-spacing: 0;"></wje-divider>
+            <wje-divider style={{ '--wje-divider-spacing': '0' } as React.CSSProperties}></wje-divider>
 
             <wje-menu-item>
               <wje-icon name="check" slot="start"></wje-icon>

@@ -1,6 +1,8 @@
 ```tsx
 import React from 'react';
-import { Breadcrumb, Breadcrumbs, Icon, Label } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (

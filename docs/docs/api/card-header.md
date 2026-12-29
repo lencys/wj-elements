@@ -2,12 +2,12 @@
 title: 'Card Header'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/card-header/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/card-header/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/card-header/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/card-header/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/card-header/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/card-header/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/card-header/props.md';
+import Events from '@wje-internal/component-api/v1-sk/card-header/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/card-header/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/card-header/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/card-header/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/card-header/slots.md';
 
 <head>
   <title>Card Header</title>

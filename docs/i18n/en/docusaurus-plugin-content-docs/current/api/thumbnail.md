@@ -2,12 +2,12 @@
 title: 'Thumbnail'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/thumbnail/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/thumbnail/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/thumbnail/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/thumbnail/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/thumbnail/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/thumbnail/slots.md';
+import Props from '@wje-internal/component-api/v1/thumbnail/props.md';
+import Events from '@wje-internal/component-api/v1/thumbnail/events.md';
+import Methods from '@wje-internal/component-api/v1/thumbnail/methods.md';
+import Parts from '@wje-internal/component-api/v1/thumbnail/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/thumbnail/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/thumbnail/slots.md';
 
 <head>
   <title>Thumbnail | Image thumbnail component</title>

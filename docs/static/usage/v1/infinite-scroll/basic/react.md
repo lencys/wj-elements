@@ -1,18 +1,27 @@
 ```tsx
-import React, { useState, useEffect } from 'react';
-import { InfiniteScroll, InfiniteScrollContent, List, Item, Avatar, Label } from '@elements/react';
+import React from 'react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
+
+const rowTemplate = `
+  <wje-item>
+    <wje-label>
+      <h4>{{fullName}}</h4>
+      <p>{{jobTitle}}</p>
+    </wje-label>
+  </wje-item>
+`;
+
+/** Pass the literal placeholders to WJ Elements before it loads the first page. */
+function setTemplate(element: (HTMLElement & { infiniteScrollTemplate: string }) | null) {
+  if (element) element.infiniteScrollTemplate = rowTemplate;
+}
 
 function Example() {
   return (
-    <wje-infinite-scroll url="/api/users" placement="wje-list">
-      <wje-list>
-        <wje-item iterate>
-          <wje-label>
-            <h4>{{ fullName }}</h4>
-            <p>{{ jobTitle }}</p>
-          </wje-label>
-        </wje-item>
-      </wje-list>
+    <wje-infinite-scroll ref={setTemplate} url="/api/users" placement="wje-list">
+      <wje-list></wje-list>
     </wje-infinite-scroll>
   );
 }

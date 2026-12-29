@@ -1,7 +1,5 @@
 ---
 title: Dark mode
-initialTab: 'Preview'
-inlineHtmlPreviews: true
 ---
 
 <head>

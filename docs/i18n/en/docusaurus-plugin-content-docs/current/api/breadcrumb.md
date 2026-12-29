@@ -2,12 +2,12 @@
 title: 'Breadcrumb'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/breadcrumb/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/breadcrumb/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/breadcrumb/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/breadcrumb/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/breadcrumb/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/breadcrumb/slots.md';
+import Props from '@wje-internal/component-api/v1/breadcrumb/props.md';
+import Events from '@wje-internal/component-api/v1/breadcrumb/events.md';
+import Methods from '@wje-internal/component-api/v1/breadcrumb/methods.md';
+import Parts from '@wje-internal/component-api/v1/breadcrumb/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/breadcrumb/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/breadcrumb/slots.md';
 
 <head>
   <title>Breadcrumbs | Navigation Route Segment</title>

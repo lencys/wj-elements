@@ -1,11 +1,13 @@
 ```tsx
 import React from 'react';
-import { Avatar, Tooltip } from '@elements/react';
+import 'wj-elements';
+import 'wj-elements/light.css';
+import 'wj-elements/style.css';
 
 function Example() {
   return (
     <>
-      <div class="wje-avatar-group">
+      <div className="wje-avatar-group">
         <wje-avatar size="large">
           <wje-img src="/img/demos/avatar.svg"></wje-img>
         </wje-avatar>

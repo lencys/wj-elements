@@ -2,12 +2,12 @@
 title: 'TabGroup'
 ---
 
-import Props from '@ionic-internal/component-api/v1/tab-group/props.md';
-import Events from '@ionic-internal/component-api/v1/tab-group/events.md';
-import Methods from '@ionic-internal/component-api/v1/tab-group/methods.md';
-import Parts from '@ionic-internal/component-api/v1/tab-group/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/tab-group/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/tab-group/slots.md';
+import Props from '@wje-internal/component-api/v1/tab-group/props.md';
+import Events from '@wje-internal/component-api/v1/tab-group/events.md';
+import Methods from '@wje-internal/component-api/v1/tab-group/methods.md';
+import Parts from '@wje-internal/component-api/v1/tab-group/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/tab-group/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/tab-group/slots.md';
 
 <head>
   <title>TabGroup | Tab-based navigation</title>

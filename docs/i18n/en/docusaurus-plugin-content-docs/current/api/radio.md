@@ -2,12 +2,12 @@
 title: 'Radio'
 ---
 
-import Props from '@ionic-internal/component-api/v1/radio/props.md';
-import Events from '@ionic-internal/component-api/v1/radio/events.md';
-import Methods from '@ionic-internal/component-api/v1/radio/methods.md';
-import Parts from '@ionic-internal/component-api/v1/radio/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1/radio/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1/radio/slots.md';
+import Props from '@wje-internal/component-api/v1/radio/props.md';
+import Events from '@wje-internal/component-api/v1/radio/events.md';
+import Methods from '@wje-internal/component-api/v1/radio/methods.md';
+import Parts from '@wje-internal/component-api/v1/radio/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/radio/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/radio/slots.md';
 
 <head>
   <title>Radio component | Improved version of standard HTML radio element</title>

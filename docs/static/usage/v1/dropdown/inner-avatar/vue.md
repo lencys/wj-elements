@@ -5,7 +5,7 @@
       <wje-menu class="custom-menu" active>
         <div style="display: flex; align-items: center;">
           <wje-avatar>
-            <wje-img src="/assets/img/avatar.svg"></wje-img>
+            <wje-img src="/img/demos/avatar.svg"></wje-img>
           </wje-avatar>
           <h5 style="margin: 0 0 0 .5rem; line-height: normal;">Petr Rahman</h5>
         </div>
@@ -18,12 +18,9 @@
     </wje-dropdown>
 </template>
 
-<script lang="ts">
-  import { Dropdown, Avatar, Menu, Tooltip, Divider, MenuItem } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Dropdown, Avatar, Menu, Tooltip, Divider, MenuItem },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

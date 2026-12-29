@@ -70,7 +70,7 @@ For the full bundle, including translations and icons, follow the [installation 
 
 ## Use a CDN
 
-Save this example as `index.html` and open it in your browser. Keep the same version in all three URLs. Version 0.14.2 needs a translation map before the full bundle loads.
+Save this example as `index.html` and open it in your browser. Keep the same version in all three URLs. Version 0.14.3 needs a translation map before the full bundle loads.
 
 ```html
 <!doctype html>
@@ -79,10 +79,10 @@ Save this example as `index.html` and open it in your browser. Keep the same ver
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My first WJ Elements page</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.2/dist/light.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.2/dist/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/light.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/styles.css">
     <script>window.translations ??= new Map();</script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.2/dist/wje-master.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/wje-master.js"></script>
   </head>
   <body>
     <wje-button color="primary" dialog="team">Show team</wje-button>
@@ -105,6 +105,8 @@ Save this example as `index.html` and open it in your browser. Keep the same ver
 ## Development and feedback
 
 Use the Node.js version in `.nvmrc`. From the repository root, run `npm ci`, then `npm run build` and `npm run dev`. The [documentation guide](https://github.com/lencys/wj-elements/blob/main/docs/README.md) covers both language builds and local previews.
+
+[Report security issues privately](https://github.com/lencys/wj-elements/blob/main/SECURITY.md).
 
 [Report a bug or suggest a feature](https://github.com/lencys/wj-elements/issues). A small reproduction, browser version and the version of `wj-elements` help us test your case. You can also [join the discussion on Discord](https://discord.com/invite/b5DqKM997s).
 

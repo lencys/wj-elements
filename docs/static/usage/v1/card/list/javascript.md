@@ -8,28 +8,28 @@
     <wje-list>
       <wje-item>
         <wje-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+          <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
         </wje-thumbnail>
         <wje-label>Item</wje-label>
       </wje-item>
 
       <wje-item>
         <wje-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+          <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
         </wje-thumbnail>
         <wje-label>Item</wje-label>
       </wje-item>
 
       <wje-item>
         <wje-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+          <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
         </wje-thumbnail>
         <wje-label>Item</wje-label>
       </wje-item>
 
       <wje-item lines="none">
         <wje-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+          <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
         </wje-thumbnail>
         <wje-label>Item</wje-label>
       </wje-item>
@@ -38,8 +38,8 @@
 </wje-card>
 
 <style>
-  ion-item {
-    --padding-start: 0;
+  wje-card wje-item {
+    --wje-item-padding-start: 0;
   }
 </style>
 ```

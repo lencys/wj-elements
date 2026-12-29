@@ -9,7 +9,7 @@
   class="wje-color-danger wje-color"
 >
   <wje-thumbnail circle>
-    <img alt="Silhouette of mountains" src="../../../../img/demos/thumbnail.svg" />
+    <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
   </wje-thumbnail>
   <style>
     wje-thumbnail {

@@ -78,11 +78,12 @@
 </template>
 
 <script lang="ts">
-  import { Tree, TreeItem, Icon } from '@elements/vue';
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
   import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue';
 
   export default defineComponent({
-    components: { Tree, TreeItem, Icon },
 
     setup() {
       const tree = ref(null);

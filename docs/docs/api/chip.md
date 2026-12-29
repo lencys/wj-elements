@@ -2,12 +2,12 @@
 title: 'Chip'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/chip/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/chip/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/chip/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/chip/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/chip/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/chip/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/chip/props.md';
+import Events from '@wje-internal/component-api/v1-sk/chip/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/chip/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/chip/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/chip/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/chip/slots.md';
 
 <head>
   <title>Chip | Malý univerzálny vizuálny blok</title>

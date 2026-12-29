@@ -11,12 +11,9 @@
   </div>
 </template>
 
-<script lang="ts">
-  import { Animation, Avatar, Image, Button } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Animation, Avatar, Image, Button },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

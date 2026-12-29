@@ -13,7 +13,7 @@
           <wje-menu class="custom-menu" active>
             <div>
               <wje-avatar>
-                <wje-img src="/assets/img/avatar.svg"></wje-img>
+                <wje-img src="/img/demos/avatar.svg"></wje-img>
               </wje-avatar>
               <h5>Petr Rahman</h5>
             </div>
@@ -34,12 +34,9 @@
     </wje-select>
 </template>
 
-<script>
-  import { Select, Options } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Select, Options },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

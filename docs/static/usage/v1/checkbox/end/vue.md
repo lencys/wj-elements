@@ -4,12 +4,9 @@
     <wje-checkbox placement="end" checked>Default checked</wje-checkbox>
 </template>
 
-<script lang="ts">
-  import { Checkbox } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Checkbox },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

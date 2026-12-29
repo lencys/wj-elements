@@ -2,12 +2,12 @@
 title: 'Image Comparer'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/image-comparer/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/image-comparer/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/image-comparer/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/image-comparer/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/image-comparer/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/image-comparer/slots.md';
+import Props from '@wje-internal/component-api/v1/image-comparer/props.md';
+import Events from '@wje-internal/component-api/v1/image-comparer/events.md';
+import Methods from '@wje-internal/component-api/v1/image-comparer/methods.md';
+import Parts from '@wje-internal/component-api/v1/image-comparer/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/image-comparer/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/image-comparer/slots.md';
 
 <head>
   <title>Image Comparer | Image Comparer</title>

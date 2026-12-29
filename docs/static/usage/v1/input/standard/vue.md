@@ -17,12 +17,9 @@
   ></wje-input>
 </template>
 
-<script lang="ts">
-  import { Input } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: Input,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

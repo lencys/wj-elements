@@ -2,12 +2,12 @@
 title: 'Toggle'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/toggle/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/toggle/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/toggle/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/toggle/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/toggle/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/toggle/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/toggle/props.md';
+import Events from '@wje-internal/component-api/v1-sk/toggle/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/toggle/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/toggle/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/toggle/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/toggle/slots.md';
 
 <head>
   <title>Toggle | Element umožňujúci prepínať medzi dvoma stavmi</title>

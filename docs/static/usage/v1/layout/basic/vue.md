@@ -58,12 +58,9 @@
   </wje-container>
 </template>
 
-<script lang="ts">
-  import { Container, Header, Footer, Aside } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Container, Header, Footer, Aside },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

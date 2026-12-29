@@ -6,15 +6,10 @@
         <wje-icon slot="start" name="home"></wje-icon>
         <wje-icon slot="separator" name="minus" size="small" class="custom"></wje-icon>
       </wje-breadcrumb>
-      ${this.breadcrumbs.map((breadcrumb) => { return `<wje-breadcrumb route="${breadcrumb.name}">
-        ${breadcrumb.text}
-        <wje-icon slot="separator" name="minus" size="small" class="custom"></wje-icon> </wje-breadcrumb
-      >`; }).join("")}
-      <style>
-        .custom {
-          --wje-icon-size: 10px;
-        }
-      </style>
+      <wje-breadcrumb v-for="breadcrumb in breadcrumbs" :key="breadcrumb.name" :route="breadcrumb.name">
+        {{ breadcrumb.text }}
+        <wje-icon slot="separator" name="minus" size="small" class="custom"></wje-icon>
+      </wje-breadcrumb>
     </wje-breadcrumbs>
     <wje-toolbar-action slot="end">
       <wje-button>Create</wje-button>
@@ -25,12 +20,21 @@
   </wje-toolbar>
 </template>
 
-<script lang="ts">
-  import { Toolbar, ToolbarAction, Breadcrumbs, Breadcrumb, Button, Icon } from '@elements/vue';
-  import { defineComponent } from 'vue';
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 
-  export default defineComponent({
-    components: { Toolbar, ToolbarAction, Breadcrumbs, Breadcrumb, Button, Icon },
-  });
+  const breadcrumbs = [
+    { name: 'a', text: 'A' },
+    { name: 'b', text: 'B' },
+    { name: 'c', text: 'C' },
+  ];
 </script>
+
+<style>
+  .custom {
+    --wje-icon-size: 10px;
+  }
+</style>
 ```

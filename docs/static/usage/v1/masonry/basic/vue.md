@@ -9,12 +9,9 @@
   </wje-masonry>
 </template>
 
-<script lang="ts">
-  import Masonry from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: Masonry,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

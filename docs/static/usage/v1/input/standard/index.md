@@ -4,4 +4,4 @@ import javascript from './javascript.md';
 import react from './react.md';
 import vue from './vue.md';
 
-<Playground version="1" code={{ javascript, react, vue }} src="usage/v1/input/standard/demo.html" size="400px" />
+<Playground code={{ javascript, react, vue }} src="usage/v1/input/standard/demo.html" size="400px" />

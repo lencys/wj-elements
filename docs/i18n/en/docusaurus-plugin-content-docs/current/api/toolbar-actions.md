@@ -2,12 +2,12 @@
 title: 'ToolbarActions'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/toolbar-actions/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/toolbar-actions/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/toolbar-actions/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/toolbar-actions/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/toolbar-actions/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/toolbar-actions/slots.md';
+import Props from '@wje-internal/component-api/v1/toolbar-actions/props.md';
+import Events from '@wje-internal/component-api/v1/toolbar-actions/events.md';
+import Methods from '@wje-internal/component-api/v1/toolbar-actions/methods.md';
+import Parts from '@wje-internal/component-api/v1/toolbar-actions/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/toolbar-actions/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/toolbar-actions/slots.md';
 
 <head>
   <title>ToolbarActions | Wrapper for buttons inserted into the Toolbar element</title>

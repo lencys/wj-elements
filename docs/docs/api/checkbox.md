@@ -2,12 +2,12 @@
 title: 'Checkbox'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/checkbox/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/checkbox/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/checkbox/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/checkbox/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/checkbox/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/checkbox/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/checkbox/props.md';
+import Events from '@wje-internal/component-api/v1-sk/checkbox/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/checkbox/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/checkbox/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/checkbox/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/checkbox/slots.md';
 
 <head>
   <title>Checkbox | WebJET Element pre vybratie viacerých možností</title>

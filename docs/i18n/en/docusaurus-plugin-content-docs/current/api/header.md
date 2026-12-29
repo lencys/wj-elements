@@ -2,12 +2,12 @@
 title: 'Header'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/header/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/header/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/header/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/header/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/header/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/header/slots.md';
+import Props from '@wje-internal/component-api/v1/header/props.md';
+import Events from '@wje-internal/component-api/v1/header/events.md';
+import Methods from '@wje-internal/component-api/v1/header/methods.md';
+import Parts from '@wje-internal/component-api/v1/header/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/header/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/header/slots.md';
 
 <head>
   <title>Header | Element for creating layouts</title>

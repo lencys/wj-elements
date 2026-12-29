@@ -1,13 +1,12 @@
 {
-  "name": "Ionic Documentation",
-  "short_name": "Ionic Docs",
-  "start_url": "/docs/",
+  "name": "WebJET Elements",
+  "short_name": "WJ Elements",
+  "start_url": "/",
   "display": "standalone",
   "icons": [
     {
-      "src": "/docs/assets/img/meta/icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml"
+      "src": "/logos/wj-favicon.png",
+      "type": "image/png"
     }
   ],
   "background_color": "#ffffff",

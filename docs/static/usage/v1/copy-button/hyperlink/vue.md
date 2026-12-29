@@ -4,12 +4,9 @@
   <wje-copy-button for="copy-href"></wje-copy-button>
 </template>
 
-<script lang="ts">
-  import { CopyButton } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: CopyButton,
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -2,12 +2,12 @@
 title: 'Aside'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/aside/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/aside/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/aside/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/aside/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/aside/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/aside/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/aside/props.md';
+import Events from '@wje-internal/component-api/v1-sk/aside/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/aside/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/aside/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/aside/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/aside/slots.md';
 
 <head>
   <title>Aside: doplnkový bočný panel v layoute</title>

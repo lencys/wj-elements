@@ -2,12 +2,12 @@
 title: 'Button'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/button/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/button/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/button/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/button/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/button/props.md';
+import Events from '@wje-internal/component-api/v1-sk/button/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/button/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/button/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/button/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/button/slots.md';
 
 <head>
   <title>Button | Tlačidlo</title>

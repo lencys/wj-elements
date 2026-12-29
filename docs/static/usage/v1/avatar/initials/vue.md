@@ -3,12 +3,9 @@
   <wje-avatar label="Lukáš Ondrejček" initials></wje-avatar>
 </template>
 
-<script lang="ts">
-  import { Avatar } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Avatar },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

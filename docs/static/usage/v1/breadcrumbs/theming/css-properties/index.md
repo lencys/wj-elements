@@ -7,7 +7,6 @@ import react_main_tsx from './react/main_tsx.md';
 import react_main_css from './react/main_css.md';
 
 <Playground
-  version="7"
   code={{
     javascript,
     react: {

@@ -1,16 +1,13 @@
 ```html
 <template>
   <wje-thumbnail>
-    <img alt="Silhouette of mountains" src="../../../../img/thumbnail.svg" />
+    <img alt="Silhouette of mountains" src="/img/demos/thumbnail.svg" />
   </wje-thumbnail>
 </template>
 
-<script lang="ts">
-  import { Thumbnail } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Thumbnail },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

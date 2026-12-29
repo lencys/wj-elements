@@ -2,12 +2,12 @@
 title: 'Reorder'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/reorder/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/reorder/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/reorder/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/reorder/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/reorder/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/reorder/slots.md';
+import Props from '@wje-internal/component-api/v1/reorder/props.md';
+import Events from '@wje-internal/component-api/v1/reorder/events.md';
+import Methods from '@wje-internal/component-api/v1/reorder/methods.md';
+import Parts from '@wje-internal/component-api/v1/reorder/parts.md';
+import CustomProps from '@wje-internal/component-api/v1/reorder/custom-props.md';
+import Slots from '@wje-internal/component-api/v1/reorder/slots.md';
 
 <head>
   <title>Reorder</title>

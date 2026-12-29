@@ -41,12 +41,9 @@
   </wje-button-group>
 </template>
 
-<script lang="ts">
-  import { Button, ButtonGroup, Icon, Tooltip } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, ButtonGroup, Icon, Tooltip },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

@@ -2,12 +2,12 @@
 title: 'Breadcrumbs'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/breadcrumbs/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/breadcrumbs/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/breadcrumbs/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/breadcrumbs/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/breadcrumbs/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/breadcrumbs/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/breadcrumbs/props.md';
+import Events from '@wje-internal/component-api/v1-sk/breadcrumbs/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/breadcrumbs/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/breadcrumbs/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/breadcrumbs/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/breadcrumbs/slots.md';
 
 <head>
   <title>Breadcrumbs | Navigačná cesta</title>

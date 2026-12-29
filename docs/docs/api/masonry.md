@@ -2,12 +2,12 @@
 title: 'Masonry'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/masonry/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/masonry/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/masonry/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/masonry/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/masonry/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/masonry/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/masonry/props.md';
+import Events from '@wje-internal/component-api/v1-sk/masonry/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/masonry/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/masonry/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/masonry/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/masonry/slots.md';
 
 <head>
   <title>Masonry | Vytvára responzívne 'Masonry' rozvrhnutie podriadených prvkov</title>

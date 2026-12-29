@@ -5,7 +5,7 @@ title: API Index
 import APIList from '@components/page/api/APIList';
 
 <head>
-  <title>API Index | Ionic Docs API Index for all API Custom Elements</title>
+  <title>Prehľad API | WebJET Elements</title>
   <meta
     name="description"
     content="Každý WebJET komponent sa skladá z jedného alebo viacerých custom elementov. Každý element zasa môže sprístupňovať vlastnosti, metódy, eventy a custom CSS vlastnosti."
@@ -83,9 +83,12 @@ Bez `notify: true` je služba tichá. Voľba nemá účinok pri predvolenom JSON
 `success` notifikáciu nevyvolajú. Neplatný JSON, sieťové chyby a zrušené požiadavky tiež nemajú
 serverovú notifikáciu. Pravidlo pre `dispatchMethod: true` uvedené vyššie platí aj s `notify`.
 
-Nasledujúca ukážka používa lokálne JSON odpovede cez Blob URL a ukážkovú implementáciu
-`window.notify` s komponentom `wje-toast`. Vyskúšajte úspech, upozornenie, chybu a vypnutie notifikácií;
-nejde o zápis na server.
+Každé tlačidlo načíta lokálny súbor JSON. V režimoch `data` aj `blob` zobrazí ukážková funkcia
+`window.notify` jednu správu cez `wje-toast`. Po vypnutí notifikácií sa výsledok zobrazí iba pod tlačidlami.
+Režim `blob` určuje spracovanie odpovede. Adresa API musí používať HTTP alebo HTTPS.
+
+Ak chcete ukážku spustiť u seba, uložte `index.html` a všetky tri súbory JSON z kariet do rovnakého
+priečinka a otvorte stránku cez lokálny webový server.
 
 import Notifications from '@site/static/usage/v1/universal-service/notifications/index.md';
 

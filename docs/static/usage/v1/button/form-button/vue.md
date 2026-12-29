@@ -11,12 +11,9 @@
     </form>
 </template>
 
-<script lang="ts">
-  import { Button, Input } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { Button, Input },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

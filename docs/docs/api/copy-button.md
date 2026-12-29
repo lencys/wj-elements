@@ -2,12 +2,12 @@
 title: 'Copy button'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/copy-button/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/copy-button/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/copy-button/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/copy-button/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/copy-button/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/copy-button/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/copy-button/props.md';
+import Events from '@wje-internal/component-api/v1-sk/copy-button/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/copy-button/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/copy-button/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/copy-button/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/copy-button/slots.md';
 
 <head>
   <title>Copy button | Skopírovanie do clipboardu na jeden klik</title>

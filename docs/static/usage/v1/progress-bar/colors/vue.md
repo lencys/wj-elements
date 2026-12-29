@@ -22,12 +22,9 @@
     <wje-progress-bar progress="60" color="info" type="circle" radius="30"></wje-progress-bar>
 </template>
 
-<script lang="ts">
-  import { ProgressBar } from '@elements/vue';
-  import { defineComponent } from 'vue';
-
-  export default defineComponent({
-    components: { ProgressBar },
-  });
+<script setup>
+  import 'wj-elements';
+  import 'wj-elements/light.css';
+  import 'wj-elements/style.css';
 </script>
 ```

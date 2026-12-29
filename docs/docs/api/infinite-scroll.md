@@ -2,12 +2,12 @@
 title: 'Infinite-scroll'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/infinite-scroll/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/infinite-scroll/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/infinite-scroll/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/infinite-scroll/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/infinite-scroll/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/infinite-scroll/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/infinite-scroll/props.md';
+import Events from '@wje-internal/component-api/v1-sk/infinite-scroll/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/infinite-scroll/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/infinite-scroll/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/infinite-scroll/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/infinite-scroll/slots.md';
 
 <head>
   <title>Infinite Scroll | Komponent Nekonečného scrollovania</title>

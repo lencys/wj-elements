@@ -2,12 +2,12 @@
 title: 'Avatar'
 ---
 
-import Props from '@ionic-internal/component-api/v1-sk/avatar/props.md';
-import Events from '@ionic-internal/component-api/v1-sk/avatar/events.md';
-import Methods from '@ionic-internal/component-api/v1-sk/avatar/methods.md';
-import Parts from '@ionic-internal/component-api/v1-sk/avatar/parts.md';
-import CustomProps from '@ionic-internal/component-api/v1-sk/avatar/custom-props.md';
-import Slots from '@ionic-internal/component-api/v1-sk/avatar/slots.md';
+import Props from '@wje-internal/component-api/v1-sk/avatar/props.md';
+import Events from '@wje-internal/component-api/v1-sk/avatar/events.md';
+import Methods from '@wje-internal/component-api/v1-sk/avatar/methods.md';
+import Parts from '@wje-internal/component-api/v1-sk/avatar/parts.md';
+import CustomProps from '@wje-internal/component-api/v1-sk/avatar/custom-props.md';
+import Slots from '@wje-internal/component-api/v1-sk/avatar/slots.md';
 
 <head>
   <title>Avatar: vizuálna reprezentácia osoby, tímu alebo objektu</title>

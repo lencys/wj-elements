@@ -43,4 +43,6 @@ Extract the ZIP and open `index.html` in your browser. The template runs without
 
 Edit page layout and heading styles in [css/styles.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/styles.css). Settings for specific component variants are in [css/custom.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/custom.css).
 
+Before publishing your own site, review the [credits for the template assets](https://github.com/lencys/wj-elements-idsk#credits). Replace the state emblem in both the header and footer with your own logo.
+
 [Source code and MIT license](https://github.com/lencys/wj-elements-idsk)
