@@ -28,6 +28,7 @@ module.exports = {
       items: [
         'utilities/permissions',
         'utilities/localization',
+        'utilities/universal-service',
       ],
     },
     {

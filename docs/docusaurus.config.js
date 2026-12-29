@@ -157,6 +157,7 @@ module.exports = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          { from: '/api/', to: '/utilities/universal-service/' },
           { from: '/theming/color-generator/', to: '/theming/colors/' },
           { from: '/theming/advanced/', to: '/theming/themes/' },
           { from: '/api/qr-generator/', to: '/api/qr-code/' },

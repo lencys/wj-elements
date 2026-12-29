@@ -59,7 +59,11 @@ npx docusaurus serve --no-open
 ```
 
 Check `/api/select`, `/api/file-upload`, `/api/menu-item`, `/api/icon`, `/api/infinite-scroll`,
-`/api/kanban`, `/reference/changelog` and their `/en/` counterparts. Try these standalone playgrounds.
+`/api/kanban`, `/reference/changelog` and their `/en/` counterparts. Open UniversalService under
+Tools in both languages and check its notification demo. Verify that old `/api/` and `/en/api/`
+links still reach the corresponding section with the original fragment.
+
+Try these standalone playgrounds.
 
 - `/usage/v1/select/status-icon/demo.html` changes the field font size and shows a calendar next to the arrow.
 - `/usage/v1/tab-group/more-trigger/demo.html` uses a label and an icon for the overflow menu.

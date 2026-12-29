@@ -5,8 +5,24 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import sidebars from '../../docs/sidebars.js';
 
 const docs = fileURLToPath(new URL('../../docs/', import.meta.url));
+
+test('UniversalService is reachable from Tools and keeps the notification demo in both languages', () => {
+  const page = 'utilities/universal-service';
+  const tools = sidebars.docs.find((section) => section.label === 'Nástroje');
+  assert.ok(tools.items.includes(page));
+
+  for (const locale of ['docs', 'i18n/en/docusaurus-plugin-content-docs/current']) {
+    const root = join(docs, locale);
+    const source = readFileSync(join(root, page + '.md'), 'utf8');
+    assert.ok(source.includes('/usage/v1/universal-service/notifications/demo.html'));
+    assert.ok(source.includes('@site/static/usage/v1/universal-service/notifications/index.md'));
+    assert.doesNotMatch(source, /<APIList\b/);
+    assert.ok(!existsSync(join(root, 'api.md')), 'The old API index would shadow the redirect');
+  }
+});
 
 test('published playgrounds load their own preview and all source files', () => {
   const examples = new Set();
