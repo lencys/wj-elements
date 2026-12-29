@@ -5,7 +5,7 @@ sidebar_label: Admin Dashboard
 image: /img/forma-dashboard.png
 ---
 
-Forma je bezplatná šablóna administrácie fiktívneho obchodu s nábytkom. Napísali sme ju v čistom JavaScripte. Spustíte ju bez inštalácie nástrojov, zostavovania projektu či lokálneho servera.
+Forma je bezplatná šablóna administrácie fiktívneho obchodu s nábytkom. Prehľad, tabuľky a formuláre sú v HTML. CSS určuje rozloženie a vzhľad tém. JavaScript dopĺňa údaje, kreslí grafy a reaguje na ovládanie. Spustíte ju bez inštalácie nástrojov, zostavovania projektu či lokálneho servera.
 
 [**Otvoriť živú ukážku**](https://lencys.github.io/wj-elements-admin-dashboard/) · [Vytvoriť projekt zo šablóny](https://github.com/lencys/wj-elements-admin-dashboard/generate)
 
@@ -14,12 +14,12 @@ Forma je bezplatná šablóna administrácie fiktívneho obchodu s nábytkom. Na
 ## Spustenie z disku
 
 1. [Stiahnite si ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip) a rozbaľte celý archív.
-2. V rozbalenom priečinku otvorte `index.html` v Chrome. Na načítanie WJ Elements 0.12.0 z CDN potrebujete internetové pripojenie.
+2. V rozbalenom priečinku otvorte `index.html` v Chrome. Na načítanie WJ Elements 0.14.2 z CDN potrebujete internetové pripojenie.
 3. V súbore `index.html` zmeňte názov obchodu **Forma** vedľa loga. Uložte súbor a obnovte stránku.
 
 Ak chcete šablónu zverejniť, skopírujte obsah priečinka na statický hosting. Zachovajte štruktúru priečinkov.
 
-Ak chcete začať jedným komponentom, otvorte [posuvník zľavy](https://lencys.github.io/wj-elements-admin-dashboard/examples/discount.html). Celý príklad je v súbore [examples/discount.html](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/discount.html).
+Ak chcete začať jedným komponentom, otvorte [posuvník zľavy](https://lencys.github.io/wj-elements-admin-dashboard/examples/discount.html). V [zdrojovom kóde](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/discount.html) uvidíte, ako `wje-slider` mení cenu. V [ukážke s dvoma produktmi](https://lencys.github.io/wj-elements-admin-dashboard/examples/product-discount.html) je posuvník súčasťou vlastnej značky `<product-discount>`. Keď zmeníte zľavu na kreslo, cena lampy zostane rovnaká.
 
 ## Vytvorte zľavu na kreslo
 
@@ -39,8 +39,9 @@ V časti **Frequently asked questions** kliknite na **What does a promotion chan
 
 ## Kde začať s úpravami
 
-- V [src/product.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/product.js) upravíte [kartu produktu](../api/card.md) a otázky v sekcii FAQ.
-- [src/offer.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/offer.js) obsahuje formulár zľavy a výpočet ceny v náhľade.
+- V [index.html](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/index.html) upravíte [kartu produktu](../api/card.md) a časté otázky v bloku `<template id="product-detail">`. Formulár zľavy je v bloku `<template id="offer-form">`.
+- [src/product.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/product.js) dopĺňa údaje o produkte. [src/offer.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/offer.js) počíta cenu v náhľade a ukladá zľavu.
+- [Ikonu Tabler](../api/icon.md) zmeníte v HTML úpravou atribútu `name` na značke `<wje-icon>`.
 - [src/data.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/data.js) pripraví objednávky za 180 dní. Sumy sú v amerických centoch.
 - V [src/style.css](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/style.css) upravíte farby aj tmavú tému pomocou [CSS premenných](../theming/css-variables.md).
 

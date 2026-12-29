@@ -5,7 +5,7 @@ sidebar_label: Admin Dashboard
 image: /img/forma-dashboard.png
 ---
 
-Forma is a free dashboard template for a fictional homeware store. It uses plain JavaScript and runs without a package install, build step or local server.
+Forma is a free dashboard template for a fictional homeware store. The dashboard, tables and forms are written in HTML. CSS controls the layout and themes. JavaScript fills in the data, draws the charts and handles interactions. Open the template without installing packages, running a build or starting a server.
 
 [**Open the live demo**](https://lencys.github.io/wj-elements-admin-dashboard/) · [Use this template](https://github.com/lencys/wj-elements-admin-dashboard/generate)
 
@@ -14,12 +14,12 @@ Forma is a free dashboard template for a fictional homeware store. It uses plain
 ## Run it from disk
 
 1. [Download the ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip) and extract the entire archive.
-2. Open `index.html` in Chrome from the extracted folder. You need an internet connection to load WJ Elements 0.12.0 from the CDN.
+2. Open `index.html` in Chrome from the extracted folder. You need an internet connection to load WJ Elements 0.14.2 from the CDN.
 3. In `index.html`, change the store name **Forma** next to the logo. Save the file and refresh the page.
 
 To publish the dashboard, copy the folder contents to any static host. Keep the directory structure intact.
 
-To start with one component, open the [discount slider](https://lencys.github.io/wj-elements-admin-dashboard/examples/discount.html). The entire example fits in [examples/discount.html](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/discount.html).
+To start with one component, open the [discount slider](https://lencys.github.io/wj-elements-admin-dashboard/examples/discount.html). Its [source](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/examples/discount.html) shows how a `wje-slider` updates a price. The [two-product example](https://lencys.github.io/wj-elements-admin-dashboard/examples/product-discount.html) wraps the slider in a custom `<product-discount>` tag. Change the chair’s discount and the lamp’s price stays the same.
 
 ## Put a chair on sale
 
@@ -39,8 +39,9 @@ Under **Frequently asked questions**, click **What does a promotion change?** Th
 
 ## Make it yours
 
-- Edit the [product card](../api/card.md) and FAQ in [src/product.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/product.js).
-- [src/offer.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/offer.js) contains the promotion form and calculates the preview price.
+- In [index.html](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/index.html), edit the [product card](../api/card.md) and FAQ in `<template id="product-detail">`. The promotion form is in `<template id="offer-form">`.
+- [src/product.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/product.js) fills in the product details. [src/offer.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/offer.js) calculates the preview price and saves the promotion.
+- To change a [Tabler icon](../api/icon.md), edit the `name` attribute on `<wje-icon>` in the HTML.
 - [src/data.js](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/data.js) generates 180 days of orders. Amounts are in US cents.
 - Change colors and dark mode in [src/style.css](https://github.com/lencys/wj-elements-admin-dashboard/blob/main/src/style.css) using [CSS variables](../theming/css-variables.md).
 
