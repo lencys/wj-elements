@@ -64,9 +64,10 @@ After phase 1, provide a concise summary that includes:
 
 This task-level impact is only an estimate for that branch, not the final release bump for the whole project.
 
-## Example guides
+## Example projects and guides
 
-- [ ] At every release, compare the **Admin Dashboard (Forma)** and **IDSK (Lipový Brod)** guides against the actual published examples and their source repositories. Review `intro/admin-dashboard.md` and `intro/idsk.md` under both `docs/docs/` and `docs/i18n/en/docusaurus-plugin-content-docs/current/`. Check links, download and startup steps, screenshots, example counts, interactions and the WJ Elements version each project actually loads. Update both languages and stale screenshots as needed. Keep the projects’ own version pins unless a separate upgrade is requested. Record the checks even when no edit is needed.
+- [ ] For each stable release, prepare the same exact `X.Y.Z` in [Admin Dashboard (Forma)](https://github.com/lencys/wj-elements-admin-dashboard) and [IDSK (Lipový Brod)](https://github.com/lencys/wj-elements-idsk). Verify each remote and Pages source. Start from its current clean `main` on a separate task branch. Update jsDelivr imports, module preloads and stylesheets across all HTML pages, standalone examples and shared scripts. Align current version references in both projects’ documentation. Keep historical references intact.
+- [ ] Compare both projects with their guides in `intro/admin-dashboard.md` and `intro/idsk.md` under `docs/docs/` and `docs/i18n/en/docusaurus-plugin-content-docs/current/`. Check versions, links, download and startup steps, screenshots, example counts and interactions. Update both languages and stale screenshots as needed.
 
 ## Changelog in docs
 
@@ -127,8 +128,9 @@ Only after explicit final approval:
 2. Commit release-related changes.
 3. Create the release tag.
 4. Publish the package if publishing is part of the repository workflow.
-5. Finalize or publish release notes and prepared marketing text only if the user wants that step done.
-6. Ensure the released changelog remains visible in docs after the release changes are committed.
+5. For a stable release, deploy both example projects. Once npm and jsDelivr serve the verified stable release, run Forma’s `node --test` and IDSK’s `node --test tests/components.test.cjs`. Open the extracted projects directly from disk. Check Forma’s chart, promotion and both discount examples. Check IDSK’s mobile and desktop navigation, breadcrumbs, images, catalogue search and stepper. Preserve operation without a build or local server. Merge and push only the tested changes to each project’s Pages source (currently `main` at `/`). Wait for each Pages build to match its commit. Repeat the checks on [Forma](https://lencys.github.io/wj-elements-admin-dashboard/) and [Lipový Brod](https://lencys.github.io/wj-elements-idsk/), confirming that JS and CSS requests use `X.Y.Z`. Record both commits and live URLs. Publish the matching guides once both demos are verified.
+6. Finalize or publish release notes and prepared marketing text only if the user wants that step done.
+7. Verify the live changelog and both example guides in Slovak and English after deployment.
 
 ## Git and safety rules
 

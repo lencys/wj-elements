@@ -35,7 +35,7 @@ The `current` attribute sets the active step, starting at 1. The second page set
 
 ## Customize the theme
 
-Extract the ZIP and open `index.html` in your browser. The template runs without a build step or a local server. You need an internet connection to load WJ Elements 0.14.1 from jsDelivr.
+Extract the ZIP and open `index.html` in your browser. The template runs without a build step or a local server. You need an internet connection to load WJ Elements 0.14.3 from jsDelivr.
 
 1. Open [Štýly a ikony (styles and icons)](https://lencys.github.io/wj-elements-idsk/pages/styly.html) and find the [design token](../theming/design-tokens.mdx) `--wje-color-primary-6` with the value `#6ea3f9`.
 2. Change its value in your local [css/light.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/light.css). This file replaces the CDN light theme and defines colors, typography, spacing and component defaults.

@@ -14,7 +14,7 @@ Forma je bezplatná šablóna administrácie fiktívneho obchodu s nábytkom. Pr
 ## Spustenie z disku
 
 1. [Stiahnite si ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip) a rozbaľte celý archív.
-2. V rozbalenom priečinku otvorte `index.html` v Chrome. Na načítanie WJ Elements 0.14.2 z CDN potrebujete internetové pripojenie.
+2. V rozbalenom priečinku otvorte `index.html` v Chrome. Na načítanie WJ Elements 0.14.3 z CDN potrebujete internetové pripojenie.
 3. V súbore `index.html` zmeňte názov obchodu **Forma** vedľa loga. Uložte súbor a obnovte stránku.
 
 Ak chcete šablónu zverejniť, skopírujte obsah priečinka na statický hosting. Zachovajte štruktúru priečinkov.

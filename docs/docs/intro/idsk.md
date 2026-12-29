@@ -35,7 +35,7 @@ Atribút `current` určuje aktívny krok od čísla 1. Na druhej stránke má ho
 
 ## Upravte si tému
 
-Rozbaľte ZIP a otvorte `index.html` v prehliadači. Šablóna sa spúšťa bez zostavovania a lokálneho servera. Na načítanie WJ Elements 0.14.1 z jsDelivr potrebujete internetové pripojenie.
+Rozbaľte ZIP a otvorte `index.html` v prehliadači. Šablóna sa spúšťa bez zostavovania a lokálneho servera. Na načítanie WJ Elements 0.14.3 z jsDelivr potrebujete internetové pripojenie.
 
 1. Na stránke [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/pages/styly.html) nájdite [dizajnový token](../theming/design-tokens.mdx) `--wje-color-primary-6` s hodnotou `#6ea3f9`.
 2. V lokálnom súbore [css/light.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/light.css) zmeňte jeho hodnotu. Súbor nahrádza svetlú tému z CDN a obsahuje farby, písmo, medzery aj nastavenia komponentov.

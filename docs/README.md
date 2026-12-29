@@ -101,12 +101,17 @@ verified release changes and tag the release `vX.Y.Z`.
 
 Publish the exact tested tarball to npm and compare `npm view wj-elements@X.Y.Z dist.integrity`
 with the recorded value. Verify a fresh install and the versioned jsDelivr scripts and styles in
-a browser. Publish the corresponding source, tag and GitHub Release. Deploy the documentation
-through the existing hosting workflow once the versioned CDN examples work. Check both live
-changelogs, API pages and playgrounds.
+a browser.
 
-At each release, verify the Slovak and English guides for the
-[Forma dashboard](https://lencys.github.io/wj-elements-admin-dashboard/) and
-[Lipový Brod IDSK example](https://lencys.github.io/wj-elements-idsk/). Check both projects'
-startup instructions, links, screenshots, interactions and pinned WJ Elements versions.
-Update the guides where needed and verify their live pages after deployment.
+For every stable release, pin both [Forma](https://github.com/lencys/wj-elements-admin-dashboard)
+and [Lipový Brod](https://github.com/lencys/wj-elements-idsk) to `X.Y.Z`. Update every CDN
+import, preload, stylesheet and standalone example. Run each project's tests and open the
+extracted ZIP files directly in a browser. Deploy both projects through GitHub Pages and
+verify the deployed commits, loaded JS and CSS versions and key interactions on the
+[dashboard](https://lencys.github.io/wj-elements-admin-dashboard/) and the
+[IDSK site](https://lencys.github.io/wj-elements-idsk/).
+
+Publish the corresponding library source, tag and GitHub Release. Keep the SK and EN guides
+for both projects in sync with their versions, links, startup steps, screenshots and examples.
+Deploy the documentation through the existing hosting workflow and check both live guides,
+changelogs, API pages and playgrounds in both languages.
