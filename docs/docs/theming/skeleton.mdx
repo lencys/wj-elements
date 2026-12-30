@@ -48,9 +48,13 @@ prístup je vhodný vtedy, keď má byť skeleton súčasťou implementácie kom
 
 <Authoring />
 
+## Viditeľnosť pri vykresľovaní
+
+Pri pripojení prvku nastaví `WJElement` dočasne `visibility: hidden`. Pôvodnú hodnotu a prioritu obnoví iba vtedy, ak toto nastavenie stále platí. Ak napríklad rodič po zmeraní menu nastaví `menu.style.visibility = 'visible'` ešte pred dokončením `menu.updateComplete`, menu zostane viditeľné.
+
 ## Obnova po chybe vykreslenia
 
-Ak `beforeDraw()`, `draw()` alebo `afterDraw()` vyhodí výnimku alebo vráti zamietnutý prísľub, `WJElement` ukončí dočasné skrytie a zachová pôvodnú viditeľnosť. Ak už zobrazil skeleton a príprava obsahu zlyhá, vráti pôvodné uzly. Pri chybe v `afterDraw()` ostane zobrazený nový obsah.
+Ak `beforeDraw()`, `draw()` alebo `afterDraw()` vyhodí výnimku alebo vráti zamietnutý prísľub, `WJElement` ukončí dočasné skrytie rovnakým spôsobom. Ak už zobrazil skeleton a príprava obsahu zlyhá, vráti pôvodné uzly. Pri chybe v `afterDraw()` ostane zobrazený nový obsah.
 
 Po odstránení príčiny zavolajte `element.refresh()` a potom `await element.updateComplete`. Dokončenie `updateComplete` znamená, že sa skončila aktualizácia vrátane spracovania prípadnej chyby. Úspech načítania dát vyhodnocujte v aplikácii. Pri odpojení prvku sa čakanie ukončí a oneskorený výsledok vykreslenia nenahradí obsah po opätovnom pripojení.
 

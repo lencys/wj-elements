@@ -24,6 +24,66 @@
                 color: var(--wje-color);
                 line-height: 1.6;
               }
+
+              .profile-skeleton {
+                display: grid;
+                gap: 0.75rem;
+                padding: 1rem;
+                border: 1px solid var(--wje-border-color);
+                border-radius: var(--wje-border-radius-x-large);
+                background: var(--wje-background);
+              }
+
+              .profile-skeleton__header {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 0.75rem;
+                align-items: center;
+              }
+
+              .profile-skeleton__content {
+                display: grid;
+                gap: 0.55rem;
+              }
+
+              .profile-skeleton__avatar,
+              .profile-skeleton__line {
+                position: relative;
+                overflow: hidden;
+                background: rgba(148, 163, 184, 0.22);
+              }
+
+              .profile-skeleton__avatar::after,
+              .profile-skeleton__line::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                transform: translateX(-100%);
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+                animation: skeleton-shimmer 1.8s ease-in-out infinite;
+              }
+
+              .profile-skeleton__avatar {
+                width: 3rem;
+                height: 3rem;
+                border-radius: 999px;
+              }
+
+              .profile-skeleton__line {
+                height: 0.75rem;
+                border-radius: 999px;
+              }
+
+              .profile-skeleton__line--title {
+                width: 68%;
+                height: 0.95rem;
+              }
+
+              @keyframes skeleton-shimmer {
+                100% {
+                  transform: translateX(100%);
+                }
+              }
             `;
           }
 
@@ -82,66 +142,6 @@
         display: grid;
         gap: 1rem;
         justify-items: start;
-      }
-
-      .profile-skeleton {
-        display: grid;
-        gap: 0.75rem;
-        padding: 1rem;
-        border: 1px solid var(--wje-border-color);
-        border-radius: var(--wje-border-radius-x-large);
-        background: var(--wje-background);
-      }
-
-      .profile-skeleton__header {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 0.75rem;
-        align-items: center;
-      }
-
-      .profile-skeleton__content {
-        display: grid;
-        gap: 0.55rem;
-      }
-
-      .profile-skeleton__avatar,
-      .profile-skeleton__line {
-        position: relative;
-        overflow: hidden;
-        background: rgba(148, 163, 184, 0.22);
-      }
-
-      .profile-skeleton__avatar::after,
-      .profile-skeleton__line::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        transform: translateX(-100%);
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-        animation: skeleton-shimmer 1.8s ease-in-out infinite;
-      }
-
-      .profile-skeleton__avatar {
-        width: 3rem;
-        height: 3rem;
-        border-radius: 999px;
-      }
-
-      .profile-skeleton__line {
-        height: 0.75rem;
-        border-radius: 999px;
-      }
-
-      .profile-skeleton__line--title {
-        width: 68%;
-        height: 0.95rem;
-      }
-
-      @keyframes skeleton-shimmer {
-        100% {
-          transform: translateX(100%);
-        }
       }
     </style>
   </head>

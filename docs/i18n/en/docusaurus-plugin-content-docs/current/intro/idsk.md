@@ -17,7 +17,7 @@ This is an unofficial demo in Slovak. [Differences from IDSK](https://lencys.git
 
 Go to **Ukážky IDSK → Všetky ukážky** to browse [32 components](https://lencys.github.io/wj-elements-idsk/pages/komponenty.html), [16 patterns](https://lencys.github.io/wj-elements-idsk/pages/vzory.html) and [10 page templates](https://lencys.github.io/wj-elements-idsk/pages/sablony.html). Enter a Slovak name or a number from the [Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0) in **Vyhľadať ukážku**.
 
-Try `1.26` and open [Krokovník (stepper)](https://lencys.github.io/wj-elements-idsk/pages/krokovnik.html). Select another step and collapse the list. The header shows the current step number and a progress bar.
+Try `1.26` and open [Krokovník (stepper)](https://lencys.github.io/wj-elements-idsk/pages/krokovnik.html). The list collapses automatically when you select another step. The header shows the current step number and a progress bar.
 
 ## How the appointment stepper works
 
@@ -35,7 +35,7 @@ The `current` attribute sets the active step, starting at 1. The second page set
 
 ## Customize the theme
 
-Extract the ZIP and open `index.html` in your browser. The template runs without a build step or a local server. You need an internet connection to load WJ Elements 0.14.3 from jsDelivr.
+Extract the ZIP and open `index.html` in your browser. The template runs without a build step or a local server. You need an internet connection to load WJ Elements 0.14.4 from jsDelivr.
 
 1. Open [Štýly a ikony (styles and icons)](https://lencys.github.io/wj-elements-idsk/pages/styly.html) and find the [design token](../theming/design-tokens.mdx) `--wje-color-primary-6` with the value `#6ea3f9`.
 2. Change its value in your local [css/light.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/light.css). This file replaces the CDN light theme and defines colors, typography, spacing and component defaults.

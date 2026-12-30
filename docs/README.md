@@ -14,9 +14,9 @@ Review both API translations, the installation guides and versioned CDN examples
 and changed interactions, update the local demo in `demo/components/` and the public playground in
 `docs/static/usage/v1/`, including the relevant framework snippets.
 
-Version **0.14.3** fixes the UniversalService notification demo and updates the framework
-examples to use the published package. Check the three sample responses with notifications
-enabled and disabled, then repeat with the blob response mode.
+Version **0.14.4** preserves visibility changes made while a component is rendering.
+Check that a parent can reveal a menu after measuring it and that the menu stays
+visible once `updateComplete` resolves.
 
 ## Build and verification
 

@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>Menu už po prvom vykreslení nezmizne, keď ho aplikácia po zmeraní zobrazí. <code>WJElement</code> pri dokončení vykresľovania zachová zmenu <code>visibility</code>, ktorú medzitým urobila aplikácia. Platí to aj pri chybe vykresľovania alebo odpojení prvku. V anglickej príručke Skeleton sme opravili načítanie štýlov a skriptu. Ukážka <code>renderSkeleton()</code> teraz zobrazuje náhľad aj počas opätovného načítania.</p><p>Príručku <code>UniversalService</code> nájdete v sekcii Nástroje. Pôvodný odkaz vás presmeruje na novú adresu. Aktualizovali sme aj príručky a ukážky Forma a Lipový Brod.</p><p>V aplikácii nemusíte meniť kód.</p>",
+    "name": "v0.14.4",
+    "published_at": "December 30 2026",
+    "tag_name": "v0.14.4",
+    "type": "patch",
+    "version": "0.14.4"
+  },
+  {
     "body": "<p>V ukážke <code>UniversalService</code> si môžete vyskúšať úspešnú odpoveď, upozornenie a chybu. Každé tlačidlo načíta lokálny súbor JSON. V režimoch <code>data</code> aj <code>blob</code> sa pri zapnutých notifikáciách zobrazí jedna správa.</p><ul><li>Príklady pre React a Vue používajú priamo balík <code>wj-elements</code>. Náhľady načítajú súbory aj po presmerovaní adresy ukážky. V ukážkach s viacerými súbormi môžete prepínať medzi zdrojovým kódom a dátami.</li><li>Opravili sme nesprávne náhľady, smerovanie v ukážke Router a jazyk tabuliek v anglickej dokumentácii. Generátor farieb teraz vytvára tokeny <code>--wje-color-contrast-0</code> až <code>--wje-color-contrast-11</code>.</li><li>V príručkách nájdete postup na spustenie administrácie Forma a webu mesta Lipový Brod v štýle IDSK.</li></ul><p>Aktualizácia nevyžaduje zmeny v kóde aplikácie.</p>",
     "name": "v0.14.3",
     "published_at": "December 29 2026",

@@ -17,7 +17,7 @@ Ide o neoficiálnu ukážku. [Rozdiely oproti IDSK](https://lencys.github.io/wj-
 
 V menu **Ukážky IDSK → Všetky ukážky** nájdete [32 komponentov](https://lencys.github.io/wj-elements-idsk/pages/komponenty.html), [16 vzorov](https://lencys.github.io/wj-elements-idsk/pages/vzory.html) a [10 šablón stránok](https://lencys.github.io/wj-elements-idsk/pages/sablony.html). Do poľa **Vyhľadať ukážku** zadajte názov alebo číslo z [knižnice vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0).
 
-Skúste `1.26` a otvorte [Krokovník](https://lencys.github.io/wj-elements-idsk/pages/krokovnik.html). Vyberte iný krok a zbaľte zoznam. V hlavičke uvidíte číslo aktuálneho kroku a ukazovateľ priebehu.
+Skúste `1.26` a otvorte [Krokovník](https://lencys.github.io/wj-elements-idsk/pages/krokovnik.html). Keď vyberiete iný krok, zoznam sa automaticky zbalí. V hlavičke uvidíte číslo aktuálneho kroku a ukazovateľ priebehu.
 
 ## Ako funguje krokovník v rezervácii
 
@@ -35,7 +35,7 @@ Atribút `current` určuje aktívny krok od čísla 1. Na druhej stránke má ho
 
 ## Upravte si tému
 
-Rozbaľte ZIP a otvorte `index.html` v prehliadači. Šablóna sa spúšťa bez zostavovania a lokálneho servera. Na načítanie WJ Elements 0.14.3 z jsDelivr potrebujete internetové pripojenie.
+Rozbaľte ZIP a otvorte `index.html` v prehliadači. Šablóna sa spúšťa bez zostavovania a lokálneho servera. Na načítanie WJ Elements 0.14.4 z jsDelivr potrebujete internetové pripojenie.
 
 1. Na stránke [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/pages/styly.html) nájdite [dizajnový token](../theming/design-tokens.mdx) `--wje-color-primary-6` s hodnotou `#6ea3f9`.
 2. V lokálnom súbore [css/light.css](https://github.com/lencys/wj-elements-idsk/blob/main/css/light.css) zmeňte jeho hodnotu. Súbor nahrádza svetlú tému z CDN a obsahuje farby, písmo, medzery aj nastavenia komponentov.

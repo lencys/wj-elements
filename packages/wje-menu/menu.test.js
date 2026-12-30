@@ -12,6 +12,21 @@ describe('<wje-menu>', () => {
     expect(el.getAttribute('role')).to.equal('menu');
   });
 
+  it('keeps the menu visible when its parent reveals it before the first connected render finishes', async () => {
+    const host = await fixture(html`<div></div>`);
+    const menu = document.createElement('wje-menu');
+    menu.style.visibility = 'hidden';
+    menu.setAttribute('collapse', '');
+    await menu.updateComplete;
+
+    // The parent schedules its layout before the menu is attached.
+    requestAnimationFrame(() => { menu.style.visibility = 'visible'; });
+    host.append(menu);
+    await menu.updateComplete;
+    expect(menu.style.visibility).to.equal('visible');
+    expect(getComputedStyle(menu).visibility).to.equal('visible');
+  });
+
   it('adds collapse class when collapse attribute is set', async () => {
     const el = await fixture(html`<wje-menu collapse></wje-menu>`);
     await el.updateComplete;

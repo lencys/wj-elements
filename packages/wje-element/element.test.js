@@ -110,6 +110,36 @@ describe('WJElement render recovery', () => {
         expect(element.style.visibility).to.equal('visible');
     });
 
+    it('keeps a visibility change made during a failed render and forgets the old value', async () => {
+        const pending = sinon.promise();
+        const draw = sinon.stub(element, 'draw').returns(pending);
+        element.style.visibility = 'visible';
+        document.body.append(element);
+        await waitUntil(() => draw.calledOnce);
+        element.style.setProperty('visibility', 'hidden', 'important');
+        pending.reject(new Error('draw'));
+        await element.updateComplete;
+        expect(log.calledOnce).to.be.true;
+        expect(element.style.visibility).to.equal('hidden');
+        expect(element.style.getPropertyPriority('visibility')).to.equal('important');
+
+        element.remove();
+        draw.restore();
+        element.style.removeProperty('visibility');
+        document.body.append(element);
+        await element.updateComplete;
+        expect(element.style.visibility).to.equal('');
+    });
+
+    it('does not reinstate a visibility declaration removed before disconnect', async () => {
+        element.style.visibility = 'hidden';
+        document.body.append(element);
+        element.style.removeProperty('visibility');
+        element.remove();
+        await element.updateComplete;
+        expect(element.style.visibility).to.equal('');
+    });
+
     it('recovers from an error with no shadow root and preserves light DOM until retry', async () => {
         element.setupAttributes = () => {};
         element.textContent = 'Original';

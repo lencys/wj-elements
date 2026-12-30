@@ -63,7 +63,7 @@ export default class WJElement extends HTMLElement {
 		 * @property {boolean} _pristine - True if the component has not been updated since last render.
 		 * @property {boolean} isRendering - True if a render is currently in progress.
 		 * @property {number|null} rafId - ID of the scheduled animation frame for rendering, or null.
-		 * @property {string|null} originalVisibility - Stores the original CSS visibility before rendering.
+		 * @property {{value: string, priority: string}|null} originalVisibility - Inline visibility saved during connection.
 		 * @property {object} params - Stores the current attributes/properties for rendering.
 		 * @property {Promise<void>} updateComplete - Promise resolved when the current update/render is complete.
 		 * @property {string[]} permission - List of required permissions (from 'permission' attribute).
@@ -619,12 +619,15 @@ export default class WJElement extends HTMLElement {
 		});
 	}
 
-	/** Undo only the temporary visibility change made during connection. */
+	/** Restore the previous declaration only while the temporary connection style is still in place. */
 	#restoreVisibility() {
 		if (this.#originalVisibility === null) return;
 		const { value, priority } = this.#originalVisibility;
-		this.style.setProperty('visibility', value, priority);
 		this.#originalVisibility = null;
+
+		if (this.style.visibility === 'hidden' && !this.style.getPropertyPriority('visibility')) {
+			this.style.setProperty('visibility', value, priority);
+		}
 	}
 
 	/**

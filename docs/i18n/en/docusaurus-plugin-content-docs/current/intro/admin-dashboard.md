@@ -14,7 +14,7 @@ Forma is a free dashboard template for a fictional homeware store. The dashboard
 ## Run it from disk
 
 1. [Download the ZIP](https://github.com/lencys/wj-elements-admin-dashboard/archive/refs/heads/main.zip) and extract the entire archive.
-2. Open `index.html` in Chrome from the extracted folder. You need an internet connection to load WJ Elements 0.14.3 from the CDN.
+2. Open `index.html` in Chrome from the extracted folder. You need an internet connection to load WJ Elements 0.14.4 from the CDN.
 3. In `index.html`, change the store name **Forma** next to the logo. Save the file and refresh the page.
 
 To publish the dashboard, copy the folder contents to any static host. Keep the directory structure intact.

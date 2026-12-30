@@ -12,10 +12,10 @@ import Authoring from '@site/static/usage/v1/skeleton/authoring/index.md';
   <meta name="description" content="Documentation of the skeleton loading pattern in WebJET Elements including attributes, events and recommended usage." />
   <style>{':root { --doc-item-container-width: 60rem; }'}</style>
   <script type="module" src="/wje-set-base-path.js" />
-  <script type="module" src="/wje-elements/wje-master.js" />
-  <link rel="stylesheet" href="/wje-elements/light.css" />
-  <link rel="stylesheet" href="/wje-elements/dark.css" />
-  <link rel="stylesheet" href="/wje-elements/styles.css" />
+  <script type="module" src="/wje-elementy/wje-master.js" />
+  <link rel="stylesheet" href="/wje-elementy/light.css" />
+  <link rel="stylesheet" href="/wje-elementy/dark.css" />
+  <link rel="stylesheet" href="/wje-elementy/styles.css" />
 </head>
 
 Skeleton in WebJET Elements is not a separate tag like `wje-button` or `wje-card`. It is a loading pattern built into
@@ -45,9 +45,13 @@ approach is appropriate when the skeleton is to be part of the component impleme
 
 <Authoring />
 
+## Visibility during rendering
+
+When an element connects, `WJElement` temporarily sets `visibility: hidden`. It restores the original value and priority only if that temporary style is still in place. For example, if a parent measures a menu and sets `menu.style.visibility = 'visible'` before `menu.updateComplete` resolves, the menu stays visible.
+
 ## Recovering from a render error
 
-If `beforeDraw()`, `draw()` or `afterDraw()` throws or returns a rejected promise, `WJElement` restores the original visibility. If a skeleton was shown and preparing the content fails, the previous nodes return. An error in `afterDraw()` leaves the newly rendered content in place.
+If `beforeDraw()`, `draw()` or `afterDraw()` throws or returns a rejected promise, `WJElement` ends temporary hiding in the same way. If a skeleton was shown and preparing the content fails, the previous nodes return. An error in `afterDraw()` leaves the newly rendered content in place.
 
 After addressing the cause, call `element.refresh()` and then `await element.updateComplete`. The promise resolves when the update finishes, including any error handling. Check the outcome of data requests in your application. Disconnecting the element releases pending callers and prevents a late render result from replacing its content after reconnection.
 

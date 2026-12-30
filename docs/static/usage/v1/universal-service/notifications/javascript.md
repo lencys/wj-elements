@@ -1,13 +1,13 @@
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/light.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/styles.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.4/dist/light.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.4/dist/styles.css" />
 <script>
   window.translations = new Map();
 </script>
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/wje-master.js"
-  data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/"
+  src="https://cdn.jsdelivr.net/npm/wj-elements@0.14.4/dist/wje-master.js"
+  data-base-path="https://cdn.jsdelivr.net/npm/wj-elements@0.14.4/dist/"
 ></script>
 
 <style>
@@ -41,7 +41,7 @@
 </main>
 
 <script type="module">
-  import { UniversalService } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/universal-service.js';
+  import { UniversalService } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.14.4/dist/universal-service.js';
 
   await Promise.all(['wje-button', 'wje-checkbox', 'wje-toast'].map((tag) => customElements.whenDefined(tag)));
 

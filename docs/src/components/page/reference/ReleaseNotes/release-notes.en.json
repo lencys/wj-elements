@@ -1,5 +1,13 @@
 [
   {
+    "body": "<p>Menus now stay visible when an application reveals them after measuring their width during the first render. <code>WJElement</code> preserves changes the application makes to <code>visibility</code> while rendering, including when rendering fails or the element disconnects. We fixed the stylesheet and script links in the English Skeleton guide. The <code>renderSkeleton()</code> example now shows its placeholder on reload.</p><p>The <code>UniversalService</code> guide is now under Tools. Its previous URL redirects to the new page. We also updated the Forma and Lipový Brod guides and examples.</p><p>No application code changes are required.</p>",
+    "name": "v0.14.4",
+    "published_at": "December 30 2026",
+    "tag_name": "v0.14.4",
+    "type": "patch",
+    "version": "0.14.4"
+  },
+  {
     "body": "<p>The <code>UniversalService</code> demo now lets you try success, warning and error responses. Each button loads a local JSON file. With notifications enabled, both <code>data</code> and <code>blob</code> modes show one message per response.</p><ul><li>React and Vue examples import <code>wj-elements</code> directly. Previews load their assets even when the server redirects the demo URL. In examples with multiple files you can switch between source code and sample data.</li><li>We fixed mismatched previews, navigation in the Router demo and the language of English API tables. The color generator now produces <code>--wje-color-contrast-0</code> through <code>--wje-color-contrast-11</code>.</li><li>The guides show how to run the Forma admin dashboard and the IDSK example for the town of Lipový Brod.</li></ul><p>No application code changes are required.</p>",
     "name": "v0.14.3",
     "published_at": "December 29 2026",
